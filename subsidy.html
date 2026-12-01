@@ -2106,7 +2106,7 @@ function openSheet(id) {
     '</div>' +
     '<p class="sheet-warn">' + (p.source === 'live'
       ? '이 정보는 온통청년 청년정책API에서 실시간으로 가져왔어요. 세부 조건은 공고문을 확인해 주세요.'
-      : '이 화면은 프로토타입이며 예시 데이터로 표시됩니다. 실제 신청 전 공식 공고에서 자격·기간·금액을 확인해 주세요.') + '</p>';
+      : '실제 신청 전 공식 공고에서 자격·기간·금액을 확인해 주세요.') + '</p>';
 
   const backdrop = $('#backdrop');
   backdrop.hidden = false;
@@ -2498,7 +2498,7 @@ function openLegalModal(kind, opener) {
           <h3>4. 문의처 및 시행일</h3>
           <p>개인정보 관련 문의: <a href="mailto:bdata40966@gmail.com" style="color:var(--blue);text-decoration:underline">bdata40966@gmail.com</a><br>시행일자: 2026년 12월 1일</p>
         </div>
-        <a class="legal-page-link" href="privacy.html">전체 페이지로 보기 ↗</a>
+        <a class="legal-page-link" href="/privacy">전체 페이지로 보기 ↗</a>
       </div>
     `
     : `
@@ -2519,7 +2519,7 @@ function openLegalModal(kind, opener) {
           <h3>3. 문의</h3>
           <p>서비스 오류 제보 및 문의: <a href="mailto:bdata40966@gmail.com" style="color:var(--blue);text-decoration:underline">bdata40966@gmail.com</a><br>시행일자: 2026년 12월 1일</p>
         </div>
-        <a class="legal-page-link" href="terms.html">전체 페이지로 보기 ↗</a>
+        <a class="legal-page-link" href="/terms">전체 페이지로 보기 ↗</a>
       </div>
     `;
 
