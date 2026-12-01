@@ -139,11 +139,13 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-      <span>10초컷</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>
+      </span>
+      <span>실업급여 계산기</span>
     </a>
     <button class="menu-btn" type="button" id="openMenu" aria-label="전체 메뉴 열기">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
   </div>
 </header>
@@ -151,7 +153,11 @@
 <main class="wrap">
   <section class="hero">
     <h1>2026 실업급여<br><em>10초 모의계산기</em></h1>
-    <p>고용보험법 시행령 제68조 · 2026년 상한 68,100원 / 최저시급 10,320원 기준 반영</p>
+    <div class="hero-badges" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
+      <span style="font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;line-height:1.2;background:#fff;color:var(--sub);border:1px solid var(--line)">로그인 X</span>
+      <span style="font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;line-height:1.2;background:#fff;color:var(--sub);border:1px solid var(--line)">2026 상한 68,100원</span>
+      <span style="font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;line-height:1.2;background:var(--blue-bg);color:var(--blue-deep)">비과세 · 실수령</span>
+    </div>
   </section>
 
   <section class="card">
@@ -221,31 +227,27 @@
   </div>
 
   
-  <section class="faq-section" aria-label="2026 실업급여 계산 기준">
-    <div class="faq-head">
-      <h2>2026년 실업급여 계산 기준</h2>
-      <span>고용보험법 기준</span>
-    </div>
-    <p class="faq-desc">고용보험법 기준에 따라 2026년 1월 1일 이후 이직자부터 적용되는 공식 상·하한액과 소정급여일수를 반영합니다.</p>
-    <ul class="faq-ul">
-      <li><strong>1일 지급액</strong>: 이직 전 3개월 평균임금의 60% (단, 상·하한액 범위 내 지급)</li>
-      <li><strong>2026년 상한액 / 하한액</strong>: 1일 최대 68,100원 / 8시간 기준 최소 66,048원 (최저시급 10,320원 × 80% × 소정근로시간)</li>
-      <li><strong>소정급여일수</strong>: 퇴직 당시 연령(50세 미만 / 50세 이상·장애인)과 고용보험 가입기간(1년 미만~10년 이상)에 따라 120일~270일 차등 지급</li>
-    </ul>
-  </section>
-
   <section class="faq-section" aria-labelledby="faqTitle">
     <div class="faq-head">
       <h2 id="faqTitle">자주 묻는 질문</h2>
-      <span>실업급여 안내</span>
+      <span>이용 안내</span>
     </div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="true" aria-controls="ufaq-a-1" id="ufaq-q-1">
+        <button class="faq-q" type="button" aria-expanded="true" aria-controls="ufaq-a-0" id="ufaq-q-0">
+          <span>2026년 실업급여는 어떤 기준으로 계산되나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="ufaq-a-0" role="region" aria-labelledby="ufaq-q-0">
+          고용보험법 기준에 따라 이직 전 3개월 평균임금의 60%를 지급하며, <b>2026년 1일 상한액은 68,100원, 8시간 기준 하한액은 66,048원</b>입니다. 연령과 가입기간에 따라 120~270일간 지급됩니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="ufaq-a-1" id="ufaq-q-1">
           <span>실업급여를 받으면 세금을 떼나요?</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
-        <div class="faq-a" id="ufaq-a-1" role="region" aria-labelledby="ufaq-q-1">
+        <div class="faq-a" id="ufaq-a-1" role="region" aria-labelledby="ufaq-q-1" hidden>
           아니요. 실업급여(구직급여)는 비과세 소득이므로 소득세와 지방소득세 없이 계산된 금액을 그대로 수령합니다.
         </div>
       </div>

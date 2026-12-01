@@ -124,11 +124,13 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-      <span>10초컷</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>
+      </span>
+      <span>퇴직금 계산기</span>
     </a>
     <button class="menu-btn" type="button" id="openMenu" aria-label="전체 메뉴 열기">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
   </div>
 </header>
@@ -136,7 +138,11 @@
 <main class="wrap">
   <section class="hero">
     <h1>2026 퇴직금<br><em>10초 실수령 계산기</em></h1>
-    <p>근로자퇴직급여 보장법 · 2026년 퇴직소득세 공제 기준 반영</p>
+    <div class="hero-badges" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
+      <span style="font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;line-height:1.2;background:#fff;color:var(--sub);border:1px solid var(--line)">로그인 X</span>
+      <span style="font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;line-height:1.2;background:#fff;color:var(--sub);border:1px solid var(--line)">상여·연차수당 포함</span>
+      <span style="font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;line-height:1.2;background:var(--blue-bg);color:var(--blue-deep)">2026 퇴직소득세 반영</span>
+    </div>
   </section>
 
   <section class="card">
@@ -204,31 +210,27 @@
   </div>
 
   
-  <section class="faq-section" aria-label="2026 퇴직금 계산 기준">
-    <div class="faq-head">
-      <h2>2026년 퇴직금 법적 산정 기준</h2>
-      <span>근로자퇴직급여 보장법</span>
-    </div>
-    <p class="faq-desc">근로자퇴직급여 보장법에 따라 1년 이상 계속 근로하고 4주 평균 1주 소정근로시간이 15시간 이상이면 지급 대상입니다.</p>
-    <ul class="faq-ul">
-      <li><strong>법정 공식</strong>: 1일 평균임금 × 30일 × (총 계속근로일수 ÷ 365)</li>
-      <li><strong>평균임금 산정</strong>: 퇴직 전 3개월간 총급여(실제 달력 일수 기준) + 연간 상여금·기발생 미사용 연차수당의 3/12 합산</li>
-      <li><strong>퇴직소득세</strong>: 2026년 근속연수공제(1년당 100만~300만 원 구간)와 환산급여공제를 적용해 원천징수됩니다.</li>
-    </ul>
-  </section>
-
   <section class="faq-section" aria-labelledby="faqTitle">
     <div class="faq-head">
       <h2 id="faqTitle">자주 묻는 질문</h2>
-      <span>퇴직금 안내</span>
+      <span>이용 안내</span>
     </div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="true" aria-controls="sfaq-a-1" id="sfaq-q-1">
+        <button class="faq-q" type="button" aria-expanded="true" aria-controls="sfaq-a-0" id="sfaq-q-0">
+          <span>2026년 퇴직금은 어떤 공식으로 계산되나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="sfaq-a-0" role="region" aria-labelledby="sfaq-q-0">
+          1일 평균임금 × 30일 × (총 계속근로일수 ÷ 365)로 계산하며, <b>퇴직 전 3개월 급여와 연간 상여금·미사용 연차수당의 3/12</b>을 합산하고 2026년 퇴직소득세 공제를 반영합니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="sfaq-a-1" id="sfaq-q-1">
           <span>퇴직금은 언제까지 지급받아야 하나요?</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
-        <div class="faq-a" id="sfaq-a-1" role="region" aria-labelledby="sfaq-q-1">
+        <div class="faq-a" id="sfaq-a-1" role="region" aria-labelledby="sfaq-q-1" hidden>
           퇴직일(마지막 근무일 다음 날)로부터 14일 이내에 지급하는 것이 원칙이며, 당사자 합의 시 기일을 연장할 수 있습니다.
         </div>
       </div>
