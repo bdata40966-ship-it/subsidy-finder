@@ -457,7 +457,8 @@
   .faq-a[hidden]{display:none}
   .faq-a b{color:var(--ink-2);font-weight:700}
 
-  .site-footer{margin:16px 2px 10px;text-align:center}
+  .wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 56px)}
+  .site-footer{margin-top:auto;margin:16px 2px 10px;text-align:center}
   .footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-bottom:8px}
   .footer-link{
     font-size:12px;font-weight:700;color:var(--sub);padding:4px 6px;border-radius:8px;
@@ -652,7 +653,7 @@
 <main class="wrap">
   <div id="homeView">
   <section class="hero">
-    <h1>로그인 없이 10초 만에<br><em>끝내는 내 정보 조회</em></h1>
+    <h1>필요한 정보만<br><em>10초 만에 끝</em></h1>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
       <span class="pill pill-gray">개인정보 저장 X</span>
@@ -3185,7 +3186,7 @@ function switchMainTab(tab, opts) {
     } else if (tab === 'guide') {
       fn.innerHTML = '<b>10초 가이드</b>는 정부·큐넷 공식 기준을 바탕으로 알기 쉽게 정리한 정보 콘텐츠입니다.';
     } else if (tab === 'home') {
-      fn.innerHTML = '<b>10초컷</b>은 로그인·개인정보 저장 없이 지원금·자격증·가이드를 10초 만에 조회하는 무료 포털입니다.';
+      fn.innerHTML = '<b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털';
     } else {
       fn.innerHTML = '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 최종 자격 심사는 각 기관이 진행합니다.';
     }
