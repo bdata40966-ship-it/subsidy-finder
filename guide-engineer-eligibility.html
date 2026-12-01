@@ -39,9 +39,31 @@
     width:28px;height:28px;border-radius:9px;background:var(--blue);
     display:grid;place-items:center;color:#fff;
   }
-  .top-nav{display:flex;gap:8px;font-size:13px;font-weight:700;color:var(--sub)}
-  .top-nav a{padding:6px 10px;border-radius:10px;background:var(--line-2)}
-  .top-nav a:hover{color:var(--ink)}
+  .menu-btn{
+    width:40px;height:40px;border:none;background:transparent;border-radius:12px;
+    display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0;
+  }
+  .menu-btn:hover{background:var(--line-2)}
+  .drawer-backdrop{
+    position:fixed;inset:0;background:rgba(17,24,39,.42);z-index:90;
+    opacity:0;transition:opacity .2s ease;
+  }
+  .drawer-backdrop.show{opacity:1}
+  .drawer{
+    position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);background:#fff;
+    z-index:91;padding:18px 16px 24px;box-shadow:-12px 0 36px rgba(15,23,42,.12);
+    transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;
+  }
+  .drawer.show{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line-2);margin-bottom:12px}
+  .drawer-title{font-size:15px;font-weight:800;color:var(--ink)}
+  .drawer-close{width:34px;height:34px;border-radius:10px;border:none;background:var(--line-2);color:var(--ink);font-size:16px;cursor:pointer}
+  .drawer-list{display:flex;flex-direction:column;gap:8px}
+  .drawer-item{
+    display:flex;align-items:center;justify-content:space-between;padding:13px 14px;
+    border-radius:14px;background:var(--line-2);color:var(--ink);font-size:14.5px;font-weight:800;
+  }
+  .drawer-item:hover{background:var(--blue-bg);color:var(--blue-deep)}
 
   .wrap{max-width:720px;width:100%;margin:0 auto;padding:20px 16px 32px;flex:1;display:flex;flex-direction:column}
   .crumb{font-size:12.5px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -109,11 +131,9 @@
       </span>
       <span>10초컷</span>
     </a>
-    <nav class="top-nav" aria-label="주요 메뉴">
-      <a href="/subsidy">지원금</a>
-      <a href="/cert">자격증</a>
-      <a href="/guide">가이드</a>
-    </nav>
+    <button class="menu-btn" type="button" id="openMenu" aria-label="전체 메뉴 열기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
   </div>
 </header>
 
@@ -256,5 +276,31 @@
     <div class="footnote"><b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털</div>
   </footer>
 </main>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
+  <div class="drawer-head">
+    <span class="drawer-title">10초컷 메뉴</span>
+    <button class="drawer-close" type="button" id="closeMenu" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <nav class="drawer-list">
+    <a class="drawer-item" href="/"><span>🏠 홈</span><span>›</span></a>
+    <a class="drawer-item" href="/subsidy"><span>💰 내 지원금 찾기</span><span>›</span></a>
+    <a class="drawer-item" href="/cert"><span>🎓 직무별 자격증</span><span>›</span></a>
+    <a class="drawer-item" href="/guide"><span>📘 핵심 가이드</span><span>›</span></a>
+  </nav>
+</aside>
+<script>
+const openBtn = document.getElementById('openMenu');
+const closeBtn = document.getElementById('closeMenu');
+const drawer = document.getElementById('drawer');
+const bd = document.getElementById('drawerBackdrop');
+function showDrawer(v){
+  if(v){ bd.hidden=false; drawer.hidden=false; requestAnimationFrame(()=>{bd.classList.add('show');drawer.classList.add('show');}); }
+  else { bd.classList.remove('show'); drawer.classList.remove('show'); setTimeout(()=>{bd.hidden=true;drawer.hidden=true;},220); }
+}
+openBtn.onclick=()=>showDrawer(true);
+closeBtn.onclick=()=>showDrawer(false);
+bd.onclick=()=>showDrawer(false);
+</script>
 </body>
 </html>

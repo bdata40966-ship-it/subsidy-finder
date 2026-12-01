@@ -3083,11 +3083,21 @@ function closeNavDrawer() {
   document.body.style.overflow = '';
 }
 
-const GUIDES = [];
+const GUIDES = [
+  {
+    id: 'engineer-eligibility',
+    cat: '자격증 가이드',
+    read: '읽는 시간 4분',
+    title: '기사 응시자격 총정리 — 4년제·전문대·비전공자·실무경력 자가진단',
+    summary: '4학년 진급 기준, 비전공자 106학점 루트, 2025년 주요 기사 합격률과 자주 하는 실수 4가지까지 한 번에 정리했어요.',
+    href: '/guide-engineer-eligibility'
+  }
+];
 
 function openGuideModal(guideId) {
   const g = GUIDES.find(x => x.id === guideId);
   if (!g) return;
+  if (g.href) { location.href = g.href; return; }
   $('#sheetHead').innerHTML = `
     <span class="sheet-org">${g.cat} · ${g.read}</span>
     <h2 id="sheetTitle">${g.title}</h2>
@@ -3111,7 +3121,7 @@ function renderGuides() {
   const prev = $('#homeGuidePreview');
   const subhead = prev ? prev.previousElementSibling : null;
   if (prev) {
-    if (GUIDES.length) {
+    if (false && GUIDES.length) {
       prev.innerHTML = GUIDES.slice(0, 3).map(mkCard).join('');
       if (subhead) subhead.hidden = false;
     } else {
