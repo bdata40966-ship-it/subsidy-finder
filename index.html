@@ -3112,7 +3112,7 @@ function openCertModal(certName, recNote, prio) {
       </div>
       <div>
         <h3>합격률 · 준비 팁</h3>
-        <p><b>공식 합격률:</b> ${c.passRate}<br><b>추천 전략:</b> ${c.tip}</p>
+        <p><b>${QNET_2025[certName] ? '2025 큐넷 공식 합격률:' : '공식 합격률:'}</b> ${QNET_2025[certName] ? `필기 ${QNET_2025[certName].p}% · 실기 ${QNET_2025[certName].s}% (2025년 최종 ${QNET_2025[certName].f.toLocaleString()}명 취득)` : c.passRate}<br><b>추천 전략:</b> ${c.tip}</p>
       </div>
       <div>
         <h3>응시자격 · 시험 일정</h3>
@@ -3130,6 +3130,8 @@ function openCertModal(certName, recNote, prio) {
   document.body.style.overflow = 'hidden';
   $('#sheet').focus();
 }
+
+const QNET_2025 = {"건축기사": {"p": 41.8, "s": 27.0, "f": 4940}, "산업안전기사": {"p": 45.2, "s": 67.2, "f": 31080}, "웹디자인개발기능사": {"p": 56.5, "s": 51.9, "f": 1236}, "위험물산업기사": {"p": 50.9, "s": 51.2, "f": 10584}, "일반기계기사": {"p": 25.0, "s": 44.1, "f": 1944}, "전기기사": {"p": 30.0, "s": 33.2, "f": 13857}, "전자기사": {"p": 7.2, "s": 30.8, "f": 12}, "정보처리기사": {"p": 65.1, "s": 22.1, "f": 16301}, "토목기사": {"p": 33.4, "s": 45.2, "f": 3683}, "품질경영기사": {"p": 37.4, "s": 37.8, "f": 917}, "화공기사": {"p": 23.6, "s": 25.6, "f": 345}};
 
 function renderCertResults() {
   const head = $('#certResultHead');
@@ -3228,6 +3230,7 @@ function renderCertResults() {
         <p class="benefit">${item.note}</p>
         <div class="ptags">
           <span class="tag">${certKind}</span>
+          ${QNET_2025[item.cert] ? `<span class="tag" style="background:#F2F4F6;color:#333D4B">필기 ${QNET_2025[item.cert].p}% · 실기 ${QNET_2025[item.cert].s}%</span>` : ''}
           ${/전기기사|전기산업기사|전기공사기사|소방설비기사|산업안전기사|산업안전산업기사|건설안전기사|건축기사|토목기사|대기환경기사|수질환경기사|위험물산업기사|위험물기능사|간호사|임상병리사|방사선사|물리치료사|영양사|위생사/.test(item.cert) ? '<span class="tag" style="background:#EEF2FF;color:#3730A3;font-weight:700">법정·선임</span>' : ''}
           ${(() => {
             if (!certState.edu) return '';
