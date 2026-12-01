@@ -160,6 +160,7 @@
         <input type="number" id="monthlyPay" value="300" min="0" max="5000" inputmode="numeric">
         <span class="unit">만 원</span>
       </div>
+      <p class="field-err" id="monthlyPayErr" hidden style="margin:6px 0 0;font-size:12px;font-weight:700;color:#DC2626">0보다 큰 금액을 입력해 주세요</p>
     </div>
     <div class="grid-2">
       <div class="field">
@@ -168,6 +169,7 @@
           <input type="number" id="annualBonus" value="200" min="0" max="5000" inputmode="numeric">
           <span class="unit">만 원</span>
         </div>
+        <p class="field-err" id="annualBonusErr" hidden style="margin:6px 0 0;font-size:12px;font-weight:700;color:#DC2626">0 이상의 금액을 입력해 주세요</p>
       </div>
       <div class="field">
         <label for="unusedLeave">미사용 연차수당 (직전 1년)</label>
@@ -175,6 +177,7 @@
           <input type="number" id="unusedLeave" value="0" min="0" max="2000" inputmode="numeric">
           <span class="unit">만 원</span>
         </div>
+        <p class="field-err" id="unusedLeaveErr" hidden style="margin:6px 0 0;font-size:12px;font-weight:700;color:#DC2626">0 이상의 금액을 입력해 주세요</p>
       </div>
     </div>
   </section>
@@ -311,9 +314,24 @@ function calcRetirementTax(gross, tenureDays) {
 }
 
 function calculate() {
+  const mRaw = document.getElementById('monthlyPay').value.trim();
+  const bRaw = document.getElementById('annualBonus').value.trim();
+  const lRaw = document.getElementById('unusedLeave').value.trim();
+  const mNum = Number(mRaw);
+  const bNum = bRaw === '' ? 0 : Number(bRaw);
+  const lNum = lRaw === '' ? 0 : Number(lRaw);
+  const mErr = document.getElementById('monthlyPayErr');
+  const bErr = document.getElementById('annualBonusErr');
+  const lErr = document.getElementById('unusedLeaveErr');
+  const box = document.getElementById('resultBox');
+  let hasErr = false;
+  if (!mRaw || !Number.isFinite(mNum) || mNum <= 0) { if (mErr) mErr.hidden = false; hasErr = true; } else if (mErr) mErr.hidden = true;
+  if (!Number.isFinite(bNum) || bNum < 0) { if (bErr) bErr.hidden = false; hasErr = true; } else if (bErr) bErr.hidden = true;
+  if (!Number.isFinite(lNum) || lNum < 0) { if (lErr) lErr.hidden = false; hasErr = true; } else if (lErr) lErr.hidden = true;
+  if (hasErr) { if (box) box.hidden = true; return; }
+
   const s = new Date(document.getElementById('startDate').value + 'T00:00:00');
   const e = new Date(document.getElementById('endDate').value + 'T00:00:00');
-  const box = document.getElementById('resultBox');
   const badge = document.getElementById('resBadge');
   const big = document.getElementById('resBig');
   const sub = document.getElementById('resSub');

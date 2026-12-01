@@ -848,9 +848,10 @@
   </section>
 
   <div class="actions">
-    <button class="btn btn-ghost" type="button" id="resetBtn">조건 초기화</button>
-    <button class="btn btn-primary" type="button" id="searchBtn">내 지원금 조회하기</button>
+    <button class="btn btn-ghost" type="button" id="resetBtn" disabled aria-disabled="true" style="opacity:.45;cursor:not-allowed">조건 초기화</button>
+    <button class="btn btn-primary" type="button" id="searchBtn" disabled aria-disabled="true" style="opacity:.45;cursor:not-allowed">내 지원금 조회하기</button>
   </div>
+  <p id="subsidyPrepNote" style="margin:8px 0 0;text-align:center;font-size:13px;font-weight:700;color:#64748b">준비 중이에요 — 공공데이터(온통청년 API) 연동 완료 후 바로 조회할 수 있어요.</p>
 
   <div class="notice" id="sampleNotice">
     <span class="ico">ⓘ</span>
@@ -860,7 +861,7 @@
   <!-- ===================== Results ===================== -->
   <section class="result-head" id="resultHead" hidden>
     <div class="card summary">
-      <h2>총 <strong id="countNum">0</strong>건의 지원금을 찾았어요!</h2>
+      <h2>총 <strong id="countNum">0</strong>건의 지원금을 찾았어요! <span id="sampleDataBadge" style="display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;vertical-align:middle">예시 데이터</span></h2>
       <div class="lead-row">
         <p class="lead">받을 수 있는 혜택 한눈에 보기</p>
       </div>
@@ -971,6 +972,7 @@
       <button class="btn btn-ghost" type="button" id="certResetBtn">조건 초기화</button>
       <button class="btn btn-primary" type="button" id="certSearchBtn">추천 자격증 조회하기</button>
     </div>
+    <p id="certSelectWarn" hidden style="margin:8px 0 0;text-align:center;font-size:13px;font-weight:700;color:#DC2626">취업 분야를 먼저 선택해 주세요</p>
 
     <div class="notice">
       <span class="ico">ⓘ</span>
@@ -1135,7 +1137,7 @@
       <a class="footer-link" href="/contact">문의하기</a>
     </nav>
     <p class="footnote" id="footnote">
-      10초컷 · 개인정보 저장 없는 무료 생활·취업 정보 포털
+      10초컷 · 입력하신 조건은 서버로 전송·저장되지 않아요 (방문 통계 GA4·광고 AdSense 별도)
     </p>
   </footer>
 </main>
@@ -1162,26 +1164,34 @@
     </button>
     <button class="nav-item" type="button" data-main-tab="subsidy" id="mainTabSubsidy">
       <span class="nico" aria-hidden="true">💰</span>
-      <span>내 지원금 조회<span class="ndesc">10초 만에 찾는 청년·정부 지원금</span></span>
+      <span>내 지원금 찾기 (준비 중)<span class="ndesc">공공데이터 연동 후 오픈 예정</span></span>
     </button>
     <button class="nav-item" type="button" data-main-tab="cert" id="mainTabCert">
       <span class="nico" aria-hidden="true">🎓</span>
-      <span>직무별 추천 자격증<span class="ndesc">취업 분야별 핵심 · 스펙 · 참고</span></span>
+      <span>직무별 자격증<span class="ndesc">취업 분야별 핵심 · 스펙 · 참고</span></span>
     </button>
     <a class="nav-item" href="/unemployment">
       <span class="nico" aria-hidden="true">💸</span>
       <span>실업급여 계산기<span class="ndesc">2026 실업급여 수령액 10초 계산</span></span>
     </a>
-        <a class="nav-item" href="/severance">
+    <a class="nav-item" href="/severance">
       <span class="nico" aria-hidden="true">💼</span>
       <span>퇴직금 계산기<span class="ndesc">상여금·연차·퇴직소득세 10초 계산</span></span>
     </a>
-<button class="nav-item" type="button" data-main-tab="guide" id="mainTabGuide">
+    <button class="nav-item" type="button" data-main-tab="guide" id="mainTabGuide">
       <span class="nico" aria-hidden="true">📖</span>
       <span>핵심 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
     </button>
+    <a class="nav-item" href="/about">
+      <span class="nico" aria-hidden="true">ℹ️</span>
+      <span>소개<span class="ndesc">10초컷 서비스 소개 및 편집 기준</span></span>
+    </a>
+    <a class="nav-item" href="/contact">
+      <span class="nico" aria-hidden="true">✉️</span>
+      <span>문의하기<span class="ndesc">오류 제보 · 개선 제안</span></span>
+    </a>
     <div class="nav-foot">
-      로그인·개인정보 저장 없이 무료로 이용할 수 있어요.<br>새로운 도구도 계속 추가될 예정이에요.
+      입력하신 조건은 서버로 전송·저장되지 않아요.<br>단, 방문 통계(GA4)와 광고(AdSense)는 별도로 쓰일 수 있어요.
     </div>
   </nav>
 </div>
@@ -1298,6 +1308,8 @@
 /* ---------------------------------------------------------------------
  * 1) DATA SOURCE CONFIG
  * ------------------------------------------------------------------- */
+const SUBSIDY_ENABLED = false;
+
 const DATA_SOURCE_CONFIG = {
   provider: '온통청년(한국고용정보원) 청년정책API',
   useLiveApi: false,          // 승인 후 true 로 바꾸면 실제 정책 데이터를 사용합니다.
@@ -2041,9 +2053,22 @@ function bindEvents() {
     });
   });
 
-  // 초기화 / 조회
-  $('#resetBtn').addEventListener('click', resetAll);
+  // 초기화 / 조회 (SUBSIDY_ENABLED 플래그로 제어)
+  const prepNote = $('#subsidyPrepNote');
+  if (prepNote) prepNote.hidden = SUBSIDY_ENABLED;
+  [$('#resetBtn'), $('#searchBtn')].forEach(function (b) {
+    if (!b) return;
+    b.disabled = !SUBSIDY_ENABLED;
+    b.setAttribute('aria-disabled', String(!SUBSIDY_ENABLED));
+    b.style.opacity = SUBSIDY_ENABLED ? '' : '.45';
+    b.style.cursor = SUBSIDY_ENABLED ? '' : 'not-allowed';
+  });
+  $('#resetBtn').addEventListener('click', function () {
+    if (!SUBSIDY_ENABLED) return;
+    resetAll();
+  });
   $('#searchBtn').addEventListener('click', function () {
+    if (!SUBSIDY_ENABLED) return;
     if (!state.hasSearched || state.needsRefresh) {
       runSearch(true);
     } else {
@@ -2663,7 +2688,7 @@ const CERTS = {
   },
   '전기기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 26% · 실기 약 22%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 26% · 실기 약 22%',
     prep: '4~6개월',
     quick: false,
     schedule: '연 3회',
@@ -2674,7 +2699,7 @@ const CERTS = {
   },
   '전자기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 38% · 실기 약 35%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 38% · 실기 약 35%',
     prep: '2~3개월',
     quick: false,
     schedule: '연 3회',
@@ -2685,7 +2710,7 @@ const CERTS = {
   },
   '정보처리기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 55% · 실기 약 30%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 55% · 실기 약 30%',
     prep: '2개월',
     quick: false,
     schedule: '연 3회',
@@ -2718,7 +2743,7 @@ const CERTS = {
   },
   '일반기계기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 35% · 실기 약 40%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 35% · 실기 약 40%',
     prep: '3개월',
     quick: false,
     schedule: '연 3회',
@@ -2729,7 +2754,7 @@ const CERTS = {
   },
   '화공기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 45% · 실기 약 40%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 45% · 실기 약 40%',
     prep: '2~3개월',
     quick: false,
     schedule: '연 3회',
@@ -2740,7 +2765,7 @@ const CERTS = {
   },
   '위험물산업기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 50% · 실기 약 45%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 50% · 실기 약 45%',
     prep: '1개월',
     quick: true,
     schedule: '연 3회',
@@ -2751,7 +2776,7 @@ const CERTS = {
   },
   '산업안전기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 50% · 실기 약 45%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 50% · 실기 약 45%',
     prep: '1.5~2개월',
     quick: false,
     schedule: '연 3회',
@@ -2762,7 +2787,7 @@ const CERTS = {
   },
   '품질경영기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 40% · 실기 약 35%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 40% · 실기 약 35%',
     prep: '2개월',
     quick: false,
     schedule: '연 3회',
@@ -2773,7 +2798,7 @@ const CERTS = {
   },
   '건축기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 35% · 실기 약 30%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 35% · 실기 약 30%',
     prep: '3개월',
     quick: false,
     schedule: '연 3회',
@@ -2784,7 +2809,7 @@ const CERTS = {
   },
   '토목기사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 35% · 실기 약 35%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 35% · 실기 약 35%',
     prep: '3개월',
     quick: false,
     schedule: '연 3회',
@@ -2861,7 +2886,7 @@ const CERTS = {
   },
   '웹디자인개발기능사': {
     issuer: '한국산업인력공단(Q-Net)',
-    passRate: '필기 약 65% · 실기 약 55%',
+    // [미사용 - QNET_2025 실제 통계 사용]    passRate: '필기 약 65% · 실기 약 55%',
     prep: '1개월',
     quick: true,
     schedule: '연 4회',
@@ -3306,13 +3331,13 @@ function switchMainTab(tab, opts) {
   const fn = $('#footnote');
   if (fn) {
     if (tab === 'cert') {
-      fn.innerHTML = '<b>직무별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 세부 응시자격은 각 주관 기관에서 확인해 주세요.';
+      fn.innerHTML = '<b>직무별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 입력하신 조건은 서버로 전송·저장되지 않아요(방문 통계 GA4·광고 AdSense는 별도). 세부 응시자격은 각 주관 기관에서 확인해 주세요.';
     } else if (tab === 'guide') {
       fn.innerHTML = '<b>핵심 가이드</b>는 정부·큐넷 공식 기준을 바탕으로 알기 쉽게 정리한 정보 콘텐츠입니다.';
     } else if (tab === 'home') {
       fn.innerHTML = '<b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털';
     } else {
-      fn.innerHTML = '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 최종 자격 심사는 각 기관이 진행합니다.';
+      fn.innerHTML = '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 입력하신 조건은 서버로 전송·저장되지 않아요(방문 통계 GA4·광고 AdSense는 별도). 최종 자격 심사는 각 기관이 진행합니다.';
     }
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3356,9 +3381,14 @@ function selectSqfJob(sqf) {
   $('#majorSuggest').hidden = true;
 }
 
+function normalizeMajorQuery(q) {
+  const raw = q.trim().toLowerCase();
+  return raw.replace(/(공학과|공학부|학과|학부|전공)$/g, '').trim() || raw;
+}
+
 function renderMajorSuggestions(q) {
   const box = $('#majorSuggest');
-  const query = q.trim().toLowerCase();
+  const query = normalizeMajorQuery(q);
   if (!query) {
     box.hidden = true;
     box.innerHTML = '';
@@ -3588,7 +3618,7 @@ function renderCertResults() {
               : 'background:#FFF4E5;color:#B45309;font-weight:700';
             return `<span class="tag" style="${style}">${msg}</span>`;
           })()}
-          <span class="tag">합격률 ${c.passRate}</span>
+          ${!QNET_2025[item.cert] && c.passRate ? `<span class="tag">합격률 ${c.passRate}</span>` : ''}
           <span class="tag">준비 ${c.prep}</span>
         </div>
         <div class="policy-foot">
@@ -3680,17 +3710,20 @@ function bindCertView() {
       copyResultLink();
       return;
     }
+    const warnEl = $('#certSelectWarn');
     if (!certState.majorId) {
-      const q = searchInput.value.trim().toLowerCase();
+      const q = normalizeMajorQuery(searchInput.value);
       if (q) {
         const hit = MAJORS.find(m => m.name.toLowerCase().includes(q) || m.keywords.some(k => k.toLowerCase().includes(q)));
         if (hit) selectMajor(hit.id, hit.name);
       }
     }
     if (!certState.majorId) {
-      showToast('취업 분야나 학과명을 검색하거나 아래 칩에서 하나 골라주세요!');
+      if (warnEl) warnEl.hidden = false;
+      showToast('취업 분야를 먼저 선택해 주세요');
       return;
     }
+    if (warnEl) warnEl.hidden = true;
     certState.searched = true;
     certState.needsRefresh = false;
     renderCertResults();
@@ -3718,6 +3751,11 @@ function bindCertView() {
     $$('#goalChips [data-goal]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.goal === 'all')));
     $$('#certPrioChips [data-prio]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.prio === 'all')));
     $('#certResultHead').hidden = true;
+    $('#certList').innerHTML = '';
+    const sqfBox = $('#sqfInfoBox');
+    if (sqfBox) { sqfBox.hidden = true; sqfBox.innerHTML = ''; }
+    const warnEl = $('#certSelectWarn');
+    if (warnEl) warnEl.hidden = true;
   });
 }
 

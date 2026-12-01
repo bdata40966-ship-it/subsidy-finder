@@ -176,6 +176,7 @@
           <input type="number" id="avgWage" value="280" min="50" max="2000" inputmode="numeric">
           <span class="unit">만 원</span>
         </div>
+        <p class="field-err" id="avgWageErr" hidden style="margin:6px 0 0;font-size:12px;font-weight:700;color:#DC2626">0보다 큰 금액을 입력해 주세요</p>
       </div>
       <div class="field">
         <label>1일 소정근로시간 <span style="font-weight:500;color:var(--muted);font-size:11.5px">(4h 이하→4h, 8h 이상→8h)</span></label>
@@ -302,7 +303,17 @@ bindChips('hourChips', b => { workHours = parseInt(b.dataset.hrs, 10); });
 function fmt(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
 
 function calculate() {
-  const monthlyWon = Math.max(0, Number(document.getElementById('avgWage').value) || 0) * 10000;
+  const avgRaw = document.getElementById('avgWage').value.trim();
+  const avgNum = Number(avgRaw);
+  const errEl = document.getElementById('avgWageErr');
+  const box = document.getElementById('resultBox');
+  if (!avgRaw || !Number.isFinite(avgNum) || avgNum <= 0) {
+    if (errEl) errEl.hidden = false;
+    if (box) box.hidden = true;
+    return;
+  }
+  if (errEl) errEl.hidden = true;
+  const monthlyWon = avgNum * 10000;
   // 평균임금 = 3개월 급여 / 약 91일 (월급 * 3 / 91)
   const avgDailyWage = (monthlyWon * 3) / 91;
   const rawDailyBenefit = avgDailyWage * 0.6;
