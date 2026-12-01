@@ -176,7 +176,7 @@
 
   <button type="button" class="calc-btn" id="calcBtn">예상 실업급여 10초 계산하기</button>
 
-  <div class="result-card" id="resultBox">
+  <div class="result-card" id="resultBox" hidden>
     <span class="res-badge" id="resBadge">수급 가능 · 150일 지급</span>
     <div class="res-big" id="resBig">총 9,907,200원 예상</div>
     <p class="res-sub" id="resSub">실업 신고일로부터 7일 대기기간 이후 지급이 시작됩니다.</p>
@@ -226,6 +226,13 @@ let ageGroup = 'under50';
 let tenureIdx = 1;
 let workHours = 8;
 let lastShareText = '';
+let hasCalculated = false;
+
+function resetResult() {
+  if (!hasCalculated) return;
+  document.getElementById('resultBox').hidden = true;
+  hasCalculated = false;
+}
 
 function bindChips(containerId, cb) {
   document.querySelectorAll('#' + containerId + ' .chip').forEach(btn => {
@@ -233,7 +240,7 @@ function bindChips(containerId, cb) {
       document.querySelectorAll('#' + containerId + ' .chip').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       cb(btn);
-      calculate();
+      resetResult();
     });
   });
 }
@@ -302,11 +309,14 @@ function calculate() {
   bdEl.innerHTML = rows.map(([k, v, isTotal]) =>
     `<div class="bd-row${isTotal ? ' total' : ''}"><span>${k}</span><b>${v}</b></div>`
   ).join('');
+  box.hidden = false;
+  hasCalculated = true;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 ['avgWage', 'chk180', 'chkInvol'].forEach(id => {
-  document.getElementById(id).addEventListener('input', calculate);
-  document.getElementById(id).addEventListener('change', calculate);
+  document.getElementById(id).addEventListener('input', resetResult);
+  document.getElementById(id).addEventListener('change', resetResult);
 });
 document.getElementById('calcBtn').addEventListener('click', calculate);
 
@@ -326,8 +336,6 @@ document.getElementById('shareCalcBtn').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(payload); toast('한 줄 요약과 계산기 주소를 복사했어요'); }
   catch (e) { toast('복사에 실패했어요. 주소창 주소를 복사해 주세요'); }
 });
-
-calculate();
 </script>
 </body>
 </html>
