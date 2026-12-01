@@ -2882,9 +2882,35 @@ const MAJOR_RECS = {
   ]
 };
 
+let SQF_JOBS = [];
+fetch('./sqf-jobs.json').then(r => r.ok ? r.json() : []).then(d => { SQF_JOBS = Array.isArray(d) ? d : []; }).catch(() => {});
+
+const NCS_TO_MAJOR = {
+  '정보통신': 'sw_dev',
+  '전기·전자': 'semi_fab',
+  '기계': 'mech',
+  '재료': 'mech',
+  '화학·바이오': 'chem',
+  '환경·에너지·안전': 'safety',
+  '건설': 'arch',
+  '경영·회계·사무': 'biz_fin',
+  '금융·보험': 'finance',
+  '영업판매': 'sales_b2b',
+  '운전·운송': 'trade_scm',
+  '문화·예술·디자인·방송': 'design',
+  '보건·의료': 'med',
+  '식품가공': 'bio',
+  '이용·숙박·여행·오락·스포츠': 'hotel',
+  '사회복지·종교': 'welfare',
+  '교육·자연·사회과학': 'public',
+  '농림어업': 'agri',
+  '법률·경찰·소방·교도·국방': 'legal'
+};
+
 const certState = {
   mainTab: 'subsidy',
   majorId: '',
+  sqfJob: null,
   goal: 'all',
   prioFilter: 'all',
   searched: false
@@ -2929,6 +2955,7 @@ function switchMainTab(tab) {
 
 function selectMajor(majorId, labelText) {
   certState.majorId = majorId;
+  certState.sqfJob = null;
   $$('#majorChips [data-major]').forEach(btn => {
     btn.setAttribute('aria-pressed', String(btn.dataset.major === majorId));
   });
@@ -2937,6 +2964,28 @@ function selectMajor(majorId, labelText) {
     $('#majorSearch').value = labelText || m.name;
     $('#majorClear').hidden = false;
   }
+  $('#majorSuggest').hidden = true;
+}
+
+function selectSqfJob(sqf) {
+  certState.sqfJob = sqf;
+  const txt = (sqf.job + ' ' + sqf.fld).toLowerCase();
+  let mapped = NCS_TO_MAJOR[sqf.ncs] || 'public';
+  if (txt.includes('반도체')) mapped = 'semi_fab';
+  else if (txt.includes('데이터') || txt.includes('인공지능') || txt.includes('ai')) mapped = 'data_ai';
+  else if (txt.includes('보안') || txt.includes('클라우드')) mapped = 'sec_cloud';
+  else if (txt.includes('게임')) mapped = 'game';
+  else if (txt.includes('품질')) mapped = 'qa_prod';
+  else if (txt.includes('무역') || txt.includes('물류')) mapped = 'trade_scm';
+  else if (txt.includes('마케팅')) mapped = 'mkt';
+  else if (txt.includes('인사') || txt.includes('노무')) mapped = 'hr';
+  else if (txt.includes('항공')) mapped = 'aero';
+  else if (txt.includes('부동산')) mapped = 'realty';
+  else if (txt.includes('에너지') || txt.includes('신재생')) mapped = 'energy';
+  certState.majorId = mapped;
+  $$('#majorChips [data-major]').forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+  $('#majorSearch').value = sqf.job;
+  $('#majorClear').hidden = false;
   $('#majorSuggest').hidden = true;
 }
 
@@ -2955,19 +3004,35 @@ function renderMajorSuggestions(q) {
       matches.push({ major: m, sub: hitKw.slice(0, 3).join(' · ') || m.name });
     }
   });
-  if (!matches.length) {
-    box.innerHTML = '<div class="suggest-item" style="color:var(--sub);cursor:default">일치하는 전공이 없어요 · 아래 대표 계열을 눌러 보세요</div>';
+  const sqfMatches = SQF_JOBS.filter(s =>
+    s.job.toLowerCase().includes(query) ||
+    s.fld.toLowerCase().includes(query) ||
+    s.ncs.toLowerCase().includes(query) ||
+    (s.tasks && s.tasks.some(t => t.toLowerCase().includes(query)))
+  ).slice(0, 12);
+
+  if (!matches.length && !sqfMatches.length) {
+    box.innerHTML = '<div class="suggest-item" style="color:var(--sub);cursor:default">일치하는 직무가 없어요 · 아래 대표 직무 칩을 눌러 보세요</div>';
     box.hidden = false;
     return;
   }
   box.innerHTML = '';
-  matches.forEach(({ major, sub }) => {
+  matches.slice(0, 8).forEach(({ major, sub }) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'suggest-item';
     btn.setAttribute('role', 'option');
     btn.innerHTML = `<span>${major.name}</span><span class="suggest-sub">${sub}</span>`;
     btn.addEventListener('click', () => selectMajor(major.id, major.name));
+    box.appendChild(btn);
+  });
+  sqfMatches.forEach(sqf => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'suggest-item';
+    btn.setAttribute('role', 'option');
+    btn.innerHTML = `<span>${sqf.job} <small style="color:var(--primary);font-weight:700">SQF</small></span><span class="suggest-sub">${sqf.ncs} · ${sqf.fld}</span>`;
+    btn.addEventListener('click', () => selectSqfJob(sqf));
     box.appendChild(btn);
   });
   box.hidden = false;
@@ -3040,6 +3105,27 @@ function renderCertResults() {
   }
   const major = MAJORS.find(m => m.id === certState.majorId);
   const rawList = MAJOR_RECS[certState.majorId] || [];
+  const sqfBox = $('#sqfInfoBox');
+  if (sqfBox) {
+    if (certState.sqfJob) {
+      const s = certState.sqfJob;
+      const tasksHtml = (s.tasks || []).map(t => `<span class="ptag">${t}</span>`).join('');
+      const qualfHtml = (s.qualfs && s.qualfs.length)
+        ? `<p style="font-size:12.5px;color:var(--primary);margin-top:8px;font-weight:600">공식 요구 자격: ${s.qualfs.join(' · ')}</p>`
+        : '';
+      sqfBox.innerHTML = `
+        <div style="font-size:12px;color:var(--primary);font-weight:700;margin-bottom:4px">SQF 공식 직무 정보 · ${s.ncs} &gt; ${s.fld}</div>
+        <div style="font-size:16px;font-weight:800;margin-bottom:6px">${s.job} <span style="font-size:12px;font-weight:500;color:var(--sub)">(세부 직무 ${s.dutiesCount}개)</span></div>
+        <p style="font-size:13px;color:var(--sub);line-height:1.5;margin-bottom:8px">${s.def || '국가직무능력표준(NCS/SQF) 공식 등록 직종이에요.'}</p>
+        <div class="ptags">${tasksHtml}</div>
+        ${qualfHtml}
+      `;
+      sqfBox.hidden = false;
+    } else {
+      sqfBox.hidden = true;
+      sqfBox.innerHTML = '';
+    }
+  }
 
   const goalFiltered = rawList.filter(item => {
     if (certState.goal === 'all') return true;
