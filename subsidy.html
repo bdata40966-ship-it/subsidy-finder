@@ -744,9 +744,13 @@
 
   <div class="home-subhead">
     <span>많이 보는 핵심 가이드</span>
-    <button class="home-more" type="button" data-go-tab="guide">전체 보기 ›</button>
+    <a class="home-more" href="/guide">전체 보기 ›</a>
   </div>
-  <div class="guide-list" id="homeGuidePreview"></div>
+  <div class="guide-list" id="homeGuidePreview">
+    <a class="g-item" href="/guide-severance"><span class="g-cat">노동·급여</span><div class="g-title">2026 퇴직금 계산 방법·지급기한 총정리 (상여금·연차수당·세금)</div></a>
+    <a class="g-item" href="/guide-unemployment"><span class="g-cat">노동·급여</span><div class="g-title">2026 실업급여 조건·금액 총정리 (상·하한액, 소정급여일수, 자진퇴사 예외)</div></a>
+    <a class="g-item" href="/guide-rent-tax-deduction"><span class="g-cat">지원금·세금</span><div class="g-title">연말정산 월세 세액공제 조건·한도 vs 청년월세지원 중복 총정리</div></a>
+  </div>
   </div>
 
   <div id="subsidyView" hidden>
@@ -760,7 +764,7 @@
   </section>
 
   <!-- ===================== Filter ===================== -->
-  <section class="card filter" aria-labelledby="filterTitle">
+  <section class="card filter" aria-labelledby="filterTitle" hidden>
     <h2 id="filterTitle" class="sr-only">조건 선택</h2>
 
     <!-- 1. 나이 -->
@@ -841,7 +845,7 @@
 
   <div class="notice" id="sampleNotice">
     <span class="ico">ⓘ</span>
-    <div><b>지금은 예시 데이터로 동작해요.</b> 2026년 12월 기준 실제 제도 · 세부 조건은 공식 사이트 확인 · API 승인 후 실제 데이터로 바뀝니다.</div>
+    <div><b>내 지원금 찾기 서비스는 현재 공공데이터(온통청년 API) 연동 준비 중입니다.</b><br>실제 공고 데이터 연동이 완료되는 즉시 정식 오픈할 예정입니다. 지금은 <a href="/unemployment" style="text-decoration:underline;font-weight:800">실업급여 계산기</a>, <a href="/severance" style="text-decoration:underline;font-weight:800">퇴직금 계산기</a>, <a href="/cert" style="text-decoration:underline;font-weight:800">직무별 자격증</a>, <a href="/guide" style="text-decoration:underline;font-weight:800">핵심 가이드</a>를 바로 이용해 주세요.</div>
   </div>
 
   <!-- ===================== Results ===================== -->
@@ -1112,15 +1116,17 @@
   </section>
 
   <footer class="site-footer">
-    <nav class="footer-links" aria-label="법적 고지 및 문의">
-      <button class="footer-link" type="button" id="openPrivacy">개인정보처리방침</button>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a class="footer-link" href="/about">소개</a>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <button class="footer-link" type="button" id="openTerms">이용약관</button>
+      <a class="footer-link" href="/privacy">개인정보처리방침</a>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <a class="footer-link" href="mailto:bdata40966@gmail.com">문의하기</a>
+      <a class="footer-link" href="/terms">이용약관</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="/contact">문의하기</a>
     </nav>
     <p class="footnote" id="footnote">
-      <b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 최종 자격 심사는 각 기관이 진행합니다.
+      10초컷 · 개인정보 저장 없는 무료 생활·취업 정보 포털
     </p>
   </footer>
 </main>

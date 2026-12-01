@@ -68,8 +68,18 @@
   .footer-link{font-size:12px;font-weight:700;color:var(--sub);padding:4px 6px}
   .footer-sep{font-size:11px;color:var(--muted)}
   .footnote{font-size:11.5px;color:var(--muted)}
+
+  .extra-box{margin-top:26px;padding-top:18px;border-top:1px solid var(--line-2)}
+  .extra-box h3{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--ink)}
+  .rel-list{display:flex;flex-direction:column;gap:8px}
+  .rel-link{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--line-2);color:var(--ink);font-size:14px;font-weight:700}
+  .rel-link:hover{background:var(--blue-bg);color:var(--blue-deep)}
+  .src-list{margin:0;padding-left:18px;font-size:13.5px;color:var(--sub)}
+  .src-list a{color:var(--blue-deep);text-decoration:underline;font-weight:600}
+  .author-bar{font-size:12.5px;color:var(--sub);font-weight:600;margin:-4px 0 14px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "재학생인데 신청 화면에서 실업자를 골라도 불이익이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "불이익은 없습니다. 고용보험 미가입 대학생은 시스템상 실업자 유형으로 신청해야 절차가 진행됩니다."}}, {"@type": "Question", "name": "한 번에 300만 원짜리 강의를 들으면 끝인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 5년간 300만~500만 원 한도 내에서 여러 과정을 나눠 수강할 수 있습니다."}}, {"@type": "Question", "name": "알바를 하고 있는데도 발급되나요?", "acceptedAnswer": {"@type": "Answer", "text": "고용보험 미가입 또는 주 15시간 미만이면 실업자 유형, 고용보험 가입 근로자라면 재직자 유형으로 신청할 수 있습니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "대학생 국민내일배움카드 발급 조건 총정리 (3·4학년 기준·지원 한도)", "description": "대학생·휴학생도 국민내일배움카드로 300~500만 원 훈련비를 지원받을 수 있습니다. 4년제 2학년 2학기 종료 기준부터 고용24 실업자 신청 팁, K-디지털 트레이닝 활용법까지 정리했습니다.", "image": "https://www.check10.kr/og-guide-naeilbaeum.png", "author": {"@type": "Organization", "name": "10초컷 편집팀", "url": "https://www.check10.kr/about"}, "publisher": {"@type": "Organization", "name": "10초컷", "url": "https://www.check10.kr/"}, "datePublished": "2026-12-01", "dateModified": "2026-12-01", "mainEntityOfPage": "https://www.check10.kr/guide-naeilbaeum-univ"}</script>
 </head>
 <body>
 <header class="topbar">
@@ -96,6 +106,7 @@
     <h1>대학생 국민내일배움카드 발급 조건 총정리 (3학년·휴학생·막학기)</h1>
     <p class="lead">전기기사·정보처리기사 인강부터 코딩 부트캠프, 회계·컴활 학원까지 5년간 300~500만 원을 지원받는 국민내일배움카드. 대학생도 졸업까지 남은 기간이 2년 이내라면 재학·휴학 중에도 바로 발급받을 수 있습니다.</p>
     <div class="meta">기준: 고용노동부 국민내일배움카드 운영규정 및 고용24 안내 · 최근 확인 2026.12</div>
+    <div class="author-bar">작성자: 10초컷 편집팀 · 최종 수정일: 2026-12-01</div>
 
     <div class="summary-box">
       <div class="summary-box-title">⚡ 3초 핵심 요약</div>
@@ -160,17 +171,28 @@
       <p>국민내일배움카드 외에도 국민취업지원제도·국가장학금·주거 지원까지 내 조건에 맞는 지원금을 10초 만에 조회해 보세요.</p>
       <a class="cta-btn" href="/subsidy">내 지원금 10초 조회 →</a>
     </div>
+
+    <section class="extra-box" aria-label="공식 출처">
+      <h3>공식 출처 및 참고 자료</h3>
+      <ul class="src-list"><li><a href="https://www.work24.go.kr/" target="_blank" rel="noopener noreferrer">고용24 · 국민내일배움카드 신청 및 안내</a></li><li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부 고객상담센터 (1350)</a></li></ul>
+    </section>
+    <section class="extra-box" aria-label="관련 가이드">
+      <h3>함께 보면 좋은 가이드</h3>
+      <div class="rel-list"><a class="rel-link" href="/guide-engineer-eligibility"><span>2026 기사 자격증 응시자격 완벽 정리</span><span>›</span></a><a class="rel-link" href="/guide-toeic-opic-toss"><span>토익·오픽·토스 점수 환산표 및 추천 선택 가이드</span><span>›</span></a><a class="rel-link" href="/cert"><span>직무별 추천 자격증 10초 조회</span><span>›</span></a></div>
+    </section>
   </article>
 
   <footer class="site-footer">
-    <nav class="footer-links" aria-label="법적 고지 및 문의">
-      <a class="footer-link" href="/privacy">개인정보처리방침</a>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <a class="footer-link" href="/terms">이용약관</a>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <a class="footer-link" href="mailto:bdata40966@gmail.com">문의하기</a>
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="/about">소개</a>
+      <span>·</span>
+      <a href="/privacy">개인정보처리방침</a>
+      <span>·</span>
+      <a href="/terms">이용약관</a>
+      <span>·</span>
+      <a href="/contact">문의하기</a>
     </nav>
-    <div class="footnote"><b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털</div>
+    <p class="footer-copy">10초컷 · 개인정보 저장 없는 무료 생활·취업 정보 포털</p>
   </footer>
 </main>
 
