@@ -98,10 +98,10 @@
 
   /* ===================== Hero ===================== */
   .hero{padding:4px 0 10px}
-  .hero h1{
+  .hero h1,.hero .hero-title{
     font-size:23px;line-height:1.32;font-weight:800;letter-spacing:-.04em;
   }
-  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero h1 em,.hero .hero-title em{font-style:normal;color:var(--blue)}
   .hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
   .pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;line-height:1.2}
   .pill-blue{background:var(--blue-weak);color:var(--blue-strong)}
@@ -663,7 +663,7 @@
 <main class="wrap">
   <div id="homeView">
   <section class="hero">
-    <h1>필요한 정보만<br><em>10초 만에 끝</em></h1>
+    <h2 class="hero-title">필요한 정보만<br><em>10초 만에 끝</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
       <span class="pill pill-gray">개인정보 저장 X</span>
@@ -765,7 +765,7 @@
   <div id="subsidyView" hidden>
   <!-- ===================== Hero ===================== -->
   <section class="hero">
-    <h1>로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h1>
+    <h2 class="hero-title">로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
       <span class="pill pill-gray">개인정보 저장 X</span>
@@ -1007,7 +1007,7 @@
   <!-- ===================== FAQ ===================== -->
     <div id="guideView" hidden>
   <section class="hero">
-    <h1>헷갈리는 기준만 모은<br><em>핵심 가이드</em></h1>
+    <h2 class="hero-title">헷갈리는 기준만 모은<br><em>핵심 가이드</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">2026 최신 기준</span>
       <span class="pill pill-gray">핵심 요약</span>

@@ -112,7 +112,20 @@
   .footnote{font-size:11.5px;color:var(--muted)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:rgba(25,31,40,.92);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .2s;z-index:120}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .seo-info{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 16px}
+  .seo-info h2{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+  .seo-info h2+p,.seo-info p{font-size:13px;line-height:1.65;color:var(--ink-2);margin:0 0 12px}
+  .seo-info ul{margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+  .seo-info li{margin-bottom:4px}
+  .seo-faq-item{border-top:1px solid var(--border);padding:10px 0}
+  .seo-faq-item:last-of-type{padding-bottom:0}
+  .seo-faq-q{font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 4px}
+  .seo-faq-a{font-size:13px;line-height:1.6;color:var(--ink-2);margin:0}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실업급여를 받으면 세금을 떼나요?","acceptedAnswer":{"@type":"Answer","text":"실업급여(구직급여)는 비과세 소득이므로 소득세와 지방소득세 없이 계산된 금액을 그대로 수령합니다."}},{"@type":"Question","name":"피보험단위기간 180일은 6개월 근무와 같나요?","acceptedAnswer":{"@type":"Answer","text":"주 5일제 근로자는 무급휴일을 제외하고 주당 6일만 인정되므로, 통상 약 7개월 이상 근무해야 180일을 채울 수 있습니다."}},{"@type":"Question","name":"자진퇴사면 무조건 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"임금체불, 최저임금 미달, 통근 왕복 3시간 이상, 질병 등 고용보험법상 정당한 이직 사유가 인정되면 자진퇴사라도 수급 가능합니다."}}]}
+</script>
 </head>
 <body>
 <header class="topbar">
@@ -197,6 +210,30 @@
       <a class="btn-sub" href="/guide-unemployment">180일 계산·자진퇴사 예외 보기 →</a>
     </div>
   </div>
+
+  
+  <section class="seo-info" aria-label="2026 실업급여 계산 기준 및 자주 묻는 질문">
+    <h2>2026년 실업급여 계산 기준</h2>
+    <p>고용보험법 기준에 따라 2026년 1월 1일 이후 이직자부터 적용되는 공식 상·하한액과 소정급여일수를 반영합니다.</p>
+    <ul>
+      <li><strong>1일 지급액</strong>: 이직 전 3개월 평균임금의 60% (단, 상·하한액 범위 내 지급)</li>
+      <li><strong>2026년 상한액 / 하한액</strong>: 1일 최대 68,100원 / 8시간 기준 최소 66,048원 (최저시급 10,320원 × 80% × 소정근로시간)</li>
+      <li><strong>소정급여일수</strong>: 퇴직 당시 연령(50세 미만 / 50세 이상·장애인)과 고용보험 가입기간(1년 미만~10년 이상)에 따라 120일~270일 차등 지급</li>
+    </ul>
+    <h2>자주 묻는 질문</h2>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. 실업급여를 받으면 세금을 떼나요?</p>
+      <p class="seo-faq-a">아니요. 실업급여(구직급여)는 비과세 소득이므로 소득세와 지방소득세 없이 계산된 금액을 그대로 수령합니다.</p>
+    </div>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. 피보험단위기간 180일은 6개월 근무와 같나요?</p>
+      <p class="seo-faq-a">주 5일제 근로자는 무급휴일(토요일 등)을 빼고 주당 6일(근무 5일+주휴 1일)만 인정되므로, 통상 약 7개월 이상 근무해야 180일을 채울 수 있습니다.</p>
+    </div>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. 자진퇴사면 무조건 못 받나요?</p>
+      <p class="seo-faq-a">원칙적으로 비자발적 퇴사만 해당하지만, 임금체불·최저임금 미달·통근 왕복 3시간 이상·질병 등 정당한 이직 사유가 인정되면 수급이 가능합니다.</p>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <nav class="footer-links" aria-label="사이트 정보">

@@ -97,7 +97,20 @@
   .footnote{font-size:11.5px;color:var(--muted)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:rgba(25,31,40,.92);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .2s;z-index:120}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .seo-info{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 16px}
+  .seo-info h2{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+  .seo-info h2+p,.seo-info p{font-size:13px;line-height:1.65;color:var(--ink-2);margin:0 0 12px}
+  .seo-info ul{margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+  .seo-info li{margin-bottom:4px}
+  .seo-faq-item{border-top:1px solid var(--border);padding:10px 0}
+  .seo-faq-item:last-of-type{padding-bottom:0}
+  .seo-faq-q{font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 4px}
+  .seo-faq-a{font-size:13px;line-height:1.6;color:var(--ink-2);margin:0}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금은 언제까지 지급받아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직일로부터 14일 이내에 지급하는 것이 원칙이며, 당사자 합의 시 기일을 연장할 수 있습니다."}},{"@type":"Question","name":"아르바이트나 계약직도 퇴직금을 받나요?","acceptedAnswer":{"@type":"Answer","text":"고용 형태와 무관하게 같은 사업장에서 1년 이상 근무하고 주 15시간 이상 일했다면 퇴직금 지급 대상입니다."}},{"@type":"Question","name":"IRP 계좌로 받아야만 하나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로 개인형 퇴직연금(IRP) 계좌로 이전해야 하며(만 55세 이상·300만 원 이하 등 예외), IRP 수령 시 퇴직소득세가 과세이연됩니다."}}]}
+</script>
 </head>
 <body>
 <header class="topbar">
@@ -178,6 +191,30 @@
       <a class="btn-sub" href="/guide-severance">계산 공식·IRP 수령 가이드 →</a>
     </div>
   </div>
+
+  
+  <section class="seo-info" aria-label="2026 퇴직금 계산 기준 및 자주 묻는 질문">
+    <h2>2026년 퇴직금 법적 산정 기준</h2>
+    <p>근로자퇴직급여 보장법에 따라 1년 이상 계속 근로하고 4주 평균 1주 소정근로시간이 15시간 이상이면 지급 대상입니다.</p>
+    <ul>
+      <li><strong>법정 공식</strong>: 1일 평균임금 × 30일 × (총 계속근로일수 ÷ 365)</li>
+      <li><strong>평균임금 산정</strong>: 퇴직 전 3개월간 총급여(실제 달력 일수 기준) + 연간 상여금·기발생 미사용 연차수당의 3/12 합산</li>
+      <li><strong>퇴직소득세</strong>: 2026년 근속연수공제(1년당 100만~300만 원 구간)와 환산급여공제를 적용해 원천징수됩니다.</li>
+    </ul>
+    <h2>자주 묻는 질문</h2>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. 퇴직금은 언제까지 지급받아야 하나요?</p>
+      <p class="seo-faq-a">퇴직일(마지막 근무일 다음 날)로부터 14일 이내에 지급하는 것이 원칙이며, 당사자 합의 시 기일을 연장할 수 있습니다.</p>
+    </div>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. 아르바이트나 계약직도 퇴직금을 받나요?</p>
+      <p class="seo-faq-a">고용 형태와 무관하게 같은 사업장에서 1년 이상 근무하고 주 15시간 이상 일했다면 법적으로 퇴직금을 받을 수 있습니다.</p>
+    </div>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. IRP 계좌로 받아야만 하나요?</p>
+      <p class="seo-faq-a">원칙적으로 개인형 퇴직연금(IRP) 계좌로 이전해야 하며(만 55세 이상·300만 원 이하 등 예외 있음), IRP로 받으면 퇴직소득세를 바로 떼지 않고 과세이연됩니다.</p>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <nav class="footer-links" aria-label="사이트 정보">

@@ -113,7 +113,20 @@
   .footnote{font-size:11.5px;color:var(--muted)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:rgba(25,31,40,.92);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .2s;z-index:120}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .seo-info{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 16px}
+  .seo-info h2{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+  .seo-info h2+p,.seo-info p{font-size:13px;line-height:1.65;color:var(--ink-2);margin:0 0 12px}
+  .seo-info ul{margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+  .seo-info li{margin-bottom:4px}
+  .seo-faq-item{border-top:1px solid var(--border);padding:10px 0}
+  .seo-faq-item:last-of-type{padding-bottom:0}
+  .seo-faq-q{font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 4px}
+  .seo-faq-a{font-size:13px;line-height:1.6;color:var(--ink-2);margin:0}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"청년월세 한시 특별지원을 받으면 세액공제도 같이 되나요?","acceptedAnswer":{"@type":"Answer","text":"지원받은 금액을 제외한 본인이 실제 부담한 월세액에 대해서만 세액공제를 받을 수 있습니다."}},{"@type":"Question","name":"집주인 동의가 있어야 신청할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"임대인 동의 없이도 임대차계약서, 주민등록등본, 월세 이체 내역서만으로 연말정산 공제가 가능합니다."}},{"@type":"Question","name":"지난 연말정산 때 놓쳤으면 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"최대 5년 이내 홈택스 경정청구를 통해 소급 환급받을 수 있습니다."}}]}
+</script>
 </head>
 <body>
 <header class="topbar">
@@ -191,6 +204,30 @@
       <a class="btn-sub" href="/guide-rent-tax-deduction">준비 서류·경정청구 보기 →</a>
     </div>
   </div>
+
+  
+  <section class="seo-info" aria-label="연말정산 월세 세액공제 기준 및 자주 묻는 질문">
+    <h2>월세 세액공제 기본 요건</h2>
+    <p>조세특례제한법 제95조의2에 따라 무주택 세대주(세대주 미공제 시 세대원)가 국민주택규모 이하 또는 기준시가 4억 원 이하 주택에 전입신고 후 거주할 때 공제됩니다.</p>
+    <ul>
+      <li><strong>총급여 5,500만 원 이하</strong>: 연간 월세액의 <strong>17%</strong> 세액공제 (연 1,000만 원 한도, 최대 170만 원)</li>
+      <li><strong>총급여 5,500만 원 초과 ~ 8,000만 원 이하</strong>: 연간 월세액의 <strong>15%</strong> 세액공제 (최대 150만 원)</li>
+      <li><strong>총급여 8,000만 원 초과</strong>: 세액공제는 불가하며, 홈택스에서 월세 현금영수증을 발급받아 30% 소득공제로 전환할 수 있습니다.</li>
+    </ul>
+    <h2>자주 묻는 질문</h2>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. 청년월세 한시 특별지원을 받으면 세액공제도 같이 되나요?</p>
+      <p class="seo-faq-a">국토부 청년월세지원금으로 지원받은 금액을 제외한 본인이 실제 부담한 월세액에 대해서만 세액공제를 받을 수 있습니다.</p>
+    </div>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. 집주인 동의가 있어야 신청할 수 있나요?</p>
+      <p class="seo-faq-a">아니요. 임대인의 동의 없이도 임대차계약서, 주민등록등본, 계좌이체 내역서만 회사 연말정산에 제출하면 공제받을 수 있습니다.</p>
+    </div>
+    <div class="seo-faq-item">
+      <p class="seo-faq-q">Q. 지난 연말정산 때 놓쳤으면 못 받나요?</p>
+      <p class="seo-faq-a">이체 내역과 계약서가 있다면 퇴사 후나 다음 해에도 최대 5년 이내 홈택스 경정청구로 환급받을 수 있습니다.</p>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <nav class="footer-links" aria-label="사이트 정보">
