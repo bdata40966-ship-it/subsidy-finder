@@ -3119,7 +3119,7 @@ function openGuideModal(guideId) {
 function renderGuides() {
   const mkCard = g => `
     <button class="guide-card" type="button" data-guide-id="${g.id}">
-      <div class="guide-meta"><span class="guide-cat">${g.cat}</span><span>${g.read}</span></div>
+      <div class="guide-meta"><span class="guide-cat">${g.cat}</span></div>
       <div class="guide-h">${g.title}</div>
       <div class="guide-p">${g.summary}</div>
     </button>
