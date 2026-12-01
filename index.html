@@ -2741,6 +2741,9 @@ function switchMainTab(tab) {
     $('#mainTabCert').removeAttribute('aria-current');
   }
   $('#brandText').textContent = isCert ? '전공별 자격증' : '내 지원금';
+  $('#footnote').innerHTML = isCert
+    ? '<b>전공별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 세부 응시자격은 각 주관 기관에서 확인해 주세요.'
+    : '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 최종 자격 심사는 각 기관이 진행합니다.';
   closeNavDrawer();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
