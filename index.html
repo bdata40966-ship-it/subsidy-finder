@@ -501,7 +501,6 @@
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>
       </span>내 지원금
     </div>
-    <span class="appbar-note" id="sourceNote">예시 데이터</span>
   </div>
 </div>
 
@@ -510,7 +509,6 @@
   <section class="hero">
     <h1>로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h1>
     <div class="hero-badges">
-      <span class="pill pill-blue">온통청년 기반</span>
       <span class="pill pill-gray">회원가입 X</span>
       <span class="pill pill-gray">개인정보 저장 X</span>
     </div>
@@ -2100,11 +2098,11 @@ async function init() {
   const note = $('#sourceNote');
   const notice = $('#sampleNotice');
   if (result.mode === 'live') {
-    note.textContent = '온통청년 실시간';
-    notice.hidden = true;
+    if (note) note.textContent = '온통청년 실시간';
+    if (notice) notice.hidden = true;
   } else if (result.error) {
-    note.textContent = 'API 연결 실패 · 예시';
-    notice.hidden = false;
+    if (note) note.textContent = 'API 연결 실패 · 예시';
+    if (notice) notice.hidden = false;
   }
   render();
   bindEvents();
