@@ -735,7 +735,7 @@
   <!-- ===================== 전공별 추천 자격증 View ===================== -->
   <div id="certView" hidden>
     <section class="hero">
-      <h1>내 전공에서 <em>꼭 따야 할</em><br>자격증 10초 추천</h1>
+      <h1>내 취업 분야에서 <em>꼭 따야 할</em><br>자격증 10초 추천</h1>
       <div class="hero-badges">
         <span class="pill pill-gray">로그인 X</span>
         <span class="pill pill-gray">추천 순서 · 합격률</span>
@@ -748,30 +748,31 @@
       <!-- 1. 내 전공 -->
       <div class="fsec">
         <div class="fsec-head">
-          <span class="fnum">1</span><h2>내 전공</h2>
-          <span class="hint">검색 또는 선택</span>
+          <span class="fnum">1</span><h2>취업 분야 · 직무</h2>
+          <span class="hint">학과명 검색도 가능</span>
         </div>
         <div class="major-search-wrap">
           <div class="major-input-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input class="major-input" id="majorSearch" type="text" placeholder="전공 검색 (예: 반도체, 화공, 컴퓨터, 경영...)" autocomplete="off" />
+            <input class="major-input" id="majorSearch" type="text" placeholder="직무 또는 학과 검색 (예: 반도체, 융합데이터, 마케팅...)" autocomplete="off" />
             <button class="major-clear" id="majorClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
           </div>
-          <div class="major-suggest" id="majorSuggest" role="listbox" aria-label="전공 추천 목록" hidden></div>
+          <div class="major-suggest" id="majorSuggest" role="listbox" aria-label="취업 분야 추천 목록" hidden></div>
         </div>
-        <div class="chips" id="majorChips" role="group" aria-label="대표 전공 계열">
-          <button class="chip" type="button" data-major="semi" aria-pressed="false">반도체·전자</button>
-          <button class="chip" type="button" data-major="cs" aria-pressed="false">컴퓨터·SW·AI</button>
-          <button class="chip" type="button" data-major="mech" aria-pressed="false">기계·자동차</button>
-          <button class="chip" type="button" data-major="chem" aria-pressed="false">화학·화공·신소재</button>
-          <button class="chip" type="button" data-major="elec" aria-pressed="false">전기·에너지</button>
-          <button class="chip" type="button" data-major="arch" aria-pressed="false">건축·토목</button>
-          <button class="chip" type="button" data-major="biz" aria-pressed="false">경영·회계·무역</button>
-          <button class="chip" type="button" data-major="med" aria-pressed="false">간호·보건</button>
-          <button class="chip" type="button" data-major="design" aria-pressed="false">디자인·미디어</button>
-          <button class="chip" type="button" data-major="bio" aria-pressed="false">식품·생명·바이오</button>
-          <button class="chip" type="button" data-major="safety" aria-pressed="false">안전·환경</button>
-          <button class="chip" type="button" data-major="hum" aria-pressed="false">행정·사회·인문</button>
+        <div class="chips" id="majorChips" role="group" aria-label="취업 분야">
+          <button class="chip" type="button" data-major="semi" aria-pressed="false">반도체·하드웨어</button>
+          <button class="chip" type="button" data-major="cs" aria-pressed="false">IT·데이터·AI</button>
+          <button class="chip" type="button" data-major="mech" aria-pressed="false">기계·설비·품질</button>
+          <button class="chip" type="button" data-major="chem" aria-pressed="false">화학·배터리·소재</button>
+          <button class="chip" type="button" data-major="elec" aria-pressed="false">전기·전력·에너지</button>
+          <button class="chip" type="button" data-major="arch" aria-pressed="false">건설·건축·토목</button>
+          <button class="chip" type="button" data-major="biz" aria-pressed="false">경영·재무·무역</button>
+          <button class="chip" type="button" data-major="mkt" aria-pressed="false">마케팅·기획</button>
+          <button class="chip" type="button" data-major="public" aria-pressed="false">공기업·행정사무</button>
+          <button class="chip" type="button" data-major="design" aria-pressed="false">디자인·콘텐츠</button>
+          <button class="chip" type="button" data-major="med" aria-pressed="false">간호·보건·의료</button>
+          <button class="chip" type="button" data-major="bio" aria-pressed="false">식품·바이오</button>
+          <button class="chip" type="button" data-major="safety" aria-pressed="false">안전·환경(EHS)</button>
         </div>
       </div>
 
@@ -780,10 +781,11 @@
         <div class="fsec-head">
           <span class="fnum">2</span><h2>목표 방향</h2>
         </div>
-        <div class="chips" id="goalChips" role="group" aria-label="목표 방향">
+        <div class="chips" id="goalChips" role="group" aria-label="목표 기업·방향">
           <button class="chip" type="button" data-goal="all" aria-pressed="true">전체 추천</button>
-          <button class="chip" type="button" data-goal="corp" aria-pressed="false">대기업·중견 취업</button>
-          <button class="chip" type="button" data-goal="public" aria-pressed="false">공기업·가산점</button>
+          <button class="chip" type="button" data-goal="major_corp" aria-pressed="false">대기업</button>
+          <button class="chip" type="button" data-goal="mid_corp" aria-pressed="false">중견·강소기업</button>
+          <button class="chip" type="button" data-goal="public" aria-pressed="false">공기업·공공기관</button>
           <button class="chip" type="button" data-goal="quick" aria-pressed="false">단기·기초 스펙</button>
         </div>
       </div>
@@ -914,7 +916,7 @@
 
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="cfaq-a-3" id="cfaq-q-3">
-          <span>내 정확한 학과 이름이 목록에 없으면 어떻게 찾나요?</span>
+          <span>우리 학과나 희망 직무가 목록에 없으면 어떻게 찾나요?</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="faq-a" id="cfaq-a-3" role="region" aria-labelledby="cfaq-q-3" hidden>
@@ -970,7 +972,7 @@
     </button>
     <button class="nav-item" type="button" data-main-tab="cert" id="mainTabCert">
       <span class="nico" aria-hidden="true">🎓</span>
-      <span>전공별 추천 자격증<span class="ndesc">추천 순서 · 합격률 · 준비기간</span></span>
+      <span>직무별 추천 자격증<span class="ndesc">취업 분야별 필수 · 스펙 · 가산점</span></span>
     </button>
     <div class="nav-foot">
       로그인·개인정보 저장 없이 무료로 이용할 수 있어요.<br>새로운 도구도 계속 추가될 예정이에요.
@@ -2336,18 +2338,19 @@ function bindFaqAndLegal() {
  * 10) 전공별 추천 자격증 모듈
  * ===================================================================== */
 const MAJORS = [
-  { id: 'semi', name: '반도체·전자', keywords: ['반도체', '전자', '반도체공학', '전자공학', '전기전자', '나노', '디스플레이', '제어계측', '임베디드', '물리전자'] },
-  { id: 'cs', name: '컴퓨터·SW·AI', keywords: ['컴퓨터', '소프트웨어', '컴공', 'AI', '인공지능', '데이터', '빅데이터', '정보통신', 'IT', '정보보안', '사이버'] },
-  { id: 'mech', name: '기계·자동차', keywords: ['기계', '자동차', '모빌리티', '로봇', '메카트로닉스', '항공', '조선', '산업공학'] },
-  { id: 'chem', name: '화학·화공·신소재', keywords: ['화학', '화공', '화학공학', '신소재', '재료', '고분자', '배터리', '이차전지', '세라믹'] },
-  { id: 'elec', name: '전기·에너지', keywords: ['전기', '전력', '에너지', '신재생', '원자력', '스마트그리드'] },
-  { id: 'arch', name: '건축·토목', keywords: ['건축', '토목', '도시', '실내건축', '조경', '건설'] },
-  { id: 'biz', name: '경영·회계·무역', keywords: ['경영', '경제', '회계', '세무', '금융', '무역', '국제통상', '물류', '마케팅', '광고'] },
-  { id: 'med', name: '간호·보건', keywords: ['간호', '물리치료', '작업치료', '임상병리', '보건', '치위생', '방사선', '응급구조'] },
-  { id: 'design', name: '디자인·미디어', keywords: ['디자인', '시각디자인', '산업디자인', '영상', '미디어', '콘텐츠', '애니메이션', '신방'] },
-  { id: 'bio', name: '식품·생명·바이오', keywords: ['식품', '식품영양', '생명', '바이오', '의생명', '생물', '미생물', '농업'] },
-  { id: 'safety', name: '안전·환경', keywords: ['안전', '산업안전', '환경', '소방', '방재'] },
-  { id: 'hum', name: '행정·사회·인문', keywords: ['행정', '법학', '사회복지', '심리', '교육', '유아교육', '국문', '영문', '사학', '정치'] }
+  { id: 'semi', name: '반도체·하드웨어', keywords: ['반도체', 'OSAT', '후공정', '전자', '반도체공학', '전자공학', '전기전자', '나노', '디스플레이', '임베디드', '회로', '공정'] },
+  { id: 'cs', name: 'IT·데이터·AI', keywords: ['IT', '개발', '컴퓨터', '소프트웨어', '컴공', 'AI', '인공지능', '융합데이터', '데이터', '빅데이터', '정보통신', '정보보안', '사이버'] },
+  { id: 'mech', name: '기계·설비·품질', keywords: ['기계', '자동차', '모빌리티', '로봇', '메카트로닉스', '항공', '품질', '생산관리', '설비', '산업공학'] },
+  { id: 'chem', name: '화학·배터리·소재', keywords: ['화학', '화공', '화학공학', '신소재', '재료', '고분자', '배터리', '이차전지', '소재'] },
+  { id: 'elec', name: '전기·전력·에너지', keywords: ['전기', '전력', '에너지', '신재생', '원자력', '스마트그리드', '한전'] },
+  { id: 'arch', name: '건설·건축·토목', keywords: ['건축', '토목', '도시', '실내건축', '조경', '건설'] },
+  { id: 'biz', name: '경영·재무·무역', keywords: ['경영', '경제', '재무', '회계', '세무', '금융', '무역', '국제통상', '물류', 'SCM'] },
+  { id: 'mkt', name: '마케팅·기획', keywords: ['마케팅', '기획', '서비스기획', 'PM', '광고', '홍보', '브랜드', '퍼포먼스', '그로스'] },
+  { id: 'public', name: '공기업·행정사무', keywords: ['공기업', '행정', '법학', '사회복지', '심리', '교육', '국문', '영문', '사학', '정치', '사무'] },
+  { id: 'design', name: '디자인·콘텐츠', keywords: ['디자인', '시각디자인', '산업디자인', '영상', '미디어', '콘텐츠', 'UI', 'UX'] },
+  { id: 'med', name: '간호·보건·의료', keywords: ['간호', '물리치료', '작업치료', '임상병리', '보건', '치위생', '방사선', '병원'] },
+  { id: 'bio', name: '식품·바이오', keywords: ['식품', '식품영양', '생명', '바이오', '의생명', '생물', '제약'] },
+  { id: 'safety', name: '안전·환경(EHS)', keywords: ['안전', '산업안전', '환경', '소방', '방재', 'EHS'] }
 ];
 
 const CERTS = {
@@ -2619,87 +2622,93 @@ const CERTS = {
 
 const MAJOR_RECS = {
   semi: [
-    { cert: '반도체설계기사', prio: 1, goals: ['corp'], note: '반도체·OSAT 설계/공정 직무 핵심 자격' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '삼성·하이닉스·중견 서류 기본 요건' },
-    { cert: '전자기사', prio: 2, goals: ['corp', 'public'], note: '하드웨어·장비·공기업 전자직 우대' },
-    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['corp', 'quick'], note: '공정 데이터·수율 분석 역량 어필' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['corp', 'quick'], note: '3~4주 단기 취득 · 데이터 스펙 보강' },
-    { cert: '품질경영기사', prio: 3, goals: ['corp'], note: 'OSAT 품질보증(QA)·신뢰성 직무 추천' }
+    { cert: '반도체설계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '삼성·하이닉스·OSAT 설계·공정 직무 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '대기업 서류 필수 컷 · 중견기업 우대 어학 성적' },
+    { cert: '전자기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '하드웨어·장비·공기업 전자직 실무 검증' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '공정 데이터·수율 분석 역량 어필' },
+    { cert: '품질경영기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: 'OSAT·중견 제조 품질보증(QA) 실무 직결' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '3~4주 단기 취득 · 데이터 스펙 보강' }
   ],
   cs: [
-    { cert: '정보처리기사', prio: 1, goals: ['corp', 'public'], note: 'IT·SI·공기업 전산직 대표 필수 자격' },
-    { cert: 'SQLD (SQL개발자)', prio: 1, goals: ['corp', 'quick'], note: '백엔드·데이터 직무 실무 필수' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['corp', 'quick'], note: 'AI·데이터 직무 입문 및 단기 스펙' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['corp', 'quick'], note: '대기업 SW 직군 서류 기본 요건' },
+    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'IT·SI·공기업 전산직 대표 필수 자격' },
+    { cert: 'SQLD (SQL개발자)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '백엔드·데이터 직무 실무 필수' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: 'AI·데이터 직무 입문 및 단기 스펙' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 SW 직군 서류 기본 요건' },
     { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 전산직 가산점 대비' }
   ],
   mech: [
-    { cert: '일반기계기사', prio: 1, goals: ['corp', 'public'], note: '기계·장비·공기업 기계직 절대 표준' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '완성차·중공업·반도체 장비 대기업 필수' },
-    { cert: '산업안전기사', prio: 2, goals: ['corp', 'public'], note: '생산·설비·안전 직무 폭넓은 우대' },
-    { cert: '품질경영기사', prio: 3, goals: ['corp'], note: '자동차·제조업 품질 직무 추천' },
+    { cert: '일반기계기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '기계·장비·공기업 기계직 절대 표준' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '완성차·중공업·반도체 장비 대기업 필수' },
+    { cert: '품질경영기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '중견·강소 제조업 품질관리(QC/QA) 우대' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '생산·설비·현장 안전관리 실무 우대' },
     { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 서류 가산점용' }
   ],
   chem: [
-    { cert: '화공기사', prio: 1, goals: ['corp', 'public'], note: '정유·배터리·반도체 공정 핵심 자격' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '화학·배터리 대기업 서류 기본 요건' },
-    { cert: '위험물산업기사', prio: 2, goals: ['corp', 'public', 'quick'], note: '1개월 단기 · 현장 선임 및 공기업 가산' },
-    { cert: '산업안전기사', prio: 2, goals: ['corp', 'public'], note: '공정안전(PSM)·EHS 직무 우대' },
-    { cert: '품질경영기사', prio: 3, goals: ['corp'], note: '소재·배터리 QA/QC 직무 추천' }
+    { cert: '화공기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '정유·배터리·반도체 공정 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '화학·배터리 대기업 서류 기본 요건' },
+    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'public', 'quick'], note: '1개월 단기 · 중견 현장 법정 선임 및 공기업 가산' },
+    { cert: '산업안전기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '공정안전(PSM)·EHS 직무 우대' },
+    { cert: '품질경영기사', prio: 3, goals: ['mid_corp'], note: '소재·배터리 중견기업 QA/QC 직무 추천' }
   ],
   elec: [
-    { cert: '전기기사', prio: 1, goals: ['corp', 'public'], note: '한전·발전사·대기업 설비 최상위 자격' },
-    { cert: '산업안전기사', prio: 2, goals: ['corp', 'public'], note: '전기+안전 조합으로 현장 채용 최우대' },
+    { cert: '전기기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '한전·발전사·대기업 설비 최상위 자격' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '전기+안전 조합으로 현장 채용 최우대' },
     { cert: '한국사능력검정시험 1급', prio: 2, goals: ['public', 'quick'], note: '전력 공기업 서류 가산점 필수' },
     { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 추가 가산점' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['corp', 'quick'], note: '사기업 설비·기술직 서류 기준' }
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 설비·기술직 서류 기준' }
   ],
   arch: [
-    { cert: '건축기사', prio: 1, goals: ['corp', 'public'], note: '건축 설계·시공·공기업 필수 자격' },
-    { cert: '토목기사', prio: 1, goals: ['corp', 'public'], note: '토목 전공자 인프라 공기업·건설사 필수' },
-    { cert: '산업안전기사', prio: 2, goals: ['corp', 'public'], note: '건설 현장 안전관리 우대' },
+    { cert: '건축기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '건축 설계·시공·공기업 필수 자격' },
+    { cert: '토목기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '인프라 공기업·건설사 토목직 필수' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '건설 현장 안전관리 우대' },
     { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: 'LH·도로공사 등 공기업 가산점' },
     { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 서류 가산점' }
   ],
   biz: [
-    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['corp', 'public', 'quick'], note: '사무·공기업 기본 중의 기본 스펙' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '영업·마케팅·경영지원 대기업 필수' },
-    { cert: '재경관리사', prio: 2, goals: ['corp'], note: '재무·회계·세무 직무 핵심 자격' },
-    { cert: '국제무역사 1급', prio: 2, goals: ['corp'], note: '해외영업·무역·물류 직무 우대' },
-    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['corp', 'quick'], note: '데이터 마케팅·기획 역량 어필' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업·금융권 가산점' }
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '사무·공기업 기본 중의 기본 스펙' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '대기업·중견 영업·경영지원 필수' },
+    { cert: '재경관리사', prio: 2, goals: ['major_corp', 'mid_corp'], note: '재무·회계·세무 직무 핵심 자격' },
+    { cert: '국제무역사 1급', prio: 2, goals: ['major_corp', 'mid_corp'], note: '해외영업·무역·물류 직무 우대' },
+    { cert: 'SQLD (SQL개발자)', prio: 3, goals: ['major_corp', 'quick'], note: '데이터 기반 경영기획 역량 어필' }
   ],
-  med: [
-    { cert: '보건의료정보관리사 / BLS', prio: 1, goals: ['corp', 'public', 'quick'], note: '병원 취업 필수(BLS) + 보건행정 핵심' },
-    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '공공의료기관·건보공단 가산점' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공공기관 행정·보건직 가산점' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['corp', 'quick'], note: '대형 대학병원·제약·임상 직무 우대' }
+  mkt: [
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '대기업·중견 마케팅/기획 서류 기본' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '퍼포먼스·데이터 마케팅 역량 증명' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: 'IT·커머스 서비스 기획자 우대' },
+    { cert: 'GTQ 1급 (포토샵)', prio: 2, goals: ['mid_corp', 'quick'], note: '중견·스타트업 콘텐츠 제작 실무 우대' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['mid_corp', 'public', 'quick'], note: '엑셀 데이터 정리 및 공공 홍보 가산점' }
+  ],
+  public: [
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['public', 'mid_corp', 'quick'], note: '공기업·공공기관 서류 가산점 1티어' },
+    { cert: '한국사능력검정시험 1급', prio: 1, goals: ['public', 'quick'], note: '거의 모든 공기업 가산점 필수 조건' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['public', 'major_corp', 'quick'], note: '공기업 어학 기준 및 사기업 행정직 대비' },
+    { cert: '사회복지사 1급', prio: 2, goals: ['public'], note: '복지공단·공공복지 직무 핵심 자격' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['public', 'mid_corp', 'quick'], note: '최근 공기업 디지털 역량 우대' }
   ],
   design: [
-    { cert: 'GTQ 1급 (포토샵)', prio: 1, goals: ['corp', 'quick'], note: '단기 2주 · 디자인 툴 기본 인증' },
-    { cert: '웹디자인개발기능사', prio: 2, goals: ['corp', 'quick'], note: 'UI/UX·퍼블리싱 기초 역량 증명' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['corp', 'quick'], note: '콘텐츠·그로스 마케팅 차별화 스펙' },
+    { cert: 'GTQ 1급 (포토샵)', prio: 1, goals: ['mid_corp', 'major_corp', 'quick'], note: '단기 2주 · 디자인 툴 기본 인증' },
+    { cert: '웹디자인개발기능사', prio: 2, goals: ['mid_corp', 'quick'], note: 'UI/UX·퍼블리싱 기초 역량 증명' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '콘텐츠·그로스 기획 차별화 스펙' },
     { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 홍보·디자인직 가산점' }
   ],
+  med: [
+    { cert: '보건의료정보관리사 / BLS', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '병원 취업 필수(BLS) + 보건행정 핵심' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '공공의료기관·건보공단 가산점' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공공기관 행정·보건직 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대형 대학병원·제약·임상 직무 우대' }
+  ],
   bio: [
-    { cert: '식품기사', prio: 1, goals: ['corp', 'public'], note: '식품·바이오 품질관리/R&D 핵심 자격' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '제약·바이오·식품 대기업 서류 필수' },
-    { cert: '위험물산업기사', prio: 2, goals: ['corp', 'quick'], note: '실험실·생산 공정 안전관리 단기 스펙' },
-    { cert: '품질경영기사', prio: 2, goals: ['corp'], note: 'GMP·품질보증(QA) 직무 우대' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['corp', 'quick'], note: '바이오 데이터 분석 역량 보강' }
+    { cert: '식품기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '식품·바이오 품질관리/R&D 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '제약·바이오·식품 대기업 서류 필수' },
+    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'quick'], note: '실험실·생산 공정 안전관리 단기 스펙' },
+    { cert: '품질경영기사', prio: 2, goals: ['major_corp', 'mid_corp'], note: 'GMP·품질보증(QA) 직무 우대' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '바이오 데이터 분석 역량 보강' }
   ],
   safety: [
-    { cert: '산업안전기사', prio: 1, goals: ['corp', 'public'], note: '전 산업 안전관리자 선임 핵심 자격' },
-    { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['corp', 'public'], note: 'EHS(환경안전) 및 환경공기업 필수' },
-    { cert: '위험물산업기사', prio: 2, goals: ['corp', 'public', 'quick'], note: '1개월 단기 · 화학/소방 분야 필수 보강' },
+    { cert: '산업안전기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '전 산업 안전관리자 선임 핵심 자격' },
+    { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'EHS(환경안전) 및 환경공기업 필수' },
+    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'public', 'quick'], note: '1개월 단기 · 화학/소방 분야 필수 보강' },
     { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '안전·환경 공기업 가산점' }
-  ],
-  hum: [
-    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['corp', 'public', 'quick'], note: '사무·행정·공기업 최우선 필수 스펙' },
-    { cert: '한국사능력검정시험 1급', prio: 1, goals: ['public', 'quick'], note: '공기업·공공기관 서류 가산점 필수' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['corp', 'quick'], note: '사기업 인사·총무·영업 서류 요건' },
-    { cert: '사회복지사 1급', prio: 2, goals: ['public'], note: '사회복지·공공복지 직무 핵심 자격' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['corp', 'quick'], note: '문과 직무 데이터 역량 차별화' }
   ]
 };
 
@@ -2740,9 +2749,9 @@ function switchMainTab(tab) {
     $('#mainTabSubsidy').setAttribute('aria-current', 'page');
     $('#mainTabCert').removeAttribute('aria-current');
   }
-  $('#brandText').textContent = isCert ? '전공별 자격증' : '내 지원금';
+  $('#brandText').textContent = isCert ? '직무별 자격증' : '내 지원금';
   $('#footnote').innerHTML = isCert
-    ? '<b>전공별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 세부 응시자격은 각 주관 기관에서 확인해 주세요.'
+    ? '<b>직무별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 세부 응시자격은 각 주관 기관에서 확인해 주세요.'
     : '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 최종 자격 심사는 각 기관이 진행합니다.';
   closeNavDrawer();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2977,7 +2986,7 @@ function bindCertView() {
       }
     }
     if (!certState.majorId) {
-      showToast('내 전공을 검색하거나 아래 칩에서 하나 골라주세요!');
+      showToast('취업 분야나 학과명을 검색하거나 아래 칩에서 하나 골라주세요!');
       return;
     }
     certState.searched = true;
