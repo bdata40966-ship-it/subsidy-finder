@@ -219,7 +219,7 @@
     </div>
   </section>
 
-  <footer class="site-footer">
+  <footer data-shared-footer data-note="계산 결과는 참고용이에요" class="site-footer">
     <nav class="footer-links" aria-label="사이트 정보">
       <a href="/about">소개</a>
       <span>·</span>
@@ -229,7 +229,7 @@
       <span>·</span>
       <a href="/contact">문의하기</a>
     </nav>
-    <p class="footer-copy">10초컷 · 개인정보 저장 없는 무료 생활·취업 정보 포털</p>
+    <p class="footer-copy">10초컷 · 입력하신 조건은 서버로 전송·저장되지 않아요 (방문 통계 GA4·광고 AdSense 별도) · 계산 결과는 참고용이에요</p>
   </footer>
 </main>
 
@@ -238,11 +238,13 @@
   <div class="drawer-head"><span class="drawer-title">10초컷 메뉴</span><button class="drawer-close" type="button" id="closeMenu" aria-label="메뉴 닫기">✕</button></div>
   <nav class="drawer-list">
     <a class="drawer-item" href="/"><span>🏠 홈</span><span>›</span></a>
-    <a class="drawer-item" href="/subsidy"><span>💰 내 지원금 찾기</span><span>›</span></a>
+    <a class="drawer-item" href="/subsidy"><span>💰 내 지원금 찾기 (준비 중)</span><span>›</span></a>
     <a class="drawer-item" href="/cert"><span>🎓 직무별 자격증</span><span>›</span></a>
     <a class="drawer-item" href="/unemployment"><span>💸 실업급여 계산기</span><span>›</span></a>
     <a class="drawer-item active" href="/severance"><span>💼 퇴직금 계산기</span><span>›</span></a>
     <a class="drawer-item" href="/guide"><span>📘 핵심 가이드</span><span>›</span></a>
+    <a class="drawer-item" href="/about"><span>ℹ️ 소개</span><span>›</span></a>
+    <a class="drawer-item" href="/contact"><span>✉️ 문의하기</span><span>›</span></a>
   </nav>
 </aside>
 
@@ -421,5 +423,6 @@ document.getElementById('shareCalcBtn').addEventListener('click', async () => {
   catch (e) { toast('복사에 실패했어요. 주소창 주소를 복사해 주세요'); }
 });
 </script>
+  <script src="/footer.js" defer></script>
 </body>
 </html>
