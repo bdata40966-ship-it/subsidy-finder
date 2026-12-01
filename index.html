@@ -575,9 +575,10 @@
   .suggest-sub{font-size:11.5px;color:var(--sub-2);font-weight:500;white-space:nowrap}
 
   /* ===================== Cert Priority Badges ===================== */
-  .badge-prio-1{background:var(--blue-weak);color:var(--blue-strong)}
-  .badge-prio-2{background:#F2F4F6;color:var(--ink-2)}
-  .badge-prio-3{background:#E8FAF1;color:#008A4E}
+  .badge-prio-1{background:#1B64DA;color:#FFFFFF}
+  .badge-prio-2{background:#E8F3FF;color:#1B64DA}
+  .badge-prio-3{background:#F3F7FF;color:#5B9BF8}
+  #certList .benefit{color:#4E5968}
   .cert-meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .cert-meta{
     font-size:11.5px;font-weight:600;color:var(--sub);
@@ -645,13 +646,20 @@
           <option value="서울">서울</option>
           <option value="경기">경기</option>
           <option value="인천">인천</option>
-          <option value="충남">충남</option>
-          <option value="충북">충북</option>
-          <option value="대전">대전</option>
           <option value="부산">부산</option>
           <option value="대구">대구</option>
           <option value="광주">광주</option>
-          <option value="기타">기타</option>
+          <option value="대전">대전</option>
+          <option value="울산">울산</option>
+          <option value="세종">세종</option>
+          <option value="강원">강원</option>
+          <option value="충북">충북</option>
+          <option value="충남">충남</option>
+          <option value="전북">전북</option>
+          <option value="전남">전남</option>
+          <option value="경북">경북</option>
+          <option value="경남">경남</option>
+          <option value="제주">제주</option>
         </select>
       </div>
     </div>
@@ -823,6 +831,7 @@
         </div>
       </div>
 
+      <div id="sqfInfoBox" class="card" hidden style="margin-bottom:12px;padding:16px 18px;border:1px solid var(--border);background:var(--card)"></div>
       <div class="list" id="certList" aria-live="polite"></div>
     </section>
   </div><!-- /#certView -->
@@ -1663,7 +1672,7 @@ function activeLineText() {
   const bits = [];
   if (state.ageExact != null) bits.push('만 ' + state.ageExact + '세');
   else if (state.ageBand) bits.push('만 ' + state.ageBand.replace('-', '~') + '세');
-  if (state.region) bits.push(state.region === '기타' ? '기타 지역' : state.region);
+  if (state.region) bits.push(state.region);
   if (state.status) bits.push(STATUS_LABELS[state.status]);
   if (state.income) bits.push(INCOME_LABELS[state.income]);
   return bits.join(' · ');
@@ -2913,7 +2922,8 @@ const certState = {
   sqfJob: null,
   goal: 'all',
   prioFilter: 'all',
-  searched: false
+  searched: false,
+  needsRefresh: false
 };
 
 function openNavDrawer() {
@@ -2955,6 +2965,7 @@ function switchMainTab(tab) {
 
 function selectMajor(majorId, labelText) {
   certState.majorId = majorId;
+  if (certState.searched) { certState.needsRefresh = true; if (window.updateCertActionBtn) window.updateCertActionBtn(); }
   certState.sqfJob = null;
   $$('#majorChips [data-major]').forEach(btn => {
     btn.setAttribute('aria-pressed', String(btn.dataset.major === majorId));
@@ -2969,6 +2980,7 @@ function selectMajor(majorId, labelText) {
 
 function selectSqfJob(sqf) {
   certState.sqfJob = sqf;
+  if (certState.searched) { certState.needsRefresh = true; if (window.updateCertActionBtn) window.updateCertActionBtn(); }
   const txt = (sqf.job + ' ' + sqf.fld).toLowerCase();
   let mapped = NCS_TO_MAJOR[sqf.ncs] || 'public';
   if (txt.includes('반도체')) mapped = 'semi_fab';
@@ -3137,7 +3149,7 @@ function renderCertResults() {
     return String(item.prio) === certState.prioFilter;
   });
 
-  $('#certMajorTitle').textContent = major ? major.name : '전공';
+  $('#certMajorTitle').textContent = certState.sqfJob ? certState.sqfJob.job : (major ? major.name : '전공');
   $('#certCountNum').textContent = String(finalList.length);
   $('#certStatPrio1').textContent = String(goalFiltered.filter(x => x.prio === 1).length);
   $('#certStatQuick').textContent = String(goalFiltered.filter(x => CERTS[x.cert] && CERTS[x.cert].quick).length);
@@ -3148,11 +3160,37 @@ function renderCertResults() {
   if (!finalList.length) {
     listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 순위 필터를 전체로 넓혀 보세요!</div>';
   } else {
+    const getCertKind = (name, issuer) => {
+      if (/오픽|OPIc|토익스피킹|TOEIC/i.test(name)) return '어학';
+      if (/Q-Net|대한상공회의소|한국산업인력공단/.test(issuer) && /기사|산업기사|기능사|컴퓨터활용능력/.test(name)) return '국가기술';
+      return '국가공인 민간';
+    };
+
+    const getRegBadgeText = (name, c) => {
+      if (c.schedule.includes('상시')) return '상시 접수 중';
+      if (c.schedule.includes('매월')) return '매월 접수';
+      // Q-Net 2026 정기검정 일정 (1~3회 기사, 1~4회 기능사)
+      const qnetDates = /기능사/.test(name)
+        ? ['2026-01-06', '2026-03-16', '2026-06-08', '2026-08-24']
+        : ['2026-01-12', '2026-04-20', '2026-07-20'];
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      for (const ds of qnetDates) {
+        const dt = new Date(ds + 'T00:00:00');
+        const diff = Math.ceil((dt - now) / 86400000);
+        if (diff >= 0) return diff === 0 ? '오늘 접수 시작' : `접수 D-${diff}`;
+      }
+      if (/Q-Net|한국산업인력공단/.test(c.issuer)) return '2027.01 접수 예정';
+      return c.schedule;
+    };
+
     finalList.forEach(item => {
       const c = CERTS[item.cert];
       if (!c) return;
       const prioLabel = item.prio === 1 ? '1순위 필수' : item.prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·선택';
       const prioCls = item.prio === 1 ? 'badge-prio-1' : item.prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
+      const certKind = getCertKind(item.cert, c.issuer);
+      const regBadge = getRegBadgeText(item.cert, c);
 
       const card = document.createElement('article');
       card.className = 'card policy';
@@ -3161,12 +3199,13 @@ function renderCertResults() {
           <span class="org">${c.issuer}</span>
           <div class="policy-badges">
             <span class="badge ${prioCls}">${prioLabel}</span>
-            <span class="badge badge-closed">${c.schedule}</span>
+            <span class="badge badge-closed">${regBadge}</span>
           </div>
         </div>
         <h3>${item.cert}</h3>
         <p class="benefit">${item.note}</p>
         <div class="ptags">
+          <span class="tag">${certKind}</span>
           <span class="tag">합격률 ${c.passRate}</span>
           <span class="tag">준비 ${c.prep}</span>
         </div>
@@ -3224,6 +3263,7 @@ function bindCertView() {
   $$('#goalChips [data-goal]').forEach(btn => {
     btn.addEventListener('click', () => {
       certState.goal = btn.dataset.goal;
+      if (certState.searched) { certState.needsRefresh = true; if (window.updateCertActionBtn) window.updateCertActionBtn(); }
       $$('#goalChips [data-goal]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     });
   });
@@ -3236,7 +3276,20 @@ function bindCertView() {
     });
   });
 
+  function updateCertActionBtn() {
+    const btn = $('#certSearchBtn');
+    if (!btn) return;
+    if (!certState.searched) btn.textContent = '추천 자격증 조회하기';
+    else if (certState.needsRefresh) btn.textContent = '변경된 조건으로 다시 조회';
+    else btn.textContent = '공유하기';
+  }
+  window.updateCertActionBtn = updateCertActionBtn;
+
   $('#certSearchBtn').addEventListener('click', () => {
+    if (certState.searched && !certState.needsRefresh) {
+      copyResultLink();
+      return;
+    }
     if (!certState.majorId) {
       const q = searchInput.value.trim().toLowerCase();
       if (q) {
@@ -3249,7 +3302,9 @@ function bindCertView() {
       return;
     }
     certState.searched = true;
+    certState.needsRefresh = false;
     renderCertResults();
+    updateCertActionBtn();
     const head = $('#certResultHead');
     if (!head.hidden) {
       head.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3261,6 +3316,9 @@ function bindCertView() {
     certState.goal = 'all';
     certState.prioFilter = 'all';
     certState.searched = false;
+    certState.needsRefresh = false;
+    certState.sqfJob = null;
+    if (window.updateCertActionBtn) window.updateCertActionBtn();
     searchInput.value = '';
     clearBtn.hidden = true;
     $('#majorSuggest').hidden = true;
