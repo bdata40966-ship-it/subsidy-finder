@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#F2F4F6" />
 <title>내 지원금 — 로그인 없이 10초 만에 찾기</title>
+<link rel="canonical" id="canonicalLink" href="https://www.check10.kr/" />
 <meta name="description" content="나이·지역·현재 상태·소득 구간만 고르면 받을 수 있는 청년 지원금을 바로 보여주는 서비스" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://subsidy-finder-one.vercel.app/" />
+<meta property="og:url" content="https://www.check10.kr/" />
 <meta property="og:title" content="내 지원금 — 로그인 없이 10초 만에 찾기" />
 <meta property="og:description" content="나이·지역·현재 상태·소득 구간만 고르면 내가 받을 수 있는 지원금을 10초 만에 찾아드려요." />
-<meta property="og:image" content="https://subsidy-finder-one.vercel.app/og-thumb-v3.png" />
+<meta property="og:image" content="https://www.check10.kr/og-thumb-v3.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="내 지원금 — 로그인 없이 10초 만에 찾기" />
 <meta name="twitter:description" content="로그인·개인정보 저장 없이 내가 받을 수 있는 지원금을 10초 만에 조회하세요." />
-<meta name="twitter:image" content="https://subsidy-finder-one.vercel.app/og-thumb-v3.png" />
+<meta name="twitter:image" content="https://www.check10.kr/og-thumb-v3.png" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
@@ -2201,11 +2202,12 @@ function buildShareUrl() {
 
 async function copyResultLink() {
   const url = buildShareUrl();
+  const isCert = certState.mainTab === 'cert';
   if (navigator.share) {
     try {
       await navigator.share({
-        title: '내 지원금 — 로그인 없이 10초 만에 찾기',
-        text: '내 조건에 맞는 지원금을 10초 만에 찾아보세요!',
+        title: isCert ? '직무별 자격증 — 로그인 없이 10초 만에 추천' : '내 지원금 — 로그인 없이 10초 만에 찾기',
+        text: isCert ? '내 취업 분야에 맞는 필수·우대 자격증을 10초 만에 확인해 보세요!' : '내 조건에 맞는 지원금을 10초 만에 찾아보세요!',
         url: url
       });
       return;
@@ -2957,7 +2959,7 @@ function closeNavDrawer() {
   document.body.style.overflow = '';
 }
 
-function switchMainTab(tab) {
+function switchMainTab(tab, opts) {
   certState.mainTab = tab;
   const isCert = tab === 'cert';
   $('#subsidyView').hidden = isCert;
@@ -2972,6 +2974,15 @@ function switchMainTab(tab) {
     $('#mainTabCert').removeAttribute('aria-current');
   }
   $('#brandText').textContent = isCert ? '직무별 자격증' : '내 지원금';
+  document.title = isCert
+    ? '직무별 자격증 — 로그인 없이 10초 만에 추천'
+    : '내 지원금 — 로그인 없이 10초 만에 찾기';
+  const canon = $('#canonicalLink');
+  if (canon) canon.setAttribute('href', isCert ? 'https://www.check10.kr/cert' : 'https://www.check10.kr/');
+  const targetPath = isCert ? '/cert' : '/';
+  if ((!opts || opts.pushState !== false) && location.pathname !== targetPath) {
+    history.pushState({ tab }, '', targetPath);
+  }
   const bm = $('#brandMark');
   if (bm) {
     bm.innerHTML = isCert
@@ -3410,6 +3421,13 @@ async function init() {
   bindCalc();
   bindFaqAndLegal();
   bindCertView();
+  if (location.pathname.replace(/\/+$/, '') === '/cert') {
+    switchMainTab('cert', { pushState: false });
+  }
+  window.addEventListener('popstate', () => {
+    const t = location.pathname.replace(/\/+$/, '') === '/cert' ? 'cert' : 'subsidy';
+    switchMainTab(t, { pushState: false });
+  });
   updateUrl();
 }
 
