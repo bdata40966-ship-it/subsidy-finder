@@ -4,18 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#F2F4F6" />
-<title>10초 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷</title>
+<title>핵심 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷</title>
 <link rel="canonical" id="canonicalLink" href="https://www.check10.kr/guide" />
 <meta name="description" content="2026 기준 중위소득 계산법, 기사 응시자격, 청년 지원금 중복 수혜 기준을 10초 만에 이해하세요." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.check10.kr/guide" />
-<meta property="og:title" content="10초 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷" />
+<meta property="og:title" content="핵심 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷" />
 <meta property="og:description" content="로그인·개인정보 저장 없이 10초 만에 내 지원금, 직무별 자격증, 핵심 가이드를 바로 확인하세요." />
 <meta property="og:image" content="https://www.check10.kr/og-thumb-v3.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="10초 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷" />
+<meta name="twitter:title" content="핵심 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷" />
 <meta name="twitter:description" content="로그인·개인정보 저장 없이 내가 받을 수 있는 지원금을 10초 만에 조회하세요." />
 <meta name="twitter:image" content="https://www.check10.kr/og-thumb-v3.png" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
@@ -694,7 +694,7 @@
 
     <button class="home-card" type="button" data-go-tab="guide">
       <div class="home-card-top">
-        <div class="home-title">10초<br>가이드</div>
+        <div class="home-title">핵심<br>가이드</div>
         <span class="home-arrow" aria-hidden="true">›</span>
       </div>
       <div class="home-ico" aria-hidden="true">
@@ -709,7 +709,7 @@
   </div>
 
   <div class="home-subhead">
-    <span>많이 보는 10초 가이드</span>
+    <span>많이 보는 핵심 가이드</span>
     <button class="home-more" type="button" data-go-tab="guide">전체 보기 ›</button>
   </div>
   <div class="guide-list" id="homeGuidePreview"></div>
@@ -960,7 +960,7 @@
   <!-- ===================== FAQ ===================== -->
     <div id="guideView" hidden>
   <section class="hero">
-    <h1>헷갈리는 기준만 모은<br><em>10초 가이드</em></h1>
+    <h1>헷갈리는 기준만 모은<br><em>핵심 가이드</em></h1>
     <div class="hero-badges">
       <span class="pill pill-gray">2026 최신 기준</span>
       <span class="pill pill-gray">핵심 요약</span>
@@ -1121,7 +1121,7 @@
     </button>
     <button class="nav-item" type="button" data-main-tab="guide" id="mainTabGuide">
       <span class="nico" aria-hidden="true">📖</span>
-      <span>10초 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
+      <span>핵심 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
     </button>
     <div class="nav-foot">
       로그인·개인정보 저장 없이 무료로 이용할 수 있어요.<br>새로운 도구도 계속 추가될 예정이에요.
@@ -3123,7 +3123,7 @@ function renderGuides() {
   if (full) {
     full.innerHTML = GUIDES.length
       ? GUIDES.map(mkCard).join('')
-      : '<div class="card" style="padding:32px 18px;text-align:center;color:var(--sub);font-size:14.5px;line-height:1.6"><b>10초 가이드</b> 콘텐츠를 준비하고 있어요.<br>지원금·자격증 핵심 정리가 곧 올라올 예정입니다.</div>';
+      : '<div class="card" style="padding:32px 18px;text-align:center;color:var(--sub);font-size:14.5px;line-height:1.6"><b>핵심 가이드</b> 콘텐츠를 준비하고 있어요.<br>지원금·자격증 핵심 정리가 곧 올라올 예정입니다.</div>';
   }
   document.querySelectorAll('[data-guide-id]').forEach(btn => {
     btn.onclick = () => openGuideModal(btn.dataset.guideId);
@@ -3148,12 +3148,12 @@ function switchMainTab(tab, opts) {
     else el.removeAttribute('aria-current');
   });
 
-  const brandNames = { home: '10초컷', subsidy: '내 지원금', cert: '직무별 자격증', guide: '10초 가이드' };
+  const brandNames = { home: '10초컷', subsidy: '내 지원금', cert: '직무별 자격증', guide: '핵심 가이드' };
   const pageTitles = {
     home: '10초컷 — 로그인 없이 10초 만에 찾는 지원금 · 자격증 · 가이드',
     subsidy: '내 지원금 — 로그인 없이 10초 만에 찾기 | 10초컷',
     cert: '직무별 자격증 — 로그인 없이 10초 만에 추천 | 10초컷',
-    guide: '10초 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷'
+    guide: '핵심 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷'
   };
   const pathMap = { home: '/', subsidy: '/subsidy', cert: '/cert', guide: '/guide' };
 
@@ -3184,7 +3184,7 @@ function switchMainTab(tab, opts) {
     if (tab === 'cert') {
       fn.innerHTML = '<b>직무별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 세부 응시자격은 각 주관 기관에서 확인해 주세요.';
     } else if (tab === 'guide') {
-      fn.innerHTML = '<b>10초 가이드</b>는 정부·큐넷 공식 기준을 바탕으로 알기 쉽게 정리한 정보 콘텐츠입니다.';
+      fn.innerHTML = '<b>핵심 가이드</b>는 정부·큐넷 공식 기준을 바탕으로 알기 쉽게 정리한 정보 콘텐츠입니다.';
     } else if (tab === 'home') {
       fn.innerHTML = '<b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털';
     } else {
