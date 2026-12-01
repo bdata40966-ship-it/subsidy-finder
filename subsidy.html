@@ -712,7 +712,12 @@
       </div>
     </a>
 
-    <button class="home-card" type="button" data-go-tab="guide" style="order:99">
+        <a class="home-card" href="/severance">
+      <div class="home-icon" aria-hidden="true">💼</div>
+      <div class="home-title">퇴직금<br>계산기</div>
+      <div class="home-sub">상여금·세후 실수령</div>
+    </a>
+<button class="home-card" type="button" data-go-tab="guide" style="order:99">
       <div class="home-card-top">
         <div class="home-title">핵심<br>가이드</div>
         <span class="home-arrow" aria-hidden="true">›</span>
@@ -1143,7 +1148,11 @@
       <span class="nico" aria-hidden="true">💸</span>
       <span>실업급여 계산기<span class="ndesc">2026 실업급여 수령액 10초 계산</span></span>
     </a>
-    <button class="nav-item" type="button" data-main-tab="guide" id="mainTabGuide">
+        <a class="nav-item" href="/severance">
+      <span class="nico" aria-hidden="true">💼</span>
+      <span>퇴직금 계산기<span class="ndesc">상여금·연차·퇴직소득세 10초 계산</span></span>
+    </a>
+<button class="nav-item" type="button" data-main-tab="guide" id="mainTabGuide">
       <span class="nico" aria-hidden="true">📖</span>
       <span>핵심 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
     </button>
@@ -3124,6 +3133,13 @@ function closeNavDrawer() {
 }
 
 const GUIDES = [
+  {
+    id: 'severance',
+    cat: '지원금·노동 가이드',
+    title: '2026 퇴직금 계산 방법·지급기한 총정리 (상여금·연차수당·세금)',
+    summary: '고용노동부 평균임금 산식, 상여금·연차수당 3/12 합산법, 2026 퇴직소득세 공제까지 정리했어요.',
+    href: '/guide-severance'
+  },
   {
     id: 'unemployment',
     cat: '지원금 가이드',

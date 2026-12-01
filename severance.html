@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026 퇴직금 계산기 — 상여금·연차수당·퇴직소득세 10초 자동 계산 | 10초컷</title>
+<meta name="description" content="근로자퇴직급여 보장법과 2026년 퇴직소득세 공제 기준으로 내 세전 퇴직금, 1일 평균임금, 세후 실수령액을 10초 만에 계산해 보세요.">
+<meta name="naver-site-verification" content="4a668fde5800d53f3c9af4f6eaf57ca4bc2584d5">
+<link rel="canonical" href="https://www.check10.kr/severance">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 퇴직금 계산기 — 상여금·퇴직소득세 10초 계산 | 10초컷">
+<meta property="og:description" content="입사일·퇴사일·최근 3개월 급여와 상여금·연차수당만 넣으면 1일 평균임금과 세후 실수령 퇴직금을 바로 계산해 드립니다.">
+<meta property="og:url" content="https://www.check10.kr/severance">
+<meta property="og:image" content="https://www.check10.kr/og-severance.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.check10.kr/og-severance.png">
+<style>
+  :root{--bg:#F4F6F9;--card:#FFFFFF;--ink:#191F28;--ink-2:#333D4B;--sub:#6B7684;--muted:#8B95A1;--line:#E5E8EB;--line-2:#F2F4F6;--blue:#3182F6;--blue-deep:#1B64DA;--blue-bg:#E8F3FF;--warn:#D97706;--radius:20px;--shadow:0 2px 14px rgba(17,24,39,.05)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:-.02em}
+  .brand-mark{width:28px;height:28px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff}
+  .menu-btn{width:40px;height:40px;border:none;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0}
+  .menu-btn:hover{background:var(--line-2)}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(17,24,39,.42);z-index:90;opacity:0;transition:opacity .2s ease}
+  .drawer-backdrop.show{opacity:1}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);background:#fff;z-index:91;padding:18px 16px 24px;box-shadow:-12px 0 36px rgba(15,23,42,.12);transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+  .drawer.show{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line-2);margin-bottom:12px}
+  .drawer-title{font-size:15px;font-weight:800;color:var(--ink)}
+  .drawer-close{width:34px;height:34px;border-radius:10px;border:none;background:var(--line-2);color:var(--ink);font-size:16px;cursor:pointer}
+  .drawer-list{display:flex;flex-direction:column;gap:8px}
+  .drawer-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:14px;background:var(--line-2);color:var(--ink);font-size:14.5px;font-weight:800}
+  .drawer-item:hover,.drawer-item.active{background:var(--blue-bg);color:var(--blue-deep)}
+
+  .wrap{max-width:720px;width:100%;margin:0 auto;padding:20px 16px 32px;flex:1;display:flex;flex-direction:column}
+  .hero{padding:6px 2px 18px}
+  .hero h1{margin:0 0 8px;font-size:26px;line-height:1.28;letter-spacing:-.03em;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{margin:0;font-size:14px;color:var(--sub)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .sec-title{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+  .sec-hint{font-size:12px;font-weight:600;color:var(--muted)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:480px){.grid-2{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field label{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .input-row{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;transition:border-color .15s}
+  .input-row:focus-within{border-color:var(--blue)}
+  .input-row input{flex:1;min-width:0;border:none;outline:none;padding:12px 0;font-size:15.5px;font-weight:800;color:var(--ink);background:transparent}
+  .input-row .unit{font-size:13.5px;font-weight:700;color:var(--sub);margin-left:6px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink-2);border-radius:12px;padding:10px 13px;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .15s}
+  .chip.active{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-deep)}
+
+  .calc-btn{width:100%;border:none;border-radius:16px;padding:15px 18px;background:var(--blue);color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:4px}
+  .calc-btn:hover{background:var(--blue-deep)}
+
+  .result-card{background:linear-gradient(135deg,#E8F3FF 0%,#F5F9FF 100%);border:1.5px solid #B8D6FF;border-radius:var(--radius);padding:22px 18px;margin-top:16px}
+  .result-card.warn{background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border-color:#FCD34D}
+  .res-badge{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff;color:var(--blue-deep);margin-bottom:8px}
+  .result-card.warn .res-badge{color:var(--warn)}
+  .res-big{font-size:30px;font-weight:900;letter-spacing:-.03em;color:var(--blue-deep);margin:2px 0 6px}
+  .result-card.warn .res-big{font-size:21px;color:#92400E}
+  .res-sub{font-size:13.5px;color:var(--ink-2);margin:0 0 14px}
+
+  .breakdown{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid rgba(25,31,40,.06);display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+  .bd-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .bd-row span:first-child{color:var(--sub)}
+  .bd-row b{color:var(--ink)}
+  .bd-row.total{padding-top:8px;border-top:1px solid var(--line-2);font-size:14.5px}
+  .bd-row.total b{color:var(--blue-deep)}
+
+  .res-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn-sub{flex:1;min-width:140px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:800;cursor:pointer;text-align:center}
+  .btn-sub:hover{background:var(--line-2)}
+
+  .site-footer{margin:auto 2px 10px;padding-top:24px;text-align:center}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-bottom:8px}
+  .footer-link{font-size:12px;font-weight:700;color:var(--sub);padding:4px 6px}
+  .footer-sep{font-size:11px;color:var(--muted)}
+  .footnote{font-size:11.5px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:rgba(25,31,40,.92);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .2s;z-index:120}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+      <span>10초컷</span>
+    </a>
+    <button class="menu-btn" type="button" id="openMenu" aria-label="전체 메뉴 열기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>2026 퇴직금<br><em>10초 실수령 계산기</em></h1>
+    <p>근로자퇴직급여 보장법 · 2026년 퇴직소득세 공제 기준 반영</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-title"><span>1. 재직 기간 · 근로시간</span><span class="sec-hint">퇴사일 = 마지막 근무일 다음 날</span></div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="startDate">입사일</label>
+        <div class="input-row"><input type="date" id="startDate" value="2024-01-01"></div>
+      </div>
+      <div class="field">
+        <label for="endDate">퇴직일 (마지막 근무 다음 날)</label>
+        <div class="input-row"><input type="date" id="endDate" value="2026-12-01"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label>4주 평균 1주 소정근로시간 <span style="font-weight:500;color:var(--muted);font-size:11.5px">(법적 지급 기준)</span></label>
+      <div class="chips" id="weekHourChips">
+        <button type="button" class="chip active" data-w15="yes">주 15시간 이상</button>
+        <button type="button" class="chip" data-w15="no">주 15시간 미만</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-title"><span>2. 최근 3개월 급여 · 상여 · 연차수당</span><span class="sec-hint">세전 금액 기준</span></div>
+    <div class="field">
+      <label for="monthlyPay">퇴직 전 월 평균 세전 급여 (기본급 + 고정수당)</label>
+      <div class="input-row">
+        <input type="number" id="monthlyPay" value="300" min="0" max="5000" inputmode="numeric">
+        <span class="unit">만 원</span>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="annualBonus">연간 상여금 총액</label>
+        <div class="input-row">
+          <input type="number" id="annualBonus" value="200" min="0" max="5000" inputmode="numeric">
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="unusedLeave">미사용 연차수당 (직전 1년)</label>
+        <div class="input-row">
+          <input type="number" id="unusedLeave" value="0" min="0" max="2000" inputmode="numeric">
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button type="button" class="calc-btn" id="calcBtn">예상 퇴직금 10초 계산하기</button>
+
+  <div class="result-card" id="resultBox" hidden>
+    <span class="res-badge" id="resBadge">지급 대상</span>
+    <div class="res-big" id="resBig"></div>
+    <p class="res-sub" id="resSub"></p>
+    <div class="breakdown" id="resBreakdown"></div>
+    <div class="res-actions">
+      <button type="button" class="btn-sub" id="shareCalcBtn">내 결과 한 줄 요약 공유</button>
+      <a class="btn-sub" href="/guide-severance">계산 공식·IRP 수령 가이드 →</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="법적 고지 및 문의">
+      <a class="footer-link" href="/privacy">개인정보처리방침</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="/terms">이용약관</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="mailto:bdata40966@gmail.com">문의하기</a>
+    </nav>
+    <div class="footnote"><b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털</div>
+  </footer>
+</main>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
+  <div class="drawer-head"><span class="drawer-title">10초컷 메뉴</span><button class="drawer-close" type="button" id="closeMenu" aria-label="메뉴 닫기">✕</button></div>
+  <nav class="drawer-list">
+    <a class="drawer-item" href="/"><span>🏠 홈</span><span>›</span></a>
+    <a class="drawer-item" href="/subsidy"><span>💰 내 지원금 찾기</span><span>›</span></a>
+    <a class="drawer-item" href="/cert"><span>🎓 직무별 자격증</span><span>›</span></a>
+    <a class="drawer-item" href="/unemployment"><span>💸 실업급여 계산기</span><span>›</span></a>
+    <a class="drawer-item active" href="/severance"><span>💼 퇴직금 계산기</span><span>›</span></a>
+    <a class="drawer-item" href="/guide"><span>📘 핵심 가이드</span><span>›</span></a>
+  </nav>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const openBtn=document.getElementById('openMenu'),closeBtn=document.getElementById('closeMenu'),drawer=document.getElementById('drawer'),bd=document.getElementById('drawerBackdrop');
+function showDrawer(v){if(v){bd.hidden=false;drawer.hidden=false;requestAnimationFrame(()=>{bd.classList.add('show');drawer.classList.add('show');});}else{bd.classList.remove('show');drawer.classList.remove('show');setTimeout(()=>{bd.hidden=true;drawer.hidden=true;},220);}}
+openBtn.onclick=()=>showDrawer(true);closeBtn.onclick=()=>showDrawer(false);bd.onclick=()=>showDrawer(false);
+
+let week15 = 'yes';
+let hasCalculated = false;
+let lastShareText = '';
+
+function resetResult() {
+  if (!hasCalculated) return;
+  document.getElementById('resultBox').hidden = true;
+  hasCalculated = false;
+}
+
+document.querySelectorAll('#weekHourChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#weekHourChips .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    week15 = btn.dataset.w15;
+    resetResult();
+  });
+});
+
+['startDate','endDate','monthlyPay','annualBonus','unusedLeave'].forEach(id => {
+  document.getElementById(id).addEventListener('input', resetResult);
+  document.getElementById(id).addEventListener('change', resetResult);
+});
+
+function fmt(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+function calcRetirementTax(gross, tenureDays) {
+  if (gross <= 0 || tenureDays <= 0) return { incomeTax: 0, localTax: 0 };
+  const years = Math.max(1, Math.ceil(tenureDays / 365));
+
+  let serviceDed = 0;
+  if (years <= 5) serviceDed = 1000000 * years;
+  else if (years <= 10) serviceDed = 5000000 + 2000000 * (years - 5);
+  else if (years <= 20) serviceDed = 15000000 + 2500000 * (years - 10);
+  else serviceDed = 40000000 + 3000000 * (years - 20);
+
+  const convPay = Math.max(0, gross - serviceDed) * 12 / years;
+  let convDed = 0;
+  if (convPay <= 8000000) convDed = convPay;
+  else if (convPay <= 70000000) convDed = 8000000 + (convPay - 8000000) * 0.6;
+  else if (convPay <= 100000000) convDed = 45200000 + (convPay - 70000000) * 0.55;
+  else if (convPay <= 300000000) convDed = 61700000 + (convPay - 100000000) * 0.45;
+  else convDed = 151700000 + (convPay - 300000000) * 0.35;
+
+  const base = Math.max(0, convPay - convDed);
+  let convTax = 0;
+  if (base <= 14000000) convTax = base * 0.06;
+  else if (base <= 50000000) convTax = base * 0.15 - 1260000;
+  else if (base <= 88000000) convTax = base * 0.24 - 5760000;
+  else if (base <= 150000000) convTax = base * 0.35 - 15440000;
+  else if (base <= 300000000) convTax = base * 0.38 - 19940000;
+  else if (base <= 500000000) convTax = base * 0.40 - 25940000;
+  else if (base <= 1000000000) convTax = base * 0.42 - 35940000;
+  else convTax = base * 0.45 - 65940000;
+
+  const incomeTax = Math.max(0, Math.floor((convTax * years / 12) / 10) * 10);
+  const localTax = Math.floor((incomeTax * 0.1) / 10) * 10;
+  return { incomeTax, localTax };
+}
+
+function calculate() {
+  const s = new Date(document.getElementById('startDate').value + 'T00:00:00');
+  const e = new Date(document.getElementById('endDate').value + 'T00:00:00');
+  const box = document.getElementById('resultBox');
+  const badge = document.getElementById('resBadge');
+  const big = document.getElementById('resBig');
+  const sub = document.getElementById('resSub');
+  const bdEl = document.getElementById('resBreakdown');
+
+  const tenureDays = Math.round((e - s) / 86400000);
+  if (isNaN(tenureDays) || tenureDays <= 0) {
+    box.classList.add('warn');
+    badge.textContent = '날짜 확인 필요';
+    big.textContent = '퇴직일이 입사일보다 뒤여야 해요';
+    sub.textContent = '입사일과 퇴직일(마지막 근무일의 다음 날)을 다시 확인해 주세요.';
+    bdEl.innerHTML = '';
+    box.hidden = false;
+    hasCalculated = true;
+    return;
+  }
+
+  // 실제 퇴직 전 3개월 달력 일수 계산
+  const threeMonthsAgo = new Date(e);
+  threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+  const days3m = Math.max(89, Math.round((e - threeMonthsAgo) / 86400000));
+
+  const monthlyWon = (Number(document.getElementById('monthlyPay').value) || 0) * 10000;
+  const bonusWon = (Number(document.getElementById('annualBonus').value) || 0) * 10000;
+  const leaveWon = (Number(document.getElementById('unusedLeave').value) || 0) * 10000;
+
+  const pay3m = monthlyWon * 3;
+  const bonus3m = bonusWon * (3 / 12);
+  const leave3m = leaveWon * (3 / 12);
+  const dailyAvg = (pay3m + bonus3m + leave3m) / days3m;
+
+  const grossSeverance = dailyAvg * 30 * (tenureDays / 365);
+  const { incomeTax, localTax } = calcRetirementTax(grossSeverance, tenureDays);
+  const totalTax = incomeTax + localTax;
+  const netSeverance = Math.max(0, grossSeverance - totalTax);
+
+  const eligible = week15 === 'yes' && tenureDays >= 365;
+
+  const rows = [
+    ['계속근로기간', tenureDays.toLocaleString('ko-KR') + '일 (' + (tenureDays / 365).toFixed(2) + '년)'],
+    ['1일 평균임금 (' + days3m + '일 기준)', fmt(dailyAvg)],
+    ['세전 예상 퇴직금', fmt(grossSeverance)],
+    ['퇴직소득세 · 지방소득세', totalTax === 0 ? '0원 (공제 내 면제)' : '-' + fmt(totalTax)],
+    ['세후 실수령 퇴직금', fmt(netSeverance), true]
+  ];
+
+  if (!eligible) {
+    box.classList.add('warn');
+    badge.textContent = '법정 지급 요건 미충족';
+    big.textContent = week15 === 'no'
+      ? '주 15시간 미만은 법정 퇴직금 대상이 아니에요'
+      : '계속근로기간 1년(365일) 미만은 미대상이에요';
+    sub.textContent = '근로자퇴직급여 보장법상 계속근로기간 1년 이상 & 4주 평균 주 15시간 이상 근로자에게 지급됩니다.';
+    lastShareText = '[10초컷] 2026 퇴직금 조건과 1일 평균임금을 10초 만에 확인했어요!';
+  } else {
+    box.classList.remove('warn');
+    badge.textContent = '지급 대상 · 퇴직일로부터 14일 이내 지급';
+    big.textContent = '세후 ' + fmt(netSeverance) + ' 예상';
+    sub.textContent = '세전 ' + fmt(grossSeverance) + '에서 퇴직소득세 ' + fmt(totalTax) + '을 제외한 금액입니다. (원칙적으로 IRP 계좌 이체)';
+    lastShareText = `[10초컷] 내 2026 예상 세후 퇴직금 ${fmt(netSeverance)} 확인했어요!`;
+  }
+
+  bdEl.innerHTML = rows.map(([k, v, isTotal]) =>
+    `<div class="bd-row${isTotal ? ' total' : ''}"><span>${k}</span><b>${v}</b></div>`
+  ).join('');
+  box.hidden = false;
+  hasCalculated = true;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+document.getElementById('calcBtn').addEventListener('click', calculate);
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+document.getElementById('shareCalcBtn').addEventListener('click', async () => {
+  const url = 'https://www.check10.kr/severance';
+  const payload = lastShareText + '\n' + url;
+  if (navigator.share) {
+    try { await navigator.share({ title: '2026 퇴직금 10초 계산기 | 10초컷', text: lastShareText, url }); return; } catch (e) {}
+  }
+  try { await navigator.clipboard.writeText(payload); toast('한 줄 요약과 계산기 주소를 복사했어요'); }
+  catch (e) { toast('복사에 실패했어요. 주소창 주소를 복사해 주세요'); }
+});
+</script>
+</body>
+</html>
