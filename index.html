@@ -594,7 +594,7 @@
 <div class="appbar">
   <div class="appbar-in">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
+      <span class="brand-mark" id="brandMark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>
       </span><span id="brandText">내 지원금</span>
     </div>
@@ -762,7 +762,7 @@
         <div class="major-search-wrap">
           <div class="major-input-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input class="major-input" id="majorSearch" type="text" placeholder="직무 또는 학과 검색 (예: 반도체, 융합데이터, 마케팅...)" autocomplete="off" />
+            <input class="major-input" id="majorSearch" type="text" placeholder="직무 또는 학과 검색 (예: 반도체, 백엔드, 마케팅, 금형...)" autocomplete="off" />
             <button class="major-clear" id="majorClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
           </div>
           <div class="major-suggest" id="majorSuggest" role="listbox" aria-label="취업 분야 추천 목록" hidden></div>
@@ -795,6 +795,21 @@
           <button class="chip" type="button" data-goal="mid_corp" aria-pressed="false">중견·강소기업</button>
           <button class="chip" type="button" data-goal="public" aria-pressed="false">공기업·공공기관</button>
           <button class="chip" type="button" data-goal="quick" aria-pressed="false">단기·기초 스펙</button>
+        </div>
+      </div>
+
+      <!-- 3. 최종학력·경력 -->
+      <div class="fsec">
+        <div class="fsec-head">
+          <span class="fnum">3</span><h2>최종학력 · 경력</h2>
+          <span class="fhint">응시자격 안내</span>
+        </div>
+        <div class="chips" id="eduChips" role="group" aria-label="최종학력 및 경력">
+          <button class="chip" type="button" data-edu="hs" aria-pressed="false">고졸 · 기타</button>
+          <button class="chip" type="button" data-edu="assoc" aria-pressed="false">2·3년제 재학·졸업</button>
+          <button class="chip" type="button" data-edu="univ_low" aria-pressed="false">4년제 1~3학년</button>
+          <button class="chip" type="button" data-edu="univ_4" aria-pressed="false">4년제 4학년·졸업(예정)</button>
+          <button class="chip" type="button" data-edu="exp_2" aria-pressed="false">실무경력 2년 이상</button>
         </div>
       </div>
     </section>
@@ -2921,6 +2936,7 @@ const certState = {
   majorId: '',
   sqfJob: null,
   goal: 'all',
+  edu: '',
   prioFilter: 'all',
   searched: false,
   needsRefresh: false
@@ -2956,6 +2972,12 @@ function switchMainTab(tab) {
     $('#mainTabCert').removeAttribute('aria-current');
   }
   $('#brandText').textContent = isCert ? '직무별 자격증' : '내 지원금';
+  const bm = $('#brandMark');
+  if (bm) {
+    bm.innerHTML = isCert
+      ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>';
+  }
   $('#footnote').innerHTML = isCert
     ? '<b>직무별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 세부 응시자격은 각 주관 기관에서 확인해 주세요.'
     : '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 최종 자격 심사는 각 기관이 진행합니다.';
@@ -3206,6 +3228,29 @@ function renderCertResults() {
         <p class="benefit">${item.note}</p>
         <div class="ptags">
           <span class="tag">${certKind}</span>
+          ${(() => {
+            if (!certState.edu) return '';
+            const edu = certState.edu;
+            const isInd = /산업기사/.test(item.cert);
+            const isEng = !isInd && /기사$/.test(item.cert);
+            let msg = '누구나 응시 가능';
+            let ok = true;
+            if (isEng) {
+              if (edu === 'univ_4') { msg = '지금 응시 가능'; ok = true; }
+              else if (edu === 'univ_low') { msg = '4학년부터 응시 가능'; ok = false; }
+              else if (edu === 'assoc') { msg = '졸업 후 경력 2년↑ 필요'; ok = false; }
+              else if (edu === 'hs') { msg = '경력 4년 또는 학점 필요'; ok = false; }
+              else if (edu === 'exp_2') { msg = '경력 4년↑ 시 응시 가능'; ok = false; }
+            } else if (isInd) {
+              if (edu === 'univ_4' || edu === 'assoc' || edu === 'exp_2') { msg = '지금 응시 가능'; ok = true; }
+              else if (edu === 'univ_low') { msg = '2학년 수료 시 응시 가능'; ok = true; }
+              else if (edu === 'hs') { msg = '경력 2년 또는 학점 필요'; ok = false; }
+            }
+            const style = ok
+              ? 'background:#E8FAF1;color:#008A4E;font-weight:700'
+              : 'background:#FFF4E5;color:#B45309;font-weight:700';
+            return `<span class="tag" style="${style}">${msg}</span>`;
+          })()}
           <span class="tag">합격률 ${c.passRate}</span>
           <span class="tag">준비 ${c.prep}</span>
         </div>
@@ -3268,6 +3313,14 @@ function bindCertView() {
     });
   });
 
+  $$('#eduChips [data-edu]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      certState.edu = (certState.edu === btn.dataset.edu) ? '' : btn.dataset.edu;
+      $$('#eduChips [data-edu]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.edu === certState.edu)));
+      if (certState.searched) { certState.needsRefresh = true; if (window.updateCertActionBtn) window.updateCertActionBtn(); }
+    });
+  });
+
   $$('#certPrioChips [data-prio]').forEach(btn => {
     btn.addEventListener('click', () => {
       certState.prioFilter = btn.dataset.prio;
@@ -3314,6 +3367,8 @@ function bindCertView() {
   $('#certResetBtn').addEventListener('click', () => {
     certState.majorId = '';
     certState.goal = 'all';
+    certState.edu = '';
+    $$('#eduChips [data-edu]').forEach(b => b.setAttribute('aria-pressed', 'false'));
     certState.prioFilter = 'all';
     certState.searched = false;
     certState.needsRefresh = false;
