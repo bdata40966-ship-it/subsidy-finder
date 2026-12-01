@@ -3,6 +3,7 @@
   <url><loc>https://www.check10.kr/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.check10.kr/subsidy</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.check10.kr/cert</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.check10.kr/rent-tax</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.check10.kr/guide</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.check10.kr/guide-engineer-eligibility</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.check10.kr/guide-youth-rent</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
