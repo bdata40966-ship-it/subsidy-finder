@@ -2338,30 +2338,37 @@ function bindFaqAndLegal() {
  * 10) 전공별 추천 자격증 모듈
  * ===================================================================== */
 const MAJORS = [
-  // 대표 칩 + 세부 검색 직무 (검색창에서는 28개 세부 직무 전체 매칭)
+  // 대표 13개 칩 + 세부 검색 45개 직무
   { id: 'osat', name: '반도체 후공정(OSAT) 엔지니어', keywords: ['OSAT', '후공정', '패키징', '테스트엔지니어', '하나마이크론', '네패스', '스태츠칩팩', '앰코', 'SFA반도체', '신뢰성'] },
-  { id: 'semi', name: '반도체 공정·설계·하드웨어', keywords: ['반도체', '공정기술', '공정설계', '팹', 'Fab', '전자', '반도체공학', '전자공학', '나노', '디스플레이', '임베디드', '회로설계'] },
-  { id: 'cs', name: '백엔드·프론트엔드·SW개발', keywords: ['IT', '개발자', '백엔드', '프론트엔드', '풀스택', '컴퓨터', '소프트웨어', '컴공', '정보통신', '웹개발', '앱개발'] },
-  { id: 'data_ai', name: '데이터 분석가·AI 엔지니어', keywords: ['데이터', '데이터분석', 'AI', '인공지능', '머신러닝', '융합데이터', '빅데이터', 'BI', '데이터사이언스'] },
-  { id: 'sec', name: '정보보안·클라우드·인프라', keywords: ['보안', '정보보안', '사이버보안', '네트워크', '클라우드', 'DevOps', '시스템엔지니어', '인프라'] },
-  { id: 'qa_prod', name: '품질보증(QA/QC)·생산관리', keywords: ['품질', 'QA', 'QC', '품질관리', '품질보증', '생산관리', '공정관리', '제조', '산업공학', '식스시그마'] },
-  { id: 'mech', name: '기계설계·설비·자동차', keywords: ['기계', '기계설계', '설비기술', '자동차', '모빌리티', '로봇', '메카트로닉스', '캐드', 'CAD'] },
-  { id: 'chem', name: '화학·배터리(이차전지)·소재', keywords: ['화학', '화공', '화학공학', '신소재', '재료', '고분자', '배터리', '이차전지', '양극재', '소재'] },
-  { id: 'elec', name: '전기·전력·플랜트 설비', keywords: ['전기', '전력', '에너지', '신재생', '원자력', '스마트그리드', '한전', '플랜트', '시설관리'] },
-  { id: 'arch', name: '건축·토목·시공·감리', keywords: ['건축', '토목', '도시', '실내건축', '조경', '건설', '시공', '감리'] },
-  { id: 'safety', name: '안전·환경(EHS)·소방방재', keywords: ['안전', '산업안전', '환경', '소방', '방재', 'EHS', '안전관리자', '보건관리자'] },
-  { id: 'biz', name: '경영지원·재무·회계·세무', keywords: ['경영', '경제', '재무', '회계', '세무', '경리', '결산', 'CFO'] },
-  { id: 'trade', name: '해외영업·무역·물류·SCM', keywords: ['무역', '해외영업', '물류', 'SCM', '국제통상', '포워딩', '관세', '유통', '구매'] },
-  { id: 'hr', name: '인사·노무(HR)·총무', keywords: ['인사', 'HR', '노무', '채용', 'HRM', 'HRD', '총무', '노사'] },
-  { id: 'mkt', name: '퍼포먼스·콘텐츠 마케팅·기획', keywords: ['마케팅', '기획', '서비스기획', 'PM', 'PO', '광고', '홍보', '브랜드', '퍼포먼스', '그로스'] },
-  { id: 'fin', name: '은행·금융·보험·증권', keywords: ['은행', '금융', '보험', '증권', 'PB', '여신', '자산관리', '핀테크'] },
-  { id: 'public', name: '공기업·공공기관 행정사무', keywords: ['공기업', '행정', '공공기관', '법학', '사회복지', '심리', '국문', '영문', '사학', '정치', '사무'] },
-  { id: 'design', name: 'UI/UX·시각디자인·영상', keywords: ['디자인', '시각디자인', '산업디자인', '영상', '미디어', '콘텐츠', 'UI', 'UX', '편집'] },
-  { id: 'med', name: '간호·보건·병원 원무', keywords: ['간호', '물리치료', '작업치료', '임상병리', '보건', '치위생', '방사선', '병원', '원무'] },
-  { id: 'bio', name: '식품·제약·바이오 QC/R&D', keywords: ['식품', '식품영양', '생명', '바이오', '의생명', '생물', '제약', 'GMP'] },
-  { id: 'aero', name: '항공정비·운항·드론', keywords: ['항공', '항공정비', '드론', '우주', '항공기계', '항공사'] },
-  { id: 'realty', name: '부동산·자산운용·감정', keywords: ['부동산', '공인중개사', '자산운용', '리츠', '감정평가', '건축자산'] },
-  { id: 'hotel', name: '호텔·관광·항공서비스', keywords: ['호텔', '관광', '승무원', '카지노', '컨벤션', '외식', '조리'] }
+  { id: 'semi', name: '반도체 공정·설계·하드웨어', keywords: ['반도체', '공정기술', '공정설계', '팹', 'Fab', '전자', '반도체공학', '전자공학', '전기전자', '나노', '디스플레이', '임베디드', '회로설계', '펌웨어'] },
+  { id: 'semi_equip', name: '반도체 장비·유지보수(CS/PM)', keywords: ['반도체장비', '장비엔지니어', 'CS엔지니어', 'PM', '메인터넌스', 'ASML', '세메스', '원익IPS', '주성엔지니어링'] },
+  { id: 'cs', name: '백엔드·프론트엔드·SW개발', keywords: ['IT', '개발자', '백엔드', '프론트엔드', '풀스택', '컴퓨터', '소프트웨어', '컴공', '정보통신', '웹개발', '앱개발', '자바', '스프링'] },
+  { id: 'data_ai', name: '데이터 분석가·AI 엔지니어', keywords: ['데이터', '데이터분석', 'AI', '인공지능', '머신러닝', '딥러닝', '융합데이터', '빅데이터', 'BI', '데이터사이언스'] },
+  { id: 'sec', name: '정보보안·클라우드·인프라', keywords: ['보안', '정보보안', '사이버보안', '네트워크', '클라우드', 'DevOps', '시스템엔지니어', '인프라', 'AWS'] },
+  { id: 'game_dev', name: '게임 클라이언트·서버·기획', keywords: ['게임', '게임개발', '게임기획', '유니티', '언리얼', '3D그래픽', '게임프로그래밍'] },
+  { id: 'qa_prod', name: '품질보증(QA/QC)·생산관리', keywords: ['품질', 'QA', 'QC', '품질관리', '품질보증', '생산관리', '공정관리', '제조', '산업공학', '식스시그마', 'SQC'] },
+  { id: 'mech', name: '기계설계·설비·자동차', keywords: ['기계', '기계설계', '설비기술', '자동차', '모빌리티', '로봇', '메카트로닉스', '캐드', 'CAD', '카티아'] },
+  { id: 'chem', name: '화학·배터리(이차전지)·소재', keywords: ['화학', '화공', '화학공학', '신소재', '재료', '고분자', '배터리', '이차전지', '양극재', '전해액', '소재'] },
+  { id: 'elec', name: '전기·전력·플랜트 설비', keywords: ['전기', '전력', '에너지', '신재생', '원자력', '스마트그리드', '한전', '플랜트', '시설관리', '수변전'] },
+  { id: 'arch', name: '건축·토목·시공·감리', keywords: ['건축', '토목', '도시', '실내건축', '조경', '건설', '시공', '감리', '현장대리인'] },
+  { id: 'safety', name: '안전·환경(EHS)·소방방재', keywords: ['안전', '산업안전', '환경', '소방', '방재', 'EHS', '안전관리자', '보건관리자', '대기', '수질'] },
+  { id: 'biz', name: '경영지원·재무·회계·세무', keywords: ['경영', '경제', '재무', '회계', '세무', '경리', '결산', 'CFO', '세무법인', '회계팀'] },
+  { id: 'trade', name: '해외영업·무역·물류·SCM', keywords: ['무역', '해외영업', '물류', 'SCM', '국제통상', '포워딩', '관세', '유통', '구매', '자재관리'] },
+  { id: 'hr', name: '인사·노무(HR)·총무', keywords: ['인사', 'HR', '노무', '채용', 'HRM', 'HRD', '총무', '노사', '교육담당'] },
+  { id: 'mkt', name: '퍼포먼스·콘텐츠 마케팅·기획', keywords: ['마케팅', '기획', '서비스기획', 'PM', 'PO', '광고', '홍보', '브랜드', '퍼포먼스', '그로스', 'MD'] },
+  { id: 'sales_b2b', name: '국내영업·B2B 기술영업', keywords: ['영업', '기술영업', 'B2B', '국내영업', '제약영업', '법인영업', '리테일'] },
+  { id: 'fin', name: '은행·금융·보험·증권', keywords: ['은행', '금융', '보험', '증권', 'PB', '여신', '자산관리', '핀테크', '애널리스트'] },
+  { id: 'public', name: '공기업·공공기관 행정사무', keywords: ['공기업', '행정', '공공기관', '법학', '사회복지', '심리', '교육', '국문', '영문', '사학', '정치', '사무'] },
+  { id: 'law_ip', name: '법무·특허·지식재산권', keywords: ['법무', '특허', '지식재산', 'IP', '컴플라이언스', '계약', '법학과'] },
+  { id: 'design', name: 'UI/UX·시각디자인·영상', keywords: ['디자인', '시각디자인', '산업디자인', '영상', '미디어', '콘텐츠', 'UI', 'UX', '편집', '모션그래픽'] },
+  { id: 'med', name: '간호·보건·병원 원무', keywords: ['간호', '물리치료', '작업치료', '임상병리', '보건', '치위생', '방사선', '병원', '원무', '의료행정'] },
+  { id: 'bio', name: '식품·제약·바이오 QC/R&D', keywords: ['식품', '식품영양', '생명', '바이오', '의생명', '생물', '제약', 'GMP', '품질실험'] },
+  { id: 'aero', name: '항공정비·운항·드론', keywords: ['항공', '항공정비', '드론', '우주', '항공기계', '항공사', '방산'] },
+  { id: 'realty', name: '부동산·자산운용·감정', keywords: ['부동산', '공인중개사', '자산운용', '리츠', '감정평가', '건축자산', 'PMO'] },
+  { id: 'hotel', name: '호텔·관광·항공서비스', keywords: ['호텔', '관광', '승무원', '카지노', '컨벤션', '외식', '조리', '바리스타'] },
+  { id: 'edu_welfare', name: '사회복지·보육·평생교육', keywords: ['사회복지', '보육', '유아교육', '평생교육', '청소년', '상담', '복지관'] },
+  { id: 'agri_vet', name: '농업·축산·조경·산림', keywords: ['농업', '축산', '조경', '산림', '원예', '스마트팜', '식물'] },
+  { id: 'energy_nuclear', name: '원자력·신재생·탄소중립', keywords: ['원자력', '방사선', '태양광', '풍력', 'ESG', '탄소중립', '신재생에너지'] }
 ];
 
 const CERTS = {
@@ -2687,6 +2694,42 @@ const CERTS = {
 };
 
 const MAJOR_RECS = {
+  semi_equip: [
+    { cert: '전자기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '반도체 장비 제어·전장 회로 이해 필수' },
+    { cert: '일반기계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '장비 기구부·진공·배관 설계/유지보수 핵심' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '팹(Fab) 내 장비 셋업·안전 작업 우대' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '외국계 장비사(ASML·AMAT 등) 필수 어학' }
+  ],
+  game_dev: [
+    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '게임 서버·클라이언트 개발자 기본 스펙' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '게임 로그·유저 데이터 분석 및 서버 DB' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '게임 기획·밸런싱 데이터 분석' }
+  ],
+  sales_b2b: [
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: 'B2B 대기업·중견 영업직 기본 어학 요건' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['mid_corp', 'quick'], note: '매출/견적/재고 관리 엑셀 실무' },
+    { cert: '국제무역사 1급', prio: 2, goals: ['major_corp', 'mid_corp'], note: '수출입·기술영업 직무 우대' }
+  ],
+  law_ip: [
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['public', 'mid_corp', 'quick'], note: '공공기관 법무·행정 기본 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '영문 계약서·대기업 법무/IP팀 필수' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 법무·감사직 가산점' }
+  ],
+  edu_welfare: [
+    { cert: '사회복지사 1급', prio: 1, goals: ['public', 'mid_corp'], note: '공공복지기관·종합사회복지관 필수 자격' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '복지재단·공공기관 행정 가산점' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공공기관 가산점 대비' }
+  ],
+  agri_vet: [
+    { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '조경·환경·생태 관련 공기업/기업 필수' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '현장 안전관리 우대' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '농어촌공사·산림조합 등 공기업 가산점' }
+  ],
+  energy_nuclear: [
+    { cert: '전기기사', prio: 1, goals: ['major_corp', 'public'], note: '발전 공기업·신재생에너지 플랜트 최우선' },
+    { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'ESG·탄소중립·환경영향평가 핵심' },
+    { cert: '산업안전기사', prio: 2, goals: ['major_corp', 'public'], note: '발전소·에너지 설비 안전관리 우대' }
+  ],
   osat: [
     { cert: '반도체설계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: 'OSAT·반도체 패키징/테스트 직무 핵심 전공 자격' },
     { cert: '품질경영기사', prio: 1, goals: ['mid_corp', 'major_corp'], note: '후공정 수율·신뢰성·QA 직무에서 가장 선호' },
@@ -3026,24 +3069,27 @@ function renderCertResults() {
       const prioCls = item.prio === 1 ? 'badge-prio-1' : item.prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
 
       const card = document.createElement('article');
-      card.className = 'card pcard';
+      card.className = 'card policy';
       card.innerHTML = `
-        <div class="badges">
-          <span class="badge ${prioCls}">${prioLabel}</span>
-          <span class="badge badge-type">${c.schedule}</span>
+        <div class="policy-top">
+          <span class="org">${c.issuer}</span>
+          <div class="policy-badges">
+            <span class="badge ${prioCls}">${prioLabel}</span>
+            <span class="badge badge-closed">${c.schedule}</span>
+          </div>
         </div>
         <h3>${item.cert}</h3>
         <p class="benefit">${item.note}</p>
-        <div class="cert-meta-row">
-          <span class="cert-meta">합격률 <b>${c.passRate}</b></span>
-          <span class="cert-meta">준비 <b>${c.prep}</b></span>
+        <div class="ptags">
+          <span class="tag">합격률 ${c.passRate}</span>
+          <span class="tag">준비 ${c.prep}</span>
         </div>
-        <div class="pcard-foot">
-          <span class="org">${c.issuer}</span>
-          <button class="more-btn" type="button">자세히 보기 ›</button>
+        <div class="policy-foot">
+          <button class="more" type="button">자세히 보기</button>
+          <a class="apply" href="${c.url}" target="_blank" rel="noopener noreferrer">공식 안내</a>
         </div>
       `;
-      card.querySelector('.more-btn').addEventListener('click', () => openCertModal(item.cert, item.note, item.prio));
+      card.querySelector('.more').addEventListener('click', () => openCertModal(item.cert, item.note, item.prio));
       listEl.appendChild(card);
     });
   }
