@@ -10,7 +10,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.check10.kr/cert" />
 <meta property="og:title" content="직무별 자격증 — 로그인 없이 10초 만에 추천 | 10초컷" />
-<meta property="og:description" content="취업 분야와 목표만 고르면 필수·우대 자격증과 2025 큐넷 공식 합격률을 10초 만에 추천해 드려요." />
+<meta property="og:description" content="로그인·개인정보 저장 없이 10초 만에 내 지원금, 직무별 자격증, 핵심 가이드를 바로 확인하세요." />
 <meta property="og:image" content="https://www.check10.kr/og-thumb-v3.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -590,27 +590,29 @@
 
   /* ===================== Home & Guide ===================== */
   .brand{cursor:pointer}
-  .home-grid{display:grid;gap:12px;margin-top:8px}
+  .home-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
   .home-card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-    padding:20px 18px;box-shadow:var(--shadow);cursor:pointer;text-align:left;width:100%;
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:16px 14px 14px;box-shadow:var(--shadow);cursor:pointer;text-align:left;width:100%;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:152px;
     transition:transform .12s ease, border-color .15s ease;
   }
-  .home-card:active{transform:scale(.99)}
+  .home-card:active{transform:scale(.98)}
   .home-card:hover{border-color:#B8D4FE}
-  .home-card-left{display:flex;align-items:flex-start;gap:14px;min-width:0}
-  .home-ico{
-    width:44px;height:44px;border-radius:14px;background:var(--blue-weak);
-    display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;
+  .home-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;width:100%}
+  .home-title{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.28;word-break:keep-all}
+  .home-arrow{
+    width:20px;height:20px;border-radius:50%;background:var(--blue-weak);color:var(--blue-strong);
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;
   }
-  .home-title{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
-  .home-desc{font-size:13.5px;color:var(--sub);line-height:1.45}
-  .home-arrow{font-size:20px;color:var(--sub-2);font-weight:700;flex-shrink:0}
+  .home-ico{
+    width:52px;height:52px;margin:14px auto 2px;display:flex;align-items:center;justify-content:center;
+  }
   .home-subhead{
     font-size:14px;font-weight:800;color:var(--ink-2);margin:26px 0 10px;
     display:flex;align-items:center;justify-content:space-between;
   }
+  .home-subhead[hidden]{display:none}
   .home-more{font-size:13px;font-weight:700;color:var(--blue);background:none;border:0;cursor:pointer;padding:4px}
   .guide-list{display:grid;gap:12px}
   .guide-card{
@@ -660,36 +662,48 @@
 
   <div class="home-grid">
     <button class="home-card" type="button" data-go-tab="subsidy">
-      <div class="home-card-left">
-        <div class="home-ico" aria-hidden="true">💰</div>
-        <div>
-          <div class="home-title">내 지원금 찾기</div>
-          <div class="home-desc">나이 · 지역 · 소득 구간만 고르면 받을 수 있는 청년 · 생활 지원금을 10초 만에 조회해요.</div>
-        </div>
+      <div class="home-card-top">
+        <div class="home-title">내 지원금<br>찾기</div>
+        <span class="home-arrow" aria-hidden="true">›</span>
       </div>
-      <span class="home-arrow" aria-hidden="true">›</span>
+      <div class="home-ico" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
+          <circle cx="24" cy="26" r="15" fill="#E8F3FF" stroke="#1B64DA" stroke-width="2.2"/>
+          <path d="M18 22l2.5 10L24 23l3.5 9L30 22" stroke="#1B64DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 26.5h14" stroke="#3182F6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="35" cy="13" r="6" fill="#FFD666" stroke="#1B64DA" stroke-width="2"/>
+        </svg>
+      </div>
     </button>
 
     <button class="home-card" type="button" data-go-tab="cert">
-      <div class="home-card-left">
-        <div class="home-ico" aria-hidden="true">🎓</div>
-        <div>
-          <div class="home-title">직무별 추천 자격증</div>
-          <div class="home-desc">212개 공식 직종 · 2025 큐넷 실제 합격률 · 학력별 응시자격까지 한 번에 확인해요.</div>
-        </div>
+      <div class="home-card-top">
+        <div class="home-title">직무별<br>자격증</div>
+        <span class="home-arrow" aria-hidden="true">›</span>
       </div>
-      <span class="home-arrow" aria-hidden="true">›</span>
+      <div class="home-ico" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
+          <path d="M6 19l18-8 18 8-18 8-18-8z" fill="#E8F3FF" stroke="#1B64DA" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M14 23v9c0 3 4.5 5 10 5s10-2 10-5v-9" stroke="#1B64DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 20v11" stroke="#3182F6" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="40" cy="33" r="2.5" fill="#FFD666" stroke="#1B64DA" stroke-width="1.8"/>
+        </svg>
+      </div>
     </button>
 
     <button class="home-card" type="button" data-go-tab="guide">
-      <div class="home-card-left">
-        <div class="home-ico" aria-hidden="true">📖</div>
-        <div>
-          <div class="home-title">10초 가이드</div>
-          <div class="home-desc">중위소득 계산법, 기사 응시자격, 지원금 중복 수혜 기준을 핵심만 모았어요.</div>
-        </div>
+      <div class="home-card-top">
+        <div class="home-title">10초<br>가이드</div>
+        <span class="home-arrow" aria-hidden="true">›</span>
       </div>
-      <span class="home-arrow" aria-hidden="true">›</span>
+      <div class="home-ico" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
+          <rect x="10" y="9" width="28" height="30" rx="5" fill="#E8F3FF" stroke="#1B64DA" stroke-width="2.2"/>
+          <path d="M17 18h14M17 24h14M17 30h9" stroke="#1B64DA" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="34" cy="32" r="5.5" fill="#FFD666" stroke="#1B64DA" stroke-width="2"/>
+          <path d="M38 36l3 3" stroke="#1B64DA" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
     </button>
   </div>
 
