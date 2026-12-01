@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>문의하기 (Contact) — 10초컷</title>
+<meta name="description" content="10초컷 서비스 이용 문의, 계산식·가이드 오류 제보, 데이터 수정 요청 및 제휴 문의를 안내합니다.">
+<meta name="naver-site-verification" content="4a668fde5800d53f3c9af4f6eaf57ca4bc2584d5">
+<link rel="canonical" href="https://www.check10.kr/contact">
+<meta property="og:type" content="website">
+<meta property="og:title" content="문의하기 — 10초컷">
+<meta property="og:description" content="오류 제보·내용 수정 요청·제휴 문의를 보내실 수 있습니다.">
+<meta property="og:url" content="https://www.check10.kr/contact">
+<meta property="og:image" content="https://www.check10.kr/og-home.png">
+<style>
+  :root{
+    --bg:#F4F6F9; --card:#FFFFFF; --ink:#191F28; --ink-2:#333D4B;
+    --sub:#6B7684; --muted:#8B95A1; --line:#E5E8EB; --line-2:#F2F4F6;
+    --blue:#3182F6; --blue-deep:#1B64DA; --blue-bg:#E8F3FF;
+    --radius:20px; --shadow:0 2px 14px rgba(17,24,39,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:-.02em}
+  .brand-mark{width:28px;height:28px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff}
+  .menu-btn{width:40px;height:40px;border:none;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0}
+  .menu-btn:hover{background:var(--line-2)}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(17,24,39,.42);z-index:90;opacity:0;transition:opacity .2s ease}
+  .drawer-backdrop.show{opacity:1}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);background:#fff;z-index:91;padding:18px 16px 24px;box-shadow:-12px 0 36px rgba(15,23,42,.12);transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+  .drawer.show{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line-2);margin-bottom:12px}
+  .drawer-title{font-size:15px;font-weight:800;color:var(--ink)}
+  .drawer-close{width:34px;height:34px;border-radius:10px;border:none;background:var(--line-2);color:var(--ink);font-size:16px;cursor:pointer}
+  .drawer-list{display:flex;flex-direction:column;gap:8px}
+  .drawer-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:14px;background:var(--line-2);color:var(--ink);font-size:14.5px;font-weight:800}
+  .drawer-item:hover,.drawer-item.active{background:var(--blue-bg);color:var(--blue-deep)}
+
+  .wrap{max-width:720px;width:100%;margin:0 auto;padding:20px 16px 32px;flex:1;display:flex;flex-direction:column}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow)}
+  h1{margin:0 0 10px;font-size:24px;line-height:1.3;letter-spacing:-.03em;font-weight:900}
+  .lead{margin:0 0 18px;font-size:15px;color:var(--sub)}
+  h2{margin:22px 0 10px;font-size:17px;font-weight:800;color:var(--ink)}
+  p{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}
+  .mail-box{background:var(--blue-bg);border:1px solid #C9E0FE;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;margin:14px 0}
+  .mail-addr{font-size:18px;font-weight:900;color:var(--blue-deep);word-break:break-all}
+  .mail-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue);color:#fff;font-size:14px;font-weight:800;padding:12px 16px;border-radius:12px;margin-top:4px;width:fit-content}
+  .mail-btn:hover{background:var(--blue-deep)}
+  ul{margin:8px 0 14px;padding-left:20px;font-size:14.5px;color:var(--ink-2)}
+  li{margin-bottom:6px}
+  .site-footer{margin:auto 2px 10px;padding:24px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:12.5px;color:var(--sub)}
+  .footer-links a:hover{color:var(--ink);text-decoration:underline}
+  .footer-copy{margin:0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#fff"/></svg></span>
+      <span>10초컷</span>
+    </a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="전체 메뉴 열기">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="전체 메뉴">
+  <div class="drawer-head">
+    <span class="drawer-title">10초컷 메뉴</span>
+    <button class="drawer-close" type="button" id="drawerClose" aria-label="닫기">✕</button>
+  </div>
+  <nav class="drawer-list">
+    <a class="drawer-item" href="/"><span>홈</span><span>›</span></a>
+    <a class="drawer-item" href="/unemployment"><span>실업급여 계산기</span><span>›</span></a>
+    <a class="drawer-item" href="/severance"><span>퇴직금 계산기</span><span>›</span></a>
+    <a class="drawer-item" href="/cert"><span>직무별 자격증</span><span>›</span></a>
+    <a class="drawer-item" href="/subsidy"><span>내 지원금 찾기 (준비 중)</span><span>›</span></a>
+    <a class="drawer-item" href="/guide"><span>핵심 가이드</span><span>›</span></a>
+    <a class="drawer-item" href="/about"><span>소개</span><span>›</span></a>
+    <a class="drawer-item active" href="/contact"><span>문의하기</span><span>›</span></a>
+  </nav>
+</aside>
+
+<main class="wrap">
+  <article class="card">
+    <h1>문의하기</h1>
+    <p class="lead">10초컷 계산기나 가이드 글에서 수정이 필요한 부분, 추가되었으면 하는 기능, 제휴 문의가 있으시면 아래 이메일로 편하게 보내 주세요.</p>
+
+    <div class="mail-box">
+      <div style="font-size:13px;font-weight:700;color:var(--sub)">공식 운영 이메일</div>
+      <div class="mail-addr">bdata40966@gmail.com</div>
+      <a class="mail-btn" href="mailto:bdata40966@gmail.com?subject=%5B10%EC%B4%88%EC%BB%B7%20%EB%AC%B8%EC%9D%98%5D%20">이메일 앱으로 바로 보내기</a>
+    </div>
+
+    <h2>이런 내용을 보내주시면 빠르게 반영합니다</h2>
+    <ul>
+      <li><b>오류 제보:</b> 계산기 결과 이상, 오탈자, 깨진 링크 또는 변경된 법령 기준 제보</li>
+      <li><b>가이드 요청:</b> 다뤘으면 하는 지원금·자격증·노동법 주제 제안</li>
+      <li><b>제휴·광고·기타 문의:</b> 서비스 협업 및 운영 관련 문의</li>
+    </ul>
+
+    <h2>유의사항</h2>
+    <p>10초컷은 개별 세무·노무·법률 상담 기관이 아니므로 개인 사건에 대한 유권해석이나 대리 신청 답변은 드릴 수 없습니다. 개인 수급 자격 및 세액에 대한 공식 확인은 고용24(1350) 또는 국세청(126)을 이용해 주세요.</p>
+  </article>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="/about">소개</a>
+      <span>·</span>
+      <a href="/privacy">개인정보처리방침</a>
+      <span>·</span>
+      <a href="/terms">이용약관</a>
+      <span>·</span>
+      <a href="/contact">문의하기</a>
+    </nav>
+    <p class="footer-copy">10초컷 · 개인정보 저장 없는 무료 생활·취업 정보 포털</p>
+  </footer>
+</main>
+<script>
+(function(){
+  const btn=document.getElementById('menuBtn'),bg=document.getElementById('drawerBackdrop'),dr=document.getElementById('drawer'),cl=document.getElementById('drawerClose');
+  function openD(){bg.hidden=false;dr.hidden=false;requestAnimationFrame(()=>{bg.classList.add('show');dr.classList.add('show');});}
+  function closeD(){bg.classList.remove('show');dr.classList.remove('show');setTimeout(()=>{bg.hidden=true;dr.hidden=true;},220);}
+  btn.addEventListener('click',openD);bg.addEventListener('click',closeD);cl.addEventListener('click',closeD);
+})();
+</script>
+</body>
+</html>

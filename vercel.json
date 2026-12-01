@@ -1,7 +1,3 @@
 {
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/cert", "destination": "/index.html" },
-    { "source": "/cert/", "destination": "/index.html" }
-  ]
+  "cleanUrls": true
 }
