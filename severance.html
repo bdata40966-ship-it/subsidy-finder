@@ -92,21 +92,29 @@
 
   .site-footer{margin:auto 2px 10px;padding-top:24px;text-align:center}
   .footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-bottom:8px}
-  .footer-link{font-size:12px;font-weight:700;color:var(--sub);padding:4px 6px}
-  .footer-sep{font-size:11px;color:var(--muted)}
-  .footnote{font-size:11.5px;color:var(--muted)}
+  .footer-link{font-size:12px;font-weight:700;color:var(--sub);padding:4px 6px;border-radius:8px;transition:background .12s,color .12s}
+  .footer-link:hover{background:#E8ECEF;color:var(--ink)}
+  .footer-sep{color:#D1D6DB;font-size:11px;user-select:none}
+  .footnote{margin:0;font-size:11.5px;line-height:1.6;color:var(--sub-2);text-align:center}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:rgba(25,31,40,.92);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .2s;z-index:120}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  .seo-info{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 16px}
-  .seo-info h2{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
-  .seo-info h2+p,.seo-info p{font-size:13px;line-height:1.65;color:var(--ink-2);margin:0 0 12px}
-  .seo-info ul{margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.65;color:var(--ink-2)}
-  .seo-info li{margin-bottom:4px}
-  .seo-faq-item{border-top:1px solid var(--border);padding:10px 0}
-  .seo-faq-item:last-of-type{padding-bottom:0}
-  .seo-faq-q{font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 4px}
-  .seo-faq-a{font-size:13px;line-height:1.6;color:var(--ink-2);margin:0}
+  .faq-section{margin-top:18px;padding:18px 16px;background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+  .faq-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .faq-head h2{font-size:16px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+  .faq-head span{font-size:11.5px;font-weight:600;color:var(--sub-2)}
+  .faq-desc{font-size:12.5px;line-height:1.6;color:var(--sub);margin:0 0 10px}
+  .faq-ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.65;color:var(--sub)}
+  .faq-ul li{margin-bottom:4px}
+  .faq-ul strong{color:var(--ink-2)}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
+  .faq-item{border-bottom:1px solid var(--line-2)}
+  .faq-item:last-child{border-bottom:0}
+  .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 2px;text-align:left;font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.4;background:none;border:0;cursor:pointer}
+  .faq-q .chev{flex:none;width:20px;height:20px;display:grid;place-items:center;color:var(--sub-2);font-size:12px;transition:transform .18s ease}
+  .faq-q[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--blue)}
+  .faq-a{padding:0 2px 14px;font-size:12.5px;line-height:1.6;color:var(--sub)}
+  .faq-a[hidden]{display:none}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금은 언제까지 지급받아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직일로부터 14일 이내에 지급하는 것이 원칙이며, 당사자 합의 시 기일을 연장할 수 있습니다."}},{"@type":"Question","name":"아르바이트나 계약직도 퇴직금을 받나요?","acceptedAnswer":{"@type":"Answer","text":"고용 형태와 무관하게 같은 사업장에서 1년 이상 근무하고 주 15시간 이상 일했다면 퇴직금 지급 대상입니다."}},{"@type":"Question","name":"IRP 계좌로 받아야만 하나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로 개인형 퇴직연금(IRP) 계좌로 이전해야 하며(만 55세 이상·300만 원 이하 등 예외), IRP 수령 시 퇴직소득세가 과세이연됩니다."}}]}
@@ -196,40 +204,66 @@
   </div>
 
   
-  <section class="seo-info" aria-label="2026 퇴직금 계산 기준 및 자주 묻는 질문">
-    <h2>2026년 퇴직금 법적 산정 기준</h2>
-    <p>근로자퇴직급여 보장법에 따라 1년 이상 계속 근로하고 4주 평균 1주 소정근로시간이 15시간 이상이면 지급 대상입니다.</p>
-    <ul>
+  <section class="faq-section" aria-label="2026 퇴직금 계산 기준">
+    <div class="faq-head">
+      <h2>2026년 퇴직금 법적 산정 기준</h2>
+      <span>근로자퇴직급여 보장법</span>
+    </div>
+    <p class="faq-desc">근로자퇴직급여 보장법에 따라 1년 이상 계속 근로하고 4주 평균 1주 소정근로시간이 15시간 이상이면 지급 대상입니다.</p>
+    <ul class="faq-ul">
       <li><strong>법정 공식</strong>: 1일 평균임금 × 30일 × (총 계속근로일수 ÷ 365)</li>
       <li><strong>평균임금 산정</strong>: 퇴직 전 3개월간 총급여(실제 달력 일수 기준) + 연간 상여금·기발생 미사용 연차수당의 3/12 합산</li>
       <li><strong>퇴직소득세</strong>: 2026년 근속연수공제(1년당 100만~300만 원 구간)와 환산급여공제를 적용해 원천징수됩니다.</li>
     </ul>
-    <h2>자주 묻는 질문</h2>
-    <div class="seo-faq-item">
-      <p class="seo-faq-q">Q. 퇴직금은 언제까지 지급받아야 하나요?</p>
-      <p class="seo-faq-a">퇴직일(마지막 근무일 다음 날)로부터 14일 이내에 지급하는 것이 원칙이며, 당사자 합의 시 기일을 연장할 수 있습니다.</p>
+  </section>
+
+  <section class="faq-section" aria-labelledby="faqTitle">
+    <div class="faq-head">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <span>퇴직금 안내</span>
     </div>
-    <div class="seo-faq-item">
-      <p class="seo-faq-q">Q. 아르바이트나 계약직도 퇴직금을 받나요?</p>
-      <p class="seo-faq-a">고용 형태와 무관하게 같은 사업장에서 1년 이상 근무하고 주 15시간 이상 일했다면 법적으로 퇴직금을 받을 수 있습니다.</p>
-    </div>
-    <div class="seo-faq-item">
-      <p class="seo-faq-q">Q. IRP 계좌로 받아야만 하나요?</p>
-      <p class="seo-faq-a">원칙적으로 개인형 퇴직연금(IRP) 계좌로 이전해야 하며(만 55세 이상·300만 원 이하 등 예외 있음), IRP로 받으면 퇴직소득세를 바로 떼지 않고 과세이연됩니다.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="true" aria-controls="sfaq-a-1" id="sfaq-q-1">
+          <span>퇴직금은 언제까지 지급받아야 하나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="sfaq-a-1" role="region" aria-labelledby="sfaq-q-1">
+          퇴직일(마지막 근무일 다음 날)로부터 14일 이내에 지급하는 것이 원칙이며, 당사자 합의 시 기일을 연장할 수 있습니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="sfaq-a-2" id="sfaq-q-2">
+          <span>아르바이트나 계약직도 퇴직금을 받나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="sfaq-a-2" role="region" aria-labelledby="sfaq-q-2" hidden>
+          고용 형태와 무관하게 같은 사업장에서 1년 이상 근무하고 주 15시간 이상 일했다면 법적으로 퇴직금을 받을 수 있습니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="sfaq-a-3" id="sfaq-q-3">
+          <span>IRP 계좌로 받아야만 하나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="sfaq-a-3" role="region" aria-labelledby="sfaq-q-3" hidden>
+          원칙적으로 개인형 퇴직연금(IRP) 계좌로 이전해야 하며(만 55세 이상·300만 원 이하 등 예외 있음), IRP로 받으면 퇴직소득세를 바로 떼지 않고 과세이연됩니다.
+        </div>
+      </div>
     </div>
   </section>
 
   <footer data-shared-footer data-note="계산 결과는 참고용이에요" class="site-footer">
     <nav class="footer-links" aria-label="사이트 정보">
-      <a href="/about">소개</a>
-      <span>·</span>
-      <a href="/privacy">개인정보처리방침</a>
-      <span>·</span>
-      <a href="/terms">이용약관</a>
-      <span>·</span>
-      <a href="/contact">문의하기</a>
+      <a class="footer-link" href="/about">소개</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="/privacy">개인정보처리방침</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="/terms">이용약관</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="/contact">문의하기</a>
     </nav>
-    <p class="footer-copy">10초컷 · 입력하신 조건은 서버로 전송·저장되지 않아요 (방문 통계 GA4·광고 AdSense 별도) · 계산 결과는 참고용이에요</p>
+    <p class="footnote">10초컷 · 입력하신 조건은 서버로 전송·저장되지 않아요 (방문 통계 GA4·광고 AdSense 별도) · 계산 결과는 참고용이에요</p>
   </footer>
 </main>
 
@@ -405,6 +439,14 @@ function calculate() {
 }
 
 document.getElementById('calcBtn').addEventListener('click', calculate);
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', String(!expanded));
+    if (panel) panel.hidden = expanded;
+  });
+});
 
 function toast(msg) {
   const el = document.getElementById('toast');
