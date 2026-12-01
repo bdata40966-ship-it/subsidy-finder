@@ -522,11 +522,6 @@
     <div class="fsec">
       <div class="fsec-head">
         <span class="fnum">1</span><h2>나이</h2>
-        <label class="age-input" id="ageInputWrap">
-          <span class="pre">만</span>
-          <input type="number" id="ageInput" inputmode="numeric" min="0" max="120" placeholder="00" aria-label="만 나이 직접 입력" />
-          <span class="unit">세</span>
-        </label>
       </div>
       <div class="age-row" role="group" aria-label="나이 구간">
         <button class="chip" type="button" data-band="19-34" aria-pressed="false">만 19~34세</button>
@@ -564,7 +559,7 @@
       </div>
       <div class="chips" role="group" aria-label="현재 상태">
         <button class="chip" type="button" data-status="student" aria-pressed="false">대학생 재학</button>
-        <button class="chip" type="button" data-status="graduate" aria-pressed="false">졸업예정자</button>
+        <button class="chip" type="button" data-status="graduate" aria-pressed="false">졸업예정(막학기)</button>
         <button class="chip" type="button" data-status="jobseeker" aria-pressed="false">취업준비생(미취업)</button>
         <button class="chip" type="button" data-status="worker" aria-pressed="false">직장인·자영업자</button>
       </div>
@@ -580,7 +575,7 @@
         <button class="chip" type="button" data-income="basic" aria-pressed="false">기초생활수급·차상위</button>
         <button class="chip" type="button" data-income="low" aria-pressed="false">중위소득 100% 이하 (1~5구간)</button>
         <button class="chip" type="button" data-income="mid" aria-pressed="false">중위소득 150% 이하 (6~8구간)</button>
-        <button class="chip" type="button" data-income="all" aria-pressed="false">소득 무관·전체</button>
+        <button class="chip" type="button" data-income="all" aria-pressed="false">중위소득 150% 초과 (9~10구간)</button>
         <button class="chip" type="button" data-income="unknown" aria-pressed="false">잘 모르겠어요</button>
       </div>
     </div>
@@ -1227,8 +1222,8 @@ const SAMPLE_POLICIES = [
  * 4) 상태 & 매칭
  * ------------------------------------------------------------------- */
 const REGION_OPTIONS = ['서울', '경기', '인천', '충남', '충북', '대전', '부산', '대구', '광주'];
-const STATUS_LABELS = { student: '대학생 재학', graduate: '졸업예정자', jobseeker: '취업준비생', worker: '직장인·자영업자' };
-const INCOME_LABELS = { basic: '기초생활수급·차상위', low: '중위소득 100% 이하', mid: '중위소득 150% 이하', all: '소득 무관', unknown: '소득 잘 모르겠어요' };
+const STATUS_LABELS = { student: '대학생 재학', graduate: '졸업예정(막학기)', jobseeker: '취업준비생', worker: '직장인·자영업자' };
+const INCOME_LABELS = { basic: '기초생활수급·차상위', low: '중위소득 100% 이하', mid: '중위소득 150% 이하', all: '중위소득 150% 초과', unknown: '소득 잘 모르겠어요' };
 const TYPES = ['현금·수당', '주거·교통', '취업·자격증', '학자금·장학'];
 
 const TODAY = (function () {
@@ -1303,9 +1298,8 @@ function matchesIncome(p) {
   return incomeRankSatisfied(state.income, incomes);
 }
 
-/** 선택한 소득 구간이 정책의 지원 범위에 들어가는지 (all·unknown = 전체 표시) */
+/** 선택한 소득 구간이 정책의 지원 범위에 들어가는지 (unknown = 전체 표시) */
 function incomeRankSatisfied(selected, incomes) {
-  if (selected === 'all') return true;              // '소득 무관·전체'를 고르면 소득 제한 정책도 모두 표시
   if (selected === 'unknown') return true;          // '잘 모르겠어요'는 빠짐없이 모두 보여주고 카드에 배지로 구분
   if (incomes.indexOf('all') !== -1) return true;   // 정책이 소득 무관이면 항상 표시
   return incomes.indexOf(selected) !== -1;
@@ -1480,14 +1474,6 @@ function syncChips() {
   $$('.chip[data-income]').forEach(function (b) {
     b.setAttribute('aria-pressed', String(state.income === b.dataset.income));
   });
-  const input = $('#ageInput');
-  const wrap = $('#ageInputWrap');
-  if (state.ageExact != null) {
-    if (String(input.value) !== String(state.ageExact)) input.value = state.ageExact;
-    wrap.classList.add('on');
-  } else {
-    wrap.classList.toggle('on', false);
-  }
   $('#regionSelect').value = state.region;
   $$('.sort-chip').forEach(function (b) {
     b.setAttribute('aria-pressed', String(state.sort === b.dataset.sort));
@@ -1501,7 +1487,6 @@ function resetAll() {
   state.ageBand = null; state.ageExact = null; state.region = '';
   state.status = ''; state.income = ''; state.type = '전체'; state.sort = 'deadline';
   state.hasSearched = false; state.needsRefresh = false;
-  $('#ageInput').value = '';
   syncChips(); render(); updateUrl();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   toast('조건을 초기화했어요');
@@ -1529,26 +1514,11 @@ function bindEvents() {
   $$('.chip[data-band]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const band = btn.dataset.band;
-      const on = state.ageBand === band && state.ageExact == null;
+      const on = state.ageBand === band;
       state.ageBand = on ? null : band;
       state.ageExact = null;
-      $('#ageInput').value = '';
       onConditionChange();
     });
-  });
-
-  // 나이 직접 입력
-  $('#ageInput').addEventListener('input', function (e) {
-    const v = e.target.value.replace(/[^0-9]/g, '');
-    if (v !== e.target.value) e.target.value = v;
-    const n = parseInt(v, 10);
-    if (!v || isNaN(n)) {
-      state.ageExact = null;
-    } else {
-      state.ageExact = Math.min(120, n);
-      state.ageBand = bandOfAge(state.ageExact);
-    }
-    onConditionChange();
   });
 
   // 지역
@@ -1690,7 +1660,7 @@ function closeSheet() {
  * ------------------------------------------------------------------- */
 const MEDIAN_MONTH = { 1: 2564238, 2: 4199292, 3: 5359036, 4: 6494738, 5: 7556719 };
 const HEALTH_RATE = 0.0719;
-const CALC_LABELS = { basic: '기초생활수급·차상위', low: '중위소득 100% 이하', mid: '중위소득 150% 이하', all: '소득 무관·전체' };
+const CALC_LABELS = { basic: '기초생활수급·차상위', low: '중위소득 100% 이하', mid: '중위소득 150% 이하', all: '중위소득 150% 초과' };
 const GRANT_LABELS = { basic: '기초·차상위', low: '1~5구간', mid: '6~8구간', all: '9~10구간' };
 
 const calc = {
