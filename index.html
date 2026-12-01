@@ -832,7 +832,7 @@
           <p class="lead" id="certSummaryLead">취업에 유리한 추천 순서대로 정리했어요</p>
         </div>
         <div class="stats">
-          <span class="stat-pill urgent"><b id="certStatPrio1">0</b> 1순위 필수</span>
+          <span class="stat-pill urgent"><b id="certStatPrio1">0</b> 1순위 핵심</span>
           <span class="stat-pill always"><b id="certStatQuick">0</b> 단기(1개월 이내)</span>
         </div>
       </div>
@@ -840,9 +840,9 @@
       <div class="card toolbar">
         <div class="chips" id="certPrioChips" role="group" aria-label="추천 순위 필터">
           <button class="type-chip" type="button" data-prio="all" aria-pressed="true">전체</button>
-          <button class="type-chip" type="button" data-prio="1" aria-pressed="false">1순위 필수</button>
+          <button class="type-chip" type="button" data-prio="1" aria-pressed="false">1순위 핵심</button>
           <button class="type-chip" type="button" data-prio="2" aria-pressed="false">2순위 직무 스펙</button>
-          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">3순위 가산점·선택</button>
+          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">3순위 가산점·참고</button>
         </div>
       </div>
 
@@ -924,7 +924,7 @@
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="faq-a" id="cfaq-a-1" role="region" aria-labelledby="cfaq-q-1">
-          전공별 실제 채용공고 우대 빈도, 전공 연관성, 그리고 취준생들이 가장 많이 먼저 취득하는 흐름을 바탕으로 정리했어요. <b>1순위 필수</b>부터 먼저 잡고, <b>2순위 직무 스펙</b>과 <b>3순위 가산점</b>으로 넓혀 가는 걸 추천해요.
+          전공별 실제 채용공고 우대 빈도, 전공 연관성, 그리고 취준생들이 가장 많이 먼저 취득하는 흐름을 바탕으로 정리했어요. <b>1순위 핵심</b>부터 먼저 잡고, <b>2순위 직무 스펙</b>과 <b>3순위 가산점</b>으로 넓혀 가는 걸 추천해요.
         </div>
       </div>
 
@@ -996,7 +996,7 @@
     </button>
     <button class="nav-item" type="button" data-main-tab="cert" id="mainTabCert">
       <span class="nico" aria-hidden="true">🎓</span>
-      <span>직무별 추천 자격증<span class="ndesc">취업 분야별 필수 · 스펙 · 가산점</span></span>
+      <span>직무별 추천 자격증<span class="ndesc">취업 분야별 핵심 · 스펙 · 참고</span></span>
     </button>
     <div class="nav-foot">
       로그인·개인정보 저장 없이 무료로 이용할 수 있어요.<br>새로운 도구도 계속 추가될 예정이에요.
@@ -2776,7 +2776,7 @@ const MAJOR_RECS = {
     { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 보안팀 서류 기본 요건' }
   ],
   qa_prod: [
-    { cert: '품질경영기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '제조업 QA/QC·생산관리 1순위 필수 자격' },
+    { cert: '품질경영기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '제조업 QA/QC·생산관리 1순위 핵심 자격' },
     { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '생산현장 안전·선임 겸직 가능해 중견기업 최우대' },
     { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '품질/생산 데이터 분석 역량 어필' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 생산관리 서류 기본 요건' }
@@ -3079,7 +3079,7 @@ function openCertModal(certName, recNote, prio) {
   const body = $('#sheetBody');
   head.innerHTML = '';
 
-  const prioLabel = prio === 1 ? '1순위 필수' : prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·선택';
+  const prioLabel = prio === 1 ? '1순위 핵심' : prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·참고';
   const prioCls = prio === 1 ? 'badge-prio-1' : prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
 
   const topRow = document.createElement('div');
@@ -3209,7 +3209,7 @@ function renderCertResults() {
     finalList.forEach(item => {
       const c = CERTS[item.cert];
       if (!c) return;
-      const prioLabel = item.prio === 1 ? '1순위 필수' : item.prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·선택';
+      const prioLabel = item.prio === 1 ? '1순위 핵심' : item.prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·참고';
       const prioCls = item.prio === 1 ? 'badge-prio-1' : item.prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
       const certKind = getCertKind(item.cert, c.issuer);
       const regBadge = getRegBadgeText(item.cert, c);
@@ -3228,6 +3228,7 @@ function renderCertResults() {
         <p class="benefit">${item.note}</p>
         <div class="ptags">
           <span class="tag">${certKind}</span>
+          ${/전기기사|전기산업기사|전기공사기사|소방설비기사|산업안전기사|산업안전산업기사|건설안전기사|건축기사|토목기사|대기환경기사|수질환경기사|위험물산업기사|위험물기능사|간호사|임상병리사|방사선사|물리치료사|영양사|위생사/.test(item.cert) ? '<span class="tag" style="background:#EEF2FF;color:#3730A3;font-weight:700">법정·선임</span>' : ''}
           ${(() => {
             if (!certState.edu) return '';
             const edu = certState.edu;
