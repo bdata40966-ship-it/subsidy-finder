@@ -1,0 +1,3437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F2F4F6" />
+<title>직무별 자격증 — 로그인 없이 10초 만에 추천</title>
+<link rel="canonical" id="canonicalLink" href="https://www.check10.kr/cert" />
+<meta name="description" content="취업 분야·목표 기업·최종학력만 고르면 필수·우대 자격증과 2025 큐넷 합격률을 10초 만에 추천해 드려요." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.check10.kr/cert" />
+<meta property="og:title" content="직무별 자격증 — 로그인 없이 10초 만에 추천" />
+<meta property="og:description" content="취업 분야와 목표만 고르면 필수·우대 자격증과 큐넷 공식 합격률을 10초 만에 추천해 드려요." />
+<meta property="og:image" content="https://www.check10.kr/og-thumb-v3.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="직무별 자격증 — 로그인 없이 10초 만에 추천" />
+<meta name="twitter:description" content="로그인·개인정보 저장 없이 취업 분야별 필수·우대 자격증을 10초 만에 확인하세요." />
+<meta name="twitter:image" content="https://www.check10.kr/og-thumb-v3.png" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  /* ===================== Design tokens ===================== */
+  :root{
+    --bg:#F2F4F6;
+    --card:#FFFFFF;
+    --blue:#3182F6;
+    --blue-weak:#E8F3FF;
+    --blue-strong:#1B64DA;
+    --ink:#191F28;
+    --ink-2:#333D4B;
+    --sub:#6B7684;
+    --sub-2:#8B95A1;
+    --line:#E5E8EB;
+    --line-2:#F2F4F6;
+    --urgent-bg:#FFF0F0;
+    --urgent:#F04452;
+    --ok:#00B76B;
+    --radius-lg:20px;
+    --radius-md:16px;
+    --shadow:0 1px 2px rgba(17,24,39,.04), 0 4px 16px rgba(17,24,39,.04);
+    --safe-bottom:env(safe-area-inset-bottom, 0px);
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(104px + var(--safe-bottom));
+  }
+  button{font-family:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p{margin:0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
+  @media (min-width:560px){ .wrap{padding:0 20px} }
+
+  /* ===================== App bar ===================== */
+  .appbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(242,244,246,.88);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+  }
+  .appbar-in{
+    max-width:520px;margin:0 auto;
+    height:52px;padding:0 16px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;letter-spacing:-.02em}
+  .brand-mark{
+    width:22px;height:22px;border-radius:7px;background:var(--blue);
+    display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;
+    box-shadow:0 2px 6px rgba(49,130,246,.35);
+  }
+  .appbar-note{
+    font-size:11.5px;font-weight:600;color:var(--sub-2);
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 9px;
+  }
+
+  /* ===================== Hero ===================== */
+  .hero{padding:4px 0 10px}
+  .hero h1{
+    font-size:23px;line-height:1.32;font-weight:800;letter-spacing:-.04em;
+  }
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;line-height:1.2}
+  .pill-blue{background:var(--blue-weak);color:var(--blue-strong)}
+  .pill-gray{background:#fff;color:var(--sub);border:1px solid var(--line)}
+  .hero-sub{margin-top:7px;font-size:12px;color:var(--sub);letter-spacing:-.01em}
+
+  /* ===================== Cards ===================== */
+  .card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+
+  /* ===================== Filter ===================== */
+  .filter{padding:2px 16px 2px;margin-bottom:7px}
+  .fsec{padding:9px 0 2px;border-top:1px solid var(--line-2)}
+  .fsec:first-child{border-top:0}
+  .fsec-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+  .fnum{
+    width:19px;height:19px;border-radius:7px;background:var(--blue-weak);color:var(--blue-strong);
+    font-size:11.5px;font-weight:800;display:grid;place-items:center;flex:none;
+  }
+  .fsec-head h2{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+  .fsec-head .hint{margin-left:auto;font-size:11.5px;color:var(--sub-2);font-weight:500}
+  .calc-link{
+    margin-left:auto;display:inline-flex;align-items:center;gap:3px;flex:none;
+    font-size:11.5px;font-weight:700;color:var(--blue-strong);
+    background:var(--blue-weak);border:1px solid #D5E7FF;border-radius:999px;
+    padding:4px 9px;line-height:1.2;white-space:nowrap;
+    transition:background .14s,transform .06s;
+  }
+  .calc-link:active{transform:scale(.97)}
+  .calc-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;line-height:1.25;
+    letter-spacing:-.02em;
+    transition:background .14s,border-color .14s,color .14s,transform .06s;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{
+    background:var(--blue-weak);border-color:#BBD6FE;color:var(--blue-strong);font-weight:700;
+  }
+  .chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+  .age-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .age-input{
+    display:flex;align-items:center;gap:3px;margin-left:auto;
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff;
+    transition:border-color .14s,background .14s;
+  }
+  .age-input .pre{font-size:12.5px;font-weight:600;color:var(--sub)}
+  .age-input.on{border-color:#BBD6FE;background:var(--blue-weak)}
+  .age-input input{
+    width:34px;border:0;outline:0;background:transparent;text-align:center;
+    font-family:inherit;font-size:13px;font-weight:700;color:var(--blue-strong);
+    -moz-appearance:textfield;
+  }
+  .age-input input::-webkit-outer-spin-button,
+  .age-input input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .age-input input::placeholder{color:var(--sub-2);font-weight:600}
+  .age-input .unit{font-size:12.5px;font-weight:600;color:var(--sub)}
+
+  .select-wrap{position:relative}
+  .select-wrap::after{
+    content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;
+    border-right:2px solid var(--sub-2);border-bottom:2px solid var(--sub-2);
+    transform:translateY(-70%) rotate(45deg);pointer-events:none;
+  }
+  select{
+    width:100%;appearance:none;-webkit-appearance:none;
+    border:1px solid var(--line);border-radius:12px;background:#fff;
+    padding:10px 36px 10px 13px;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-2);
+    outline:0;
+  }
+  select:focus-visible{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.15)}
+
+  /* action bar (sticky) */
+  .actions{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    display:flex;gap:8px;padding:10px 16px calc(12px + var(--safe-bottom));
+    background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-top:1px solid var(--line);
+    max-width:560px;margin:0 auto;
+  }
+  .btn{
+    flex:1;height:46px;border-radius:14px;font-size:14.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .06s,background .14s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-ghost{background:#F2F4F6;color:var(--sub)}
+  .btn-ghost:hover{background:#EDF0F3}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.24)}
+  .btn-primary:hover{background:#2B74E4}
+
+  /* ===================== Notice ===================== */
+  .notice{
+    display:flex;gap:8px;align-items:flex-start;
+    background:#FFF9E6;border:1px solid #FCE8A8;border-radius:14px;
+    padding:10px 13px;margin:0 0 8px;font-size:11.5px;line-height:1.5;color:#7A5B00;
+  }
+  .notice b{font-weight:800}
+  .notice .ico{flex:none;font-size:13px;line-height:1.4}
+
+  /* ===================== Summary ===================== */
+  .result-head{scroll-margin-top:64px}
+  .summary{padding:14px 18px 14px;margin-bottom:9px}
+  .summary h2{font-size:17.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+  .summary h2 strong{color:var(--blue);font-size:20px;font-weight:800}
+  .summary .lead-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
+  .summary .lead{margin-top:0;font-size:12.5px;color:var(--sub);font-weight:500}
+  .copy-pill{
+    flex:none;display:inline-flex;align-items:center;gap:4px;
+    font-size:12px;font-weight:700;color:var(--blue-strong);
+    background:var(--blue-weak);border:1px solid #D5E7FF;border-radius:999px;
+    padding:6px 11px;line-height:1.2;white-space:nowrap;
+  }
+  .copy-pill:active{transform:scale(.97)}
+  .summary .active-line{
+    margin-top:9px;font-size:12px;color:var(--blue-strong);font-weight:700;
+    background:var(--blue-weak);border-radius:9px;padding:6px 10px;display:inline-block;
+  }
+  .summary .active-line[hidden]{display:none}
+  .stats{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .stat-pill{
+    display:inline-flex;align-items:center;gap:4px;
+    background:#F7F8FA;border-radius:9px;padding:5px 9px;
+    font-size:11.5px;font-weight:600;color:var(--sub-2);letter-spacing:-.01em;
+  }
+  .stat-pill b{font-size:12px;font-weight:800;color:var(--ink-2)}
+  .stat-pill.urgent b{color:var(--urgent)}
+  .stat-pill.always b{color:var(--blue-strong)}
+
+  /* filter bar under summary */
+  .toolbar{padding:12px 14px;margin-bottom:10px}
+  .toolbar .chips{gap:6px}
+  .type-chip{
+    border:1px solid transparent;background:#F2F4F6;color:var(--sub);
+    border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;line-height:1.2;
+  }
+  .type-chip[aria-pressed="true"]{background:#191F28;color:#fff}
+  .type-chip .n{opacity:.6;font-weight:700;margin-left:3px;font-size:11.5px}
+  .sort-row{display:flex;align-items:center;gap:6px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line-2)}
+  .sort-label{font-size:12px;color:var(--sub-2);font-weight:600;margin-right:2px}
+  .sort-chip{
+    font-size:12.5px;font-weight:700;color:var(--sub-2);border-radius:8px;padding:4px 8px;
+  }
+  .sort-chip[aria-pressed="true"]{color:var(--ink);background:#F2F4F6}
+  .sort-row .count{margin-left:auto;font-size:11.5px;color:var(--sub-2);font-weight:600}
+
+  /* ===================== Policy cards ===================== */
+  .list{display:flex;flex-direction:column;gap:10px}
+  .policy{padding:16px 16px 14px;position:relative;transition:transform .08s}
+  .policy:active{transform:scale(.995)}
+  .policy-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .org{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+  .badge{
+    margin-left:auto;flex:none;font-size:11.5px;font-weight:800;border-radius:8px;
+    padding:4px 8px;line-height:1.15;letter-spacing:-.01em;
+  }
+  .badge-urgent{background:var(--urgent-bg);color:var(--urgent)}
+  .badge-always{background:var(--blue-weak);color:var(--blue-strong)}
+  .badge-closed{background:#F2F4F6;color:var(--sub-2)}
+  .badge-income{background:#FFF4E0;color:#B26A00}
+  .policy-badges{margin-left:auto;display:flex;align-items:center;gap:5px;flex:none}
+  .policy-badges .badge{margin-left:0}
+  .unknown-note{
+    margin-top:9px;font-size:11.5px;line-height:1.5;color:var(--sub);
+    background:#FFF9E6;border:1px solid #FCE8A8;border-radius:10px;padding:8px 10px;
+  }
+  .unknown-note[hidden]{display:none}
+  .unknown-note b{color:#7A5B00;font-weight:800}
+  .policy h3{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+  .benefit{margin-top:6px;font-size:14px;font-weight:700;color:var(--blue);letter-spacing:-.02em}
+  .pdesc{margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.5}
+  .ptags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .tag{font-size:11px;font-weight:600;color:var(--sub-2);background:#F7F8FA;border-radius:7px;padding:3px 7px}
+  .policy-foot{display:flex;align-items:center;gap:8px;margin-top:12px}
+  .more{
+    font-size:13px;font-weight:700;color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:2px;padding:6px 2px;border-radius:8px;
+  }
+  .more::after{content:"›";font-size:15px;color:var(--sub-2);margin-left:2px;transform:translateY(-1px)}
+  .apply{
+    margin-left:auto;font-size:12.5px;font-weight:700;color:var(--blue-strong);
+    background:var(--blue-weak);border-radius:10px;padding:8px 12px;
+    display:inline-flex;align-items:center;gap:3px;
+  }
+  .apply::after{content:"↗";font-size:11px;opacity:.8}
+  .apply.off{background:#F2F4F6;color:var(--sub-2);pointer-events:none}
+
+  /* empty */
+  .empty{padding:34px 20px;text-align:center}
+  .empty .emo{font-size:30px}
+  .empty h3{margin-top:10px;font-size:15px;font-weight:800}
+  .empty p{margin-top:6px;font-size:12.5px;color:var(--sub)}
+  .empty button{
+    margin-top:16px;background:#F2F4F6;border-radius:12px;padding:11px 18px;
+    font-size:13.5px;font-weight:700;color:var(--ink-2);
+  }
+
+  .footnote{margin:18px 4px 0;font-size:11.5px;line-height:1.6;color:var(--sub-2)}
+  .footnote b{color:var(--sub);font-weight:700}
+
+  /* ===================== Bottom sheet ===================== */
+  .backdrop{
+    position:fixed;inset:0;z-index:60;background:rgba(25,31,40,.45);
+    display:flex;align-items:flex-end;justify-content:center;
+    opacity:0;transition:opacity .2s ease;
+  }
+  .backdrop.show{opacity:1}
+  .backdrop[hidden]{display:none}
+  .sheet{
+    width:100%;max-width:520px;background:#fff;
+    border-radius:24px 24px 0 0;max-height:88vh;display:flex;flex-direction:column;
+    transform:translateY(16px);transition:transform .24s cubic-bezier(.2,.8,.2,1);
+    box-shadow:0 -8px 32px rgba(17,24,39,.18);
+    outline:none;
+  }
+  .backdrop.show .sheet{transform:translateY(0)}
+  .sheet-grip{width:36px;height:4px;border-radius:999px;background:#E0E4E9;margin:9px auto 0;flex:none}
+  .sheet-head{padding:14px 20px 0;flex:none;position:relative}
+  .sheet-topline{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-right:34px}
+  .sheet-head h2{font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.35;padding-right:32px}
+  .sheet-benefit{margin-top:7px;font-size:14px;font-weight:700;color:var(--blue);letter-spacing:-.02em}
+  .sheet-close{
+    position:absolute;right:14px;top:10px;width:32px;height:32px;border-radius:999px;
+    background:#F2F4F6;color:var(--sub);font-size:15px;display:grid;place-items:center;
+    outline:none;
+  }
+  .sheet-close:focus-visible{box-shadow:0 0 0 2px rgba(49,130,246,.35)}
+  .sheet-body{overflow-y:auto;padding:16px 20px calc(20px + var(--safe-bottom));-webkit-overflow-scrolling:touch}
+  .sblock + .sblock{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-2)}
+  .sblock h3{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+  .sblock h3 .dot{width:5px;height:5px;border-radius:999px;background:var(--blue);flex:none}
+  .sblock ul{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .sblock li{display:flex;gap:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+  .check{
+    flex:none;width:17px;height:17px;border-radius:999px;background:var(--blue-weak);color:var(--blue-strong);
+    display:grid;place-items:center;font-size:10px;font-weight:800;margin-top:1px;
+  }
+  .sblock li .txt{flex:1}
+  .period-box{
+    margin-top:9px;background:#F7F8FA;border-radius:12px;padding:11px 13px;
+    font-size:13px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:8px;
+  }
+  .period-box .dday{font-weight:800;color:var(--urgent)}
+  .sheet-cta{
+    margin-top:20px;display:flex;flex-direction:column;gap:8px;
+  }
+  .sheet-cta .btn{height:52px;border-radius:16px;font-size:15px}
+  .sheet-cta .sub-link{
+    text-align:center;font-size:12px;color:var(--sub-2);font-weight:600;padding:2px;
+  }
+  .sheet-warn{
+    margin-top:14px;font-size:11.5px;color:var(--sub-2);line-height:1.55;
+    background:#F7F8FA;border-radius:10px;padding:10px 12px;
+  }
+
+  /* ===================== 소득구간 10초 계산기 ===================== */
+  .cs-lead{margin-top:7px;font-size:12.5px;color:var(--sub);line-height:1.5;padding-right:34px}
+  .cs-lead b{color:var(--ink-2);font-weight:800}
+  .cs-block + .cs-block{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-2)}
+  .cs-lbl{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .cs-lbl .step{
+    flex:none;width:18px;height:18px;border-radius:6px;background:var(--blue-weak);color:var(--blue-strong);
+    font-size:11px;font-weight:800;display:grid;place-items:center;
+  }
+  .cs-cap{margin-top:13px;font-size:11.5px;font-weight:600;color:var(--sub-2)}
+  .cs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .cs-chip{
+    flex:1;min-width:44px;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:12px;padding:9px 6px;font-size:13px;font-weight:700;line-height:1.2;
+    text-align:center;white-space:nowrap;letter-spacing:-.02em;transition:background .14s,border-color .14s,color .14s,transform .06s;
+  }
+  .cs-chip:active{transform:scale(.97)}
+  .cs-chip[aria-pressed="true"]{background:var(--blue-weak);border-color:#BBD6FE;color:var(--blue-strong)}
+  .cs-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .cs-chips-sm{margin-top:11px}
+  .cs-chips-sm .cs-chip{flex:0 0 auto;min-width:0;padding:7px 11px;font-size:12px;border-radius:10px}
+  .cs-tabs{display:flex;gap:4px;background:#F2F4F6;border-radius:14px;padding:4px;margin-top:10px}
+  .cs-tab{
+    flex:1;border-radius:11px;padding:9px 3px;font-size:12.5px;font-weight:700;
+    color:var(--sub);line-height:1.2;letter-spacing:-.02em;transition:background .14s,color .14s;
+  }
+  .cs-tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,24,39,.10)}
+  .cs-tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .cs-panel{margin-top:4px}
+  .cs-panel[hidden]{display:none}
+  .cs-amount{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:10px}
+  .cs-amount b{font-size:27px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+  .cs-amount span{font-size:13px;font-weight:700;color:var(--sub)}
+  .cs-range{
+    -webkit-appearance:none;appearance:none;width:100%;height:28px;margin:6px 0 0;background:transparent;
+    --fill:0%;
+  }
+  .cs-range::-webkit-slider-runnable-track{
+    height:6px;border-radius:999px;
+    background:linear-gradient(to right,var(--blue) var(--fill),#E5E8EB var(--fill));
+  }
+  .cs-range::-webkit-slider-thumb{
+    -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;
+    border:1px solid #E5E8EB;box-shadow:0 2px 6px rgba(17,24,39,.18);margin-top:-8px;
+  }
+  .cs-range::-moz-range-track{height:6px;border-radius:999px;background:#E5E8EB}
+  .cs-range::-moz-range-progress{height:6px;border-radius:999px;background:var(--blue)}
+  .cs-range::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid #E5E8EB;
+    box-shadow:0 2px 6px rgba(17,24,39,.18);
+  }
+  .cs-range:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:999px}
+  .cs-seg{display:flex;gap:4px;background:#F2F4F6;border-radius:12px;padding:3px;margin-top:13px}
+  .cs-seg button{
+    flex:1;border-radius:9px;padding:8px 4px;font-size:12px;font-weight:700;
+    color:var(--sub);line-height:1.2;letter-spacing:-.02em;
+  }
+  .cs-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,24,39,.10)}
+  .cs-note{margin-top:10px;font-size:11px;line-height:1.55;color:var(--sub-2)}
+  .cs-result{
+    margin-top:20px;border:1px solid var(--line-2);background:#F7F8FA;border-radius:16px;padding:15px 16px;
+    transition:background .18s,border-color .18s;
+  }
+  .cs-result.on{background:var(--blue-weak);border-color:#CFE4FF}
+  .cs-result .rlabel{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+  .cs-result .rvalue{margin-top:3px;font-size:19px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.3}
+  .cs-result.on .rvalue{color:var(--blue-strong)}
+  .cs-result .rdesc{margin-top:7px;font-size:12px;line-height:1.5;color:var(--sub)}
+  .cs-result .rcaveat{margin-top:8px;font-size:10.5px;line-height:1.5;color:var(--sub-2)}
+  .cs-result .rcaveat[hidden],.cs-result .rdesc[hidden]{display:none}
+  .cs-foot{
+    flex:none;display:flex;flex-direction:column;gap:7px;
+    padding:12px 20px calc(14px + var(--safe-bottom));
+    background:#fff;border-top:1px solid var(--line-2);
+  }
+  .cs-foot .btn{flex:none;width:100%;min-height:54px;height:54px;border-radius:16px;font-size:15.5px;font-weight:700}
+  .cs-foot .btn:disabled{background:#E5E8EB;color:#8B95A1;box-shadow:none;cursor:default}
+  .cs-link{
+    text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:6px 2px 2px;
+    text-decoration:underline;text-underline-offset:2px;text-decoration-color:#C9CFD6;
+  }
+
+  /* ===================== FAQ & Footer ===================== */
+  .faq-section{margin-top:18px;padding:18px 16px;background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+  .faq-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .faq-head h2{font-size:16px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+  .faq-head span{font-size:11.5px;font-weight:600;color:var(--sub-2)}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
+  .faq-item{border-bottom:1px solid var(--line-2)}
+  .faq-item:last-child{border-bottom:0}
+  .faq-q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 2px;text-align:left;font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.4;
+  }
+  .faq-q .chev{
+    flex:none;width:20px;height:20px;display:grid;place-items:center;
+    color:var(--sub-2);font-size:12px;transition:transform .18s ease;
+  }
+  .faq-q[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--blue)}
+  .faq-a{
+    padding:0 2px 14px;font-size:12.5px;line-height:1.6;color:var(--sub);
+  }
+  .faq-a[hidden]{display:none}
+  .faq-a b{color:var(--ink-2);font-weight:700}
+
+  .site-footer{margin:16px 2px 10px;text-align:center}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-bottom:8px}
+  .footer-link{
+    font-size:12px;font-weight:700;color:var(--sub);padding:4px 6px;border-radius:8px;
+    transition:background .12s,color .12s;
+  }
+  .footer-link:hover{background:#E8ECEF;color:var(--ink)}
+  .footer-sep{color:#D1D6DB;font-size:11px;user-select:none}
+  .footnote{margin:0;font-size:11.5px;line-height:1.6;color:var(--sub-2);text-align:center}
+
+  .legal-doc{display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+  .legal-doc h3{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:4px}
+  .legal-doc p,.legal-doc li{font-size:12.5px;color:var(--sub);line-height:1.65}
+  .legal-doc ul{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+  .legal-page-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    margin-top:6px;padding:11px 14px;border-radius:12px;
+    background:var(--bg);color:var(--ink-2);font-size:12.5px;font-weight:700;
+  }
+
+  /* ===================== Toast ===================== */
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + var(--safe-bottom));transform:translate(-50%,12px);
+    background:#191F28;color:#fff;font-size:13.5px;font-weight:700;
+    padding:13px 20px;border-radius:14px;z-index:80;opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(17,24,39,.24);
+    max-width:calc(100% - 40px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+  }
+
+  /* ===================== Hamburger Menu & Drawer ===================== */
+  .menu-btn{
+    width:38px;height:38px;border-radius:11px;
+    display:grid;place-items:center;color:var(--ink);
+    transition:background .15s;
+  }
+  .menu-btn:hover,.menu-btn:active{background:rgba(17,24,39,.06)}
+  .nav-backdrop{
+    position:fixed;inset:0;z-index:60;
+    background:rgba(17,24,39,.38);opacity:0;
+    transition:opacity .2s ease;
+  }
+  .nav-backdrop.show{opacity:1}
+  .nav-backdrop[hidden]{display:none}
+  .nav-drawer{
+    position:fixed;top:0;right:0;bottom:0;z-index:61;
+    width:min(290px, 82vw);background:#fff;
+    box-shadow:-8px 0 32px rgba(17,24,39,.14);
+    padding:18px 16px calc(24px + var(--safe-bottom));
+    display:flex;flex-direction:column;gap:8px;
+    transform:translateX(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);
+  }
+  .nav-backdrop.show .nav-drawer{transform:translateX(0)}
+  .nav-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-bottom:12px;border-bottom:1px solid var(--line-2);margin-bottom:4px;
+  }
+  .nav-head h2{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .nav-close{
+    width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    color:var(--sub);font-size:15px;font-weight:700;background:var(--bg);
+  }
+  .nav-item{
+    width:100%;text-align:left;padding:13px 14px;border-radius:14px;
+    display:flex;align-items:center;gap:11px;
+    font-size:15px;font-weight:700;color:var(--ink-2);
+    transition:background .14s,color .14s;
+  }
+  .nav-item:hover{background:var(--bg)}
+  .nav-item[aria-current="page"]{
+    background:var(--blue-weak);color:var(--blue-strong);
+  }
+  .nav-item .nico{font-size:18px;line-height:1}
+  .nav-item .ndesc{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px}
+  .nav-item[aria-current="page"] .ndesc{color:var(--blue)}
+  .nav-foot{
+    margin-top:auto;padding-top:12px;border-top:1px solid var(--line-2);
+    font-size:11.5px;color:var(--sub-2);line-height:1.5;
+  }
+
+  /* ===================== Major Search & Autocomplete ===================== */
+  .major-search-wrap{position:relative;margin-bottom:10px}
+  .major-input-box{
+    display:flex;align-items:center;gap:8px;
+    background:var(--bg);border:1.5px solid transparent;border-radius:14px;
+    padding:0 12px;height:46px;transition:border-color .15s,background .15s;
+  }
+  .major-input-box:focus-within{background:#fff;border-color:var(--blue)}
+  .major-input-box svg{flex:none;color:var(--sub-2)}
+  .major-input{
+    flex:1;min-width:0;border:0;background:transparent;font-family:inherit;
+    font-size:14.5px;font-weight:600;color:var(--ink);outline:none;
+  }
+  .major-input::placeholder{color:var(--sub-2);font-weight:500}
+  .major-clear{
+    width:22px;height:22px;border-radius:999px;background:#D1D6DB;color:#fff;
+    font-size:11px;font-weight:800;display:grid;place-items:center;flex:none;
+  }
+  .major-clear[hidden]{display:none}
+  .major-suggest{
+    position:absolute;left:0;right:0;top:50px;z-index:25;
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 10px 28px rgba(17,24,39,.12);
+    max-height:240px;overflow-y:auto;padding:6px;
+  }
+  .major-suggest[hidden]{display:none}
+  .suggest-item{
+    width:100%;text-align:left;padding:10px 12px;border-radius:11px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:13.5px;font-weight:600;color:var(--ink);
+  }
+  .suggest-item:hover,.suggest-item:focus-visible{background:var(--blue-weak);color:var(--blue-strong)}
+  .suggest-sub{font-size:11.5px;color:var(--sub-2);font-weight:500;white-space:nowrap}
+
+  /* ===================== Cert Priority Badges ===================== */
+  .badge-prio-1{background:#1B64DA;color:#FFFFFF}
+  .badge-prio-2{background:#E8F3FF;color:#1B64DA}
+  .badge-prio-3{background:#F3F7FF;color:#5B9BF8}
+  #certList .benefit{color:#4E5968}
+  .cert-meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .cert-meta{
+    font-size:11.5px;font-weight:600;color:var(--sub);
+    background:var(--bg);border-radius:8px;padding:4px 8px;
+  }
+  .cert-meta b{color:var(--ink-2);font-weight:700}
+
+</style>
+</head>
+<body>
+
+<!-- ===================== App bar ===================== -->
+<div class="appbar">
+  <div class="appbar-in">
+    <div class="brand">
+      <span class="brand-mark" id="brandMark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>
+      </span><span id="brandText">내 지원금</span>
+    </div>
+    <button class="menu-btn" type="button" id="openMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-controls="navDrawer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="18" x2="20" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="subsidyView">
+  <!-- ===================== Hero ===================== -->
+  <section class="hero">
+    <h1>로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h1>
+    <div class="hero-badges">
+      <span class="pill pill-gray">회원가입 X</span>
+      <span class="pill pill-gray">개인정보 저장 X</span>
+    </div>
+  </section>
+
+  <!-- ===================== Filter ===================== -->
+  <section class="card filter" aria-labelledby="filterTitle">
+    <h2 id="filterTitle" class="sr-only">조건 선택</h2>
+
+    <!-- 1. 나이 -->
+    <div class="fsec">
+      <div class="fsec-head">
+        <span class="fnum">1</span><h2>나이</h2>
+      </div>
+      <div class="age-row" role="group" aria-label="나이 구간">
+        <button class="chip" type="button" data-band="19-34" aria-pressed="false">만 19~34세</button>
+        <button class="chip" type="button" data-band="35-49" aria-pressed="false">만 35~49세</button>
+        <button class="chip" type="button" data-band="50-" aria-pressed="false">만 50세 이상</button>
+      </div>
+    </div>
+
+    <!-- 2. 지역 -->
+    <div class="fsec">
+      <div class="fsec-head">
+        <span class="fnum">2</span><h2>거주 지역</h2>
+      </div>
+      <div class="select-wrap">
+        <select id="regionSelect" aria-label="거주 지역">
+          <option value="">전체</option>
+          <option value="서울">서울</option>
+          <option value="경기">경기</option>
+          <option value="인천">인천</option>
+          <option value="부산">부산</option>
+          <option value="대구">대구</option>
+          <option value="광주">광주</option>
+          <option value="대전">대전</option>
+          <option value="울산">울산</option>
+          <option value="세종">세종</option>
+          <option value="강원">강원</option>
+          <option value="충북">충북</option>
+          <option value="충남">충남</option>
+          <option value="전북">전북</option>
+          <option value="전남">전남</option>
+          <option value="경북">경북</option>
+          <option value="경남">경남</option>
+          <option value="제주">제주</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 3. 현재 상태 -->
+    <div class="fsec">
+      <div class="fsec-head">
+        <span class="fnum">3</span><h2>현재 상태</h2>
+      </div>
+      <div class="chips" role="group" aria-label="현재 상태">
+        <button class="chip" type="button" data-status="student" aria-pressed="false">대학생 재학</button>
+        <button class="chip" type="button" data-status="graduate" aria-pressed="false">졸업예정자</button>
+        <button class="chip" type="button" data-status="jobseeker" aria-pressed="false">취업준비생</button>
+        <button class="chip" type="button" data-status="unemployed" aria-pressed="false">무직</button>
+        <button class="chip" type="button" data-status="worker" aria-pressed="false">직장인·자영업자</button>
+      </div>
+    </div>
+
+    <!-- 4. 소득 구간 -->
+    <div class="fsec">
+      <div class="fsec-head">
+        <span class="fnum">4</span><h2>소득 구간</h2>
+        <button class="calc-link" type="button" id="openIncomeCalc" aria-haspopup="dialog">10초 계산기 <span aria-hidden="true">›</span></button>
+      </div>
+      <div class="chips" role="group" aria-label="소득 구간">
+        <button class="chip" type="button" data-income="basic" aria-pressed="false">기초생활수급·차상위</button>
+        <button class="chip" type="button" data-income="low" aria-pressed="false">중위소득 100% 이하 (1~5구간)</button>
+        <button class="chip" type="button" data-income="mid" aria-pressed="false">중위소득 150% 이하 (6~8구간)</button>
+        <button class="chip" type="button" data-income="all" aria-pressed="false">중위소득 150% 초과 (9~10구간)</button>
+        <button class="chip" type="button" data-income="unknown" aria-pressed="false">잘 모르겠어요</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn btn-ghost" type="button" id="resetBtn">조건 초기화</button>
+    <button class="btn btn-primary" type="button" id="searchBtn">내 지원금 조회하기</button>
+  </div>
+
+  <div class="notice" id="sampleNotice">
+    <span class="ico">ⓘ</span>
+    <div><b>지금은 예시 데이터로 동작해요.</b> 2026년 12월 기준 실제 제도 · 세부 조건은 공식 사이트 확인 · API 승인 후 실제 데이터로 바뀝니다.</div>
+  </div>
+
+  <!-- ===================== Results ===================== -->
+  <section class="result-head" id="resultHead" hidden>
+    <div class="card summary">
+      <h2>총 <strong id="countNum">0</strong>건의 지원금을 찾았어요!</h2>
+      <div class="lead-row">
+        <p class="lead">받을 수 있는 혜택 한눈에 보기</p>
+      </div>
+      <div class="active-line" id="activeLine" hidden></div>
+      <p class="unknown-note" id="unknownNote" hidden>소득 조건이 있는 지원금은 <b>소득 조건 확인</b> 배지로 함께 보여드려요. 신청 전 공고에서 조건을 확인해 주세요.</p>
+      <div class="stats">
+        <span class="stat-pill urgent"><b id="statUrgent">0</b> 마감 임박</span>
+        <span class="stat-pill always"><b id="statAlways">0</b> 상시 신청</span>
+        <span class="stat-pill"><b id="statTypes">0</b>가지 혜택 유형</span>
+      </div>
+    </div>
+
+    <div class="card toolbar">
+      <div class="chips" id="typeChips" role="group" aria-label="혜택 유형 필터">
+        <button class="type-chip" type="button" data-type="전체" aria-pressed="true">전체<span class="n" data-count="전체"></span></button>
+        <button class="type-chip" type="button" data-type="현금·수당" aria-pressed="false">현금·수당<span class="n" data-count="현금·수당"></span></button>
+        <button class="type-chip" type="button" data-type="주거·교통" aria-pressed="false">주거·교통<span class="n" data-count="주거·교통"></span></button>
+        <button class="type-chip" type="button" data-type="취업·자격증" aria-pressed="false">취업·자격증<span class="n" data-count="취업·자격증"></span></button>
+        <button class="type-chip" type="button" data-type="학자금·장학" aria-pressed="false">학자금·장학<span class="n" data-count="학자금·장학"></span></button>
+      </div>
+      <div class="sort-row">
+        <span class="sort-label">정렬</span>
+        <button class="sort-chip" type="button" data-sort="deadline" aria-pressed="true">마감임박순</button>
+        <button class="sort-chip" type="button" data-sort="recommend" aria-pressed="false">추천순</button>
+        <span class="count" id="listCount"></span>
+      </div>
+    </div>
+
+    <div class="list" id="policyList" aria-live="polite"></div>
+  </section>
+  </div><!-- /#subsidyView -->
+
+  <!-- ===================== 전공별 추천 자격증 View ===================== -->
+  <div id="certView" hidden>
+    <section class="hero">
+      <h1>내 취업 분야에서 <em>꼭 따야 할</em><br>자격증 10초 추천</h1>
+      <div class="hero-badges">
+        <span class="pill pill-gray">로그인 X</span>
+        <span class="pill pill-gray">추천 순서 · 합격률</span>
+      </div>
+    </section>
+
+    <section class="card filter" aria-labelledby="certFilterTitle">
+      <h2 id="certFilterTitle" class="sr-only">전공 및 목표 선택</h2>
+
+      <!-- 1. 내 전공 -->
+      <div class="fsec">
+        <div class="fsec-head">
+          <span class="fnum">1</span><h2>취업 분야 · 직무</h2>
+          <span class="hint">학과명 검색도 가능</span>
+        </div>
+        <div class="major-search-wrap">
+          <div class="major-input-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="major-input" id="majorSearch" type="text" placeholder="직무 또는 학과 검색 (예: 반도체, 백엔드, 마케팅, 금형...)" autocomplete="off" />
+            <button class="major-clear" id="majorClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <div class="major-suggest" id="majorSuggest" role="listbox" aria-label="취업 분야 추천 목록" hidden></div>
+        </div>
+        <div class="chips" id="majorChips" role="group" aria-label="취업 분야">
+          <button class="chip" type="button" data-major="semi" aria-pressed="false">반도체·하드웨어</button>
+          <button class="chip" type="button" data-major="cs" aria-pressed="false">IT·데이터·AI</button>
+          <button class="chip" type="button" data-major="mech" aria-pressed="false">기계·설비·품질</button>
+          <button class="chip" type="button" data-major="chem" aria-pressed="false">화학·배터리·소재</button>
+          <button class="chip" type="button" data-major="elec" aria-pressed="false">전기·전력·에너지</button>
+          <button class="chip" type="button" data-major="arch" aria-pressed="false">건설·건축·토목</button>
+          <button class="chip" type="button" data-major="biz" aria-pressed="false">경영·재무·무역</button>
+          <button class="chip" type="button" data-major="mkt" aria-pressed="false">마케팅·기획</button>
+          <button class="chip" type="button" data-major="public" aria-pressed="false">공기업·행정사무</button>
+          <button class="chip" type="button" data-major="design" aria-pressed="false">디자인·콘텐츠</button>
+          <button class="chip" type="button" data-major="med" aria-pressed="false">간호·보건·의료</button>
+          <button class="chip" type="button" data-major="bio" aria-pressed="false">식품·바이오</button>
+          <button class="chip" type="button" data-major="safety" aria-pressed="false">안전·환경(EHS)</button>
+        </div>
+      </div>
+
+      <!-- 2. 목표 방향 -->
+      <div class="fsec">
+        <div class="fsec-head">
+          <span class="fnum">2</span><h2>목표 방향</h2>
+        </div>
+        <div class="chips" id="goalChips" role="group" aria-label="목표 기업·방향">
+          <button class="chip" type="button" data-goal="all" aria-pressed="true">전체 추천</button>
+          <button class="chip" type="button" data-goal="major_corp" aria-pressed="false">대기업</button>
+          <button class="chip" type="button" data-goal="mid_corp" aria-pressed="false">중견·강소기업</button>
+          <button class="chip" type="button" data-goal="public" aria-pressed="false">공기업·공공기관</button>
+          <button class="chip" type="button" data-goal="quick" aria-pressed="false">단기·기초 스펙</button>
+        </div>
+      </div>
+
+      <!-- 3. 최종학력·경력 -->
+      <div class="fsec">
+        <div class="fsec-head">
+          <span class="fnum">3</span><h2>최종학력 · 경력</h2>
+          <span class="fhint">응시자격 안내</span>
+        </div>
+        <div class="chips" id="eduChips" role="group" aria-label="최종학력 및 경력">
+          <button class="chip" type="button" data-edu="hs" aria-pressed="false">고졸 · 기타</button>
+          <button class="chip" type="button" data-edu="assoc" aria-pressed="false">2·3년제 재학·졸업</button>
+          <button class="chip" type="button" data-edu="univ_low" aria-pressed="false">4년제 1~3학년</button>
+          <button class="chip" type="button" data-edu="univ_4" aria-pressed="false">4년제 4학년·졸업(예정)</button>
+          <button class="chip" type="button" data-edu="exp_2" aria-pressed="false">실무경력 2년 이상</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" id="certResetBtn">조건 초기화</button>
+      <button class="btn btn-primary" type="button" id="certSearchBtn">추천 자격증 조회하기</button>
+    </div>
+
+    <div class="notice">
+      <span class="ico">ⓘ</span>
+      <div><b>큐넷 국가기술자격 통계와 채용 우대 기준</b>을 바탕으로 정리한 추천 로드맵이에요. 세부 응시자격은 Q-Net 등 공식 사이트를 확인해 주세요.</div>
+    </div>
+
+    <!-- ===================== Cert Results ===================== -->
+    <section class="result-head" id="certResultHead" hidden>
+      <div class="card summary">
+        <h2><strong id="certMajorTitle">전공</strong> 추천 자격증 <strong id="certCountNum">0</strong>건</h2>
+        <div class="lead-row">
+          <p class="lead" id="certSummaryLead">취업에 유리한 추천 순서대로 정리했어요</p>
+        </div>
+        <div class="stats">
+          <span class="stat-pill urgent"><b id="certStatPrio1">0</b> 1순위 핵심</span>
+          <span class="stat-pill always"><b id="certStatQuick">0</b> 단기(1개월 이내)</span>
+        </div>
+      </div>
+
+      <div class="card toolbar">
+        <div class="chips" id="certPrioChips" role="group" aria-label="추천 순위 필터">
+          <button class="type-chip" type="button" data-prio="all" aria-pressed="true">전체</button>
+          <button class="type-chip" type="button" data-prio="1" aria-pressed="false">1순위 핵심</button>
+          <button class="type-chip" type="button" data-prio="2" aria-pressed="false">2순위 직무 스펙</button>
+          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">3순위 가산점·참고</button>
+        </div>
+      </div>
+
+      <div id="sqfInfoBox" class="card" hidden style="margin-bottom:12px;padding:16px 18px;border:1px solid var(--border);background:var(--card)"></div>
+      <div class="list" id="certList" aria-live="polite"></div>
+    </section>
+  </div><!-- /#certView -->
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq-section" id="subsidyFaq" aria-labelledby="faqTitle">
+    <div class="faq-head">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <span>이용 안내</span>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a-1" id="faq-q-1">
+          <span>로그인이나 개인정보 입력 없이 어떻게 지원금을 찾나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+          선택하신 나이·지역·현재 상태·소득 구간 조건만으로 브라우저 안에서 즉시 정책을 걸러 보여드려요. <b>회원가입이 없고 이름·연락처·소득 정보는 서버에 일절 저장되지 않습니다.</b>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2" id="faq-q-2">
+          <span>기준 중위소득 100%·150%는 어떻게 계산하나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" hidden>
+          2026년 보건복지부 고시 기준 중위소득 100% 월액은 <b>1인 256만 원, 2인 420만 원, 3인 536만 원, 4인 649만 원</b>입니다(150%는 1.5배). 정확한 수치가 기억나지 않으면 상단 4단계의 <b>10초 계산기</b>에서 월 소득·건강보험료·국가장학금 구간 중 아는 값 하나로 추정하거나 <b>잘 모르겠어요</b>를 선택해 조건 있는 지원금까지 함께 확인하실 수 있어요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-3" id="faq-q-3">
+          <span>여러 지원금을 동시에 중복으로 받을 수 있나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" hidden>
+          제도 성격에 따라 다릅니다. 예를 들어 <b>국가장학금 + 국가근로장학금</b>이나 <b>청년도약계좌 + K-패스</b>처럼 목적이 다른 제도는 함께 받을 수 있지만, <b>실업급여와 국민취업지원제도 1유형</b>처럼 유사한 구직 수당은 동시 수급이 제한됩니다. 각 카드의 ‘자세히 보기’에서 대상 조건과 공식 공고를 꼭 확인해 주세요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-4" id="faq-q-4">
+          <span>사이트 주소를 공유하면 내가 고른 조건이 보이나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" hidden>
+          아니요. 공유 시 <b>기본 사이트 주소만 복사</b>되며, 선택하신 나이·지역·상태·소득 조건은 주소창에도 남지 않고 서버에도 저장되지 않습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-5" id="faq-q-5">
+          <span>지원 금액이나 마감일이 실제 공고와 다를 수 있나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5" hidden>
+          예산 소진 시 조기 마감되거나 지자체별 세부 요건이 변경될 수 있습니다. 본 서비스는 빠른 탐색을 돕는 참고용 안내이며, <b>최종 자격과 신청 기간은 ‘신청하기’ 버튼으로 연결되는 각 기관 공식 페이지</b>를 기준으로 확인해 주세요.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ===================== Cert FAQ ===================== -->
+  <section class="faq-section" id="certFaq" aria-labelledby="certFaqTitle" hidden>
+    <div class="faq-head">
+      <h2 id="certFaqTitle">자주 묻는 질문</h2>
+      <span>자격증 안내</span>
+    </div>
+    <div class="faq-list" id="certFaqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="true" aria-controls="cfaq-a-1" id="cfaq-q-1">
+          <span>추천 순위(1·2·3순위)는 어떤 기준으로 정해지나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="cfaq-a-1" role="region" aria-labelledby="cfaq-q-1">
+          전공별 실제 채용공고 우대 빈도, 전공 연관성, 그리고 취준생들이 가장 많이 먼저 취득하는 흐름을 바탕으로 정리했어요. <b>1순위 핵심</b>부터 먼저 잡고, <b>2순위 직무 스펙</b>과 <b>3순위 가산점</b>으로 넓혀 가는 걸 추천해요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="cfaq-a-2" id="cfaq-q-2">
+          <span>대학생도 기사 시험을 바로 볼 수 있나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="cfaq-a-2" role="region" aria-labelledby="cfaq-q-2" hidden>
+          네, 4년제 대학 기준 <b>관련학과 4학년 재학(졸업예정자)</b>이면 기사 시험에 응시할 수 있어요. 1~3학년이라면 응시 제한이 없는 <b>SQLD·ADsP·컴활·한국사·오픽</b> 등 단기 스펙부터 먼저 따 두시면 좋아요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="cfaq-a-3" id="cfaq-q-3">
+          <span>우리 학과나 희망 직무가 목록에 없으면 어떻게 찾나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="cfaq-a-3" role="region" aria-labelledby="cfaq-q-3" hidden>
+          상단 검색창에 학과 핵심 키워드(예: <b>신소재, 임베디드, 무역, 바이오</b>)를 입력하면 가장 가까운 전공 계열로 자동 연결돼요. 만약 희망 직무가 다른 계열(예: 공대생의 데이터·경영 직무)이라면 해당 계열을 골라 보셔도 돼요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="cfaq-a-4" id="cfaq-q-4">
+          <span>합격률과 준비기간은 실제와 같나요?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a" id="cfaq-a-4" role="region" aria-labelledby="cfaq-q-4" hidden>
+          한국산업인력공단(Q-Net) 등의 최근 회차 통계를 참고한 평균치예요. 회차별 난이도와 전공 기초 수준에 따라 개인차가 있을 수 있으니 <b>‘자세히 보기’에서 공식 사이트 일정과 출제 기준</b>을 함께 확인해 주세요.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="법적 고지 및 문의">
+      <button class="footer-link" type="button" id="openPrivacy">개인정보처리방침</button>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <button class="footer-link" type="button" id="openTerms">이용약관</button>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="mailto:bdata40966@gmail.com">문의하기</a>
+    </nav>
+    <p class="footnote" id="footnote">
+      <b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 최종 자격 심사는 각 기관이 진행합니다.
+    </p>
+  </footer>
+</main>
+
+<!-- ===================== Bottom sheet ===================== -->
+<div class="backdrop" id="backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet" tabindex="-1">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head" id="sheetHead"></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- ===================== Slide-out Menu Drawer ===================== -->
+<div class="nav-backdrop" id="navBackdrop" hidden>
+  <nav class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-labelledby="navDrawerTitle" tabindex="-1">
+    <div class="nav-head">
+      <h2 id="navDrawerTitle">메뉴</h2>
+      <button class="nav-close" type="button" id="closeMenuBtn" aria-label="메뉴 닫기">✕</button>
+    </div>
+    <button class="nav-item" type="button" data-main-tab="subsidy" aria-current="page" id="mainTabSubsidy">
+      <span class="nico" aria-hidden="true">💰</span>
+      <span>내 지원금 조회<span class="ndesc">10초 만에 찾는 청년·정부 지원금</span></span>
+    </button>
+    <button class="nav-item" type="button" data-main-tab="cert" id="mainTabCert">
+      <span class="nico" aria-hidden="true">🎓</span>
+      <span>직무별 추천 자격증<span class="ndesc">취업 분야별 핵심 · 스펙 · 참고</span></span>
+    </button>
+    <div class="nav-foot">
+      로그인·개인정보 저장 없이 무료로 이용할 수 있어요.<br>새로운 도구도 계속 추가될 예정이에요.
+    </div>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===================== 소득구간 10초 계산기 ===================== -->
+<div class="backdrop" id="calcBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="calcTitle" id="calcSheet" tabindex="-1">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="calcTitle">내 소득구간 10초 계산기</h2>
+      <p class="cs-lead">소득을 몰라도 괜찮아요. 아는 항목 <b>하나만</b> 골라주세요.</p>
+      <button class="sheet-close" type="button" id="calcClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="sheet-body" id="calcBody">
+      <!-- 1. 가구원 수 -->
+      <div class="cs-block">
+        <p class="cs-lbl"><span class="step">1</span>가구원 수</p>
+        <div class="cs-chips" id="hhChips" role="group" aria-label="가구원 수">
+          <button class="cs-chip" type="button" data-hh="1" aria-pressed="true">1인</button>
+          <button class="cs-chip" type="button" data-hh="2" aria-pressed="false">2인</button>
+          <button class="cs-chip" type="button" data-hh="3" aria-pressed="false">3인</button>
+          <button class="cs-chip" type="button" data-hh="4" aria-pressed="false">4인</button>
+          <button class="cs-chip" type="button" data-hh="5" aria-pressed="false">5인+</button>
+        </div>
+      </div>
+
+      <!-- 2. 아는 항목 하나 -->
+      <div class="cs-block">
+        <p class="cs-lbl"><span class="step">2</span>아는 항목 하나만 골라주세요</p>
+        <div class="cs-tabs" role="tablist" aria-label="확인 방법">
+          <button class="cs-tab" type="button" role="tab" data-tab="income" aria-selected="true" id="tab-income">월 소득</button>
+          <button class="cs-tab" type="button" role="tab" data-tab="premium" aria-selected="false" id="tab-premium">건강보험료</button>
+          <button class="cs-tab" type="button" role="tab" data-tab="grant" aria-selected="false" id="tab-grant">장학금 구간</button>
+        </div>
+
+        <!-- 2-1. 월 소득 -->
+        <div class="cs-panel" id="panel-income" role="tabpanel" aria-labelledby="tab-income">
+          <p class="cs-cap">가족 합산 · 세전 월 소득</p>
+          <div class="cs-amount"><b id="incomeValue">300</b><span>만원</span></div>
+          <input class="cs-range" type="range" id="incomeRange" min="0" max="1500" step="10" value="300" aria-label="가족 합산 월 소득(만원)" />
+          <div class="cs-chips cs-chips-sm" id="incomePresets" role="group" aria-label="월 소득 간편 선택">
+            <button class="cs-chip" type="button" data-income-preset="200" aria-pressed="false">200만</button>
+            <button class="cs-chip" type="button" data-income-preset="300" aria-pressed="false">300만</button>
+            <button class="cs-chip" type="button" data-income-preset="400" aria-pressed="false">400만</button>
+            <button class="cs-chip" type="button" data-income-preset="500" aria-pressed="false">500만</button>
+            <button class="cs-chip" type="button" data-income-preset="700" aria-pressed="false">700만</button>
+            <button class="cs-chip" type="button" data-income-preset="1000" aria-pressed="false">1,000만+</button>
+          </div>
+        </div>
+
+        <!-- 2-2. 건강보험료 -->
+        <div class="cs-panel" id="panel-premium" role="tabpanel" aria-labelledby="tab-premium" hidden>
+          <p class="cs-cap" id="premiumCap">직장가입자 본인부담 건보료</p>
+          <div class="cs-amount"><b id="premiumValue">15</b><span>만원</span></div>
+          <input class="cs-range" type="range" id="premiumRange" min="0" max="40" step="1" value="15" aria-label="월 건강보험료(만원)" />
+          <div class="cs-seg" id="premiumMode" role="group" aria-label="건보료 기준">
+            <button type="button" data-premium-mode="self" aria-pressed="true">본인부담</button>
+            <button type="button" data-premium-mode="family" aria-pressed="false">가족 합산</button>
+          </div>
+          <p class="cs-note" id="premiumNote">본인부담 × 2(사업주 부담 포함) ÷ 건강보험료율 7.19%로 월 소득을 추정해요.</p>
+        </div>
+
+        <!-- 2-3. 국가장학금 지원구간 -->
+        <div class="cs-panel" id="panel-grant" role="tabpanel" aria-labelledby="tab-grant" hidden>
+          <p class="cs-cap">한국장학재단 학자금 지원구간</p>
+          <div class="cs-chips" id="grantChips" role="group" aria-label="학자금 지원구간">
+            <button class="cs-chip" type="button" data-grant="basic" aria-pressed="false">기초·차상위</button>
+            <button class="cs-chip" type="button" data-grant="low" aria-pressed="false">1~5구간</button>
+            <button class="cs-chip" type="button" data-grant="mid" aria-pressed="false">6~8구간</button>
+            <button class="cs-chip" type="button" data-grant="all" aria-pressed="false">9~10구간</button>
+          </div>
+          <p class="cs-note">학자금 지원구간은 1~10구간이고, 숫자가 낮을수록 소득이 적어요. 장학금 신청 때 통지받은 구간을 골라주세요.</p>
+        </div>
+      </div>
+
+      <!-- 결과 -->
+      <div class="cs-result" id="calcResult" aria-live="polite">
+        <p class="rlabel">추정 구간</p>
+        <p class="rvalue" id="calcResultValue">아직 몰라요</p>
+        <p class="rdesc" id="calcResultDesc">가구원 수를 확인하고, 아는 항목 하나만 선택하면 바로 계산돼요.</p>
+        <p class="rcaveat" id="calcResultCaveat">참고용 추정치예요 · 실제 구간은 소득·재산 산정 방식에 따라 달라질 수 있어요.</p>
+      </div>
+    </div>
+
+    <div class="cs-foot">
+      <button class="btn btn-primary" type="button" id="calcApply" disabled>이 구간 바로 적용하기</button>
+      <button class="cs-link" type="button" id="calcUnknown">그래도 모르겠어요 · 조건 있는 지원금까지 모두 보기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+ *  내 지원금 — 로그인 없이 10초 만에 찾는 지원금 (프로토타입)
+ *  단일 파일 / 빌드 없음 / 순수 HTML + CSS + Vanilla JS
+ *
+ *  구성
+ *   1) DATA_SOURCE_CONFIG      : 데이터 소스 설정 (온통청년 청년정책API)
+ *   2) fetchYouthPoliciesFromApi(apiKey, filters) : API 어댑터
+ *   3) SAMPLE_POLICIES         : 지금 동작하는 예시 데이터 (15건)
+ *   4) state / matching / render / modal / url 동기화
+ *
+ *  ※ 온통청년 API 승인 후 연결 방법
+ *     - DATA_SOURCE_CONFIG.useLiveApi = true
+ *     - DATA_SOURCE_CONFIG.apiKey = '발급받은 인증키'
+ *     - 브라우저에서 직접 호출하면 CORS로 막히는 경우가 많습니다.
+ *       그때는 proxyUrl 에 서버리스 중계 주소를 넣으세요.
+ *       (예: Vercel `api/policies.js` → https://www.youthcenter.go.kr/go/ythip/getPlcy 프록시)
+ * ===================================================================== */
+
+/* ---------------------------------------------------------------------
+ * 1) DATA SOURCE CONFIG
+ * ------------------------------------------------------------------- */
+const DATA_SOURCE_CONFIG = {
+  provider: '온통청년(한국고용정보원) 청년정책API',
+  useLiveApi: false,          // 승인 후 true 로 바꾸면 실제 정책 데이터를 사용합니다.
+  apiKey: '',                 // 온통청년 마이페이지 > OPEN API 에서 발급받은 인증키
+
+  // 2026년 현재 정책 목록 API (JSON). 문서 기준 파라미터: apiKeyNm / pageNum / pageSize / rtnType
+  endpoint: 'https://www.youthcenter.go.kr/go/ythip/getPlcy',
+  keyParam: 'apiKeyNm',
+  pageParam: 'pageNum',
+  sizeParam: 'pageSize',
+  pageSize: 100,
+
+  // 구(舊) 오픈API (XML). 위 엔드포인트가 막혔을 때 사용할 수 있는 대체 경로입니다.
+  legacyEndpoint: 'https://www.youthcenter.go.kr/opi/youthPlcyList.do',
+  legacyKeyParam: 'openApiVlak',
+  legacyPageParam: 'pageIndex',
+  legacySizeParam: 'display',
+
+  // 브라우저 CORS 대응: 서버리스 중계 주소를 넣으면 이 주소로 호출합니다. ('' 이면 endpoint 직접 호출)
+  proxyUrl: '',
+
+  // API 호출이 실패하면 예시 데이터로 되돌릴지 여부
+  fallbackToSample: true,
+};
+
+/* 온통청년 API 응답 필드 → 화면 모델 매핑
+ * 승인 후 실제 응답을 한 번 받아보고 필드명이 다르면 이 표만 고치면 됩니다.
+ * (plcyNo, plcyNm, sprvInstNm, plcyExplnCn, plcySprtCn, sprtTrgtMinAge, sprtTrgtMaxAge,
+ *  zipCd, aplyYmd, plcyKywdNm, pblancUrl, aplyUrlAddr)
+ */
+const API_FIELD_MAP = {
+  id: 'plcyNo',
+  title: 'plcyNm',
+  org: 'sprvInstNm',
+  desc: 'plcyExplnCn',
+  benefit: 'plcySprtCn',
+  ageMin: 'sprtTrgtMinAge',
+  ageMax: 'sprtTrgtMaxAge',
+  keywords: 'plcyKywdNm',
+  period: 'aplyYmd',
+  url: 'aplyUrlAddr',
+  urlAlt: 'pblancUrl',
+};
+
+/* ---------------------------------------------------------------------
+ * 2) API 어댑터
+ * ------------------------------------------------------------------- */
+/**
+ * 온통청년 청년정책API에서 정책 목록을 가져와 화면 모델로 변환합니다.
+ * @param {string} apiKey  온통청년에서 발급받은 인증키
+ * @param {object} filters { pageNum, pageSize, keyword, mclsfNm } — 검색 조건(선택)
+ * @returns {Promise<Array>} 카드 모델 배열
+ */
+async function fetchYouthPoliciesFromApi(apiKey, filters = {}) {
+  const cfg = DATA_SOURCE_CONFIG;
+  if (!apiKey) throw new Error('인증키가 없습니다. DATA_SOURCE_CONFIG.apiKey 를 채워주세요.');
+
+  const params = new URLSearchParams();
+  params.set(cfg.keyParam, apiKey);
+  params.set('rtnType', 'json');
+  params.set(cfg.pageParam, String(filters.pageNum || 1));
+  params.set(cfg.sizeParam, String(filters.pageSize || cfg.pageSize));
+  if (filters.keyword) params.set('plcyKywdNm', filters.keyword); // 정책 키워드 검색
+  if (filters.mclsfNm) params.set('mclsfNm', filters.mclsfNm);    // 정책 중분류
+
+  const base = cfg.proxyUrl || cfg.endpoint;
+  const url = base + (base.includes('?') ? '&' : '?') + params.toString();
+
+  const res = await fetch(url, { headers: { Accept: 'application/json, application/xml' } });
+  if (!res.ok) throw new Error('온통청년 API 응답 오류 (HTTP ' + res.status + ')');
+
+  const raw = await res.text();
+  const items = parseYouthPolicyPayload(raw);
+  return items.map(normalizeApiPolicy).filter(Boolean);
+}
+
+/** JSON 응답과 XML 응답을 모두 받아 정책 배열로 돌려줍니다. */
+function parseYouthPolicyPayload(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return [];
+
+  // 1) JSON
+  if (text.startsWith('{')) {
+    const data = JSON.parse(text);
+    if (data.resultCode && String(data.resultCode) !== '200') {
+      throw new Error('온통청년 API 오류: ' + (data.resultMessage || data.resultCode));
+    }
+    const list = (data.result && (data.result.youthPolicyList || data.result.policyList)) || data.youthPolicyList || [];
+    return Array.isArray(list) ? list : [list];
+  }
+
+  // 2) XML (구 오픈API는 XML로 응답합니다)
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('온통청년 API 응답을 해석하지 못했습니다.');
+  return Array.from(doc.querySelectorAll('youthPolicy, item, policy')).map(function (node) {
+    const obj = {};
+    Array.from(node.children).forEach(function (child) { obj[child.tagName] = child.textContent; });
+    return obj;
+  });
+}
+
+/** API 원본 1건 → 화면 카드 모델 */
+function normalizeApiPolicy(item) {
+  if (!item) return null;
+  const pick = function (key) { const field = API_FIELD_MAP[key]; return field ? (item[field] || '') : ''; };
+  const title = String(pick('title')).trim();
+  if (!title) return null;
+
+  const ageMin = parseInt(pick('ageMin'), 10);
+  const ageMax = parseInt(pick('ageMax'), 10);
+  const keywords = String(pick('keywords') || '').split(/[,·]/).map(function (s) { return s.trim(); }).filter(Boolean);
+  const benefit = stripHtml(String(pick('benefit') || pick('desc'))).split(/[.\n]/)[0].slice(0, 60);
+
+  return {
+    id: pick('id') || title,
+    org: stripHtml(String(pick('org'))) || '온통청년',
+    title: title,
+    benefit: benefit || '지원 내용은 공고 확인',
+    desc: stripHtml(String(pick('desc'))).slice(0, 90),
+    type: guessTypeFromKeywords(keywords),
+    tags: keywords.slice(0, 3).map(function (k) { return '#' + k; }),
+    deadline: parseApiPeriod(pick('period')),
+    period: formatApiPeriod(pick('period')),
+    region: '전국',                    // zipCd 기반 지역 매칭은 승인 후 확장 지점
+    ageMin: isNaN(ageMin) ? null : ageMin,
+    ageMax: isNaN(ageMax) ? null : ageMax,
+    statuses: ['student', 'graduate', 'jobseeker', 'worker'],
+    incomes: ['all'],
+    target: ['지원 대상은 공고문에서 확인해 주세요.'],
+    support: ['지원 내용은 공고문에서 확인해 주세요.'],
+    docs: ['신청서', '신분증'],
+    link: pick('url') || pick('urlAlt') || '',
+    linkLabel: '공식 공고 보기',
+    source: 'live',
+  };
+}
+
+function guessTypeFromKeywords(keywords) {
+  const s = keywords.join(' ');
+  if (/주거|월세|전세|교통|버팀목|보증금/.test(s)) return '주거·교통';
+  if (/학자금|장학|등록금|대출/.test(s)) return '학자금·장학';
+  if (/취업|자격증|훈련|면접|일자리/.test(s)) return '취업·자격증';
+  return '현금·수당';
+}
+
+/** "20261201 ~ 20261231" 형태 → 'YYYY-MM-DD' (상시/파싱 불가는 null) */
+function parseApiPeriod(period) {
+  const m = String(period || '').match(/(\d{4})[-.]?(\d{2})[-.]?(\d{2})\s*[~\-]\s*(\d{4})[-.]?(\d{2})[-.]?(\d{2})/);
+  if (!m) return null;
+  return m[4] + '-' + m[5] + '-' + m[6];
+}
+
+/** 표시용 기간 문자열 정리 */
+function formatApiPeriod(period) {
+  const raw = String(period || '').trim();
+  if (!raw) return '공고 확인';
+  const m = raw.match(/(\d{4})[-.]?(\d{2})[-.]?(\d{2})\s*[~\-]\s*(\d{4})[-.]?(\d{2})[-.]?(\d{2})/);
+  if (!m) return raw;
+  return m[1] + '.' + m[2] + '.' + m[3] + ' ~ ' + m[4] + '.' + m[5] + '.' + m[6];
+}
+
+function stripHtml(html) {
+  return String(html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/* ---------------------------------------------------------------------
+ * 3) 예시 데이터 (2026년 12월 기준 실제 제도 15건)
+ *    type: 현금·수당 | 주거·교통 | 취업·자격증 | 학자금·장학
+ *    income: basic | low(중위 100% 이하) | mid(중위 150% 이하) | all(소득 무관)
+ * ------------------------------------------------------------------- */
+const SAMPLE_POLICIES = [
+  {
+    id: 'keis-kua-1', source: 'sample',
+    org: '고용노동부', title: '국민취업지원제도 1유형',
+    benefit: '구직촉진수당 월 50만원 × 최대 6개월',
+    desc: '취업 상담과 함께 구직활동비를 지원하는 취업 안전망',
+    type: '현금·수당',
+    tags: ['#취업준비생', '#소득요건', '#구직촉진수당'],
+    deadline: null, period: '상시 모집 (예산 소진 시 마감)',
+    region: '전국', ageMin: 15, ageMax: 69,
+    statuses: ['jobseeker', 'student', 'graduate'], incomes: ['basic', 'low'],
+    target: ['만 15~69세 미취업자', '가구 소득이 기준 중위소득 60% 이하', '재산 4억원 이하', '최근 2년 내 100일 또는 800시간 이상 취업 경험 없음'],
+    support: ['구직촉진수당 월 50만원 × 최대 6개월 (부양가족 있으면 추가)', '1:1 취업 상담과 취업활동계획 수립', '직업훈련·일경험·일자리 연계'],
+    docs: ['신분증', '구직신청서', '소득·재산 확인서류 (건강보험 납부확인서 등)'],
+    link: 'https://www.work24.go.kr', linkLabel: '고용24에서 신청하기',
+  },
+  {
+    id: 'keis-kua-2', source: 'sample',
+    org: '고용노동부', title: '국민취업지원제도 2유형',
+    benefit: '취업활동비용 최대 195만원 + 직업훈련 연계',
+    desc: '소득 요건과 상관없이 맞춤형 취업지원서비스를 받아요',
+    type: '현금·수당',
+    tags: ['#소득무관', '#취업준비생', '#취업활동비용'],
+    deadline: null, period: '상시 모집',
+    region: '전국', ageMin: 15, ageMax: 69,
+    statuses: ['jobseeker', 'graduate', 'student'], incomes: ['all'],
+    target: ['만 15~69세 미취업자', '1유형 소득·재산 요건에 해당하지 않아도 신청 가능', '취업 의지가 있는 사람'],
+    support: ['취업활동비용 최대 195만원', '취업 상담·직업훈련·일경험 연계', '취업 성공 시 취업성공수당 별도'],
+    docs: ['신분증', '구직신청서'],
+    link: 'https://www.work24.go.kr', linkLabel: '고용24에서 신청하기',
+  },
+  {
+    id: 'keis-card', source: 'sample',
+    org: '고용노동부', title: '국민내일배움카드',
+    benefit: '훈련비 최대 300만원 (5년간)',
+    desc: '자격증·실무 교육을 거의 무료로 들을 수 있는 훈련비 카드',
+    type: '취업·자격증',
+    tags: ['#자격증', '#훈련비', '#소득무관'],
+    deadline: null, period: '상시 발급',
+    region: '전국', ageMin: 15, ageMax: 69,
+    statuses: ['jobseeker', 'student', 'graduate', 'worker'], incomes: ['all'],
+    target: ['만 15~69세 국민 누구나 (재직자 포함)', '공무원·사립학교 교직원 등 제외 대상 아님', '1인당 5년간 1회 발급'],
+    support: ['훈련비 최대 300만원 (직종·취업률 따라 최대 500만원)', 'K-디지털 트레이닝 등 과정 선택', '훈련장려금 별도 지급 가능'],
+    docs: ['신분증', '고용24 회원가입(본인 인증)'],
+    link: 'https://www.work24.go.kr', linkLabel: '고용24에서 신청하기',
+  },
+  {
+    id: 'kosaf-nat1', source: 'sample',
+    org: '한국장학재단', title: '국가장학금 1유형',
+    benefit: '학기당 최대 약 350만원',
+    desc: '소득 1~8구간 대학생의 등록금을 직접 지원해요',
+    type: '학자금·장학',
+    tags: ['#대학생', '#등록금', '#소득구간'],
+    deadline: '2026-12-18', period: '2026.11.20 ~ 2026.12.18 (2027학년도 1학기 1차)',
+    region: '전국', ageMin: null, ageMax: null,
+    statuses: ['student', 'graduate'], incomes: ['basic', 'low', 'mid'],
+    target: ['국내 대학 학부 재학생 (신입·편입·재입학 포함)', '학자금 지원구간 8구간 이하', '재학 중 이수학점·성적 기준 충족'],
+    support: ['학자금 지원구간별 차등 지급 (학기당 최대 약 350만원)', '다자녀·지역인재 가산 지원', '등록금 초과분은 생활비로 사용 가능'],
+    docs: ['가족관계증명서', '소득·재산 확인서류 (서류 제출 대상자)', '본인 명의 계좌'],
+    link: 'https://www.kosaf.go.kr', linkLabel: '한국장학재단에서 신청하기',
+  },
+  {
+    id: 'kosaf-icl', source: 'sample',
+    org: '한국장학재단', title: '취업 후 상환 학자금대출 (ICL)',
+    benefit: '등록금 전액 + 생활비 대출',
+    desc: '졸업 후 소득이 생기면 갚는 저금리 학자금대출',
+    type: '학자금·장학',
+    tags: ['#대학생', '#학자금대출', '#소득연계'],
+    deadline: '2026-12-24', period: '2026.12.01 ~ 2026.12.24 (2027학년도 1학기)',
+    region: '전국', ageMin: null, ageMax: null,
+    statuses: ['student'], incomes: ['basic', 'low', 'mid'],
+    target: ['국내 대학 재학생', '학자금 지원구간 8구간 이하 (등록금대출 기준)', '직전 학기 성적 기준 충족'],
+    support: ['등록금 전액 (소득구간별 한도)', '생활비 대출 연 최대 200만원', '취업 후 소득이 일정 수준을 넘으면 상환 시작'],
+    docs: ['가족관계증명서', '본인 명의 계좌', '성적 증명(재학생)'],
+    link: 'https://www.kosaf.go.kr', linkLabel: '한국장학재단에서 신청하기',
+  },
+  {
+    id: 'mohw-savings', source: 'sample',
+    org: '보건복지부', title: '청년내일저축계좌',
+    benefit: '월 10~30만원 정부지원금 매칭',
+    desc: '저소득 근로 청년의 3년 자산형성을 돕는 매칭 통장',
+    type: '현금·수당',
+    tags: ['#저소득', '#자산형성', '#근로청년'],
+    deadline: '2026-12-12', period: '2026.11.25 ~ 2026.12.12',
+    region: '전국', ageMin: 19, ageMax: 34,
+    statuses: ['worker', 'jobseeker', 'graduate'], incomes: ['basic', 'low'],
+    target: ['만 19~34세 (신청 시점 기준)', '현재 근로 중인 사람', '가구 소득이 기준 중위소득 100% 이하', '가구 재산 일정 기준 이하'],
+    support: ['본인 저축 10만원 + 정부지원 10만원 (차상위·기초수급은 최대 30만원)', '3년 만기 시 최대 1,440만원', '장려금·유지 조건 충족 시 추가 지원'],
+    docs: ['신분증', '재직·근로 증명서', '소득·재산 확인서류', '본인 명의 통장'],
+    link: 'https://www.bokjiro.go.kr', linkLabel: '복지로에서 확인하기',
+  },
+  {
+    id: 'fsc-leap', source: 'sample',
+    org: '금융위원회', title: '청년도약계좌',
+    benefit: '월 최대 70만원 납입 · 5년 만기 최대 5,000만원',
+    desc: '정부 기여금과 비과세로 목돈을 만드는 청년 자산형성 상품',
+    type: '현금·수당',
+    tags: ['#소득무관', '#자산형성', '#비과세'],
+    deadline: null, period: '상시 가입 (은행 앱에서 신청)',
+    region: '전국', ageMin: 19, ageMax: 34,
+    statuses: ['worker', 'jobseeker', 'student', 'graduate'], incomes: ['all'],
+    target: ['만 19~34세', '개인소득 기준 (직전 과세기간 소득)', '가구소득 기준 충족 시 정부 기여금 확대'],
+    support: ['월 최대 70만원 자유 납입', '정부 기여금 월 최대 2.4만원 매칭', '이자소득 비과세 → 5년 만기 최대 약 5,000만원'],
+    docs: ['신분증', '휴대폰 본인 인증', '소득 확인 동의'],
+    link: 'https://www.fsc.go.kr', linkLabel: '청년도약계좌 안내 보기',
+  },
+  {
+    id: 'molit-monthly', source: 'sample',
+    org: '국토교통부', title: '청년월세 한시 특별지원',
+    benefit: '월 최대 20만원 × 최대 24개월',
+    desc: '독립 거주 무주택 청년의 월세 부담을 덜어주는 지원',
+    type: '주거·교통',
+    tags: ['#월세', '#무주택', '#소득요건'],
+    deadline: '2026-12-31', period: '2026.12.02 ~ 2026.12.31 (2차 모집)',
+    region: '전국', ageMin: 19, ageMax: 34,
+    statuses: ['student', 'graduate', 'jobseeker', 'worker'], incomes: ['basic', 'low'],
+    target: ['만 19~34세 무주택 청년', '부모와 따로 사는 독립 거주자', '가구 소득이 기준 중위소득 60% 이하', '보증금·월세 기준 이하 주택 거주'],
+    support: ['월 최대 20만원 × 최대 24개월 (생애 1회)', '실제 월세액 범위 내에서 지급', '지자체 자체 사업과 중복 시 조정'],
+    docs: ['임대차계약서', '주민등록등본', '소득·재산 확인서류', '본인 명의 통장'],
+    link: 'https://www.bokjiro.go.kr', linkLabel: '복지로에서 신청하기',
+  },
+  {
+    id: 'molit-kpass', source: 'sample',
+    org: '국토교통부', title: 'K-패스 (교통비 환급)',
+    benefit: '월 대중교통비 20~53% 환급',
+    desc: '대중교통을 월 15회 이상 이용하면 이용요금을 돌려받아요',
+    type: '주거·교통',
+    tags: ['#교통비', '#소득무관', '#대학생'],
+    deadline: null, period: '상시 (카드 발급 후 자동 적립)',
+    region: '전국', ageMin: null, ageMax: null,
+    statuses: ['student', 'graduate', 'jobseeker', 'worker'], incomes: ['all'],
+    target: ['만 19세 이상 (청년·일반 구분)', '월 15회 이상 대중교통 이용', 'K-패스 참여 카드 발급'],
+    support: ['일반 20% · 청년 30% · 다자녀 2자녀 30% / 3자녀 이상 53% 환급', '월 최대 60회까지 적립', '버스·지하철·광역버스 포함'],
+    docs: ['신분증', 'K-패스 카드 신청(카드사 앱)'],
+    link: 'https://www.kpass.go.kr', linkLabel: 'K-패스에서 확인하기',
+  },
+  {
+    id: 'hug-jeonse', source: 'sample',
+    org: '주택도시기금', title: '중소기업취업청년 전월세보증금 대출',
+    benefit: '보증금 최대 1억원 · 연 1.2%대',
+    desc: '중소·중견기업에 다니는 청년의 이사 보증금을 낮은 금리로',
+    type: '주거·교통',
+    tags: ['#전세자금', '#청년', '#저금리'],
+    deadline: null, period: '상시 (은행 창구·앱 신청)',
+    region: '전국', ageMin: 19, ageMax: 34,
+    statuses: ['worker'], incomes: ['all'],
+    target: ['만 19~34세 무주택 세대주', '중소·중견기업 재직자 (재직 1년 이상 등)', '부부합산 연소득 기준 이하', '임차보증금 기준 이하 주택'],
+    support: ['임차보증금의 최대 1억원', '연 1.2~1.5% 저금리 (소득·보증금별 차등)', '2년 단위 재연장 가능'],
+    docs: ['재직증명서', '임대차계약서', '소득 확인서류', '주민등록등본'],
+    link: 'https://nhuf.molit.go.kr', linkLabel: '주택도시기금에서 확인하기',
+  },
+  {
+    id: 'gg-interview', source: 'sample',
+    org: '경기도', title: '경기도 청년 면접수당',
+    benefit: '면접 1회당 5만원 · 연 최대 30만원',
+    desc: '구직 중 면접을 볼 때마다 지급되는 경기도 지역화폐',
+    type: '취업·자격증',
+    tags: ['#경기', '#면접비', '#취업준비생'],
+    deadline: '2026-12-21', period: '2026.12.01 ~ 2026.12.21',
+    region: '경기', ageMin: 19, ageMax: 39,
+    statuses: ['jobseeker', 'graduate', 'student'], incomes: ['all'],
+    target: ['경기도 거주 만 19~39세 미취업 청년', '면접 참여 이력 확인 가능', '연 1회 신청 (연 최대 6회분)'],
+    support: ['면접 1회당 5만원, 연 최대 30만원', '경기 지역화폐로 지급', '온라인·대면 면접 모두 인정'],
+    docs: ['면접 확인서(회사 발급)', '주민등록등본', '본인 명의 지역화폐 카드'],
+    link: 'https://www.gg.go.kr', linkLabel: '경기도 청년 면접수당 신청',
+  },
+  {
+    id: 'cn-cert', source: 'sample',
+    org: '충청남도', title: '충남 청년 자격증 응시료 지원',
+    benefit: '응시료 최대 연 20만원 지원',
+    desc: '취업 준비 청년의 자격증 시험 응시료 부담을 줄여줘요',
+    type: '취업·자격증',
+    tags: ['#충남', '#자격증', '#응시료'],
+    deadline: '2026-12-31', period: '2026.12.01 ~ 2026.12.31 (예산 소진 시 조기 마감)',
+    region: '충남', ageMin: 19, ageMax: 39,
+    statuses: ['student', 'graduate', 'jobseeker'], incomes: ['all'],
+    target: ['충청남도 거주 만 19~39세 청년', '국가기술자격·어학시험 응시 이력 보유', '연 1회, 최대 3개 시험까지 신청'],
+    support: ['응시료 실비 지원 (연 최대 20만원)', '국가기술자격·국가공인 민간자격·어학시험 포함', '본인 명의 계좌로 환급'],
+    docs: ['응시료 결제 영수증', '주민등록등본', '자격시험 응시 확인서'],
+    link: 'https://www.chungnam.go.kr', linkLabel: '충남 청년정책에서 신청',
+  },
+  {
+    id: 'seoul-allowance', source: 'sample',
+    org: '서울특별시', title: '서울시 청년수당',
+    benefit: '월 50만원 × 최대 6개월',
+    desc: '미취업 청년의 구직활동을 위한 서울시 활동지원금',
+    type: '현금·수당',
+    tags: ['#서울', '#구직활동', '#미취업'],
+    deadline: '2027-01-16', period: '2027.01.05 ~ 2027.01.16 (2027년 1차 모집 예정)',
+    region: '서울', ageMin: 19, ageMax: 34,
+    statuses: ['jobseeker', 'graduate'], incomes: ['all'],
+    target: ['서울 거주 만 19~34세 미취업 청년', '졸업 후 미취업 상태이거나 최근 졸업자', '기준 중위소득 150% 이하'],
+    support: ['월 50만원 × 최대 6개월 (총 300만원)', '활동지원금 자유 사용', '진로 상담·프로그램 연계'],
+    docs: ['주민등록등본', '졸업증명서(해당자)', '소득 확인서류'],
+    link: 'https://youth.seoul.go.kr', linkLabel: '서울 청년몽땅정보통에서 신청',
+  },
+  {
+    id: 'cn-suit', source: 'sample',
+    org: '충남청년센터', title: '청년 면접정장 무료대여',
+    benefit: '정장·구두 등 연 3회 무료 대여',
+    desc: '면접 때마다 정장을 무료로 빌려 입을 수 있어요',
+    type: '취업·자격증',
+    tags: ['#충남', '#면접정장', '#소득무관'],
+    deadline: null, period: '상시 (센터 예약 후 방문)',
+    region: '충남', ageMin: 19, ageMax: 39,
+    statuses: ['jobseeker', 'graduate', 'student'], incomes: ['all'],
+    target: ['충청남도 거주 만 19~39세 청년', '면접 예정자 (공기업·사기업 모두)', '본인 사이즈 예약 가능'],
+    support: ['정장 한 벌 + 구두·셔츠·벨트 무료 대여', '연 3회까지 (회당 3일)', '면접용 헤어·메이크업 서비스 별도 운영'],
+    docs: ['신분증', '면접 확인서(문자·메일 캡처 가능)'],
+    link: 'https://www.cnyd.or.kr', linkLabel: '충남청년센터 예약',
+  },
+  {
+    id: 'gg-basic', source: 'sample',
+    org: '경기도', title: '경기도 청년기본소득',
+    benefit: '연 100만원 (분기 25만원) 지역화폐 지급',
+    desc: '만 24세 경기도 청년에게 지급하는 기본소득',
+    type: '현금·수당',
+    tags: ['#경기', '#만24세', '#지역화폐'],
+    deadline: '2026-12-15', period: '2026.12.01 ~ 2026.12.15 (4분기 신청)',
+    region: '경기', ageMin: 24, ageMax: 24,
+    statuses: ['student', 'graduate', 'jobseeker', 'worker'], incomes: ['all'],
+    target: ['경기도 거주 만 24세 청년', '신청일 기준 경기도에 주민등록', '과거 수령 이력 없음 (생애 1회)'],
+    support: ['연 100만원을 분기 25만원씩 지역화폐로 지급', '경기 지역화폐 가맹점에서 사용', '온라인 신청 후 카드 수령'],
+    docs: ['주민등록등본', '본인 명의 휴대폰 인증'],
+    link: 'https://www.gg.go.kr', linkLabel: '경기도 청년기본소득 신청',
+  },
+];
+
+/* ---------------------------------------------------------------------
+ * 4) 상태 & 매칭
+ * ------------------------------------------------------------------- */
+const REGION_OPTIONS = ['서울', '경기', '인천', '충남', '충북', '대전', '부산', '대구', '광주'];
+const STATUS_LABELS = { student: '대학생 재학', graduate: '졸업예정자', jobseeker: '취업준비생', unemployed: '무직', worker: '직장인·자영업자' };
+const INCOME_LABELS = { basic: '기초생활수급·차상위', low: '중위소득 100% 이하', mid: '중위소득 150% 이하', all: '중위소득 150% 초과', unknown: '소득 잘 모르겠어요' };
+const TYPES = ['현금·수당', '주거·교통', '취업·자격증', '학자금·장학'];
+
+const TODAY = (function () {
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+})();
+
+const state = {
+  ageBand: null,      // '19-34' | '35-49' | '50-'
+  ageExact: null,     // 직접 입력한 만 나이
+  region: '',         // '' = 전체
+  status: '',
+  income: '',
+  type: '전체',
+  sort: 'deadline',
+  hasSearched: false,
+  needsRefresh: false,
+};
+
+let ALL_POLICIES = SAMPLE_POLICIES.slice();
+
+function bandRange(band) {
+  if (band === '19-34') return [19, 34];
+  if (band === '35-49') return [35, 49];
+  if (band === '50-') return [50, 200];
+  return null;
+}
+
+function bandOfAge(age) {
+  if (age == null) return null;
+  if (age >= 19 && age <= 34) return '19-34';
+  if (age >= 35 && age <= 49) return '35-49';
+  if (age >= 50) return '50-';
+  return null;
+}
+
+function daysLeft(deadline) {
+  if (!deadline) return null;
+  const parts = deadline.split('-').map(Number);
+  const end = new Date(parts[0], parts[1] - 1, parts[2]);
+  return Math.round((end - TODAY) / 86400000);
+}
+
+function matchesAge(p) {
+  const exact = state.ageExact;
+  const range = bandRange(state.ageBand);
+  if (exact == null && !range) return true;
+  const age = exact != null ? exact : range[0];
+  // 구간 선택 시 구간 안의 나이가 하나라도 겹치면 통과
+  const lo = exact != null ? age : range[0];
+  const hi = exact != null ? age : range[1];
+  if (p.ageMin != null && hi < p.ageMin) return false;
+  if (p.ageMax != null && lo > p.ageMax) return false;
+  return true;
+}
+
+function matchesRegion(p) {
+  if (!state.region) return true;
+  if (p.region === '전국') return true;
+  if (state.region === '기타') return REGION_OPTIONS.indexOf(p.region) === -1;
+  return p.region === state.region;
+}
+
+function matchesStatus(p) {
+  if (!state.status) return true;
+  const list = p.statuses || [];
+  if (state.status === 'unemployed') {
+    return list.indexOf('unemployed') !== -1 || list.indexOf('jobseeker') !== -1;
+  }
+  return list.indexOf(state.status) !== -1;
+}
+
+function matchesIncome(p) {
+  if (!state.income) return true;
+  const incomes = p.incomes || ['all'];
+  return incomeRankSatisfied(state.income, incomes);
+}
+
+/** 선택한 소득 구간이 정책의 지원 범위에 들어가는지 (unknown = 전체 표시) */
+function incomeRankSatisfied(selected, incomes) {
+  if (selected === 'unknown') return true;          // '잘 모르겠어요'는 빠짐없이 모두 보여주고 카드에 배지로 구분
+  if (incomes.indexOf('all') !== -1) return true;   // 정책이 소득 무관이면 항상 표시
+  return incomes.indexOf(selected) !== -1;
+}
+
+function filteredPolicies() {
+  return ALL_POLICIES.filter(function (p) {
+    return matchesAge(p) && matchesRegion(p) && matchesStatus(p) && matchesIncome(p);
+  });
+}
+
+function sortedPolicies(list) {
+  const arr = list.slice();
+  if (state.sort === 'recommend') {
+    arr.sort(function (a, b) { return score(b) - score(a); });
+  } else {
+    arr.sort(function (a, b) {
+      const da = daysLeft(a.deadline);
+      const db = daysLeft(b.deadline);
+      const va = da == null ? 9999 : (da < 0 ? 9998 : da);
+      const vb = db == null ? 9999 : (db < 0 ? 9998 : db);
+      return va - vb;
+    });
+  }
+  return arr;
+}
+
+function score(p) {
+  let s = 0;
+  if (state.region && matchesRegion(p) && p.region !== '전국') s += 3;   // 내 지역 전용 정책
+  if (state.status && matchesStatus(p)) s += 2;
+  if (state.income && matchesIncome(p)) s += 1;
+  const d = daysLeft(p.deadline);
+  if (d != null && d >= 0 && d <= 14) s += 2;                            // 곧 마감
+  if (d != null && d < 0) s -= 3;                                        // 이미 마감
+  if (p.link) s += 1;
+  return s;
+}
+
+/* ---------------------------------------------------------------------
+ * 5) 렌더링
+ * ------------------------------------------------------------------- */
+const $ = function (sel) { return document.querySelector(sel); };
+const $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+function badgeHtml(p) {
+  const d = daysLeft(p.deadline);
+  if (d == null) return '<span class="badge badge-always">상시</span>';
+  if (d < 0) return '<span class="badge badge-closed">마감</span>';
+  if (d === 0) return '<span class="badge badge-urgent">D-DAY</span>';
+  return '<span class="badge badge-urgent">D-' + d + '</span>';
+}
+
+function policyCardHtml(p) {
+  const tags = (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+  const applyBtn = p.link
+    ? '<a class="apply" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">신청하기</a>'
+    : '<span class="apply off">신청 경로 확인</span>';
+  const incomes = p.incomes || ['all'];
+  const incomeBadge = (state.income === 'unknown' && incomes.indexOf('all') === -1)
+    ? '<span class="badge badge-income">소득 조건 확인</span>'
+    : '';
+  return '' +
+    '<article class="card policy" data-id="' + esc(p.id) + '">' +
+      '<div class="policy-top"><span class="org">' + esc(p.org) + '</span>' +
+        '<span class="policy-badges">' + incomeBadge + badgeHtml(p) + '</span></div>' +
+      '<h3>' + esc(p.title) + '</h3>' +
+      '<p class="benefit">' + esc(p.benefit) + '</p>' +
+      '<p class="pdesc">' + esc(p.desc) + '</p>' +
+      '<div class="ptags">' + tags + '</div>' +
+      '<div class="policy-foot">' +
+        '<button class="more" type="button" data-open="' + esc(p.id) + '">자세히 보기</button>' +
+        applyBtn +
+      '</div>' +
+    '</article>';
+}
+
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function activeLineText() {
+  const bits = [];
+  if (state.ageExact != null) bits.push('만 ' + state.ageExact + '세');
+  else if (state.ageBand) bits.push('만 ' + state.ageBand.replace('-', '~') + '세');
+  if (state.region) bits.push(state.region);
+  if (state.status) bits.push(STATUS_LABELS[state.status]);
+  if (state.income) bits.push(INCOME_LABELS[state.income]);
+  return bits.join(' · ');
+}
+
+function updateActionBtn() {
+  const btn = $('#searchBtn');
+  if (!btn) return;
+  if (!state.hasSearched) {
+    btn.textContent = '내 지원금 조회하기';
+  } else if (state.needsRefresh) {
+    btn.textContent = '변경된 조건으로 다시 조회';
+  } else {
+    btn.textContent = '공유하기';
+  }
+}
+
+function render() {
+  const head = $('#resultHead');
+  if (head) head.hidden = !state.hasSearched;
+  updateActionBtn();
+  if (!state.hasSearched) return;
+
+  const base = filteredPolicies();
+
+  // 유형별 개수 (다른 조건은 반영, 유형 필터는 제외한 모수)
+  const counts = { '전체': base.length };
+  TYPES.forEach(function (t) { counts[t] = base.filter(function (p) { return p.type === t; }).length; });
+  $$('#typeChips .type-chip').forEach(function (btn) {
+    const t = btn.dataset.type;
+    const n = btn.querySelector('.n');
+    if (n) n.textContent = counts[t] ? counts[t] : '';
+    btn.setAttribute('aria-pressed', String(state.type === t));
+  });
+
+  const list = sortedPolicies(state.type === '전체' ? base : base.filter(function (p) { return p.type === state.type; }));
+
+  // 요약
+  const urgent = list.filter(function (p) { const d = daysLeft(p.deadline); return d != null && d >= 0 && d <= 14; }).length;
+  const always = list.filter(function (p) { return p.deadline == null; }).length;
+  const typeCount = new Set(list.map(function (p) { return p.type; })).size;
+  $('#countNum').textContent = list.length;
+  $('#statUrgent').textContent = urgent;
+  $('#statAlways').textContent = always;
+  $('#statTypes').textContent = typeCount;
+  $('#listCount').textContent = list.length + '건 표시 중';
+
+  const line = activeLineText();
+  const activeEl = $('#activeLine');
+  if (line) { activeEl.hidden = false; activeEl.textContent = '내 조건 · ' + line; }
+  else { activeEl.hidden = true; }
+
+  // 소득을 모르겠다고 고른 경우 안내
+  const unknownNote = $('#unknownNote');
+  if (unknownNote) unknownNote.hidden = state.income !== 'unknown';
+
+  // 목록
+  const wrap = $('#policyList');
+  if (!list.length) {
+    wrap.innerHTML = '' +
+      '<div class="card empty">' +
+        '<div class="emo">🔍</div>' +
+        '<h3>조건에 맞는 지원금이 없어요</h3>' +
+        '<p>나이·지역·소득 조건을 조금 넓히면 더 찾을 수 있어요.</p>' +
+        '<button type="button" id="emptyReset">조건 초기화</button>' +
+      '</div>';
+    const er = $('#emptyReset');
+    if (er) er.addEventListener('click', resetAll);
+    return;
+  }
+  wrap.innerHTML = list.map(policyCardHtml).join('');
+}
+
+/* ---------------------------------------------------------------------
+ * 6) 이벤트 바인딩
+ * ------------------------------------------------------------------- */
+function syncChips() {
+  $$('.chip[data-band]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(state.ageBand === b.dataset.band && state.ageExact == null));
+  });
+  $$('.chip[data-status]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(state.status === b.dataset.status));
+  });
+  $$('.chip[data-income]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(state.income === b.dataset.income));
+  });
+  $('#regionSelect').value = state.region;
+  $$('.sort-chip').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(state.sort === b.dataset.sort));
+  });
+  $$('#typeChips .type-chip').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(state.type === b.dataset.type));
+  });
+}
+
+function resetAll() {
+  state.ageBand = null; state.ageExact = null; state.region = '';
+  state.status = ''; state.income = ''; state.type = '전체'; state.sort = 'deadline';
+  state.hasSearched = false; state.needsRefresh = false;
+  syncChips(); render(); updateUrl();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('조건을 초기화했어요');
+}
+
+function runSearch(shouldScroll) {
+  state.hasSearched = true;
+  state.needsRefresh = false;
+  render();
+  updateUrl();
+  if (shouldScroll) {
+    const head = $('#resultHead');
+    if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function onConditionChange() {
+  if (state.hasSearched) state.needsRefresh = true;
+  syncChips();
+  updateActionBtn();
+}
+
+function bindEvents() {
+  // 나이 칩
+  $$('.chip[data-band]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const band = btn.dataset.band;
+      const on = state.ageBand === band;
+      state.ageBand = on ? null : band;
+      state.ageExact = null;
+      onConditionChange();
+    });
+  });
+
+  // 지역
+  $('#regionSelect').addEventListener('change', function (e) {
+    state.region = e.target.value;
+    onConditionChange();
+  });
+
+  // 상태
+  $$('.chip[data-status]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.status = state.status === btn.dataset.status ? '' : btn.dataset.status;
+      onConditionChange();
+    });
+  });
+
+  // 소득
+  $$('.chip[data-income]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.income = state.income === btn.dataset.income ? '' : btn.dataset.income;
+      onConditionChange();
+    });
+  });
+
+  // 유형 필터 (결과 화면 안)
+  $$('#typeChips .type-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.type = btn.dataset.type;
+      syncChips(); render(); updateUrl();
+    });
+  });
+
+  // 정렬 (결과 화면 안)
+  $$('.sort-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.sort = btn.dataset.sort;
+      syncChips(); render(); updateUrl();
+    });
+  });
+
+  // 초기화 / 조회
+  $('#resetBtn').addEventListener('click', resetAll);
+  $('#searchBtn').addEventListener('click', function () {
+    if (!state.hasSearched || state.needsRefresh) {
+      runSearch(true);
+    } else {
+      copyResultLink();
+    }
+  });
+
+  // 카드 상세
+  $('#policyList').addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-open]');
+    if (btn) openSheet(btn.dataset.open);
+  });
+
+  // 시트 닫기
+  $('#backdrop').addEventListener('click', function (e) {
+    if (e.target.id === 'backdrop') closeSheet();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!$('#calcBackdrop').hidden) { closeCalc(); return; }
+    if (!$('#backdrop').hidden) closeSheet();
+  });
+}
+
+/* ---------------------------------------------------------------------
+ * 7) 바텀시트
+ * ------------------------------------------------------------------- */
+let lastFocus = null;
+
+function openSheet(id) {
+  const p = ALL_POLICIES.filter(function (x) { return x.id === id; })[0];
+  if (!p) return;
+  lastFocus = document.activeElement;
+
+  const d = daysLeft(p.deadline);
+  const ddayText = d == null ? '상시 신청' : (d < 0 ? '신청 기간 종료' : (d === 0 ? '오늘 마감' : 'D-' + d));
+
+  $('#sheetHead').innerHTML = '' +
+    '<div class="sheet-topline"><span class="org">' + esc(p.org) + '</span>' + badgeHtml(p) + '</div>' +
+    '<h2 id="sheetTitle">' + esc(p.title) + '</h2>' +
+    '<p class="sheet-benefit">' + esc(p.benefit) + '</p>' +
+    '<button class="sheet-close" type="button" id="sheetClose" aria-label="닫기">✕</button>';
+
+  const listHtml = function (arr) {
+    return '<ul>' + arr.map(function (t) {
+      return '<li><span class="check">✓</span><span class="txt">' + esc(t) + '</span></li>';
+    }).join('') + '</ul>';
+  };
+
+  $('#sheetBody').innerHTML = '' +
+    '<div class="sblock">' +
+      '<h3><span class="dot"></span>지원 대상 체크리스트</h3>' + listHtml(p.target) +
+    '</div>' +
+    '<div class="sblock">' +
+      '<h3><span class="dot"></span>지원 내용</h3>' + listHtml(p.support) +
+    '</div>' +
+    '<div class="sblock">' +
+      '<h3><span class="dot"></span>신청 기간</h3>' +
+      '<div class="period-box"><span>' + esc(p.period) + '</span><b class="dday">' + esc(ddayText) + '</b></div>' +
+    '</div>' +
+    '<div class="sblock">' +
+      '<h3><span class="dot"></span>필요 서류</h3>' + listHtml(p.docs) +
+    '</div>' +
+    '<div class="sheet-cta">' +
+      (p.link
+        ? '<a class="btn btn-primary" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + esc(p.linkLabel || '공식 페이지에서 신청하기') + ' ↗</a>'
+        : '<button class="btn btn-ghost" type="button">온라인 신청 경로 준비 중</button>') +
+      '<span class="sub-link">공식 페이지에서 최종 자격·금액을 확인하세요</span>' +
+    '</div>' +
+    '<p class="sheet-warn">' + (p.source === 'live'
+      ? '이 정보는 온통청년 청년정책API에서 실시간으로 가져왔어요. 세부 조건은 공고문을 확인해 주세요.'
+      : '이 화면은 프로토타입이며 예시 데이터로 표시됩니다. 실제 신청 전 공식 공고에서 자격·기간·금액을 확인해 주세요.') + '</p>';
+
+  const backdrop = $('#backdrop');
+  backdrop.hidden = false;
+  requestAnimationFrame(function () { backdrop.classList.add('show'); });
+  document.body.style.overflow = 'hidden';
+  $('#sheetClose').addEventListener('click', closeSheet);
+  $('#sheet').focus({ preventScroll: true });
+}
+
+function closeSheet() {
+  const backdrop = $('#backdrop');
+  backdrop.classList.remove('show');
+  if ($('#calcBackdrop').hidden) document.body.style.overflow = '';
+  window.setTimeout(function () { backdrop.hidden = true; }, 200);
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+
+/* ---------------------------------------------------------------------
+ * 7-2) 소득구간 10초 계산기
+ *   2026년 기준 중위소득 — 보건복지부 고시 제2025-135호 (2026.1.1 시행)
+ *    1인 2,564,238 / 2인 4,199,292 / 3인 5,359,036 / 4인 6,494,738 / 5인 7,556,719원
+ *   2026년 건강보험료율 7.19% (가입자·사용자 각 50% 부담)
+ *   → 계산 결과는 '참고용 추정치'로만 안내합니다.
+ * ------------------------------------------------------------------- */
+const MEDIAN_MONTH = { 1: 2564238, 2: 4199292, 3: 5359036, 4: 6494738, 5: 7556719 };
+const HEALTH_RATE = 0.0719;
+const CALC_LABELS = { basic: '기초생활수급·차상위', low: '중위소득 100% 이하', mid: '중위소득 150% 이하', all: '중위소득 150% 초과' };
+const GRANT_LABELS = { basic: '기초·차상위', low: '1~5구간', mid: '6~8구간', all: '9~10구간' };
+
+const calc = {
+  hh: 1,                                    // 1~5 (5 = 5인 이상)
+  tab: 'income',                            // income | premium | grant
+  income: 300,                              // 만원 단위
+  premium: 15,                              // 만원 단위
+  premiumMode: 'self',                      // self | family
+  grant: '',
+  chosen: { income: false, premium: false, grant: false },
+};
+
+function manText(won) {
+  return Math.round(won / 10000).toLocaleString('ko-KR') + '만원';
+}
+
+/** 월 소득(원) → 소득 구간 키 + 기준 중위소득 대비 % (기초·차상위는 중위 50% 이하로 간주) */
+function classifyIncome(monthlyWon, hh) {
+  const median = MEDIAN_MONTH[hh];
+  const pct = Math.round((monthlyWon / median) * 100);
+  let key;
+  if (monthlyWon <= median * 0.5) key = 'basic';
+  else if (monthlyWon <= median) key = 'low';
+  else if (monthlyWon <= median * 1.5) key = 'mid';
+  else key = 'all';
+  return { key: key, pct: pct, median: median };
+}
+
+function calcResultData() {
+  if (calc.tab === 'income') {
+    if (!calc.chosen.income) return null;
+    const est = classifyIncome(calc.income * 10000, calc.hh);
+    return {
+      key: est.key,
+      desc: (calc.hh === 5 ? '5인 이상' : calc.hh + '인') + ' 가구 · 가족 합산 월 소득 ' + calc.income.toLocaleString('ko-KR') + '만원은 기준 중위소득 ' + manText(est.median) + '의 약 ' + est.pct + '% 수준이에요.',
+      caveat: '참고용 추정치예요 · 실제 판정은 재산 환산을 포함한 소득인정액에 따라 달라져요.'
+        + (calc.hh === 5 ? ' 6인 이상 가구는 5인 기준으로 계산했어요.' : ''),
+    };
+  }
+  if (calc.tab === 'premium') {
+    if (!calc.chosen.premium || calc.premium <= 0) return null;
+    const salary = (calc.premium * 10000 * 2) / HEALTH_RATE;
+    const est = classifyIncome(salary, calc.hh);
+    return {
+      key: est.key,
+      desc: (calc.premiumMode === 'family' ? '가족 합산 건보료 ' : '본인부담 건보료 ') + calc.premium.toLocaleString('ko-KR') + '만원 → 월 소득 약 ' + manText(salary) + ' 추정 · 기준 중위소득의 약 ' + est.pct + '% 수준이에요.',
+      caveat: '참고용 추정치예요 · 지역가입자이거나 소득이 여러 명에게 나뉘어 있으면 오차가 커요.',
+    };
+  }
+  if (calc.tab === 'grant') {
+    if (!calc.chosen.grant || !calc.grant) return null;
+    return {
+      key: calc.grant,
+      desc: '학자금 지원구간 ' + GRANT_LABELS[calc.grant] + '은 ' + CALC_LABELS[calc.grant] + '에 해당해요.',
+      caveat: '학자금 지원구간은 매년 소득·재산 심사로 정해져요. 통지받은 구간을 그대로 골라주세요.',
+    };
+  }
+  return null;
+}
+
+function setRangeFill(el) {
+  const min = Number(el.min) || 0;
+  const max = Number(el.max) || 100;
+  const val = Number(el.value) || 0;
+  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+  el.style.setProperty('--fill', pct + '%');
+}
+
+function renderCalc() {
+  // 1) 가구원 수
+  $$('#hhChips .cs-chip').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(Number(b.dataset.hh) === calc.hh));
+  });
+
+  // 2) 탭
+  $$('.cs-tab').forEach(function (b) {
+    b.setAttribute('aria-selected', String(calc.tab === b.dataset.tab));
+  });
+  $$('.cs-panel').forEach(function (p) {
+    p.hidden = p.id !== 'panel-' + calc.tab;
+  });
+
+  // 2-1) 월 소득
+  $('#incomeValue').textContent = Number(calc.income).toLocaleString('ko-KR');
+  const ir = $('#incomeRange');
+  if (Number(ir.value) !== calc.income) ir.value = calc.income;
+  setRangeFill(ir);
+  $$('#incomePresets .cs-chip').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(calc.chosen.income && Number(b.dataset.incomePreset) === calc.income));
+  });
+
+  // 2-2) 건보료
+  $('#premiumValue').textContent = Number(calc.premium).toLocaleString('ko-KR');
+  const pr = $('#premiumRange');
+  pr.max = calc.premiumMode === 'family' ? 80 : 40;
+  if (Number(pr.value) !== calc.premium) pr.value = calc.premium;
+  setRangeFill(pr);
+  $$('#premiumMode button').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(calc.premiumMode === b.dataset.premiumMode));
+  });
+  $('#premiumCap').textContent = calc.premiumMode === 'family' ? '가구원 건보료 본인부담 합계' : '직장가입자 본인부담 건보료';
+  $('#premiumNote').textContent = calc.premiumMode === 'family'
+    ? '가족이 내는 건보료를 모두 더해 넣어주세요. × 2(사업주 부담 포함) ÷ 7.19%로 가구 월 소득을 추정해요.'
+    : '본인부담 × 2(사업주 부담 포함) ÷ 건강보험료율 7.19%로 월 소득을 추정해요.';
+
+  // 2-3) 장학금 구간
+  $$('#grantChips .cs-chip').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(calc.chosen.grant && calc.grant === b.dataset.grant));
+  });
+
+  // 결과 반영
+  const data = calcResultData();
+  const box = $('#calcResult');
+  const applyBtn = $('#calcApply');
+  const descEl = $('#calcResultDesc');
+  const caveatEl = $('#calcResultCaveat');
+
+  if (data) {
+    box.classList.add('on');
+    $('#calcResultValue').textContent = CALC_LABELS[data.key];
+    descEl.textContent = data.desc;
+    caveatEl.textContent = data.caveat;
+    applyBtn.disabled = false;
+  } else {
+    box.classList.remove('on');
+    $('#calcResultValue').textContent = '아직 몰라요';
+    descEl.textContent = (calc.tab === 'premium' && calc.chosen.premium)
+      ? '건보료가 0원이면(피부양자 등) 이 방법으로는 알기 어려워요. 월 소득이나 장학금 구간으로 확인해 보세요.'
+      : '가구원 수를 확인하고, 아는 항목 하나만 선택하면 바로 계산돼요.';
+    caveatEl.textContent = '참고용 추정치예요 · 실제 구간은 소득·재산 산정 방식에 따라 달라질 수 있어요.';
+    applyBtn.disabled = true;
+  }
+}
+
+function openCalc() {
+  lastFocus = document.activeElement;
+  const bd = $('#calcBackdrop');
+  renderCalc();
+  bd.hidden = false;
+  requestAnimationFrame(function () { bd.classList.add('show'); });
+  document.body.style.overflow = 'hidden';
+  $('#calcSheet').focus({ preventScroll: true });
+}
+
+function closeCalc() {
+  const bd = $('#calcBackdrop');
+  bd.classList.remove('show');
+  if ($('#backdrop').hidden) document.body.style.overflow = '';
+  window.setTimeout(function () { bd.hidden = true; }, 200);
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+
+function bindCalc() {
+  $('#openIncomeCalc').addEventListener('click', openCalc);
+  $('#calcClose').addEventListener('click', closeCalc);
+  $('#calcBackdrop').addEventListener('click', function (e) {
+    if (e.target.id === 'calcBackdrop') closeCalc();
+  });
+
+  $$('#hhChips .cs-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      calc.hh = Number(btn.dataset.hh);
+      renderCalc();
+    });
+  });
+
+  $$('.cs-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      calc.tab = btn.dataset.tab;
+      renderCalc();
+    });
+  });
+
+  $('#incomeRange').addEventListener('input', function (e) {
+    calc.income = Math.max(0, Math.min(1500, Number(e.target.value) || 0));
+    calc.chosen.income = true;
+    renderCalc();
+  });
+
+  $$('#incomePresets .cs-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      calc.income = Number(btn.dataset.incomePreset);
+      calc.chosen.income = true;
+      renderCalc();
+    });
+  });
+
+  $('#premiumRange').addEventListener('input', function (e) {
+    calc.premium = Math.max(0, Number(e.target.value) || 0);
+    calc.chosen.premium = true;
+    renderCalc();
+  });
+
+  $$('#premiumMode button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      calc.premiumMode = btn.dataset.premiumMode;
+      renderCalc();
+    });
+  });
+
+  $$('#grantChips .cs-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      calc.grant = btn.dataset.grant;
+      calc.chosen.grant = true;
+      renderCalc();
+    });
+  });
+
+  $('#calcApply').addEventListener('click', function () {
+    const data = calcResultData();
+    if (!data) return;
+    state.income = data.key;
+    onConditionChange(); closeCalc();
+    toast('소득 구간을 적용했어요 · ' + CALC_LABELS[data.key]);
+  });
+
+  $('#calcUnknown').addEventListener('click', function () {
+    state.income = 'unknown';
+    onConditionChange(); closeCalc();
+    toast('소득 조건이 있는 지원금까지 모두 보여드려요');
+  });
+}
+
+/* ---------------------------------------------------------------------
+ * 8) URL 동기화 / 링크 복사 / 토스트
+ * ------------------------------------------------------------------- */
+function updateUrl() {
+  /* 개인정보 보호를 위해 선택한 조건을 URL에 남기지 않음 */
+}
+
+function readUrl() {
+  /* 기본 진입 시 항상 초기 선택 화면부터 시작 */
+}
+
+function buildShareUrl() {
+  return location.href.split('#')[0].split('?')[0];
+}
+
+async function copyResultLink() {
+  const url = buildShareUrl();
+  const isCert = certState.mainTab === 'cert';
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: isCert ? '직무별 자격증 — 로그인 없이 10초 만에 추천' : '내 지원금 — 로그인 없이 10초 만에 찾기',
+        text: isCert ? '내 취업 분야에 맞는 필수·우대 자격증을 10초 만에 확인해 보세요!' : '내 조건에 맞는 지원금을 10초 만에 찾아보세요!',
+        url: url
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    }
+  } catch (err) { ok = false; }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+  }
+  toast(ok ? '사이트 주소를 복사했어요' : '주소를 복사하지 못했어요. 주소창의 주소를 복사해 주세요');
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(function () { el.classList.remove('show'); }, 2200);
+}
+
+/* ---------------------------------------------------------------------
+ * 9) 데이터 로드 (API → 실패 시 예시 데이터)
+ * ------------------------------------------------------------------- */
+async function loadPolicies() {
+  const cfg = DATA_SOURCE_CONFIG;
+  if (!cfg.useLiveApi || !cfg.apiKey) {
+    ALL_POLICIES = SAMPLE_POLICIES.slice();
+    return { mode: 'sample' };
+  }
+  try {
+    const items = await fetchYouthPoliciesFromApi(cfg.apiKey, { pageSize: cfg.pageSize });
+    if (!items.length) throw new Error('API 응답에 정책이 없습니다.');
+    ALL_POLICIES = items;
+    return { mode: 'live', count: items.length };
+  } catch (err) {
+    console.warn('[내 지원금] 온통청년 API 호출 실패:', err);
+    if (!cfg.fallbackToSample) throw err;
+    ALL_POLICIES = SAMPLE_POLICIES.slice();
+    return { mode: 'sample', error: err.message };
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 9-1) FAQ 아코디언 및 개인정보처리방침·이용약관 모달
+ * ------------------------------------------------------------------- */
+function openLegalModal(kind, opener) {
+  const isPrivacy = kind === 'privacy';
+  const head = $('#sheetHead');
+  const body = $('#sheetBody');
+
+  head.innerHTML = '';
+  const titleEl = document.createElement('h2');
+  titleEl.id = 'sheetTitle';
+  titleEl.textContent = isPrivacy ? '개인정보처리방침' : '이용약관';
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'sheet-close';
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', '닫기');
+  closeBtn.textContent = '✕';
+  closeBtn.addEventListener('click', closeSheet);
+  head.append(titleEl, closeBtn);
+
+  body.innerHTML = isPrivacy
+    ? `
+      <div class="legal-doc">
+        <div>
+          <h3>1. 수집하는 개인정보 항목 및 처리 방식</h3>
+          <p><b>내 지원금</b>은 회원가입이나 로그인을 요구하지 않으며, 사용자가 입력·선택한 나이, 거주 지역, 현재 상태, 소득 구간 조건은 사용자의 브라우저 내에서만 필터링에 사용되고 <b>어떠한 서버에도 전송·저장되지 않습니다.</b></p>
+        </div>
+        <div>
+          <h3>2. 쿠키(Cookie) 및 맞춤형 광고 안내 (Google AdSense)</h3>
+          <p>본 서비스는 서비스 운영을 위해 Google AdSense 등 제3자 광고 사업자의 광고를 게재할 수 있습니다.</p>
+          <ul>
+            <li>Google 등 제3자 광고 사업자는 사용자의 본 웹사이트 및 다른 웹사이트 방문 기록을 바탕으로 맞춤형 광고를 제공하기 위해 쿠키(Cookie)를 사용할 수 있습니다.</li>
+            <li>사용자는 Google <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">광고 설정</a> 또는 브라우저 설정을 통해 맞춤형 광고 쿠키 사용을 언제든 거부·해제할 수 있습니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>3. 외부 사이트 링크</h3>
+          <p>지원금 상세 화면의 ‘신청하기’ 버튼은 한국장학재단, 고용24, 복지로 등 각 공공기관 공식 홈페이지로 연결되며, 해당 외부 사이트의 개인정보 처리는 각 기관의 방침을 따릅니다.</p>
+        </div>
+        <div>
+          <h3>4. 문의처 및 시행일</h3>
+          <p>개인정보 관련 문의: <a href="mailto:bdata40966@gmail.com" style="color:var(--blue);text-decoration:underline">bdata40966@gmail.com</a><br>시행일자: 2026년 12월 1일</p>
+        </div>
+        <a class="legal-page-link" href="privacy.html">전체 페이지로 보기 ↗</a>
+      </div>
+    `
+    : `
+      <div class="legal-doc">
+        <div>
+          <h3>1. 서비스 목적</h3>
+          <p><b>내 지원금</b>은 청년 및 대학생·구직자가 자신의 조건에 맞는 정부·지자체 지원 제도를 쉽고 빠르게 탐색할 수 있도록 돕는 무료 정보 안내 서비스입니다.</p>
+        </div>
+        <div>
+          <h3>2. 정보의 정확성 및 면책</h3>
+          <ul>
+            <li>본 서비스의 지원금 목록, 마감일, 10초 소득구간 계산기 결과는 공공데이터(온통청년) 및 보건복지부 고시 기준을 바탕으로 한 <b>참고용 정보</b>입니다.</li>
+            <li>실제 지원 대상 여부, 지원 금액, 제출 서류, 예산 조기 소진 여부는 반드시 각 주관 기관의 공식 공고를 통해 최종 확인하시기 바랍니다.</li>
+            <li>공고 변경 또는 외부 기관 사이트 오류 등으로 발생한 손해에 대해 본 서비스는 법적 책임을 지지 않습니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>3. 문의</h3>
+          <p>서비스 오류 제보 및 문의: <a href="mailto:bdata40966@gmail.com" style="color:var(--blue);text-decoration:underline">bdata40966@gmail.com</a><br>시행일자: 2026년 12월 1일</p>
+        </div>
+        <a class="legal-page-link" href="terms.html">전체 페이지로 보기 ↗</a>
+      </div>
+    `;
+
+  const bd = $('#backdrop');
+  bd.hidden = false;
+  requestAnimationFrame(() => bd.classList.add('show'));
+  document.body.style.overflow = 'hidden';
+  $('#sheet').focus();
+}
+
+function bindFaqAndLegal() {
+  $$('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if (panel) panel.hidden = expanded;
+    });
+  });
+
+  const privBtn = $('#openPrivacy');
+  const termsBtn = $('#openTerms');
+  if (privBtn) privBtn.addEventListener('click', () => openLegalModal('privacy', privBtn));
+  if (termsBtn) termsBtn.addEventListener('click', () => openLegalModal('terms', termsBtn));
+}
+
+
+/* =====================================================================
+ * 10) 전공별 추천 자격증 모듈
+ * ===================================================================== */
+const MAJORS = [
+  // 대표 13개 칩 + 세부 검색 45개 직무
+  { id: 'osat', name: '반도체 후공정(OSAT) 엔지니어', keywords: ['OSAT', '후공정', '패키징', '테스트엔지니어', '하나마이크론', '네패스', '스태츠칩팩', '앰코', 'SFA반도체', '신뢰성'] },
+  { id: 'semi', name: '반도체 공정·설계·하드웨어', keywords: ['반도체', '공정기술', '공정설계', '팹', 'Fab', '전자', '반도체공학', '전자공학', '전기전자', '나노', '디스플레이', '임베디드', '회로설계', '펌웨어'] },
+  { id: 'semi_equip', name: '반도체 장비·유지보수(CS/PM)', keywords: ['반도체장비', '장비엔지니어', 'CS엔지니어', 'PM', '메인터넌스', 'ASML', '세메스', '원익IPS', '주성엔지니어링'] },
+  { id: 'cs', name: '백엔드·프론트엔드·SW개발', keywords: ['IT', '개발자', '백엔드', '프론트엔드', '풀스택', '컴퓨터', '소프트웨어', '컴공', '정보통신', '웹개발', '앱개발', '자바', '스프링'] },
+  { id: 'data_ai', name: '데이터 분석가·AI 엔지니어', keywords: ['데이터', '데이터분석', 'AI', '인공지능', '머신러닝', '딥러닝', '융합데이터', '빅데이터', 'BI', '데이터사이언스'] },
+  { id: 'sec', name: '정보보안·클라우드·인프라', keywords: ['보안', '정보보안', '사이버보안', '네트워크', '클라우드', 'DevOps', '시스템엔지니어', '인프라', 'AWS'] },
+  { id: 'game_dev', name: '게임 클라이언트·서버·기획', keywords: ['게임', '게임개발', '게임기획', '유니티', '언리얼', '3D그래픽', '게임프로그래밍'] },
+  { id: 'qa_prod', name: '품질보증(QA/QC)·생산관리', keywords: ['품질', 'QA', 'QC', '품질관리', '품질보증', '생산관리', '공정관리', '제조', '산업공학', '식스시그마', 'SQC'] },
+  { id: 'mech', name: '기계설계·설비·자동차', keywords: ['기계', '기계설계', '설비기술', '자동차', '모빌리티', '로봇', '메카트로닉스', '캐드', 'CAD', '카티아'] },
+  { id: 'chem', name: '화학·배터리(이차전지)·소재', keywords: ['화학', '화공', '화학공학', '신소재', '재료', '고분자', '배터리', '이차전지', '양극재', '전해액', '소재'] },
+  { id: 'elec', name: '전기·전력·플랜트 설비', keywords: ['전기', '전력', '에너지', '신재생', '원자력', '스마트그리드', '한전', '플랜트', '시설관리', '수변전'] },
+  { id: 'arch', name: '건축·토목·시공·감리', keywords: ['건축', '토목', '도시', '실내건축', '조경', '건설', '시공', '감리', '현장대리인'] },
+  { id: 'safety', name: '안전·환경(EHS)·소방방재', keywords: ['안전', '산업안전', '환경', '소방', '방재', 'EHS', '안전관리자', '보건관리자', '대기', '수질'] },
+  { id: 'biz', name: '경영지원·재무·회계·세무', keywords: ['경영', '경제', '재무', '회계', '세무', '경리', '결산', 'CFO', '세무법인', '회계팀'] },
+  { id: 'trade', name: '해외영업·무역·물류·SCM', keywords: ['무역', '해외영업', '물류', 'SCM', '국제통상', '포워딩', '관세', '유통', '구매', '자재관리'] },
+  { id: 'hr', name: '인사·노무(HR)·총무', keywords: ['인사', 'HR', '노무', '채용', 'HRM', 'HRD', '총무', '노사', '교육담당'] },
+  { id: 'mkt', name: '퍼포먼스·콘텐츠 마케팅·기획', keywords: ['마케팅', '기획', '서비스기획', 'PM', 'PO', '광고', '홍보', '브랜드', '퍼포먼스', '그로스', 'MD'] },
+  { id: 'sales_b2b', name: '국내영업·B2B 기술영업', keywords: ['영업', '기술영업', 'B2B', '국내영업', '제약영업', '법인영업', '리테일'] },
+  { id: 'fin', name: '은행·금융·보험·증권', keywords: ['은행', '금융', '보험', '증권', 'PB', '여신', '자산관리', '핀테크', '애널리스트'] },
+  { id: 'public', name: '공기업·공공기관 행정사무', keywords: ['공기업', '행정', '공공기관', '법학', '사회복지', '심리', '교육', '국문', '영문', '사학', '정치', '사무'] },
+  { id: 'law_ip', name: '법무·특허·지식재산권', keywords: ['법무', '특허', '지식재산', 'IP', '컴플라이언스', '계약', '법학과'] },
+  { id: 'design', name: 'UI/UX·시각디자인·영상', keywords: ['디자인', '시각디자인', '산업디자인', '영상', '미디어', '콘텐츠', 'UI', 'UX', '편집', '모션그래픽'] },
+  { id: 'med', name: '간호·보건·병원 원무', keywords: ['간호', '물리치료', '작업치료', '임상병리', '보건', '치위생', '방사선', '병원', '원무', '의료행정'] },
+  { id: 'bio', name: '식품·제약·바이오 QC/R&D', keywords: ['식품', '식품영양', '생명', '바이오', '의생명', '생물', '제약', 'GMP', '품질실험'] },
+  { id: 'aero', name: '항공정비·운항·드론', keywords: ['항공', '항공정비', '드론', '우주', '항공기계', '항공사', '방산'] },
+  { id: 'realty', name: '부동산·자산운용·감정', keywords: ['부동산', '공인중개사', '자산운용', '리츠', '감정평가', '건축자산', 'PMO'] },
+  { id: 'hotel', name: '호텔·관광·항공서비스', keywords: ['호텔', '관광', '승무원', '카지노', '컨벤션', '외식', '조리', '바리스타'] },
+  { id: 'edu_welfare', name: '사회복지·보육·평생교육', keywords: ['사회복지', '보육', '유아교육', '평생교육', '청소년', '상담', '복지관'] },
+  { id: 'agri_vet', name: '농업·축산·조경·산림', keywords: ['농업', '축산', '조경', '산림', '원예', '스마트팜', '식물'] },
+  { id: 'energy_nuclear', name: '원자력·신재생·탄소중립', keywords: ['원자력', '방사선', '태양광', '풍력', 'ESG', '탄소중립', '신재생에너지'] }
+];
+
+const CERTS = {
+  '물류관리사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '약 30~40%',
+    prep: '1.5~2개월',
+    quick: false,
+    schedule: '연 1회',
+    eligibility: '응시 제한 없음',
+    why: '쿠팡·CJ대한통운·제조업 SCM/물류팀·유통 대기업에서 가장 실무적으로 인정받는 물류 대표 자격증이에요.',
+    tip: '연 1회(7~8월) 시험이라 일정을 미리 체크하고 물류관련법규 과락을 주의하세요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '신용분석사 / AFPK': {
+    issuer: '한국금융연수원 / FPSB',
+    passRate: '약 35~45%',
+    prep: '1.5~2개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '응시 제한 없음 (AFPK는 지정 교육 이수)',
+    why: '시중은행·증권사·보험사·기업 자금팀 지원 시 금융/여신/자산관리 전문성을 바로 보여줘요.',
+    tip: '은행권 목표면 신용분석사 + AFPK 조합이 가장 무난하고 강력한 서류 스펙이에요.',
+    url: 'https://www.kbi.or.kr'
+  },
+  '정보보안기사': {
+    issuer: '한국방송통신전파진흥원(KCA)',
+    passRate: '필기 약 25% · 실기 약 15%',
+    prep: '3~4개월',
+    quick: false,
+    schedule: '연 2~3회',
+    eligibility: '관련학과 4년제 졸업(예정)자',
+    why: '보안관제·침해대응·ISMS-P 컨설팅 및 공기업 보안직의 최고 권위 자격증이에요.',
+    tip: '실기 난이도가 매우 높아서 네트워크·시스템·웹보안 원리를 직접 실습하며 정리해야 해요.',
+    url: 'https://www.cq.or.kr'
+  },
+  '빅데이터분석기사': {
+    issuer: '한국데이터산업진흥원(KDATA)',
+    passRate: '필기 약 50% · 실기 약 35%',
+    prep: '1.5~2개월',
+    quick: false,
+    schedule: '연 2회',
+    eligibility: '전공 무관 4년제 졸업(예정)자',
+    why: 'ADsP의 상위 국가기술자격으로, 데이터 분석가·AI 직군 지원 시 Python/R 실기 역량까지 증명해요.',
+    tip: '실기 작업형(머신러닝 모델링)은 pandas·scikit-learn 템플릿을 손에 익히면 빠르게 통과해요.',
+    url: 'https://www.dataq.or.kr'
+  },
+  '검색광고마케터 1급 / GA4': {
+    issuer: 'KAIT / Google',
+    passRate: '약 50~60% / 상시',
+    prep: '2~3주',
+    quick: true,
+    schedule: '연 4회 / 상시',
+    eligibility: '응시 제한 없음',
+    why: '퍼포먼스 마케팅·디지털 에이전시·커머스 기업 지원 시 매체 운영과 데이터 트래킹 이해도를 보여줘요.',
+    tip: 'GA4 무료 인증은 1~2일이면 딸 수 있고, 검색광고마케터는 기출 반복으로 2주 완성 가능해요.',
+    url: 'https://www.ihd.or.kr'
+  },
+  '반도체설계기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 45% · 실기 약 38%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자 또는 실무경력',
+    why: '삼성전자·SK하이닉스 및 OSAT(후공정) 반도체 공정·설계·장비 직무에서 전공 이해도를 바로 증명하는 핵심 기사 자격증이에요.',
+    tip: '회로·물성 기초가 있다면 필기는 기출 5개년 반복으로 3~4주, 실기는 레이아웃/시뮬레이션 실습 위주로 잡는 게 좋아요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '전기기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 26% · 실기 약 22%',
+    prep: '4~6개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '한전·발전공기업 가산점은 물론, 반도체 Fab·대기업 시설/설비 직무에서 가장 강력하게 우대받는 국가기술자격이에요.',
+    tip: '난이도가 높은 편이라 회로이론·전기자기학을 먼저 잡고, 실기는 단답형과 수변전 설비 도면을 꾸준히 암기하세요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '전자기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 38% · 실기 약 35%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '반도체·전장·디스플레이·하드웨어 개발 직무 지원 시 기초 전공 역량을 보여주기 좋아요.',
+    tip: '전기기사보다 범위가 좁고 전자회로·디지털공학 비중이 커서 전자/반도체 전공자에게 유리해요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '정보처리기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 55% · 실기 약 30%',
+    prep: '2개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '전공 무관 4년제 대학 졸업(예정)자',
+    why: 'IT 대기업·SI·공기업 전산직 지원 시 사실상 기본 전제로 요구되는 대표 자격증이에요.',
+    tip: '필기는 개념서 1회독 + 기출로 빠르게 넘기고, 실기는 SQL·Java·Python 코드 출력 문제와 디자인 패턴에 집중하세요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  'SQLD (SQL개발자)': {
+    issuer: '한국데이터산업진흥원(KDATA)',
+    passRate: '약 45~50%',
+    prep: '3~4주',
+    quick: true,
+    schedule: '연 4회',
+    eligibility: '응시 제한 없음 (전공·학년 무관)',
+    why: 'SW·데이터 직무뿐 아니라 반도체 수율 분석, 경영·마케팅 데이터 추출 역량을 어필하기 좋은 가성비 최고 자격증이에요.',
+    tip: '비전공자도 노랭이 기출문제집 2~3회독이면 3주 내 충분히 합격할 수 있어요.',
+    url: 'https://www.dataq.or.kr'
+  },
+  'ADsP (데이터분석 준전문가)': {
+    issuer: '한국데이터산업진흥원(KDATA)',
+    passRate: '약 42~48%',
+    prep: '3~4주',
+    quick: true,
+    schedule: '연 4회',
+    eligibility: '응시 제한 없음',
+    why: '전공 불문 데이터 기반 의사결정 능력을 보여주는 입문 자격증으로, 공학·상경계 모두 서류 스펙 채우기에 좋아요.',
+    tip: '1~2과목 암기 비중이 높아 벼락치기 효율이 좋고, SQLD와 함께 따면 시너지가 커요.',
+    url: 'https://www.dataq.or.kr'
+  },
+  '일반기계기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 35% · 실기 약 40%',
+    prep: '3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '자동차·중공업·반도체 장비·공기업 기계직의 절대 표준 자격증이에요.',
+    tip: '필기 3역학(재료·열·유체) 공식 정리가 핵심이고, 실기 작업형(3D 모델링·2D 도면)은 학원·인강 툴 연습이 필수예요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '화공기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 45% · 실기 약 40%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '석유화학·이차전지(배터리)·반도체 공정·소재 기업 지원 시 가장 먼저 보는 기사 자격증이에요.',
+    tip: '단위조작·반응공학 계산 문제 패턴이 정해져 있어 기출 반복 효과가 매우 커요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '위험물산업기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 50% · 실기 약 45%',
+    prep: '1개월',
+    quick: true,
+    schedule: '연 3회',
+    eligibility: '관련학과 2년제 이상 재학·졸업 또는 4년제 수료자',
+    why: '화학·배터리·반도체 제조 현장 및 공기업 안전/생산관리 직무에서 법정 선임 및 가산점용으로 많이 찾아요.',
+    tip: '화학식과 유별(1~6류) 위험물 성질 암기가 전부라 3~4주 단기 취득에 딱 맞아요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '산업안전기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 50% · 실기 약 45%',
+    prep: '1.5~2개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자 (경영 등 일부 비관련도 경력/학점 조건 확인)',
+    why: '중대재해처벌법 이후 제조업·건설업·반도체·공기업 전 분야에서 수요가 폭증한 실속형 기사예요.',
+    tip: '과목 수가 6과목이지만 기출 문제은행 비중이 높아 합격률이 높은 편이에요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '품질경영기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 40% · 실기 약 35%',
+    prep: '2개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과(공학·경영 등 폭넓게 인정) 4학년 재학·졸업(예정)자',
+    why: '반도체 OSAT·자동차·제조업 품질보증(QA)/품질관리(QC) 직무에서 전공을 막론하고 우대받아요.',
+    tip: '실험계획법·통계적 품질관리 공식만 익히면 비전공자도 충분히 도전할 수 있어요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '건축기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 35% · 실기 약 30%',
+    prep: '3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '시공사·설계사무소·공기업 건축직(LH 등) 취업을 위한 필수 관문이에요.',
+    tip: '건축구조와 설비 계산 문제를 놓치지 않는 게 합격의 관건이에요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '토목기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 35% · 실기 약 35%',
+    prep: '3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '도로공사·수자원공사·철도공단 등 인프라 공기업과 건설사 토목직 필수 자격이에요.',
+    tip: '응용역학·수리학 기본기를 잡고 공정관리 물량산출을 집중 연습하세요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '컴퓨터활용능력 1급': {
+    issuer: '대한상공회의소',
+    passRate: '필기 약 40% · 실기 약 20%',
+    prep: '1~1.5개월',
+    quick: true,
+    schedule: '상시 시험',
+    eligibility: '응시 제한 없음',
+    why: '공기업 서류 가산점 1티어이자, 사무·경영·행정 직무에서 엑셀/DB 실무 능력을 증명하는 국민 자격증이에요.',
+    tip: '필기는 기출 CBT 3일~1주면 충분하고, 실기 엑셀 함수·프로시저·액세스는 인강으로 기출 10회분 이상 직접 손으로 풀어보세요.',
+    url: 'https://license.korcham.net'
+  },
+  '한국사능력검정시험 1급': {
+    issuer: '국사편찬위원회',
+    passRate: '심화 약 50~60%',
+    prep: '3~4주',
+    quick: true,
+    schedule: '연 4~5회',
+    eligibility: '응시 제한 없음',
+    why: '거의 모든 공기업·공무원·언론사 서류 가산점의 기본 조건으로 쓰여요.',
+    tip: '유튜브 무료 강의 1회독 후 최신 기출문제 10회분만 풀어도 1급(80점 이상)에 쉽게 도달해요.',
+    url: 'https://www.historyexam.go.kr'
+  },
+  '재경관리사': {
+    issuer: '삼일회계법인',
+    passRate: '약 35~45%',
+    prep: '1.5~2개월',
+    quick: false,
+    schedule: '연 6회',
+    eligibility: '응시 제한 없음',
+    why: '대기업 재무·회계·세무팀 지원 시 전산회계보다 한 단계 위 스펙으로 인정받아요.',
+    tip: '재무회계·세무회계·원가관리회계 3과목 평균 70점(과락 40점) 기준이에요.',
+    url: 'https://www.samilexam.com'
+  },
+  '국제무역사 1급': {
+    issuer: '한국무역협회',
+    passRate: '약 35~40%',
+    prep: '1.5개월',
+    quick: false,
+    schedule: '연 2회',
+    eligibility: '응시 제한 없음',
+    why: '상사·무역·해외영업·물류 직무 서류에서 무역 실무 지식을 증명하는 대표 자격증이에요.',
+    tip: '무역영어 1급과 범위가 70% 이상 겹쳐 연달아 준비하면 효율이 좋아요.',
+    url: 'https://academy.kita.net'
+  },
+  '오픽(OPIc) / 토익스피킹': {
+    issuer: 'ACTFL / YBM',
+    passRate: '절대평가 (등급제)',
+    prep: '2~4주',
+    quick: true,
+    schedule: '상시 시험',
+    eligibility: '응시 제한 없음',
+    why: '삼성·현대·SK·LG 등 주요 대기업 및 중견기업 지원 시 필수 제출해야 하는 어학 성적이에요(보통 IM2~IH 목표).',
+    tip: '오픽은 15개 내외 만능 스크립트 스토리라인을 입에 붙이는 게 가장 빨라요.',
+    url: 'https://www.opic.or.kr'
+  },
+  'GTQ 1급 (포토샵)': {
+    issuer: '한국생산성본부(KPC)',
+    passRate: '약 60~70%',
+    prep: '2~3주',
+    quick: true,
+    schedule: '매월 1회',
+    eligibility: '응시 제한 없음',
+    why: '디자인·마케팅·콘텐츠 직무 입문자가 가장 빠르게 툴 숙련도를 보여줄 수 있는 국가공인 자격이에요.',
+    tip: '1~4번 문제 유형이 완전히 고정돼 있어 기출 5회분만 시간 재고 풀면 고득점이 가능해요.',
+    url: 'https://license.kpc.or.kr'
+  },
+  '웹디자인개발기능사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 65% · 실기 약 55%',
+    prep: '1개월',
+    quick: true,
+    schedule: '연 4회',
+    eligibility: '응시 제한 없음',
+    why: '웹 퍼블리싱·UI/UX·콘텐츠 제작 직무에서 HTML/CSS/JS 기본기를 보여주기 좋아요.',
+    tip: '실기 공개도면 12개 레이아웃만 익히면 합격률이 매우 높아요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '식품기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 45% · 실기 약 40%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: 'CJ·농심·오뚜기 등 식품 대기업 품질관리(QC)·연구개발·위생 직무의 핵심 필수 자격이에요.',
+    tip: '식품화학·미생물학 비중이 크고 실기는 필답+작업형으로 출제돼요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '대기환경기사 / 수질환경기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 45% · 실기 약 40%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '제조업 환경안전(EHS) 부서 및 환경공단 등 공기업 취업의 핵심 자격이에요.',
+    tip: '반도체·화학 공장 EHS 직무에서도 환경기사 + 산업안전기사 조합을 매우 선호해요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '보건의료정보관리사 / BLS': {
+    issuer: '국시원 / 대한심폐소생협회',
+    passRate: '국시 약 50% / BLS 이수형',
+    prep: 'BLS 1일 · 국시 3개월',
+    quick: true,
+    schedule: '수시(BLS) / 연 1회',
+    eligibility: '전공자(국시) · BLS는 누구나 가능',
+    why: '간호·보건계열 전공 면허 외에 종합병원·대학병원 지원 시 BLS(기본심폐소생술)는 사실상 필수 우대 스펙이에요.',
+    tip: 'BLS Provider는 주말 하루 교육 후 바로 자격증이 발급돼서 가장 먼저 따두기 좋아요.',
+    url: 'https://www.kuksiwon.or.kr'
+  },
+  '사회복지사 1급': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '약 35~45%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 1회',
+    eligibility: '사회복지 2급 취득(예정)자 중 학사 이상',
+    why: '공공기관·대형 복지관·병원 의료사회복지사 취업을 원한다면 2급에서 1급으로 반드시 업그레이드해야 해요.',
+    tip: '매년 1~2월 1회만 시험이 있으니 겨울방학 집중 준비가 중요해요.',
+    url: 'https://www.q-net.or.kr'
+  }
+};
+
+const MAJOR_RECS = {
+  semi_equip: [
+    { cert: '전자기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '반도체 장비 제어·전장 회로 이해 필수' },
+    { cert: '일반기계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '장비 기구부·진공·배관 설계/유지보수 핵심' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '팹(Fab) 내 장비 셋업·안전 작업 우대' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '외국계 장비사(ASML·AMAT 등) 필수 어학' }
+  ],
+  game_dev: [
+    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '게임 서버·클라이언트 개발자 기본 스펙' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '게임 로그·유저 데이터 분석 및 서버 DB' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '게임 기획·밸런싱 데이터 분석' }
+  ],
+  sales_b2b: [
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: 'B2B 대기업·중견 영업직 기본 어학 요건' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['mid_corp', 'quick'], note: '매출/견적/재고 관리 엑셀 실무' },
+    { cert: '국제무역사 1급', prio: 2, goals: ['major_corp', 'mid_corp'], note: '수출입·기술영업 직무 우대' }
+  ],
+  law_ip: [
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['public', 'mid_corp', 'quick'], note: '공공기관 법무·행정 기본 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '영문 계약서·대기업 법무/IP팀 필수' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 법무·감사직 가산점' }
+  ],
+  edu_welfare: [
+    { cert: '사회복지사 1급', prio: 1, goals: ['public', 'mid_corp'], note: '공공복지기관·종합사회복지관 필수 자격' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '복지재단·공공기관 행정 가산점' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공공기관 가산점 대비' }
+  ],
+  agri_vet: [
+    { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '조경·환경·생태 관련 공기업/기업 필수' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '현장 안전관리 우대' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '농어촌공사·산림조합 등 공기업 가산점' }
+  ],
+  energy_nuclear: [
+    { cert: '전기기사', prio: 1, goals: ['major_corp', 'public'], note: '발전 공기업·신재생에너지 플랜트 최우선' },
+    { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'ESG·탄소중립·환경영향평가 핵심' },
+    { cert: '산업안전기사', prio: 2, goals: ['major_corp', 'public'], note: '발전소·에너지 설비 안전관리 우대' }
+  ],
+  osat: [
+    { cert: '반도체설계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: 'OSAT·반도체 패키징/테스트 직무 핵심 전공 자격' },
+    { cert: '품질경영기사', prio: 1, goals: ['mid_corp', 'major_corp'], note: '후공정 수율·신뢰성·QA 직무에서 가장 선호' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '앰코·스태츠칩팩 등 외국계/대기업 서류 필수' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['mid_corp', 'major_corp', 'quick'], note: '공정/테스트 데이터 추출·수율 분석 실무 어필' },
+    { cert: '전자기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '테스트 장비·하드웨어 제어 이해도 증명' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '3~4주 단기 · 공정 데이터 분석 역량 보강' }
+  ],
+  data_ai: [
+    { cert: 'SQLD (SQL개발자)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '데이터 분석·AI 직무 기본 중의 기본' },
+    { cert: '빅데이터분석기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'Python 모델링 실무까지 증명하는 국가자격' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['mid_corp', 'quick'], note: '3~4주 단기 입문 · 비전공자 필수' },
+    { cert: '정보처리기사', prio: 2, goals: ['major_corp', 'public'], note: '공기업 데이터직·IT 대기업 서류 기본' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 데이터 직군 어학 요건' }
+  ],
+  sec: [
+    { cert: '정보보안기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '보안관제·컨설팅·공기업 보안직 최상위 자격' },
+    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '인프라·시스템·보안 직무 기본 자격' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['mid_corp', 'quick'], note: 'DB 보안 및 로그 분석 기초' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 보안팀 서류 기본 요건' }
+  ],
+  qa_prod: [
+    { cert: '품질경영기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '제조업 QA/QC·생산관리 1순위 핵심 자격' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '생산현장 안전·선임 겸직 가능해 중견기업 최우대' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '품질/생산 데이터 분석 역량 어필' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 생산관리 서류 기본 요건' }
+  ],
+  trade: [
+    { cert: '국제무역사 1급', prio: 1, goals: ['major_corp', 'mid_corp'], note: '상사·무역·해외영업 필수 대표 자격' },
+    { cert: '물류관리사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'SCM·물류·유통 대기업 실무 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '해외영업·포워딩 어학 능력 필수 증명' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['mid_corp', 'public', 'quick'], note: '발주·재고 엑셀 실무 및 공기업 가산점' }
+  ],
+  hr: [
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '인사·총무 급여/데이터 엑셀 실무 필수' },
+    { cert: '한국사능력검정시험 1급', prio: 2, goals: ['public', 'quick'], note: '공기업 인사/총무직 서류 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 HR 서류 기본 요건' },
+    { cert: '사회복지사 1급', prio: 3, goals: ['public'], note: '공공기관 노무·복지 담당 가산' }
+  ],
+  fin: [
+    { cert: '신용분석사 / AFPK', prio: 1, goals: ['major_corp', 'mid_corp'], note: '은행·금융권·기업 자금팀 대표 핵심 자격' },
+    { cert: '재경관리사', prio: 2, goals: ['major_corp', 'mid_corp'], note: '기업 재무·회계 분석 역량 증명' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '금융공기업(산은·기은 등) 서류 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '시중은행·금융사 어학 기준' }
+  ],
+  aero: [
+    { cert: '일반기계기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '항공기계·방산·우주항공 엔지니어 핵심' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: 'KAI·한화에어로스페이스·항공사 필수' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '정비·생산 현장 안전관리 우대' }
+  ],
+  realty: [
+    { cert: '재경관리사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '부동산 자산운용·리츠·디벨로퍼 재무 분석' },
+    { cert: '건축기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '개발·시행·자산관리 기술 이해도' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: 'LH·부동산원 등 공기업 가산점' }
+  ],
+  hotel: [
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '특급호텔·항공사·관광 직군 최우선 어학 스펙' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'mid_corp', 'quick'], note: '관광공사 등 공공기관 가산점' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 관광·행정직 가산점' }
+  ],
+  semi: [
+    { cert: '반도체설계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '삼성·하이닉스·OSAT 설계·공정 직무 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '대기업 서류 필수 컷 · 중견기업 우대 어학 성적' },
+    { cert: '전자기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '하드웨어·장비·공기업 전자직 실무 검증' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '공정 데이터·수율 분석 역량 어필' },
+    { cert: '품질경영기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: 'OSAT·중견 제조 품질보증(QA) 실무 직결' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '3~4주 단기 취득 · 데이터 스펙 보강' }
+  ],
+  cs: [
+    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'IT·SI·공기업 전산직 대표 필수 자격' },
+    { cert: 'SQLD (SQL개발자)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '백엔드·데이터 직무 실무 필수' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: 'AI·데이터 직무 입문 및 단기 스펙' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 SW 직군 서류 기본 요건' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 전산직 가산점 대비' }
+  ],
+  mech: [
+    { cert: '일반기계기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '기계·장비·공기업 기계직 절대 표준' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '완성차·중공업·반도체 장비 대기업 필수' },
+    { cert: '품질경영기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '중견·강소 제조업 품질관리(QC/QA) 우대' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '생산·설비·현장 안전관리 실무 우대' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 서류 가산점용' }
+  ],
+  chem: [
+    { cert: '화공기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '정유·배터리·반도체 공정 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '화학·배터리 대기업 서류 기본 요건' },
+    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'public', 'quick'], note: '1개월 단기 · 중견 현장 법정 선임 및 공기업 가산' },
+    { cert: '산업안전기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '공정안전(PSM)·EHS 직무 우대' },
+    { cert: '품질경영기사', prio: 3, goals: ['mid_corp'], note: '소재·배터리 중견기업 QA/QC 직무 추천' }
+  ],
+  elec: [
+    { cert: '전기기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '한전·발전사·대기업 설비 최상위 자격' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '전기+안전 조합으로 현장 채용 최우대' },
+    { cert: '한국사능력검정시험 1급', prio: 2, goals: ['public', 'quick'], note: '전력 공기업 서류 가산점 필수' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 추가 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 설비·기술직 서류 기준' }
+  ],
+  arch: [
+    { cert: '건축기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '건축 설계·시공·공기업 필수 자격' },
+    { cert: '토목기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '인프라 공기업·건설사 토목직 필수' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '건설 현장 안전관리 우대' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: 'LH·도로공사 등 공기업 가산점' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 서류 가산점' }
+  ],
+  biz: [
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '사무·공기업 기본 중의 기본 스펙' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '대기업·중견 영업·경영지원 필수' },
+    { cert: '재경관리사', prio: 2, goals: ['major_corp', 'mid_corp'], note: '재무·회계·세무 직무 핵심 자격' },
+    { cert: '국제무역사 1급', prio: 2, goals: ['major_corp', 'mid_corp'], note: '해외영업·무역·물류 직무 우대' },
+    { cert: 'SQLD (SQL개발자)', prio: 3, goals: ['major_corp', 'quick'], note: '데이터 기반 경영기획 역량 어필' }
+  ],
+  mkt: [
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '대기업·중견 마케팅/기획 서류 기본' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '퍼포먼스·데이터 마케팅 역량 증명' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: 'IT·커머스 서비스 기획자 우대' },
+    { cert: '검색광고마케터 1급 / GA4', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '퍼포먼스 마케팅·매체 운영 실무 필수' },
+    { cert: 'GTQ 1급 (포토샵)', prio: 2, goals: ['mid_corp', 'quick'], note: '중견·스타트업 콘텐츠 제작 실무 우대' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['mid_corp', 'public', 'quick'], note: '엑셀 데이터 정리 및 공공 홍보 가산점' }
+  ],
+  public: [
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['public', 'mid_corp', 'quick'], note: '공기업·공공기관 서류 가산점 1티어' },
+    { cert: '한국사능력검정시험 1급', prio: 1, goals: ['public', 'quick'], note: '거의 모든 공기업 가산점 필수 조건' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['public', 'major_corp', 'quick'], note: '공기업 어학 기준 및 사기업 행정직 대비' },
+    { cert: '사회복지사 1급', prio: 2, goals: ['public'], note: '복지공단·공공복지 직무 핵심 자격' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['public', 'mid_corp', 'quick'], note: '최근 공기업 디지털 역량 우대' }
+  ],
+  design: [
+    { cert: 'GTQ 1급 (포토샵)', prio: 1, goals: ['mid_corp', 'major_corp', 'quick'], note: '단기 2주 · 디자인 툴 기본 인증' },
+    { cert: '웹디자인개발기능사', prio: 2, goals: ['mid_corp', 'quick'], note: 'UI/UX·퍼블리싱 기초 역량 증명' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '콘텐츠·그로스 기획 차별화 스펙' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 홍보·디자인직 가산점' }
+  ],
+  med: [
+    { cert: '보건의료정보관리사 / BLS', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '병원 취업 필수(BLS) + 보건행정 핵심' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '공공의료기관·건보공단 가산점' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공공기관 행정·보건직 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대형 대학병원·제약·임상 직무 우대' }
+  ],
+  bio: [
+    { cert: '식품기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '식품·바이오 품질관리/R&D 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '제약·바이오·식품 대기업 서류 필수' },
+    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'quick'], note: '실험실·생산 공정 안전관리 단기 스펙' },
+    { cert: '품질경영기사', prio: 2, goals: ['major_corp', 'mid_corp'], note: 'GMP·품질보증(QA) 직무 우대' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '바이오 데이터 분석 역량 보강' }
+  ],
+  safety: [
+    { cert: '산업안전기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '전 산업 안전관리자 선임 핵심 자격' },
+    { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'EHS(환경안전) 및 환경공기업 필수' },
+    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'public', 'quick'], note: '1개월 단기 · 화학/소방 분야 필수 보강' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '안전·환경 공기업 가산점' }
+  ]
+};
+
+let SQF_JOBS = [];
+fetch('./sqf-jobs.json').then(r => r.ok ? r.json() : []).then(d => { SQF_JOBS = Array.isArray(d) ? d : []; }).catch(() => {});
+
+const NCS_TO_MAJOR = {
+  '정보통신': 'sw_dev',
+  '전기·전자': 'semi_fab',
+  '기계': 'mech',
+  '재료': 'mech',
+  '화학·바이오': 'chem',
+  '환경·에너지·안전': 'safety',
+  '건설': 'arch',
+  '경영·회계·사무': 'biz_fin',
+  '금융·보험': 'finance',
+  '영업판매': 'sales_b2b',
+  '운전·운송': 'trade_scm',
+  '문화·예술·디자인·방송': 'design',
+  '보건·의료': 'med',
+  '식품가공': 'bio',
+  '이용·숙박·여행·오락·스포츠': 'hotel',
+  '사회복지·종교': 'welfare',
+  '교육·자연·사회과학': 'public',
+  '농림어업': 'agri',
+  '법률·경찰·소방·교도·국방': 'legal'
+};
+
+const certState = {
+  mainTab: 'subsidy',
+  majorId: '',
+  sqfJob: null,
+  goal: 'all',
+  edu: '',
+  prioFilter: 'all',
+  searched: false,
+  needsRefresh: false
+};
+
+function openNavDrawer() {
+  const bd = $('#navBackdrop');
+  bd.hidden = false;
+  requestAnimationFrame(() => bd.classList.add('show'));
+  document.body.style.overflow = 'hidden';
+  $('#navDrawer').focus();
+}
+
+function closeNavDrawer() {
+  const bd = $('#navBackdrop');
+  bd.classList.remove('show');
+  setTimeout(() => { bd.hidden = true; }, 200);
+  document.body.style.overflow = '';
+}
+
+function switchMainTab(tab, opts) {
+  certState.mainTab = tab;
+  const isCert = tab === 'cert';
+  $('#subsidyView').hidden = isCert;
+  $('#certView').hidden = !isCert;
+  $('#subsidyFaq').hidden = isCert;
+  $('#certFaq').hidden = !isCert;
+  if (isCert) {
+    $('#mainTabCert').setAttribute('aria-current', 'page');
+    $('#mainTabSubsidy').removeAttribute('aria-current');
+  } else {
+    $('#mainTabSubsidy').setAttribute('aria-current', 'page');
+    $('#mainTabCert').removeAttribute('aria-current');
+  }
+  $('#brandText').textContent = isCert ? '직무별 자격증' : '내 지원금';
+  document.title = isCert
+    ? '직무별 자격증 — 로그인 없이 10초 만에 추천'
+    : '내 지원금 — 로그인 없이 10초 만에 찾기';
+  const canon = $('#canonicalLink');
+  if (canon) canon.setAttribute('href', isCert ? 'https://www.check10.kr/cert' : 'https://www.check10.kr/');
+  const targetPath = isCert ? '/cert' : '/';
+  if ((!opts || opts.pushState !== false) && location.pathname !== targetPath) {
+    history.pushState({ tab }, '', targetPath);
+  }
+  const bm = $('#brandMark');
+  if (bm) {
+    bm.innerHTML = isCert
+      ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>';
+  }
+  $('#footnote').innerHTML = isCert
+    ? '<b>직무별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 세부 응시자격은 각 주관 기관에서 확인해 주세요.'
+    : '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 개인정보는 서버에 저장하지 않으며 최종 자격 심사는 각 기관이 진행합니다.';
+  closeNavDrawer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectMajor(majorId, labelText) {
+  certState.majorId = majorId;
+  if (certState.searched) { certState.needsRefresh = true; if (window.updateCertActionBtn) window.updateCertActionBtn(); }
+  certState.sqfJob = null;
+  $$('#majorChips [data-major]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.major === majorId));
+  });
+  const m = MAJORS.find(x => x.id === majorId);
+  if (m && labelText !== false) {
+    $('#majorSearch').value = labelText || m.name;
+    $('#majorClear').hidden = false;
+  }
+  $('#majorSuggest').hidden = true;
+}
+
+function selectSqfJob(sqf) {
+  certState.sqfJob = sqf;
+  if (certState.searched) { certState.needsRefresh = true; if (window.updateCertActionBtn) window.updateCertActionBtn(); }
+  const txt = (sqf.job + ' ' + sqf.fld).toLowerCase();
+  let mapped = NCS_TO_MAJOR[sqf.ncs] || 'public';
+  if (txt.includes('반도체')) mapped = 'semi_fab';
+  else if (txt.includes('데이터') || txt.includes('인공지능') || txt.includes('ai')) mapped = 'data_ai';
+  else if (txt.includes('보안') || txt.includes('클라우드')) mapped = 'sec_cloud';
+  else if (txt.includes('게임')) mapped = 'game';
+  else if (txt.includes('품질')) mapped = 'qa_prod';
+  else if (txt.includes('무역') || txt.includes('물류')) mapped = 'trade_scm';
+  else if (txt.includes('마케팅')) mapped = 'mkt';
+  else if (txt.includes('인사') || txt.includes('노무')) mapped = 'hr';
+  else if (txt.includes('항공')) mapped = 'aero';
+  else if (txt.includes('부동산')) mapped = 'realty';
+  else if (txt.includes('에너지') || txt.includes('신재생')) mapped = 'energy';
+  certState.majorId = mapped;
+  $$('#majorChips [data-major]').forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+  $('#majorSearch').value = sqf.job;
+  $('#majorClear').hidden = false;
+  $('#majorSuggest').hidden = true;
+}
+
+function renderMajorSuggestions(q) {
+  const box = $('#majorSuggest');
+  const query = q.trim().toLowerCase();
+  if (!query) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const matches = [];
+  MAJORS.forEach(m => {
+    const hitKw = m.keywords.filter(k => k.toLowerCase().includes(query));
+    if (m.name.toLowerCase().includes(query) || hitKw.length) {
+      matches.push({ major: m, sub: hitKw.slice(0, 3).join(' · ') || m.name });
+    }
+  });
+  const sqfMatches = SQF_JOBS.filter(s =>
+    s.job.toLowerCase().includes(query) ||
+    s.fld.toLowerCase().includes(query) ||
+    s.ncs.toLowerCase().includes(query) ||
+    (s.tasks && s.tasks.some(t => t.toLowerCase().includes(query)))
+  ).slice(0, 12);
+
+  if (!matches.length && !sqfMatches.length) {
+    box.innerHTML = '<div class="suggest-item" style="color:var(--sub);cursor:default">일치하는 직무가 없어요 · 아래 대표 직무 칩을 눌러 보세요</div>';
+    box.hidden = false;
+    return;
+  }
+  box.innerHTML = '';
+  matches.slice(0, 8).forEach(({ major, sub }) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'suggest-item';
+    btn.setAttribute('role', 'option');
+    btn.innerHTML = `<span>${major.name}</span><span class="suggest-sub">${sub}</span>`;
+    btn.addEventListener('click', () => selectMajor(major.id, major.name));
+    box.appendChild(btn);
+  });
+  sqfMatches.forEach(sqf => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'suggest-item';
+    btn.setAttribute('role', 'option');
+    btn.innerHTML = `<span>${sqf.job} <small style="color:var(--primary);font-weight:700">SQF</small></span><span class="suggest-sub">${sqf.ncs} · ${sqf.fld}</span>`;
+    btn.addEventListener('click', () => selectSqfJob(sqf));
+    box.appendChild(btn);
+  });
+  box.hidden = false;
+}
+
+function openCertModal(certName, recNote, prio) {
+  const c = CERTS[certName];
+  if (!c) return;
+  const head = $('#sheetHead');
+  const body = $('#sheetBody');
+  head.innerHTML = '';
+
+  const prioLabel = prio === 1 ? '1순위 핵심' : prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·참고';
+  const prioCls = prio === 1 ? 'badge-prio-1' : prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
+
+  const topRow = document.createElement('div');
+  topRow.className = 'badges';
+  topRow.style.marginBottom = '8px';
+  topRow.innerHTML = `<span class="badge ${prioCls}">${prioLabel}</span><span class="badge badge-type">${c.schedule}</span>`;
+
+  const titleEl = document.createElement('h2');
+  titleEl.id = 'sheetTitle';
+  titleEl.textContent = certName;
+
+  const subEl = document.createElement('p');
+  subEl.style.cssText = 'font-size:13px;color:var(--sub);margin-top:4px';
+  subEl.textContent = `${c.issuer} · 평균 준비 ${c.prep}`;
+
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'sheet-close';
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', '닫기');
+  closeBtn.textContent = '✕';
+  closeBtn.addEventListener('click', closeSheet);
+
+  head.append(topRow, titleEl, subEl, closeBtn);
+
+  body.innerHTML = `
+    <div class="legal-doc">
+      <div>
+        <h3>왜 따야 하나요?</h3>
+        <p>${c.why}</p>
+      </div>
+      <div>
+        <h3>합격률 · 준비 팁</h3>
+        <p><b>${QNET_2025[certName] ? '2025 큐넷 공식 합격률:' : '공식 합격률:'}</b> ${QNET_2025[certName] ? `필기 ${QNET_2025[certName].p}% · 실기 ${QNET_2025[certName].s}% (2025년 최종 ${QNET_2025[certName].f.toLocaleString()}명 취득)` : c.passRate}<br><b>추천 전략:</b> ${c.tip}</p>
+      </div>
+      <div>
+        <h3>응시자격 · 시험 일정</h3>
+        <p>${c.eligibility} (${c.schedule})</p>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <a class="btn btn-primary" href="${c.url}" target="_blank" rel="noopener noreferrer" style="width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none">공식 시험 안내 바로가기 ↗</a>
+    </div>
+  `;
+
+  const bd = $('#backdrop');
+  bd.hidden = false;
+  requestAnimationFrame(() => bd.classList.add('show'));
+  document.body.style.overflow = 'hidden';
+  $('#sheet').focus();
+}
+
+const QNET_2025 = {"건축기사": {"p": 41.8, "s": 27.0, "f": 4940}, "산업안전기사": {"p": 45.2, "s": 67.2, "f": 31080}, "웹디자인개발기능사": {"p": 56.5, "s": 51.9, "f": 1236}, "위험물산업기사": {"p": 50.9, "s": 51.2, "f": 10584}, "일반기계기사": {"p": 25.0, "s": 44.1, "f": 1944}, "전기기사": {"p": 30.0, "s": 33.2, "f": 13857}, "전자기사": {"p": 7.2, "s": 30.8, "f": 12}, "정보처리기사": {"p": 65.1, "s": 22.1, "f": 16301}, "토목기사": {"p": 33.4, "s": 45.2, "f": 3683}, "품질경영기사": {"p": 37.4, "s": 37.8, "f": 917}, "화공기사": {"p": 23.6, "s": 25.6, "f": 345}};
+
+function renderCertResults() {
+  const head = $('#certResultHead');
+  if (!certState.searched || !certState.majorId) {
+    head.hidden = true;
+    return;
+  }
+  const major = MAJORS.find(m => m.id === certState.majorId);
+  const rawList = MAJOR_RECS[certState.majorId] || [];
+  const sqfBox = $('#sqfInfoBox');
+  if (sqfBox) {
+    if (certState.sqfJob) {
+      const s = certState.sqfJob;
+      const tasksHtml = (s.tasks || []).map(t => `<span class="ptag">${t}</span>`).join('');
+      const qualfHtml = (s.qualfs && s.qualfs.length)
+        ? `<p style="font-size:12.5px;color:var(--primary);margin-top:8px;font-weight:600">공식 요구 자격: ${s.qualfs.join(' · ')}</p>`
+        : '';
+      sqfBox.innerHTML = `
+        <div style="font-size:12px;color:var(--primary);font-weight:700;margin-bottom:4px">SQF 공식 직무 정보 · ${s.ncs} &gt; ${s.fld}</div>
+        <div style="font-size:16px;font-weight:800;margin-bottom:6px">${s.job} <span style="font-size:12px;font-weight:500;color:var(--sub)">(세부 직무 ${s.dutiesCount}개)</span></div>
+        <p style="font-size:13px;color:var(--sub);line-height:1.5;margin-bottom:8px">${s.def || '국가직무능력표준(NCS/SQF) 공식 등록 직종이에요.'}</p>
+        <div class="ptags">${tasksHtml}</div>
+        ${qualfHtml}
+      `;
+      sqfBox.hidden = false;
+    } else {
+      sqfBox.hidden = true;
+      sqfBox.innerHTML = '';
+    }
+  }
+
+  const goalFiltered = rawList.filter(item => {
+    if (certState.goal === 'all') return true;
+    return item.goals.includes(certState.goal);
+  });
+
+  const finalList = goalFiltered.filter(item => {
+    if (certState.prioFilter === 'all') return true;
+    return String(item.prio) === certState.prioFilter;
+  });
+
+  $('#certMajorTitle').textContent = certState.sqfJob ? certState.sqfJob.job : (major ? major.name : '전공');
+  $('#certCountNum').textContent = String(finalList.length);
+  $('#certStatPrio1').textContent = String(goalFiltered.filter(x => x.prio === 1).length);
+  $('#certStatQuick').textContent = String(goalFiltered.filter(x => CERTS[x.cert] && CERTS[x.cert].quick).length);
+
+  const listEl = $('#certList');
+  listEl.innerHTML = '';
+
+  if (!finalList.length) {
+    listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 순위 필터를 전체로 넓혀 보세요!</div>';
+  } else {
+    const getCertKind = (name, issuer) => {
+      if (/오픽|OPIc|토익스피킹|TOEIC/i.test(name)) return '어학';
+      if (/Q-Net|대한상공회의소|한국산업인력공단/.test(issuer) && /기사|산업기사|기능사|컴퓨터활용능력/.test(name)) return '국가기술';
+      return '국가공인 민간';
+    };
+
+    const getRegBadgeText = (name, c) => {
+      if (c.schedule.includes('상시')) return '상시 접수 중';
+      if (c.schedule.includes('매월')) return '매월 접수';
+      // Q-Net 2026 정기검정 일정 (1~3회 기사, 1~4회 기능사)
+      const qnetDates = /기능사/.test(name)
+        ? ['2026-01-06', '2026-03-16', '2026-06-08', '2026-08-24']
+        : ['2026-01-12', '2026-04-20', '2026-07-20'];
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      for (const ds of qnetDates) {
+        const dt = new Date(ds + 'T00:00:00');
+        const diff = Math.ceil((dt - now) / 86400000);
+        if (diff >= 0) return diff === 0 ? '오늘 접수 시작' : `접수 D-${diff}`;
+      }
+      if (/Q-Net|한국산업인력공단/.test(c.issuer)) return '2027.01 접수 예정';
+      return c.schedule;
+    };
+
+    finalList.forEach(item => {
+      const c = CERTS[item.cert];
+      if (!c) return;
+      const prioLabel = item.prio === 1 ? '1순위 핵심' : item.prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·참고';
+      const prioCls = item.prio === 1 ? 'badge-prio-1' : item.prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
+      const certKind = getCertKind(item.cert, c.issuer);
+      const regBadge = getRegBadgeText(item.cert, c);
+
+      const card = document.createElement('article');
+      card.className = 'card policy';
+      card.innerHTML = `
+        <div class="policy-top">
+          <span class="org">${c.issuer}</span>
+          <div class="policy-badges">
+            <span class="badge ${prioCls}">${prioLabel}</span>
+            <span class="badge badge-closed">${regBadge}</span>
+          </div>
+        </div>
+        <h3>${item.cert}</h3>
+        <p class="benefit">${item.note}</p>
+        <div class="ptags">
+          <span class="tag">${certKind}</span>
+          ${QNET_2025[item.cert] ? `<span class="tag" style="background:#F2F4F6;color:#333D4B">필기 ${QNET_2025[item.cert].p}% · 실기 ${QNET_2025[item.cert].s}%</span>` : ''}
+          ${/전기기사|전기산업기사|전기공사기사|소방설비기사|산업안전기사|산업안전산업기사|건설안전기사|건축기사|토목기사|대기환경기사|수질환경기사|위험물산업기사|위험물기능사|간호사|임상병리사|방사선사|물리치료사|영양사|위생사/.test(item.cert) ? '<span class="tag" style="background:#EEF2FF;color:#3730A3;font-weight:700">법정·선임</span>' : ''}
+          ${(() => {
+            if (!certState.edu) return '';
+            const edu = certState.edu;
+            const isInd = /산업기사/.test(item.cert);
+            const isEng = !isInd && /기사$/.test(item.cert);
+            let msg = '누구나 응시 가능';
+            let ok = true;
+            if (isEng) {
+              if (edu === 'univ_4') { msg = '지금 응시 가능'; ok = true; }
+              else if (edu === 'univ_low') { msg = '4학년부터 응시 가능'; ok = false; }
+              else if (edu === 'assoc') { msg = '졸업 후 경력 2년↑ 필요'; ok = false; }
+              else if (edu === 'hs') { msg = '경력 4년 또는 학점 필요'; ok = false; }
+              else if (edu === 'exp_2') { msg = '경력 4년↑ 시 응시 가능'; ok = false; }
+            } else if (isInd) {
+              if (edu === 'univ_4' || edu === 'assoc' || edu === 'exp_2') { msg = '지금 응시 가능'; ok = true; }
+              else if (edu === 'univ_low') { msg = '2학년 수료 시 응시 가능'; ok = true; }
+              else if (edu === 'hs') { msg = '경력 2년 또는 학점 필요'; ok = false; }
+            }
+            const style = ok
+              ? 'background:#E8FAF1;color:#008A4E;font-weight:700'
+              : 'background:#FFF4E5;color:#B45309;font-weight:700';
+            return `<span class="tag" style="${style}">${msg}</span>`;
+          })()}
+          <span class="tag">합격률 ${c.passRate}</span>
+          <span class="tag">준비 ${c.prep}</span>
+        </div>
+        <div class="policy-foot">
+          <button class="more" type="button">자세히 보기</button>
+          <a class="apply" href="${c.url}" target="_blank" rel="noopener noreferrer">공식 안내</a>
+        </div>
+      `;
+      card.querySelector('.more').addEventListener('click', () => openCertModal(item.cert, item.note, item.prio));
+      listEl.appendChild(card);
+    });
+  }
+  head.hidden = false;
+}
+
+function bindCertView() {
+  $('#openMenuBtn').addEventListener('click', openNavDrawer);
+  $('#closeMenuBtn').addEventListener('click', closeNavDrawer);
+  $('#navBackdrop').addEventListener('click', (e) => {
+    if (e.target === $('#navBackdrop')) closeNavDrawer();
+  });
+  $$('[data-main-tab]').forEach(btn => {
+    btn.addEventListener('click', () => switchMainTab(btn.dataset.mainTab));
+  });
+
+  const searchInput = $('#majorSearch');
+  const clearBtn = $('#majorClear');
+  searchInput.addEventListener('input', () => {
+    const val = searchInput.value;
+    clearBtn.hidden = !val;
+    renderMajorSuggestions(val);
+  });
+  searchInput.addEventListener('focus', () => {
+    if (searchInput.value.trim()) renderMajorSuggestions(searchInput.value);
+  });
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    clearBtn.hidden = true;
+    $('#majorSuggest').hidden = true;
+    certState.majorId = '';
+    $$('#majorChips [data-major]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    searchInput.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.major-search-wrap')) {
+      $('#majorSuggest').hidden = true;
+    }
+  });
+
+  $$('#majorChips [data-major]').forEach(btn => {
+    btn.addEventListener('click', () => selectMajor(btn.dataset.major, btn.textContent));
+  });
+
+  $$('#goalChips [data-goal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      certState.goal = btn.dataset.goal;
+      if (certState.searched) { certState.needsRefresh = true; if (window.updateCertActionBtn) window.updateCertActionBtn(); }
+      $$('#goalChips [data-goal]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  $$('#eduChips [data-edu]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      certState.edu = (certState.edu === btn.dataset.edu) ? '' : btn.dataset.edu;
+      $$('#eduChips [data-edu]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.edu === certState.edu)));
+      if (certState.searched) { certState.needsRefresh = true; if (window.updateCertActionBtn) window.updateCertActionBtn(); }
+    });
+  });
+
+  $$('#certPrioChips [data-prio]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      certState.prioFilter = btn.dataset.prio;
+      $$('#certPrioChips [data-prio]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderCertResults();
+    });
+  });
+
+  function updateCertActionBtn() {
+    const btn = $('#certSearchBtn');
+    if (!btn) return;
+    if (!certState.searched) btn.textContent = '추천 자격증 조회하기';
+    else if (certState.needsRefresh) btn.textContent = '변경된 조건으로 다시 조회';
+    else btn.textContent = '공유하기';
+  }
+  window.updateCertActionBtn = updateCertActionBtn;
+
+  $('#certSearchBtn').addEventListener('click', () => {
+    if (certState.searched && !certState.needsRefresh) {
+      copyResultLink();
+      return;
+    }
+    if (!certState.majorId) {
+      const q = searchInput.value.trim().toLowerCase();
+      if (q) {
+        const hit = MAJORS.find(m => m.name.toLowerCase().includes(q) || m.keywords.some(k => k.toLowerCase().includes(q)));
+        if (hit) selectMajor(hit.id, hit.name);
+      }
+    }
+    if (!certState.majorId) {
+      showToast('취업 분야나 학과명을 검색하거나 아래 칩에서 하나 골라주세요!');
+      return;
+    }
+    certState.searched = true;
+    certState.needsRefresh = false;
+    renderCertResults();
+    updateCertActionBtn();
+    const head = $('#certResultHead');
+    if (!head.hidden) {
+      head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  $('#certResetBtn').addEventListener('click', () => {
+    certState.majorId = '';
+    certState.goal = 'all';
+    certState.edu = '';
+    $$('#eduChips [data-edu]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    certState.prioFilter = 'all';
+    certState.searched = false;
+    certState.needsRefresh = false;
+    certState.sqfJob = null;
+    if (window.updateCertActionBtn) window.updateCertActionBtn();
+    searchInput.value = '';
+    clearBtn.hidden = true;
+    $('#majorSuggest').hidden = true;
+    $$('#majorChips [data-major]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $$('#goalChips [data-goal]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.goal === 'all')));
+    $$('#certPrioChips [data-prio]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.prio === 'all')));
+    $('#certResultHead').hidden = true;
+  });
+}
+
+/* ---------------------------------------------------------------------
+ * 10) 시작
+ * ------------------------------------------------------------------- */
+async function init() {
+  readUrl();
+  syncChips();
+  const result = await loadPolicies();
+
+  const note = $('#sourceNote');
+  const notice = $('#sampleNotice');
+  if (result.mode === 'live') {
+    if (note) note.textContent = '온통청년 실시간';
+    if (notice) notice.hidden = true;
+  } else if (result.error) {
+    if (note) note.textContent = 'API 연결 실패 · 예시';
+    if (notice) notice.hidden = false;
+  }
+  render();
+  bindEvents();
+  bindCalc();
+  bindFaqAndLegal();
+  bindCertView();
+  if (location.pathname.replace(/\/+$/, '') === '/cert') {
+    switchMainTab('cert', { pushState: false });
+  }
+  window.addEventListener('popstate', () => {
+    const t = location.pathname.replace(/\/+$/, '') === '/cert' ? 'cert' : 'subsidy';
+    switchMainTab(t, { pushState: false });
+  });
+  updateUrl();
+}
+
+init();
+</script>
+</body>
+</html>
