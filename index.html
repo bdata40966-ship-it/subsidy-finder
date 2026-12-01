@@ -489,6 +489,67 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important}
   }
+
+  /* ===================== Top Menu Tabs ===================== */
+  .top-tabs{
+    display:inline-flex;align-items:center;gap:3px;
+    background:#E5E8EB;border-radius:11px;padding:3px;
+  }
+  .top-tab{
+    padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:700;
+    color:var(--sub);transition:background .15s,color .15s,box-shadow .15s;
+    white-space:nowrap;display:inline-flex;align-items:center;gap:4px;
+  }
+  .top-tab[aria-selected="true"]{
+    background:#fff;color:var(--ink);
+    box-shadow:0 1px 3px rgba(17,24,39,.08);
+  }
+
+  /* ===================== Major Search & Autocomplete ===================== */
+  .major-search-wrap{position:relative;margin-bottom:10px}
+  .major-input-box{
+    display:flex;align-items:center;gap:8px;
+    background:var(--bg);border:1.5px solid transparent;border-radius:14px;
+    padding:0 12px;height:46px;transition:border-color .15s,background .15s;
+  }
+  .major-input-box:focus-within{background:#fff;border-color:var(--blue)}
+  .major-input-box svg{flex:none;color:var(--sub-2)}
+  .major-input{
+    flex:1;min-width:0;border:0;background:transparent;font-family:inherit;
+    font-size:14.5px;font-weight:600;color:var(--ink);outline:none;
+  }
+  .major-input::placeholder{color:var(--sub-2);font-weight:500}
+  .major-clear{
+    width:22px;height:22px;border-radius:999px;background:#D1D6DB;color:#fff;
+    font-size:11px;font-weight:800;display:grid;place-items:center;flex:none;
+  }
+  .major-clear[hidden]{display:none}
+  .major-suggest{
+    position:absolute;left:0;right:0;top:50px;z-index:25;
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 10px 28px rgba(17,24,39,.12);
+    max-height:240px;overflow-y:auto;padding:6px;
+  }
+  .major-suggest[hidden]{display:none}
+  .suggest-item{
+    width:100%;text-align:left;padding:10px 12px;border-radius:11px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:13.5px;font-weight:600;color:var(--ink);
+  }
+  .suggest-item:hover,.suggest-item:focus-visible{background:var(--blue-weak);color:var(--blue-strong)}
+  .suggest-sub{font-size:11.5px;color:var(--sub-2);font-weight:500;white-space:nowrap}
+
+  /* ===================== Cert Priority Badges ===================== */
+  .badge-prio-1{background:var(--blue-weak);color:var(--blue-strong)}
+  .badge-prio-2{background:#F2F4F6;color:var(--ink-2)}
+  .badge-prio-3{background:#E8FAF1;color:#008A4E}
+  .cert-meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .cert-meta{
+    font-size:11.5px;font-weight:600;color:var(--sub);
+    background:var(--bg);border-radius:8px;padding:4px 8px;
+  }
+  .cert-meta b{color:var(--ink-2);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -499,12 +560,17 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>
-      </span>내 지원금
+      </span><span id="brandText">내 지원금</span>
+    </div>
+    <div class="top-tabs" role="tablist" aria-label="서비스 메뉴">
+      <button class="top-tab" type="button" role="tab" data-main-tab="subsidy" aria-selected="true" id="mainTabSubsidy">💰 지원금</button>
+      <button class="top-tab" type="button" role="tab" data-main-tab="cert" aria-selected="false" id="mainTabCert">🎓 자격증</button>
     </div>
   </div>
 </div>
 
 <main class="wrap">
+  <div id="subsidyView">
   <!-- ===================== Hero ===================== -->
   <section class="hero">
     <h1>로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h1>
@@ -626,6 +692,100 @@
 
     <div class="list" id="policyList" aria-live="polite"></div>
   </section>
+  </div><!-- /#subsidyView -->
+
+  <!-- ===================== 전공별 추천 자격증 View ===================== -->
+  <div id="certView" hidden>
+    <section class="hero">
+      <h1>내 전공에서 <em>꼭 따야 할</em><br>자격증 10초 추천</h1>
+      <div class="hero-badges">
+        <span class="pill pill-gray">로그인 X</span>
+        <span class="pill pill-gray">추천 순서 · 합격률</span>
+      </div>
+    </section>
+
+    <section class="card filter" aria-labelledby="certFilterTitle">
+      <h2 id="certFilterTitle" class="sr-only">전공 및 목표 선택</h2>
+
+      <!-- 1. 내 전공 -->
+      <div class="fsec">
+        <div class="fsec-head">
+          <span class="fnum">1</span><h2>내 전공</h2>
+          <span class="hint">검색 또는 선택</span>
+        </div>
+        <div class="major-search-wrap">
+          <div class="major-input-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="major-input" id="majorSearch" type="text" placeholder="전공 검색 (예: 반도체, 화공, 컴퓨터, 경영...)" autocomplete="off" />
+            <button class="major-clear" id="majorClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <div class="major-suggest" id="majorSuggest" role="listbox" aria-label="전공 추천 목록" hidden></div>
+        </div>
+        <div class="chips" id="majorChips" role="group" aria-label="대표 전공 계열">
+          <button class="chip" type="button" data-major="semi" aria-pressed="false">반도체·전자</button>
+          <button class="chip" type="button" data-major="cs" aria-pressed="false">컴퓨터·SW·AI</button>
+          <button class="chip" type="button" data-major="mech" aria-pressed="false">기계·자동차</button>
+          <button class="chip" type="button" data-major="chem" aria-pressed="false">화학·화공·신소재</button>
+          <button class="chip" type="button" data-major="elec" aria-pressed="false">전기·에너지</button>
+          <button class="chip" type="button" data-major="arch" aria-pressed="false">건축·토목</button>
+          <button class="chip" type="button" data-major="biz" aria-pressed="false">경영·회계·무역</button>
+          <button class="chip" type="button" data-major="med" aria-pressed="false">간호·보건</button>
+          <button class="chip" type="button" data-major="design" aria-pressed="false">디자인·미디어</button>
+          <button class="chip" type="button" data-major="bio" aria-pressed="false">식품·생명·바이오</button>
+          <button class="chip" type="button" data-major="safety" aria-pressed="false">안전·환경</button>
+          <button class="chip" type="button" data-major="hum" aria-pressed="false">행정·사회·인문</button>
+        </div>
+      </div>
+
+      <!-- 2. 목표 방향 -->
+      <div class="fsec">
+        <div class="fsec-head">
+          <span class="fnum">2</span><h2>목표 방향</h2>
+        </div>
+        <div class="chips" id="goalChips" role="group" aria-label="목표 방향">
+          <button class="chip" type="button" data-goal="all" aria-pressed="true">전체 추천</button>
+          <button class="chip" type="button" data-goal="corp" aria-pressed="false">대기업·중견 취업</button>
+          <button class="chip" type="button" data-goal="public" aria-pressed="false">공기업·가산점</button>
+          <button class="chip" type="button" data-goal="quick" aria-pressed="false">단기·기초 스펙</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" id="certResetBtn">조건 초기화</button>
+      <button class="btn btn-primary" type="button" id="certSearchBtn">추천 자격증 조회하기</button>
+    </div>
+
+    <div class="notice">
+      <span class="ico">ⓘ</span>
+      <div><b>큐넷 국가기술자격 통계와 채용 우대 기준</b>을 바탕으로 정리한 추천 로드맵이에요. 세부 응시자격은 Q-Net 등 공식 사이트를 확인해 주세요.</div>
+    </div>
+
+    <!-- ===================== Cert Results ===================== -->
+    <section class="result-head" id="certResultHead" hidden>
+      <div class="card summary">
+        <h2><strong id="certMajorTitle">전공</strong> 추천 자격증 <strong id="certCountNum">0</strong>건</h2>
+        <div class="lead-row">
+          <p class="lead" id="certSummaryLead">취업에 유리한 추천 순서대로 정리했어요</p>
+        </div>
+        <div class="stats">
+          <span class="stat-pill urgent"><b id="certStatPrio1">0</b> 1순위 필수</span>
+          <span class="stat-pill always"><b id="certStatQuick">0</b> 단기(1개월 이내)</span>
+        </div>
+      </div>
+
+      <div class="card toolbar">
+        <div class="chips" id="certPrioChips" role="group" aria-label="추천 순위 필터">
+          <button class="type-chip" type="button" data-prio="all" aria-pressed="true">전체</button>
+          <button class="type-chip" type="button" data-prio="1" aria-pressed="false">1순위 필수</button>
+          <button class="type-chip" type="button" data-prio="2" aria-pressed="false">2순위 직무 스펙</button>
+          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">3순위 가산점·선택</button>
+        </div>
+      </div>
+
+      <div class="list" id="certList" aria-live="polite"></div>
+    </section>
+  </div><!-- /#certView -->
 
   <!-- ===================== FAQ ===================== -->
   <section class="faq-section" aria-labelledby="faqTitle">
@@ -2062,6 +2222,647 @@ function bindFaqAndLegal() {
   if (termsBtn) termsBtn.addEventListener('click', () => openLegalModal('terms', termsBtn));
 }
 
+
+/* =====================================================================
+ * 10) 전공별 추천 자격증 모듈
+ * ===================================================================== */
+const MAJORS = [
+  { id: 'semi', name: '반도체·전자', keywords: ['반도체', '전자', '반도체공학', '전자공학', '전기전자', '나노', '디스플레이', '제어계측', '임베디드', '물리전자'] },
+  { id: 'cs', name: '컴퓨터·SW·AI', keywords: ['컴퓨터', '소프트웨어', '컴공', 'AI', '인공지능', '데이터', '빅데이터', '정보통신', 'IT', '정보보안', '사이버'] },
+  { id: 'mech', name: '기계·자동차', keywords: ['기계', '자동차', '모빌리티', '로봇', '메카트로닉스', '항공', '조선', '산업공학'] },
+  { id: 'chem', name: '화학·화공·신소재', keywords: ['화학', '화공', '화학공학', '신소재', '재료', '고분자', '배터리', '이차전지', '세라믹'] },
+  { id: 'elec', name: '전기·에너지', keywords: ['전기', '전력', '에너지', '신재생', '원자력', '스마트그리드'] },
+  { id: 'arch', name: '건축·토목', keywords: ['건축', '토목', '도시', '실내건축', '조경', '건설'] },
+  { id: 'biz', name: '경영·회계·무역', keywords: ['경영', '경제', '회계', '세무', '금융', '무역', '국제통상', '물류', '마케팅', '광고'] },
+  { id: 'med', name: '간호·보건', keywords: ['간호', '물리치료', '작업치료', '임상병리', '보건', '치위생', '방사선', '응급구조'] },
+  { id: 'design', name: '디자인·미디어', keywords: ['디자인', '시각디자인', '산업디자인', '영상', '미디어', '콘텐츠', '애니메이션', '신방'] },
+  { id: 'bio', name: '식품·생명·바이오', keywords: ['식품', '식품영양', '생명', '바이오', '의생명', '생물', '미생물', '농업'] },
+  { id: 'safety', name: '안전·환경', keywords: ['안전', '산업안전', '환경', '소방', '방재'] },
+  { id: 'hum', name: '행정·사회·인문', keywords: ['행정', '법학', '사회복지', '심리', '교육', '유아교육', '국문', '영문', '사학', '정치'] }
+];
+
+const CERTS = {
+  '반도체설계기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 45% · 실기 약 38%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자 또는 실무경력',
+    why: '삼성전자·SK하이닉스 및 OSAT(후공정) 반도체 공정·설계·장비 직무에서 전공 이해도를 바로 증명하는 핵심 기사 자격증이에요.',
+    tip: '회로·물성 기초가 있다면 필기는 기출 5개년 반복으로 3~4주, 실기는 레이아웃/시뮬레이션 실습 위주로 잡는 게 좋아요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '전기기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 26% · 실기 약 22%',
+    prep: '4~6개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '한전·발전공기업 가산점은 물론, 반도체 Fab·대기업 시설/설비 직무에서 가장 강력하게 우대받는 국가기술자격이에요.',
+    tip: '난이도가 높은 편이라 회로이론·전기자기학을 먼저 잡고, 실기는 단답형과 수변전 설비 도면을 꾸준히 암기하세요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '전자기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 38% · 실기 약 35%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '반도체·전장·디스플레이·하드웨어 개발 직무 지원 시 기초 전공 역량을 보여주기 좋아요.',
+    tip: '전기기사보다 범위가 좁고 전자회로·디지털공학 비중이 커서 전자/반도체 전공자에게 유리해요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '정보처리기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 55% · 실기 약 30%',
+    prep: '2개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '전공 무관 4년제 대학 졸업(예정)자',
+    why: 'IT 대기업·SI·공기업 전산직 지원 시 사실상 기본 전제로 요구되는 대표 자격증이에요.',
+    tip: '필기는 개념서 1회독 + 기출로 빠르게 넘기고, 실기는 SQL·Java·Python 코드 출력 문제와 디자인 패턴에 집중하세요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  'SQLD (SQL개발자)': {
+    issuer: '한국데이터산업진흥원(KDATA)',
+    passRate: '약 45~50%',
+    prep: '3~4주',
+    quick: true,
+    schedule: '연 4회',
+    eligibility: '응시 제한 없음 (전공·학년 무관)',
+    why: 'SW·데이터 직무뿐 아니라 반도체 수율 분석, 경영·마케팅 데이터 추출 역량을 어필하기 좋은 가성비 최고 자격증이에요.',
+    tip: '비전공자도 노랭이 기출문제집 2~3회독이면 3주 내 충분히 합격할 수 있어요.',
+    url: 'https://www.dataq.or.kr'
+  },
+  'ADsP (데이터분석 준전문가)': {
+    issuer: '한국데이터산업진흥원(KDATA)',
+    passRate: '약 42~48%',
+    prep: '3~4주',
+    quick: true,
+    schedule: '연 4회',
+    eligibility: '응시 제한 없음',
+    why: '전공 불문 데이터 기반 의사결정 능력을 보여주는 입문 자격증으로, 공학·상경계 모두 서류 스펙 채우기에 좋아요.',
+    tip: '1~2과목 암기 비중이 높아 벼락치기 효율이 좋고, SQLD와 함께 따면 시너지가 커요.',
+    url: 'https://www.dataq.or.kr'
+  },
+  '일반기계기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 35% · 실기 약 40%',
+    prep: '3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '자동차·중공업·반도체 장비·공기업 기계직의 절대 표준 자격증이에요.',
+    tip: '필기 3역학(재료·열·유체) 공식 정리가 핵심이고, 실기 작업형(3D 모델링·2D 도면)은 학원·인강 툴 연습이 필수예요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '화공기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 45% · 실기 약 40%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '석유화학·이차전지(배터리)·반도체 공정·소재 기업 지원 시 가장 먼저 보는 기사 자격증이에요.',
+    tip: '단위조작·반응공학 계산 문제 패턴이 정해져 있어 기출 반복 효과가 매우 커요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '위험물산업기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 50% · 실기 약 45%',
+    prep: '1개월',
+    quick: true,
+    schedule: '연 3회',
+    eligibility: '관련학과 2년제 이상 재학·졸업 또는 4년제 수료자',
+    why: '화학·배터리·반도체 제조 현장 및 공기업 안전/생산관리 직무에서 법정 선임 및 가산점용으로 많이 찾아요.',
+    tip: '화학식과 유별(1~6류) 위험물 성질 암기가 전부라 3~4주 단기 취득에 딱 맞아요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '산업안전기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 50% · 실기 약 45%',
+    prep: '1.5~2개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자 (경영 등 일부 비관련도 경력/학점 조건 확인)',
+    why: '중대재해처벌법 이후 제조업·건설업·반도체·공기업 전 분야에서 수요가 폭증한 실속형 기사예요.',
+    tip: '과목 수가 6과목이지만 기출 문제은행 비중이 높아 합격률이 높은 편이에요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '품질경영기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 40% · 실기 약 35%',
+    prep: '2개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과(공학·경영 등 폭넓게 인정) 4학년 재학·졸업(예정)자',
+    why: '반도체 OSAT·자동차·제조업 품질보증(QA)/품질관리(QC) 직무에서 전공을 막론하고 우대받아요.',
+    tip: '실험계획법·통계적 품질관리 공식만 익히면 비전공자도 충분히 도전할 수 있어요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '건축기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 35% · 실기 약 30%',
+    prep: '3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '시공사·설계사무소·공기업 건축직(LH 등) 취업을 위한 필수 관문이에요.',
+    tip: '건축구조와 설비 계산 문제를 놓치지 않는 게 합격의 관건이에요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '토목기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 35% · 실기 약 35%',
+    prep: '3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '도로공사·수자원공사·철도공단 등 인프라 공기업과 건설사 토목직 필수 자격이에요.',
+    tip: '응용역학·수리학 기본기를 잡고 공정관리 물량산출을 집중 연습하세요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '컴퓨터활용능력 1급': {
+    issuer: '대한상공회의소',
+    passRate: '필기 약 40% · 실기 약 20%',
+    prep: '1~1.5개월',
+    quick: true,
+    schedule: '상시 시험',
+    eligibility: '응시 제한 없음',
+    why: '공기업 서류 가산점 1티어이자, 사무·경영·행정 직무에서 엑셀/DB 실무 능력을 증명하는 국민 자격증이에요.',
+    tip: '필기는 기출 CBT 3일~1주면 충분하고, 실기 엑셀 함수·프로시저·액세스는 인강으로 기출 10회분 이상 직접 손으로 풀어보세요.',
+    url: 'https://license.korcham.net'
+  },
+  '한국사능력검정시험 1급': {
+    issuer: '국사편찬위원회',
+    passRate: '심화 약 50~60%',
+    prep: '3~4주',
+    quick: true,
+    schedule: '연 4~5회',
+    eligibility: '응시 제한 없음',
+    why: '거의 모든 공기업·공무원·언론사 서류 가산점의 기본 조건으로 쓰여요.',
+    tip: '유튜브 무료 강의 1회독 후 최신 기출문제 10회분만 풀어도 1급(80점 이상)에 쉽게 도달해요.',
+    url: 'https://www.historyexam.go.kr'
+  },
+  '재경관리사': {
+    issuer: '삼일회계법인',
+    passRate: '약 35~45%',
+    prep: '1.5~2개월',
+    quick: false,
+    schedule: '연 6회',
+    eligibility: '응시 제한 없음',
+    why: '대기업 재무·회계·세무팀 지원 시 전산회계보다 한 단계 위 스펙으로 인정받아요.',
+    tip: '재무회계·세무회계·원가관리회계 3과목 평균 70점(과락 40점) 기준이에요.',
+    url: 'https://www.samilexam.com'
+  },
+  '국제무역사 1급': {
+    issuer: '한국무역협회',
+    passRate: '약 35~40%',
+    prep: '1.5개월',
+    quick: false,
+    schedule: '연 2회',
+    eligibility: '응시 제한 없음',
+    why: '상사·무역·해외영업·물류 직무 서류에서 무역 실무 지식을 증명하는 대표 자격증이에요.',
+    tip: '무역영어 1급과 범위가 70% 이상 겹쳐 연달아 준비하면 효율이 좋아요.',
+    url: 'https://academy.kita.net'
+  },
+  '오픽(OPIc) / 토익스피킹': {
+    issuer: 'ACTFL / YBM',
+    passRate: '절대평가 (등급제)',
+    prep: '2~4주',
+    quick: true,
+    schedule: '상시 시험',
+    eligibility: '응시 제한 없음',
+    why: '삼성·현대·SK·LG 등 주요 대기업 및 중견기업 지원 시 필수 제출해야 하는 어학 성적이에요(보통 IM2~IH 목표).',
+    tip: '오픽은 15개 내외 만능 스크립트 스토리라인을 입에 붙이는 게 가장 빨라요.',
+    url: 'https://www.opic.or.kr'
+  },
+  'GTQ 1급 (포토샵)': {
+    issuer: '한국생산성본부(KPC)',
+    passRate: '약 60~70%',
+    prep: '2~3주',
+    quick: true,
+    schedule: '매월 1회',
+    eligibility: '응시 제한 없음',
+    why: '디자인·마케팅·콘텐츠 직무 입문자가 가장 빠르게 툴 숙련도를 보여줄 수 있는 국가공인 자격이에요.',
+    tip: '1~4번 문제 유형이 완전히 고정돼 있어 기출 5회분만 시간 재고 풀면 고득점이 가능해요.',
+    url: 'https://license.kpc.or.kr'
+  },
+  '웹디자인개발기능사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 65% · 실기 약 55%',
+    prep: '1개월',
+    quick: true,
+    schedule: '연 4회',
+    eligibility: '응시 제한 없음',
+    why: '웹 퍼블리싱·UI/UX·콘텐츠 제작 직무에서 HTML/CSS/JS 기본기를 보여주기 좋아요.',
+    tip: '실기 공개도면 12개 레이아웃만 익히면 합격률이 매우 높아요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '식품기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 45% · 실기 약 40%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: 'CJ·농심·오뚜기 등 식품 대기업 품질관리(QC)·연구개발·위생 직무의 핵심 필수 자격이에요.',
+    tip: '식품화학·미생물학 비중이 크고 실기는 필답+작업형으로 출제돼요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '대기환경기사 / 수질환경기사': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '필기 약 45% · 실기 약 40%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 3회',
+    eligibility: '관련학과 4학년 재학·졸업(예정)자',
+    why: '제조업 환경안전(EHS) 부서 및 환경공단 등 공기업 취업의 핵심 자격이에요.',
+    tip: '반도체·화학 공장 EHS 직무에서도 환경기사 + 산업안전기사 조합을 매우 선호해요.',
+    url: 'https://www.q-net.or.kr'
+  },
+  '보건의료정보관리사 / BLS': {
+    issuer: '국시원 / 대한심폐소생협회',
+    passRate: '국시 약 50% / BLS 이수형',
+    prep: 'BLS 1일 · 국시 3개월',
+    quick: true,
+    schedule: '수시(BLS) / 연 1회',
+    eligibility: '전공자(국시) · BLS는 누구나 가능',
+    why: '간호·보건계열 전공 면허 외에 종합병원·대학병원 지원 시 BLS(기본심폐소생술)는 사실상 필수 우대 스펙이에요.',
+    tip: 'BLS Provider는 주말 하루 교육 후 바로 자격증이 발급돼서 가장 먼저 따두기 좋아요.',
+    url: 'https://www.kuksiwon.or.kr'
+  },
+  '사회복지사 1급': {
+    issuer: '한국산업인력공단(Q-Net)',
+    passRate: '약 35~45%',
+    prep: '2~3개월',
+    quick: false,
+    schedule: '연 1회',
+    eligibility: '사회복지 2급 취득(예정)자 중 학사 이상',
+    why: '공공기관·대형 복지관·병원 의료사회복지사 취업을 원한다면 2급에서 1급으로 반드시 업그레이드해야 해요.',
+    tip: '매년 1~2월 1회만 시험이 있으니 겨울방학 집중 준비가 중요해요.',
+    url: 'https://www.q-net.or.kr'
+  }
+};
+
+const MAJOR_RECS = {
+  semi: [
+    { cert: '반도체설계기사', prio: 1, goals: ['corp'], note: '반도체·OSAT 설계/공정 직무 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '삼성·하이닉스·중견 서류 기본 요건' },
+    { cert: '전자기사', prio: 2, goals: ['corp', 'public'], note: '하드웨어·장비·공기업 전자직 우대' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['corp', 'quick'], note: '공정 데이터·수율 분석 역량 어필' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['corp', 'quick'], note: '3~4주 단기 취득 · 데이터 스펙 보강' },
+    { cert: '품질경영기사', prio: 3, goals: ['corp'], note: 'OSAT 품질보증(QA)·신뢰성 직무 추천' }
+  ],
+  cs: [
+    { cert: '정보처리기사', prio: 1, goals: ['corp', 'public'], note: 'IT·SI·공기업 전산직 대표 필수 자격' },
+    { cert: 'SQLD (SQL개발자)', prio: 1, goals: ['corp', 'quick'], note: '백엔드·데이터 직무 실무 필수' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['corp', 'quick'], note: 'AI·데이터 직무 입문 및 단기 스펙' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['corp', 'quick'], note: '대기업 SW 직군 서류 기본 요건' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 전산직 가산점 대비' }
+  ],
+  mech: [
+    { cert: '일반기계기사', prio: 1, goals: ['corp', 'public'], note: '기계·장비·공기업 기계직 절대 표준' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '완성차·중공업·반도체 장비 대기업 필수' },
+    { cert: '산업안전기사', prio: 2, goals: ['corp', 'public'], note: '생산·설비·안전 직무 폭넓은 우대' },
+    { cert: '품질경영기사', prio: 3, goals: ['corp'], note: '자동차·제조업 품질 직무 추천' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 서류 가산점용' }
+  ],
+  chem: [
+    { cert: '화공기사', prio: 1, goals: ['corp', 'public'], note: '정유·배터리·반도체 공정 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '화학·배터리 대기업 서류 기본 요건' },
+    { cert: '위험물산업기사', prio: 2, goals: ['corp', 'public', 'quick'], note: '1개월 단기 · 현장 선임 및 공기업 가산' },
+    { cert: '산업안전기사', prio: 2, goals: ['corp', 'public'], note: '공정안전(PSM)·EHS 직무 우대' },
+    { cert: '품질경영기사', prio: 3, goals: ['corp'], note: '소재·배터리 QA/QC 직무 추천' }
+  ],
+  elec: [
+    { cert: '전기기사', prio: 1, goals: ['corp', 'public'], note: '한전·발전사·대기업 설비 최상위 자격' },
+    { cert: '산업안전기사', prio: 2, goals: ['corp', 'public'], note: '전기+안전 조합으로 현장 채용 최우대' },
+    { cert: '한국사능력검정시험 1급', prio: 2, goals: ['public', 'quick'], note: '전력 공기업 서류 가산점 필수' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 추가 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['corp', 'quick'], note: '사기업 설비·기술직 서류 기준' }
+  ],
+  arch: [
+    { cert: '건축기사', prio: 1, goals: ['corp', 'public'], note: '건축 설계·시공·공기업 필수 자격' },
+    { cert: '토목기사', prio: 1, goals: ['corp', 'public'], note: '토목 전공자 인프라 공기업·건설사 필수' },
+    { cert: '산업안전기사', prio: 2, goals: ['corp', 'public'], note: '건설 현장 안전관리 우대' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: 'LH·도로공사 등 공기업 가산점' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 서류 가산점' }
+  ],
+  biz: [
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['corp', 'public', 'quick'], note: '사무·공기업 기본 중의 기본 스펙' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '영업·마케팅·경영지원 대기업 필수' },
+    { cert: '재경관리사', prio: 2, goals: ['corp'], note: '재무·회계·세무 직무 핵심 자격' },
+    { cert: '국제무역사 1급', prio: 2, goals: ['corp'], note: '해외영업·무역·물류 직무 우대' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['corp', 'quick'], note: '데이터 마케팅·기획 역량 어필' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업·금융권 가산점' }
+  ],
+  med: [
+    { cert: '보건의료정보관리사 / BLS', prio: 1, goals: ['corp', 'public', 'quick'], note: '병원 취업 필수(BLS) + 보건행정 핵심' },
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '공공의료기관·건보공단 가산점' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공공기관 행정·보건직 가산점' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['corp', 'quick'], note: '대형 대학병원·제약·임상 직무 우대' }
+  ],
+  design: [
+    { cert: 'GTQ 1급 (포토샵)', prio: 1, goals: ['corp', 'quick'], note: '단기 2주 · 디자인 툴 기본 인증' },
+    { cert: '웹디자인개발기능사', prio: 2, goals: ['corp', 'quick'], note: 'UI/UX·퍼블리싱 기초 역량 증명' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['corp', 'quick'], note: '콘텐츠·그로스 마케팅 차별화 스펙' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 홍보·디자인직 가산점' }
+  ],
+  bio: [
+    { cert: '식품기사', prio: 1, goals: ['corp', 'public'], note: '식품·바이오 품질관리/R&D 핵심 자격' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['corp', 'quick'], note: '제약·바이오·식품 대기업 서류 필수' },
+    { cert: '위험물산업기사', prio: 2, goals: ['corp', 'quick'], note: '실험실·생산 공정 안전관리 단기 스펙' },
+    { cert: '품질경영기사', prio: 2, goals: ['corp'], note: 'GMP·품질보증(QA) 직무 우대' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['corp', 'quick'], note: '바이오 데이터 분석 역량 보강' }
+  ],
+  safety: [
+    { cert: '산업안전기사', prio: 1, goals: ['corp', 'public'], note: '전 산업 안전관리자 선임 핵심 자격' },
+    { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['corp', 'public'], note: 'EHS(환경안전) 및 환경공기업 필수' },
+    { cert: '위험물산업기사', prio: 2, goals: ['corp', 'public', 'quick'], note: '1개월 단기 · 화학/소방 분야 필수 보강' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '안전·환경 공기업 가산점' }
+  ],
+  hum: [
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['corp', 'public', 'quick'], note: '사무·행정·공기업 최우선 필수 스펙' },
+    { cert: '한국사능력검정시험 1급', prio: 1, goals: ['public', 'quick'], note: '공기업·공공기관 서류 가산점 필수' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['corp', 'quick'], note: '사기업 인사·총무·영업 서류 요건' },
+    { cert: '사회복지사 1급', prio: 2, goals: ['public'], note: '사회복지·공공복지 직무 핵심 자격' },
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['corp', 'quick'], note: '문과 직무 데이터 역량 차별화' }
+  ]
+};
+
+const certState = {
+  mainTab: 'subsidy',
+  majorId: '',
+  goal: 'all',
+  prioFilter: 'all',
+  searched: false
+};
+
+function switchMainTab(tab) {
+  certState.mainTab = tab;
+  const isCert = tab === 'cert';
+  $('#subsidyView').hidden = isCert;
+  $('#certView').hidden = !isCert;
+  $('#mainTabSubsidy').setAttribute('aria-selected', String(!isCert));
+  $('#mainTabCert').setAttribute('aria-selected', String(isCert));
+  $('#brandText').textContent = isCert ? '전공별 자격증' : '내 지원금';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectMajor(majorId, labelText) {
+  certState.majorId = majorId;
+  $$('#majorChips [data-major]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.major === majorId));
+  });
+  const m = MAJORS.find(x => x.id === majorId);
+  if (m && labelText !== false) {
+    $('#majorSearch').value = labelText || m.name;
+    $('#majorClear').hidden = false;
+  }
+  $('#majorSuggest').hidden = true;
+}
+
+function renderMajorSuggestions(q) {
+  const box = $('#majorSuggest');
+  const query = q.trim().toLowerCase();
+  if (!query) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const matches = [];
+  MAJORS.forEach(m => {
+    const hitKw = m.keywords.filter(k => k.toLowerCase().includes(query));
+    if (m.name.toLowerCase().includes(query) || hitKw.length) {
+      matches.push({ major: m, sub: hitKw.slice(0, 3).join(' · ') || m.name });
+    }
+  });
+  if (!matches.length) {
+    box.innerHTML = '<div class="suggest-item" style="color:var(--sub);cursor:default">일치하는 전공이 없어요 · 아래 대표 계열을 눌러 보세요</div>';
+    box.hidden = false;
+    return;
+  }
+  box.innerHTML = '';
+  matches.forEach(({ major, sub }) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'suggest-item';
+    btn.setAttribute('role', 'option');
+    btn.innerHTML = `<span>${major.name}</span><span class="suggest-sub">${sub}</span>`;
+    btn.addEventListener('click', () => selectMajor(major.id, major.name));
+    box.appendChild(btn);
+  });
+  box.hidden = false;
+}
+
+function openCertModal(certName, recNote, prio) {
+  const c = CERTS[certName];
+  if (!c) return;
+  const head = $('#sheetHead');
+  const body = $('#sheetBody');
+  head.innerHTML = '';
+
+  const prioLabel = prio === 1 ? '1순위 필수' : prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·선택';
+  const prioCls = prio === 1 ? 'badge-prio-1' : prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
+
+  const topRow = document.createElement('div');
+  topRow.className = 'badges';
+  topRow.style.marginBottom = '8px';
+  topRow.innerHTML = `<span class="badge ${prioCls}">${prioLabel}</span><span class="badge badge-type">${c.schedule}</span>`;
+
+  const titleEl = document.createElement('h2');
+  titleEl.id = 'sheetTitle';
+  titleEl.textContent = certName;
+
+  const subEl = document.createElement('p');
+  subEl.style.cssText = 'font-size:13px;color:var(--sub);margin-top:4px';
+  subEl.textContent = `${c.issuer} · 평균 준비 ${c.prep}`;
+
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'sheet-close';
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', '닫기');
+  closeBtn.textContent = '✕';
+  closeBtn.addEventListener('click', closeSheet);
+
+  head.append(topRow, titleEl, subEl, closeBtn);
+
+  body.innerHTML = `
+    <div class="legal-doc">
+      <div>
+        <h3>왜 따야 하나요?</h3>
+        <p>${c.why}</p>
+      </div>
+      <div>
+        <h3>합격률 · 준비 팁</h3>
+        <p><b>공식 합격률:</b> ${c.passRate}<br><b>추천 전략:</b> ${c.tip}</p>
+      </div>
+      <div>
+        <h3>응시자격 · 시험 일정</h3>
+        <p>${c.eligibility} (${c.schedule})</p>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <a class="btn btn-primary" href="${c.url}" target="_blank" rel="noopener noreferrer" style="width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none">공식 시험 안내 바로가기 ↗</a>
+    </div>
+  `;
+
+  const bd = $('#backdrop');
+  bd.hidden = false;
+  requestAnimationFrame(() => bd.classList.add('show'));
+  document.body.style.overflow = 'hidden';
+  $('#sheet').focus();
+}
+
+function renderCertResults() {
+  const head = $('#certResultHead');
+  if (!certState.searched || !certState.majorId) {
+    head.hidden = true;
+    return;
+  }
+  const major = MAJORS.find(m => m.id === certState.majorId);
+  const rawList = MAJOR_RECS[certState.majorId] || [];
+
+  const goalFiltered = rawList.filter(item => {
+    if (certState.goal === 'all') return true;
+    return item.goals.includes(certState.goal);
+  });
+
+  const finalList = goalFiltered.filter(item => {
+    if (certState.prioFilter === 'all') return true;
+    return String(item.prio) === certState.prioFilter;
+  });
+
+  $('#certMajorTitle').textContent = major ? major.name : '전공';
+  $('#certCountNum').textContent = String(finalList.length);
+  $('#certStatPrio1').textContent = String(goalFiltered.filter(x => x.prio === 1).length);
+  $('#certStatQuick').textContent = String(goalFiltered.filter(x => CERTS[x.cert] && CERTS[x.cert].quick).length);
+
+  const listEl = $('#certList');
+  listEl.innerHTML = '';
+
+  if (!finalList.length) {
+    listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 순위 필터를 전체로 넓혀 보세요!</div>';
+  } else {
+    finalList.forEach(item => {
+      const c = CERTS[item.cert];
+      if (!c) return;
+      const prioLabel = item.prio === 1 ? '1순위 필수' : item.prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·선택';
+      const prioCls = item.prio === 1 ? 'badge-prio-1' : item.prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
+
+      const card = document.createElement('article');
+      card.className = 'card pcard';
+      card.innerHTML = `
+        <div class="badges">
+          <span class="badge ${prioCls}">${prioLabel}</span>
+          <span class="badge badge-type">${c.schedule}</span>
+        </div>
+        <h3>${item.cert}</h3>
+        <p class="benefit">${item.note}</p>
+        <div class="cert-meta-row">
+          <span class="cert-meta">합격률 <b>${c.passRate}</b></span>
+          <span class="cert-meta">준비 <b>${c.prep}</b></span>
+        </div>
+        <div class="pcard-foot">
+          <span class="org">${c.issuer}</span>
+          <button class="more-btn" type="button">자세히 보기 ›</button>
+        </div>
+      `;
+      card.querySelector('.more-btn').addEventListener('click', () => openCertModal(item.cert, item.note, item.prio));
+      listEl.appendChild(card);
+    });
+  }
+  head.hidden = false;
+}
+
+function bindCertView() {
+  $$('[data-main-tab]').forEach(btn => {
+    btn.addEventListener('click', () => switchMainTab(btn.dataset.mainTab));
+  });
+
+  const searchInput = $('#majorSearch');
+  const clearBtn = $('#majorClear');
+  searchInput.addEventListener('input', () => {
+    const val = searchInput.value;
+    clearBtn.hidden = !val;
+    renderMajorSuggestions(val);
+  });
+  searchInput.addEventListener('focus', () => {
+    if (searchInput.value.trim()) renderMajorSuggestions(searchInput.value);
+  });
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    clearBtn.hidden = true;
+    $('#majorSuggest').hidden = true;
+    certState.majorId = '';
+    $$('#majorChips [data-major]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    searchInput.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.major-search-wrap')) {
+      $('#majorSuggest').hidden = true;
+    }
+  });
+
+  $$('#majorChips [data-major]').forEach(btn => {
+    btn.addEventListener('click', () => selectMajor(btn.dataset.major, btn.textContent));
+  });
+
+  $$('#goalChips [data-goal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      certState.goal = btn.dataset.goal;
+      $$('#goalChips [data-goal]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  $$('#certPrioChips [data-prio]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      certState.prioFilter = btn.dataset.prio;
+      $$('#certPrioChips [data-prio]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderCertResults();
+    });
+  });
+
+  $('#certSearchBtn').addEventListener('click', () => {
+    if (!certState.majorId) {
+      const q = searchInput.value.trim().toLowerCase();
+      if (q) {
+        const hit = MAJORS.find(m => m.name.toLowerCase().includes(q) || m.keywords.some(k => k.toLowerCase().includes(q)));
+        if (hit) selectMajor(hit.id, hit.name);
+      }
+    }
+    if (!certState.majorId) {
+      showToast('내 전공을 검색하거나 아래 칩에서 하나 골라주세요!');
+      return;
+    }
+    certState.searched = true;
+    renderCertResults();
+    const head = $('#certResultHead');
+    if (!head.hidden) {
+      head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  $('#certResetBtn').addEventListener('click', () => {
+    certState.majorId = '';
+    certState.goal = 'all';
+    certState.prioFilter = 'all';
+    certState.searched = false;
+    searchInput.value = '';
+    clearBtn.hidden = true;
+    $('#majorSuggest').hidden = true;
+    $$('#majorChips [data-major]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $$('#goalChips [data-goal]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.goal === 'all')));
+    $$('#certPrioChips [data-prio]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.prio === 'all')));
+    $('#certResultHead').hidden = true;
+  });
+}
+
 /* ---------------------------------------------------------------------
  * 10) 시작
  * ------------------------------------------------------------------- */
@@ -2083,6 +2884,7 @@ async function init() {
   bindEvents();
   bindCalc();
   bindFaqAndLegal();
+  bindCertView();
   updateUrl();
 }
 
