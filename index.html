@@ -6,6 +6,17 @@
 <meta name="theme-color" content="#F2F4F6" />
 <title>내 지원금 — 로그인 없이 10초 만에 찾기</title>
 <meta name="description" content="나이·지역·현재 상태·소득 구간만 고르면 받을 수 있는 청년 지원금을 바로 보여주는 서비스" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://subsidy-finder-one.vercel.app/" />
+<meta property="og:title" content="내 지원금 — 로그인 없이 10초 만에 찾기" />
+<meta property="og:description" content="나이·지역·현재 상태·소득 구간만 고르면 내가 받을 수 있는 지원금을 10초 만에 찾아드려요." />
+<meta property="og:image" content="https://subsidy-finder-one.vercel.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="내 지원금 — 로그인 없이 10초 만에 찾기" />
+<meta name="twitter:description" content="로그인·개인정보 저장 없이 내가 받을 수 있는 지원금을 10초 만에 조회하세요." />
+<meta name="twitter:image" content="https://subsidy-finder-one.vercel.app/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
@@ -593,7 +604,6 @@
       <h2>총 <strong id="countNum">0</strong>건의 지원금을 찾았어요!</h2>
       <div class="lead-row">
         <p class="lead">받을 수 있는 혜택 한눈에 보기</p>
-        <button class="copy-pill" type="button" id="copyBtn">링크 복사</button>
       </div>
       <div class="active-line" id="activeLine" hidden></div>
       <p class="unknown-note" id="unknownNote" hidden>소득 조건이 있는 지원금은 <b>소득 조건 확인</b> 배지로 함께 보여드려요. 신청 전 공고에서 조건을 확인해 주세요.</p>
@@ -662,11 +672,11 @@
 
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-4" id="faq-q-4">
-          <span>결과 링크를 공유하면 상대방에게 내 정보가 보이나요?</span>
+          <span>사이트 주소를 공유하면 내가 고른 조건이 보이나요?</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" hidden>
-          아니요. 복사되는 링크에는 선택한 필터 코드(예: 청년·충남·대학생)만 담기며 <b>개인을 알아볼 수 있는 정보는 포함되지 않습니다.</b> 링크를 연 사람도 같은 조건의 지원금 목록을 바로 확인할 수 있어요.
+          아니요. 공유 시 <b>기본 사이트 주소만 복사</b>되며, 선택하신 나이·지역·상태·소득 조건은 주소창에도 남지 않고 서버에도 저장되지 않습니다.
         </div>
       </div>
 
@@ -1399,7 +1409,7 @@ function updateActionBtn() {
   } else if (state.needsRefresh) {
     btn.textContent = '변경된 조건으로 다시 조회';
   } else {
-    btn.textContent = '결과 링크 복사하기';
+    btn.textContent = '공유하기';
   }
 }
 
@@ -1581,7 +1591,7 @@ function bindEvents() {
     });
   });
 
-  // 초기화 / 조회 / 복사
+  // 초기화 / 조회
   $('#resetBtn').addEventListener('click', resetAll);
   $('#searchBtn').addEventListener('click', function () {
     if (!state.hasSearched || state.needsRefresh) {
@@ -1590,7 +1600,6 @@ function bindEvents() {
       copyResultLink();
     }
   });
-  $('#copyBtn').addEventListener('click', copyResultLink);
 
   // 카드 상세
   $('#policyList').addEventListener('click', function (e) {
@@ -1911,48 +1920,31 @@ function bindCalc() {
  * 8) URL 동기화 / 링크 복사 / 토스트
  * ------------------------------------------------------------------- */
 function updateUrl() {
-  const params = new URLSearchParams();
-  if (state.ageExact != null) params.set('age', state.ageExact);
-  else if (state.ageBand) params.set('band', state.ageBand);
-  if (state.region) params.set('region', state.region);
-  if (state.status) params.set('status', state.status);
-  if (state.income) params.set('income', state.income);
-  if (state.type && state.type !== '전체') params.set('type', state.type);
-  if (state.sort && state.sort !== 'deadline') params.set('sort', state.sort);
-  const qs = params.toString();
-  const url = location.pathname + (qs ? '?' + qs : '');
-  try { history.replaceState(null, '', url); } catch (err) { /* file:// 등에서 실패해도 동작 */ }
+  /* 개인정보 보호를 위해 선택한 조건을 URL에 남기지 않음 */
 }
 
 function readUrl() {
-  const q = new URLSearchParams(location.search);
-  const age = parseInt(q.get('age'), 10);
-  if (!isNaN(age)) { state.ageExact = age; state.ageBand = bandOfAge(age); $('#ageInput').value = age; }
-  else if (q.get('band')) state.ageBand = q.get('band');
-  state.region = q.get('region') || '';
-  state.status = q.get('status') || '';
-  const income = q.get('income') || '';
-  state.income = ['basic', 'low', 'mid', 'all', 'unknown'].indexOf(income) !== -1 ? income : '';
-  state.type = q.get('type') || '전체';
-  state.sort = q.get('sort') || 'deadline';
-  state.hasSearched = Boolean(q.get('age') || q.get('band') || q.get('region') || q.get('status') || q.get('income') || q.get('type') || q.get('sort'));
+  /* 기본 진입 시 항상 초기 선택 화면부터 시작 */
 }
 
 function buildShareUrl() {
-  const params = new URLSearchParams();
-  if (state.ageExact != null) params.set('age', state.ageExact);
-  else if (state.ageBand) params.set('band', state.ageBand);
-  if (state.region) params.set('region', state.region);
-  if (state.status) params.set('status', state.status);
-  if (state.income) params.set('income', state.income);
-  if (state.type && state.type !== '전체') params.set('type', state.type);
-  const qs = params.toString();
-  const base = location.href.split('#')[0].split('?')[0];
-  return base + (qs ? '?' + qs : '');
+  return location.href.split('#')[0].split('?')[0];
 }
 
 async function copyResultLink() {
   const url = buildShareUrl();
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: '내 지원금 — 로그인 없이 10초 만에 찾기',
+        text: '내 조건에 맞는 지원금을 10초 만에 찾아보세요!',
+        url: url
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
   let ok = false;
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -1971,7 +1963,7 @@ async function copyResultLink() {
     try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
     document.body.removeChild(ta);
   }
-  toast(ok ? '결과 링크를 복사했어요' : '링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요');
+  toast(ok ? '사이트 주소를 복사했어요' : '주소를 복사하지 못했어요. 주소창의 주소를 복사해 주세요');
 }
 
 let toastTimer = null;
