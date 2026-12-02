@@ -1797,6 +1797,10 @@ const NON_INDIVIDUAL_RULES = [
 const HARD_EMPLOYER_RE = /(?:강소기업|유망기업|우수기업)\s*(?:육성|선정|인증)|\(\s*사업주[^)]*\)|사업주\s*(?:지원|대상)|(?:일생활|일가정|일·가정)\s*(?:균형|양립)[^\n]{0,16}(?:기업|제도\s*확대|환경\s*조성)|산단\s*행복일터/;
 /* 제목이 참여자가 듣고 참여하는 프로그램이면, 본문의 '시설 운영' 같은 낱말만으로 빼지 않습니다. (예: '첨단산업 인재양성 부트캠프') */
 const PROGRAM_TITLE_RE = /(?:부트캠프|아카데미|캠프|교육과정|직무교육|훈련|인턴십|인턴|멘토링|실습|연수)/;
+/* 본문에 '직업상담·취업알선·직업교육훈련 서비스를 제공/이용할 수 있다'고 적혀 있으면 구직자가 직접 이용하는 서비스입니다.
+ * 본문에 '기업 인건비 지원'이나 '상담센터 운영' 같은 낱말이 함께 있어도 이 문구가 있으면 운영·모집으로 빼지 않습니다.
+ * (실데이터 원문 확인 2026-12-03, R9-3: '경력단절 청년 재취업 지원(새일여성인턴사업)', '구직자 취업도약 플러스 프로그램 운영') */
+const JOBSEEKER_SERVICE_RE = /(?:직업상담|취업상담|진로상담|취업컨설팅|구인[·ㆍ]?\s*구직\s*알선|취업알선|직업교육훈련)[^\n]{0,40}?(?:서비스[^\n]{0,6}(?:제공|이용)|이용\s*가능)/;
 /* 센터·시설 운영 공고라도 지원내용에 수당·지원금과 금액이 함께 적혀 있으면 이용자에게 돌아가는 혜택으로 살립니다.
  * (예: '충남일자리종합센터 운영' — 면접수당 1회당 5만 원) */
 const AMOUNT_IN_TEXT_RE = /\d[\d,.]*\s*(?:억\s*원|억원|만\s*원|만원|천\s*원|천원|원)/;
@@ -1810,7 +1814,7 @@ const RESCUABLE_OPERATION = ['센터·기관 운영', '시설·인프라 운영'
 const ORG_SUPPORT_BODY_RE = /(?:기업|업체|사업주|사업장|시설|기관)\s*(?:의\s*)?(?:신규\s*)?(?:채용\s*)?인건비\s*(?:지원|보조)|인건비의\s*\d+\s*%\s*(?:를\s*)?지원|사업단[을를]?\s*[^\n]{0,30}(?:선정|공모)|단체별\s*[\d,.]+\s*(?:천원|만원|원)/;
 
 /* 개인에게 실제로 돌아가는 혜택을 뜻하는 신호 — 이 신호가 있으면 행사·단체 규칙보다 우선합니다. */
-const INDIVIDUAL_BENEFIT_RE = /(?:수당|장려금|바우처|지원금|장학금|학자금|대출|이자\s*지원|이자차액|월세|전세|보증금|교통비|응시료|수강료|교육비|의료비|생활비|구직촉진|적립|포인트|환급|감면|면제|무료|지원비|저축|적금|통장|지급|공제|비용\s*지원|지원\s*비용|본인\s*부담)/;
+const INDIVIDUAL_BENEFIT_RE = /(?:수당|장려금|바우처|지원금|장학금|학자금|대출|이자\s*지원|이자차액|월세|전세|보증금|교통비|숙박비|체험비|응시료|수강료|교육비|의료비|생활비|구직촉진|적립|포인트|환급|감면|면제|무료|지원비|저축|적금|통장|지급|공제|비용\s*지원|지원\s*비용|본인\s*부담)/;
 /* 개인 대상일 가능성을 뜻하는 약한 신호 — 판정이 애매할 때 'ambiguous' 표시에 씁니다. */
 const INDIVIDUAL_WEAK_RE = /(?:청년|개인|참여자|신청자|대상자|학생|구직자|예술인|창업자)/;
 
@@ -1853,14 +1857,15 @@ function isIndividualBenefit(item) {
   // 기업·사업주 대상이 분명한 제목은 먼저 걸러냅니다.
   if (HARD_EMPLOYER_RE.test(title)) return { ok: false, reason: titleHit || '기업·사업주 대상', ambiguous: false };
   // 지원내용이 기업 인건비 지원·제공기관 선정이면 청년이 직접 받는 혜택이 아니라 운영·모집 쪽으로 보냅니다.
-  if (ORG_SUPPORT_BODY_RE.test(sprt + ' ' + String(item.plcyExplnCn || '')) && !INDIVIDUAL_BENEFIT_RE.test(title) && !LOAN_TYPE_RE.test(title)) {
+  if (ORG_SUPPORT_BODY_RE.test(sprt + ' ' + String(item.plcyExplnCn || '')) && !INDIVIDUAL_BENEFIT_RE.test(title) && !LOAN_TYPE_RE.test(title)
+      && !JOBSEEKER_SERVICE_RE.test(sprt + ' ' + String(item.plcyExplnCn || ''))) {
     return { ok: false, reason: '기업·기관 지원', ambiguous: true };
   }
 
   // 축제·박람회·개최처럼 명백한 행사 낱말이 제목에 있으면 혜택 문구가 있어도 행사 자체 지원으로 봅니다.
   const hardEvent = /(?:축제|축전|페스티벌|박람회|엑스포|개최|경기대회|체육대회)/.test(title);
   if (titleHit && (!strongForHit || hardEvent)) return { ok: false, reason: titleHit, ambiguous: weak || Boolean(bodyHit) };
-  if (!titleHit && bodyHit && !strong && !PROGRAM_TITLE_RE.test(title)) return { ok: false, reason: bodyHit, ambiguous: true };
+  if (!titleHit && bodyHit && !strong && !PROGRAM_TITLE_RE.test(title) && !JOBSEEKER_SERVICE_RE.test(body)) return { ok: false, reason: bodyHit, ambiguous: true };
   if (titleHit && strongForHit) return { ok: true, reason: '개인 혜택 신호 우선(' + titleHit + ')', ambiguous: false };
   return { ok: true, reason: strong ? '개인 혜택 신호' : '개인 대상 신호', ambiguous: false };
 }

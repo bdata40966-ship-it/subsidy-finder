@@ -93,6 +93,9 @@ with sync_playwright() as pw:
     check('게임사 프로젝트 현장교육 프로그램' not in alltitles, '기업 인건비 지원(게임사 현장교육)은 기본 목록에서 제외')
     check('청년 신체건강관리 지원(지역사회서비스 청년사업단)' not in alltitles, '제공기관(청년사업단) 선정 공고는 기본 목록에서 제외')
     check('사회복지시설 돌봄보조 인력 지원' in alltitles and '고교 취업연계 장려금 지원' in alltitles, '청년인턴 월급·고교 취업장려금은 개인 혜택이라 기본 목록 유지')
+    # R9-3: 구직자가 직접 쓰는 서비스·여행경비 지원은 기본 목록에, 기업 대상·센터 사업 안내는 운영·모집으로
+    check(all(x in alltitles for x in ['경력단절 청년 재취업 지원(새일여성인턴사업)', '구직자 취업도약 플러스 프로그램 운영', '경남에서 한 달 여행하기']), '직업상담·취업알선 서비스 이용, 여행 숙박비·체험비 지원 공고는 기본 목록에 남음')
+    check('중소기업 정규채용직원 건강검진비 지원' not in alltitles and '광주일자리종합지원센터 취업 지원' not in alltitles, '기업 대상 건강검진비·센터 사업 안내는 기본 목록에서 제외')
     # R9-5: 연령 제한 여부가 N이어도 나이 숫자가 있으면 숫자를 따른다 / Y인데 숫자가 없으면 '공고 확인 필요'
     c5 = page.locator('#policyList .card.policy', has_text='고교 취업연계 장려금').first.inner_text().replace('\n', ' | ')
     print('HS17-21', c5[:300])
@@ -183,6 +186,7 @@ with sync_playwright() as pw:
     check(not any('충남일자리종합센터' in t for t in nt), '면접수당 센터는 운영·모집 탭에 없음')
     check(any('도민리포터' in t for t in nt) and any('게임사 프로젝트' in t for t in nt) and any('청년사업단' in t for t in nt), '리포터·기업 인건비·제공기관 공고가 운영·모집 탭에 모임')
     check(any('문화예술단체 및 생활예술동아리' in t for t in nt), '단체별 보조금 공고는 운영·모집 탭에 모임')
+    check(any('건강검진비' in t for t in nt) and any('광주일자리종합지원센터' in t for t in nt), '기업 대상 건강검진비·센터 사업 안내 공고가 운영·모집 탭에 모임')
     check(page.locator('#policyList .group-head').count() == 0, '운영·모집 탭엔 구간 소제목 없음')
     page.click('#typeChips [data-type="전체"]')
 
