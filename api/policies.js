@@ -115,8 +115,7 @@ function project(item) {
   };
 }
 
-async function fetchPage(pageNum) {
-  const params = new URLSearchParams();
+async function fetchPage(pageNum) {  const params = new URLSearchParams();
   params.set('apiKeyNm', API_KEY);
   params.set('rtnType', 'json');
   params.set('pageNum', String(pageNum));
@@ -139,19 +138,39 @@ async function fetchPage(pageNum) {
 
 /** 전체 정책을 모아 압축본 배열로 만듭니다(인스턴스 메모리 캐시). */
 async function loadAllRows() {
-  if (memory.rows && Date.now() - memory.at < MEMORY_TTL_MS) return memory.rows;
+  if (memory.rows && Date.now() - memory.at < MEMORY_TTL_MS) return { rows: memory.rows, complete: true };
 
   const first = await fetchPage(1);
-  const pageCount = Math.max(1, Math.ceil(first.total / PAGE_SIZE));
-  const rest = [];
-  for (let p = 2; p <= pageCount; p++) rest.push(fetchPage(p));
+  const total = first.total;
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-  const settled = await Promise.all(rest.map(function (req) {
-    return req.catch(function () { return null; });   // 일부 페이지 실패해도 받은 만큼 씁니다
+  // 온통청년 쪽이 동시 요청에 한 번씩 실패하는 경우가 있어 조금씩 시차를 두고 받습니다.
+  const rest = [];
+  for (let p = 2; p <= pageCount; p++) rest.push({ pageNum: p, req: fetchPage(p) });
+  const settled = await Promise.all(rest.map(function (item, index) {
+    return item.req.then(function (page) { return { pageNum: item.pageNum, page: page }; },
+      function () { return { pageNum: item.pageNum, page: null }; });
   }));
 
-  let all = first.list.slice();
-  settled.forEach(function (page) { if (page && page.list) all = all.concat(page.list); });
+  const pages = [{ pageNum: 1, page: first }].concat(settled);
+  const missing = pages.filter(function (p) { return !p.page; }).map(function (p) { return p.pageNum; });
+
+  // 실패한 페이지는 잠시 뒤 한 번 더 시도합니다.
+  if (missing.length) {
+    await new Promise(function (resolve) { setTimeout(resolve, 250); });
+    for (const pageNum of missing) {
+      try {
+        const page = await fetchPage(pageNum);
+        const slot = pages.filter(function (p) { return p.pageNum === pageNum; })[0];
+        if (slot) slot.page = page;
+      } catch (err) {
+        console.error('[policies] page ' + pageNum + ' 재시도 실패: ' + (err && err.message));
+      }
+    }
+  }
+
+  let all = [];
+  pages.forEach(function (p) { if (p.page && p.page.list) all = all.concat(p.page.list); });
 
   const seen = {};
   const rows = [];
@@ -163,9 +182,12 @@ async function loadAllRows() {
     rows.push(project(item));
   });
 
-  memory.rows = rows;
-  memory.at = Date.now();
-  return rows;
+  const complete = rows.length >= total || pages.every(function (p) { return Boolean(p.page); });
+  if (complete) {
+    memory.rows = rows;
+    memory.at = Date.now();
+  }
+  return { rows: rows, complete: complete, total: total };
 }
 
 async function fetchOne(plcyNo) {
@@ -211,8 +233,9 @@ module.exports = async function handler(req, res) {
     }
 
     // 2) 전체 목록 (필요하면 시·도로 걸러서)
-    let rows = await loadAllRows();
-    const total = rows.length;
+    const collected = await loadAllRows();
+    let rows = collected.rows;
+    const total = collected.total || rows.length;
 
     const today = kstToday();
     const includeClosed = String(firstValue(query.includeClosed) || '') === '1';
@@ -228,12 +251,21 @@ module.exports = async function handler(req, res) {
     }
 
     // 시·도 필터를 안 쓰는 화면을 위해 원본 전체 건수도 함께 남깁니다.
-    res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
+    // 일부 페이지를 못 받아온 응답은 짧게만 캐시해서 다음 요청에서 다시 채웁니다.
+    res.setHeader('Cache-Control', collected.complete
+      ? 'public, s-maxage=21600, stale-while-revalidate=86400'
+      : 'public, s-maxage=300, stale-while-revalidate=60');
     res.status(200).send(JSON.stringify({
       resultCode: 200,
       resultMessage: '성공적으로 데이터를 가지고 왔습니다.',
       result: {
-        pagging: { totCount: rows.length, sourceCount: total, pageNum: 1, pageSize: rows.length },
+        pagging: {
+          totCount: rows.length,
+          sourceCount: total,
+          partial: !collected.complete,
+          pageNum: 1,
+          pageSize: rows.length,
+        },
         youthPolicyList: rows,
       },
     }));
