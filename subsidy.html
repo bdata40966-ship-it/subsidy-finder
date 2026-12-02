@@ -1993,7 +1993,7 @@ function partialAgeNote(p) {
   if (covered / (r[1] - r[0] + 1) >= 0.5) return '';
   const lim = p.ageMin != null && p.ageMax != null ? '만 ' + p.ageMin + '~' + p.ageMax + '세'
     : (p.ageMin != null ? '만 ' + p.ageMin + '세 이상' : '만 ' + p.ageMax + '세 이하');
-  return lim + '만 신청할 수 있어요. 나이 칸에 내 나이를 입력하면 정확히 가려내요.';
+  return lim + '만 신청할 수 있어요. 내 나이가 이 범위에 드는지 확인하세요.';
 }
 
 function fitStatus(p) {
@@ -2310,12 +2310,16 @@ function normalizeApiPolicy(item) {
   const title = String(apiValue(item, 'title')).trim();
   if (!title) return null;
 
-  // 나이 제한은 sprtTrgtAgeLmtYn = 'Y' 이고 값이 0보다 클 때만 적용 (0은 제한 없음)
-  const ageLimited = String(apiValue(item, 'ageLmtYn')).toUpperCase() === 'Y';
+  // 나이는 지원대상최소·최대연령(sprtTrgtMinAge·MaxAge) 숫자가 0보다 크면 연령 제한 여부 값(sprtTrgtAgeLmtYn)과 관계없이 씁니다.
+  // 실데이터(2026-12-03, 2,344건, R9-5): 'N'이면서 나이 숫자가 있는 공고 1,130건·'Y'이면서 숫자가 있는 공고 454건·'Y'이고 0/0인 공고 714건·'N'이고 0/0인 공고 46건.
+  // 'N' 공고의 숫자는 위원 모집 만 19~39세, 고교 취업연계 장려금 만 17~21세처럼 실제 제한과 맞아서, 'Y'일 때만 숫자를 쓰면 나이 조건이 무시됩니다.
+  // 숫자가 하나도 없는데 'Y'인 공고는 나이 정보가 비어 있다고 보고 예전처럼 '공고 확인 필요'로 둡니다. 상한 99 이상은 상한 없음으로 봅니다.
+  const ageFlagY = String(apiValue(item, 'ageLmtYn')).toUpperCase() === 'Y';
   const minAge = parseInt(apiValue(item, 'ageMin'), 10);
   const maxAge = parseInt(apiValue(item, 'ageMax'), 10);
-  const ageMin = ageLimited && minAge > 0 ? minAge : null;
-  const ageMax = ageLimited && maxAge > 0 ? maxAge : null;
+  const hasAgeNumber = minAge > 0 || maxAge > 0;
+  const ageMin = minAge > 0 ? minAge : null;
+  const ageMax = maxAge > 0 && maxAge < 99 ? maxAge : null;
 
   const keywords = apiValue(item, 'keywords').split(/[,·]/)
     .map(function (s) { return s.trim(); }).filter(Boolean);
@@ -2361,7 +2365,7 @@ function normalizeApiPolicy(item) {
     scopeLabel: regionScopeLabel(regions, sigungu),
     ageMin: ageMin,
     ageMax: ageMax,
-    ageKnown: !ageLimited || ageMin != null || ageMax != null,
+    ageKnown: hasAgeNumber || !ageFlagY,
     statusKnown: Boolean(String(item.schoolCd || '').trim() || String(item.jobCd || '').trim()),
     incomeKnown: incomeRequirementKnown(item),
     statuses: statusesFromPolicy(item),

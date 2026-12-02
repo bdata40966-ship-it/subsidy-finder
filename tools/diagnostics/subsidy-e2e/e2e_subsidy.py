@@ -93,6 +93,20 @@ with sync_playwright() as pw:
     check('게임사 프로젝트 현장교육 프로그램' not in alltitles, '기업 인건비 지원(게임사 현장교육)은 기본 목록에서 제외')
     check('청년 신체건강관리 지원(지역사회서비스 청년사업단)' not in alltitles, '제공기관(청년사업단) 선정 공고는 기본 목록에서 제외')
     check('사회복지시설 돌봄보조 인력 지원' in alltitles and '고교 취업연계 장려금 지원' in alltitles, '청년인턴 월급·고교 취업장려금은 개인 혜택이라 기본 목록 유지')
+    # R9-5: 연령 제한 여부가 N이어도 나이 숫자가 있으면 숫자를 따른다 / Y인데 숫자가 없으면 '공고 확인 필요'
+    c5 = page.locator('#policyList .card.policy', has_text='고교 취업연계 장려금').first.inner_text().replace('\n', ' | ')
+    print('HS17-21', c5[:300])
+    check('만 17~21세만 신청할 수 있어요' in c5 and '나이 확인 필요' in c5, '고교 장려금(17~21세·제한 여부 N): 19~34세 구간에서 일부 나이만 해당한다고 안내')
+    c4 = page.locator('#policyList .card.policy', has_text='돌봄보조 인력').first.inner_text()
+    check('신청할 수 있어요' not in c4 and '나이 확인 필요' not in c4, '돌봄보조(19~34세·제한 여부 N): 구간 전체가 해당하니 안내 없음')
+    cv1 = page.locator('#policyList .card.policy', has_text='청년 생활안정 지원금').first.inner_text()
+    check('조건 일치' in cv1 or '신청할 수 있어요' not in cv1, '19~39세·N: 19~34세 구간엔 안내 없음')
+    cv2 = page.locator('#policyList .card.policy', has_text='연령 무관 생활안정 쿠폰').first.inner_text()
+    check('신청할 수 있어요' not in cv2 and '나이 요건이 비어' not in cv2, '0~99·N: 나이 제한 없음으로 처리')
+    cv3 = page.locator('#policyList .card.policy', has_text='지역 생활지원 상품권').first.inner_text()
+    check('나이 요건이 비어 있어요' in cv3, '제한 여부 Y인데 나이 숫자 0/0: 나이 요건 비어 있음 안내')
+    cv4 = page.locator('#policyList .card.policy', has_text='청년 문화생활 지원금').first.inner_text()
+    check('나이 요건이 비어' not in cv4 and '신청할 수 있어요' not in cv4, '제한 여부 N이고 0/0: 나이 제한 없음으로 처리')
     far = page.locator('#policyList .card.policy', has_text='청년도약 인재양성 부트캠프').first
     ft = far.inner_text().replace('\n', ' | ')
     print('FAR454', ft[:260])
@@ -129,6 +143,26 @@ with sync_playwright() as pw:
     ht = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
     print('HOUSING', ht)
     page.click('[data-need="주거·교통"]')
+
+    # ---------- 2a) 나이 구간별 걸러내기(R9-5)
+    for band, label in [('35-49', '35~49세'), ('50-', '50세 이상')]:
+        pb = ctx.new_page(); pb.route('**/api/policies*', handle)
+        pb.goto(BASE + '/subsidy'); pb.wait_for_timeout(300)
+        pb.click(f'[data-band="{band}"]'); pb.select_option('#regionSelect', '서울'); pb.click('#searchBtn')
+        pb.wait_for_selector('#policyList .card.policy', timeout=8000)
+        pb.evaluate("state.shown = 999; render();")
+        bt = [t.strip() for t in pb.locator('#policyList .card.policy h3').all_inner_texts()]
+        print('BAND', label, len(bt))
+        check('고교 취업연계 장려금 지원' not in bt, f'{label}: 17~21세(제한 여부 N) 공고 제외')
+        check('2026 청년 월세 지원' not in bt, f'{label}: 19~34세 공고 제외')
+        check('연령 무관 생활안정 쿠폰 지원' in bt, f'{label}: 나이 제한 없는 공고(0~99) 유지')
+        if band == '35-49':
+            check('청년 생활안정 지원금' in bt, '35~49세: 19~39세(제한 여부 N) 공고는 일부 나이만 해당해 남김')
+            cc = pb.locator('#policyList .card.policy', has_text='청년 생활안정 지원금').first.inner_text()
+            check('만 19~39세만 신청할 수 있어요' in cc, '35~49세: 19~39세 공고에 일부 나이만 해당 안내')
+        else:
+            check('청년 생활안정 지원금' not in bt, '50세 이상: 19~39세(제한 여부 N) 공고 제외')
+        pb.close()
 
     # ---------- 2b) 지역 미선택 안내
     pr = ctx.new_page(); pr.route('**/api/policies*', handle)
