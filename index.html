@@ -1564,10 +1564,10 @@ function isNationwidePolicy(item) {
  *  - '광주시청'이나 동구·서구·남구·북구·광산구 같은 광주 자치구 → 광주
  *  - 둘 다 해당하거나 어느 쪽인지 가릴 수 없으면 → 전남·광주
  */
-const JEONNAM_GWANGJU_MARK_RE = /전남\s*[·,]\s*광주|전남광주/;
-const JEONNAM_HINT_RE = /무안청사|전남형|전라남도|전남도청|전남\s*(?:지역|청년|도민|출연|사업|정책)/;
+const JEONNAM_GWANGJU_MARK_RE = /전남[ ]*[·,][ ]*광주|전남광주/;
+const JEONNAM_HINT_RE = /무안청사|전남형|전라남도|전남도청|전남[ ]*(?:지역|청년|도민|출연|사업|정책)/;
 const JEONNAM_SIGUNGU_RE = /목포시|여수시|순천시|나주시|광양시|담양군|곡성군|구례군|고흥군|보성군|화순군|장흥군|강진군|해남군|영암군|무안군|함평군|영광군|장성군|완도군|진도군|신안군/;
-const GWANGJU_HINT_RE = /광주시청|광주광역시|광주\s*(?:시|지역|청년|시민)/;
+const GWANGJU_HINT_RE = /광주시청|광주광역시|광주[ ]*(?:시|지역|청년|시민)/;
 const GWANGJU_GU_RE = /(?:동구|서구|남구|북구|광산구)(?![가-힣])/;
 
 /** '전남광주통합특별시' 명의가 보이면 { sidos, sg }, 아니면 null */
@@ -1575,7 +1575,7 @@ function jeonnamGwangjuRegion(text) {
   const raw = String(text || '');
   if (!JEONNAM_GWANGJU_MARK_RE.test(raw)) return null;
   // '전남광주'는 두 지역을 함께 적은 말이라 지역 판별에서 걷어 냅니다.
-  const rest = raw.replace(/전남\s*[·,]\s*광주/g, ' ')
+  const rest = raw.replace(/전남[ ]*[·,][ ]*광주/g, ' ')
     .replace(/전남광주(?:통합)?특별시/g, ' ')
     .replace(/전남광주/g, ' ');
   const jeonnamSg = rest.match(JEONNAM_SIGUNGU_RE);
