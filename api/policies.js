@@ -341,6 +341,41 @@ const SIDO_NAME_HINTS = {
   경남: ['경상남도'], 제주: ['제주특별자치도', '제주도'],
 };
 const CENTRAL_AGENCY_RE = /고용노동부|기획재정부|교육부|과학기술정보통신부|외교부|통일부|법무부|국방부|행정안전부|문화체육관광부|농림축산식품부|산업통상자원부|산업통상부|보건복지부|환경부|기후에너지환경부|여성가족부|국토교통부|해양수산부|중소벤처기업부|식품의약품안전처|금융위원회|공정거래위원회|방송미디어통신위원회|방송통신위원회|국민권익위원회|개인정보보호위원회|원자력안전위원회|국무조정실|국세청|관세청|조달청|통계청|경찰청|소방청|병무청|특허청|기상청|산림청|농촌진흥청|인사혁신처|법제처|국가보훈부|재외동포청|행정중심복합도시건설청|중앙선거관리위원회|감사원|방위사업청|질병관리청|한국고용정보원|한국장학재단|근로복지공단|서민금융진흥원|신용회복위원회|한국주택금융공사|한국자산관리공사|중소벤처기업진흥공단|소상공인시장진흥공단|한국산업인력공단|한국무역협회|대한무역투자진흥공사|창업진흥원|한국콘텐츠진흥원|한국문화예술위원회|한국청소년활동진흥원|한국청년기업가정신재단|한국사회적기업진흥원|한국보건산업진흥원|한국연구재단|한국과학창의재단|한국은행|금융감독원|기술보증기금|신용보증기금|한국수출입은행|한국산업은행|IBK기업은행|한국인터넷진흥원|한국지능정보사회진흥원|한국데이터산업진흥원/;
+/* 2026년 전남·광주 통합으로 생긴 '전남광주통합특별시' 명의 공고는 등록기관 이름만으로는
+ * 지역을 가릴 수 없어, zipCd가 전국(200개 이상)으로 올라오면 전국 공고처럼 새어 나갑니다.
+ * 이 명의가 보이면 반드시 전남·광주 중 한 곳(또는 두 곳)으로 확정합니다.
+ *  - '무안청사'(전남 도청 청사)나 '전남형'처럼 전남 쪽 표현, 전남 시·군 → 전남
+ *  - '광주시청'이나 동구·서구·남구·북구·광산구 같은 광주 자치구 → 광주
+ *  - 둘 다 해당하거나 어느 쪽인지 가릴 수 없으면 → 전남·광주
+ */
+const JEONNAM_GWANGJU_MARK_RE = /전남[ ]*[·,][ ]*광주|전남광주/;
+const JEONNAM_HINT_RE = /무안청사|전남형|전라남도|전남도청|전남[ ]*(?:지역|청년|도민|출연|사업|정책)/;
+const JEONNAM_SIGUNGU_RE = /목포시|여수시|순천시|나주시|광양시|담양군|곡성군|구례군|고흥군|보성군|화순군|장흥군|강진군|해남군|영암군|무안군|함평군|영광군|장성군|완도군|진도군|신안군/;
+const GWANGJU_HINT_RE = /광주시청|광주광역시|광주[ ]*(?:시|지역|청년|시민)/;
+const GWANGJU_GU_RE = /(?:동구|서구|남구|북구|광산구)(?![가-힣])/;
+
+/** '전남광주통합특별시' 명의가 보이면 { sidos, sg }, 아니면 null */
+function jeonnamGwangjuRegion(text) {
+  const raw = String(text || '');
+  if (!JEONNAM_GWANGJU_MARK_RE.test(raw)) return null;
+  // '전남광주'는 두 지역을 함께 적은 말이라 지역 판별에서 걷어 냅니다.
+  const rest = raw.replace(/전남[ ]*[·,][ ]*광주/g, ' ')
+    .replace(/전남광주(?:통합)?특별시/g, ' ')
+    .replace(/전남광주/g, ' ');
+  const jeonnamSg = rest.match(JEONNAM_SIGUNGU_RE);
+  const gwangjuGu = rest.match(GWANGJU_GU_RE);
+  const jeonnam = Boolean(jeonnamSg) || JEONNAM_HINT_RE.test(rest);
+  const gwangju = Boolean(gwangjuGu) || GWANGJU_HINT_RE.test(rest);
+  const sidos = [];
+  const sg = [];
+  if (jeonnam && !gwangju) sidos.push('전남');
+  else if (gwangju && !jeonnam) sidos.push('광주');
+  else sidos.push('전남', '광주');        // 둘 다거나 가릴 수 없으면 두 지역 모두
+  if (jeonnamSg && sidos.indexOf('전남') !== -1) sg.push('전남|' + jeonnamSg[0]);
+  if (gwangjuGu && sidos.indexOf('광주') !== -1) sg.push('광주|' + gwangjuGu[0]);
+  return { sidos: sidos, sg: sg };
+}
+
 const SIGUNGU_ONE_SIDO = (function () {
   const seen = {};
   const add = function (label) {
@@ -367,6 +402,9 @@ function localGovRegion(item) {
     return { sido: '경기', sg: ['경기|광주시'] };
   }
   const text = host + ' ' + String(item.rgtrInstCdNm || '') + ' ' + title;
+  // 전남광주통합특별시 명의 공고는 전국으로 새지 않도록 전남·광주로 확정합니다.
+  const jg = jeonnamGwangjuRegion(text + ' ' + String(item.plcyExplnCn || ''));
+  if (jg) return { sido: jg.sidos.join(','), sg: jg.sg };
   const sidos = [];
   const sg = [];
   Object.keys(SIGUNGU_ONE_SIDO).forEach(function (name) {
