@@ -113,6 +113,18 @@ with sync_playwright() as pw:
     check(set(lt) == {'청년 햇살론유스 운영', '청년 특례 채무조정', '청년 미래이음 대출'}, '대출·융자만 표시(키워드에만 #대출인 창업 사업 제외)')
     check(page.locator('[data-need="대출·융자"]').get_attribute('aria-pressed') == 'true', '필요한 것 칩 눌림 표시')
     page.click('[data-need="대출·융자"]')  # 해제
+    # R8-3 원문 사례: 현금·수당에는 실제 지급 공고만, 키워드 #바우처만 있는 프로그램·시설 공고는 상담·참여로
+    page.click('[data-type="현금·수당"]'); page.evaluate("state.shown = 999; render();"); page.wait_for_timeout(200)
+    ct = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
+    print('CASH', ct)
+    check('청년 생계급여 분리 지급 모의적용' in ct, '현금·수당: 생계급여 직접 지급은 유지')
+    check('2026 청년 월세 지원' not in ct and '2026 서울청년문화패스 지원' in ct, '현금·수당: 문화패스(제목 금액 낱말 없음·키워드 #바우처+지원내용 금액)는 유지')
+    check(not any(x in ct for x in ['서산시 공동육아나눔터(장난감도서관) 운영', '홍성 청년 4-H회 영농 공동과제포 운영', '부산 청년공간 오름라운지 운영']), '키워드 #바우처만 있는 프로그램·시설 공고는 현금·수당에서 빠짐')
+    page.click('[data-type="상담·참여"]'); page.evaluate("state.shown = 999; render();"); page.wait_for_timeout(200)
+    ct2 = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
+    check(all(x in ct2 for x in ['서산시 공동육아나눔터(장난감도서관) 운영', '홍성 청년 4-H회 영농 공동과제포 운영', '부산 청년공간 오름라운지 운영']), '위 공고는 상담·참여 유형으로 보임(숨기지 않음)')
+    check('2026년 문화예술단체 및 생활예술동아리 지방보조금 지원 모집' not in ct and '2026년 문화예술단체 및 생활예술동아리 지방보조금 지원 모집' not in ct2, '단체별 보조금(문화예술단체) 공고는 기본 목록에서 제외')
+    page.click('[data-type="전체"]'); page.wait_for_timeout(100)
     page.click('[data-need="주거·교통"]'); page.wait_for_timeout(200)
     ht = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
     print('HOUSING', ht)
@@ -136,6 +148,7 @@ with sync_playwright() as pw:
     check(any('청년참여기구 모집' in t for t in nt) and any('강소기업' in t for t in nt) and any('청년두드림센터' in t for t in nt), '실데이터 사례가 운영·모집 탭에 모임')
     check(not any('충남일자리종합센터' in t for t in nt), '면접수당 센터는 운영·모집 탭에 없음')
     check(any('도민리포터' in t for t in nt) and any('게임사 프로젝트' in t for t in nt) and any('청년사업단' in t for t in nt), '리포터·기업 인건비·제공기관 공고가 운영·모집 탭에 모임')
+    check(any('문화예술단체 및 생활예술동아리' in t for t in nt), '단체별 보조금 공고는 운영·모집 탭에 모임')
     check(page.locator('#policyList .group-head').count() == 0, '운영·모집 탭엔 구간 소제목 없음')
     page.click('#typeChips [data-type="전체"]')
 
