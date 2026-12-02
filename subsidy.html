@@ -1482,7 +1482,11 @@ function cleanRawText(text) {
     .replace(/<\/(?:p|div|li|tr|td|h[1-6])>/gi, '\n')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;|&#160;/gi, ' ')
-    .replace(/&quot;/gi, '"').replace(/&#0?39;/g, "'")
+    .replace(/&quot;/gi, '"').replace(/&apos;/gi, "'").replace(/&#0?39;/g, "'")
+    .replace(/&(?:middot|sdot|bull);/gi, '·').replace(/&hellip;/gi, '…')
+    .replace(/&(?:lsquo|rsquo);/gi, "'").replace(/&(?:ldquo|rdquo);/gi, '"')
+    .replace(/&#(\d+);/g, function (m, d) { return String.fromCodePoint ? String.fromCodePoint(+d) : String.fromCharCode(+d); })
+    .replace(/&#[xX]([0-9a-fA-F]+);/g, function (m, h) { return String.fromCodePoint ? String.fromCodePoint(parseInt(h, 16)) : String.fromCharCode(parseInt(h, 16)); })
     .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&amp;/gi, '&')
     .replace(/\r\n?/g, '\n')
     .replace(/[\uf06d\uf0a7\uf0b7\uf0d8\uf0fc\uf0fb]/g, ' ')    // Wingdings 계열 글머리
@@ -1495,12 +1499,16 @@ function cleanRawText(text) {
   s = s.replace(/[ \t]+\d{1,2}[.)][ \t]+/g, '\n');
   s = s.split('\n').map(function (line) {
     let t = line.trim();
-    // 따옴표 → 글머리 기호 → 번호 순서로 두 번 훑어 ""ㅇ ...", "□ ○ ..." 같은 겹친 표기를 걷어냅니다.
-    for (let i = 0; i < 2; i++) {
+    // 따옴표 → 글머리 기호 → 번호 순서로 훑어 "ㅇ ...', '◎ ● ...', '❶ ...' 같은 표기를 걷어냅니다.
+    for (let i = 0; i < 3; i++) {
+      const before = t;
       t = t
-        .replace(/^["'“”‘’「」『』\s]+/, '')
-        .replace(/^[-–—ㅡ:：·•▪▫■□●○◦◈◆◇❍▶▸►▷☞☜✔✓※＊*ㆍ･⦁ㅇㅁ]\s*/, '')
-        .replace(/^(?:\d{1,2}[.)]|[①-⑳]|[가-힣][.)])\s+/, '');
+        .replace(/^[\s"'“”‘’「」『』｢｣]+/, '')
+        .replace(/^[\p{So}\p{Sk}\p{Sm}\p{Co}\p{Mn}\p{Me}\u{F0000}-\u{FFFFD}\uFE00-\uFE0F]+/u, '')
+        .replace(/^[~`.,:;\/·•‥…‣․∙‧⁎*＊･：\u2022-\u2027\u203B\u204E\u2190-\u21FF\u2218\u2219\u25A0-\u25FF\u2700-\u27BF\uFE0E\uFE0F\uFF0D\uFF5E\uFF62\uFF63\uFF65\uFFED\-–—ㅡㅇㅁ]+/, '')
+        .replace(/^(?:\d{1,2}[.)](?=\s|[가-힣(\[])|[①-⑳❶-➓])\s*/, '')
+        .replace(/^[가-힣][.)]\s+/, '');
+      if (t === before) break;
     }
     return t.replace(/["'“”‘’]+$/, '').replace(/\s+/g, ' ').trim();
   }).join('\n');
