@@ -1,0 +1,738 @@
+"""cert_data.json 으로 직무별·자격증별 정적 페이지(/cert/*.html)를 만듭니다. (v2)
+
+- /cert/{major_id}.html : 직무별 추천 자격증 페이지 (30개)
+    H1 "{직무} 취업 자격증 추천 (2026)", 자격증 목록 표(구분·합격률·준비 기간·응시자격·응시료),
+    순위별 추천 이유 해설(직무당 800자 이상, major_copy_*.py 의 직접 작성 원고),
+    학년·시기별 학습 경로, 출처 표기(SOURCE_NOTE 상수), /subsidy·/guide 내부 링크,
+    고유 title/meta description/canonical/OG, FAQPage·BreadcrumbList·ItemList JSON-LD
+- /cert/{cert_slug}.html : 자격증 상세 페이지
+    응시자격·합격률(MIN_SAMPLE 충족 시만)·준비 기간·응시료·난이도·일정·추천 직무
+
+생성 후 cert/ 안에서 데이터에 없는 이전 페이지(예: 묶음 카드 시절 슬러그)는 지웁니다.
+"""
+import html
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "work-cert-v2"))
+
+import cert_rules as R  # noqa: E402
+
+from major_copy_a import COPY_A  # noqa: E402
+from major_copy_b import COPY_B  # noqa: E402
+from major_copy_c import COPY_C  # noqa: E402
+from major_copy_close import CLOSING  # noqa: E402
+
+MAJOR_COPY = {}
+MAJOR_COPY.update(COPY_A)
+MAJOR_COPY.update(COPY_B)
+MAJOR_COPY.update(COPY_C)
+
+OUT_DIR = os.path.join(HERE, "cert")
+BASE_URL = "https://www.check10.kr"
+TODAY = "2026-12-02"
+
+# ---- 출처·업데이트 표기: 이 두 상수만 고치면 모든 정적 페이지에 반영됩니다 ----
+SOURCE_NOTE = (
+    "합격률과 응시자 수는 한국산업인력공단 국가기술자격 통계(2025년 시행 회차, 공공데이터포털)를, "
+    "응시자격·시험 일정·응시료는 각 주관기관(큐넷·KCA·KDATA·한국TOEIC위원회 등) 공식 안내를 2026년 12월 2일에 확인해 정리했습니다. "
+    "공공데이터는 공공누리 제1유형(출처표시) 조건에 따라 출처를 밝혀 이용하며, 수치는 회차·지역·응시 인원에 따라 달라질 수 있으니 응시 전 주관기관 공지에서 다시 확인해 주세요."
+)
+UPDATED_LABEL = "최종 업데이트: 2026.12"
+
+DATA = R.DATA
+MAJORS = DATA["majors"]
+CERTS = DATA["certs"]
+RECS = DATA["major_recs"]
+QNET = DATA["qnet_2025"]
+QNET_TITLE = DATA["qnet_stats_title"]
+
+
+def _rate_label(name):
+    """카드·메타 설명에 쓰는 출처 표기(종목별 tag, 없으면 큐넷 통계연보)."""
+    r = R.rate_parts(name)
+    return (r or {}).get("tag") or "2025 큐넷"
+
+MAJOR_BY_ID = {m["id"]: m for m in MAJORS}
+CERT_MAJORS = {}
+for mid, items in RECS.items():
+    for it in items:
+        CERT_MAJORS.setdefault(it["cert"], [])
+        if mid not in CERT_MAJORS[it["cert"]]:
+            CERT_MAJORS[it["cert"]].append(mid)
+
+GUIDE_LINKS = {
+    "semi": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "semi_equip": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "osat": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "elec": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "mech": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "chem": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "arch": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "safety": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "energy_nuclear": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "qa_prod": [("guide-engineer-eligibility", "기사 응시자격 총정리")],
+    "cs": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "data_ai": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "sec": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "public": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "biz": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "fin": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "trade": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "mkt": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "hotel": [("guide-toeic-opic-toss", "토익·오픽·토스 비교")],
+    "design": [("guide-naeilbaeum-univ", "국민내일배움카드 조건")],
+    "hr": [("guide-naeilbaeum-univ", "국민내일배움카드 조건")],
+}
+DEFAULT_GUIDES = [("guide", "핵심 가이드 전체"), ("guide-engineer-eligibility", "기사 응시자격 총정리")]
+
+PRIO_LABEL = {1: "1순위 핵심", 2: "2순위 직무 스펙", 3: "3순위 가산점·참고"}
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+CSS = """
+  :root{--bg:#F4F6F9;--card:#fff;--ink:#191F28;--ink2:#333D4B;--sub:#6B7684;--muted:#8B95A1;--line:#E5E8EB;--line2:#F2F4F6;--blue:#3182F6;--deep:#1B64DA;--bluebg:#E8F3FF;--r:20px;--shadow:0 2px 14px rgba(17,24,39,.05)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.68}
+  a{color:inherit;text-decoration:none}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:-.02em}
+  .brand-mark{width:28px;height:28px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff}
+  .topnav{display:flex;gap:12px;font-size:13px;font-weight:700;color:var(--sub)}
+  .topnav a:hover{color:var(--blue)}
+  .wrap{max-width:760px;width:100%;margin:0 auto;padding:20px 16px 32px;flex:1}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .crumb a:hover{color:var(--blue)}
+  .article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;box-shadow:var(--shadow);word-break:keep-all;overflow-wrap:break-word}
+  .badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--bluebg);color:var(--deep)}
+  .tag.gray{background:var(--line2);color:var(--ink2)}
+  .tag.warn{background:#FFF4E5;color:#B45309}
+  h1{margin:0 0 10px;font-size:22px;line-height:1.38;letter-spacing:-.03em;font-weight:900;word-break:keep-all}
+  .lead{margin:0 0 18px;font-size:15px;color:var(--ink2)}
+  .meta{font-size:12.5px;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line2);margin-bottom:20px}
+  .summary-box{background:#F8FAFC;border:1px solid #DBEAFE;border-radius:16px;padding:16px 18px;margin:0 0 22px}
+  .summary-box-title{font-size:13px;font-weight:900;color:var(--deep);margin-bottom:8px}
+  .summary-box dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:6px 12px;font-size:14px}
+  .summary-box dt{color:var(--sub);font-weight:700}
+  .summary-box dd{margin:0;color:var(--ink)}
+  h2{margin:28px 0 10px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+  h3{margin:18px 0 6px;font-size:15.5px;font-weight:800;color:var(--ink2)}
+  p{margin:0 0 12px;font-size:14.5px;color:var(--ink2)}
+  ul{margin:6px 0 14px;padding-left:20px;font-size:14.5px;color:var(--ink2)}
+  li{margin-bottom:6px}
+  .callout{background:#F8FAFC;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px;color:var(--ink2)}
+  .callout b{color:var(--deep)}
+  .callout.warn{border-left-color:#F59E0B;background:#FFFBF2}
+  .table-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px;background:#fff}
+  th{background:var(--line2);text-align:left;padding:10px 12px;font-weight:800;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid var(--line2);color:var(--ink2);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .row-note{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+  .table-hint{display:none;font-size:12px;color:var(--sub);margin:6px 0 -4px}
+  @media (max-width:600px){.table-hint{display:block}}
+  .cta-box{margin-top:26px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#E8F3FF 0%,#F4F8FF 100%);border:1px solid #C9E0FF;display:flex;flex-direction:column;gap:10px}
+  .cta-box strong{font-size:16px}
+  .cta-box p{margin:0;font-size:13.5px;color:var(--sub)}
+  .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:800;width:fit-content}
+  .cta-btn:hover{background:var(--deep)}
+  .rel-list{display:flex;flex-direction:column;gap:8px}
+  .rel-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--line2);font-size:14px;font-weight:700}
+  .rel-link:hover{background:var(--bluebg);color:var(--deep)}
+  .rel-link small{font-weight:600;color:var(--sub);font-size:12.5px}
+  .src-list{margin:0;padding-left:18px;font-size:13px;color:var(--sub)}
+  .src-list a{color:var(--deep);text-decoration:underline;font-weight:600}
+  .route{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;padding:0;list-style:none}
+  .route li{background:#F7F9FC;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;flex:1 1 160px}
+  .route .wk{display:block;font-size:12px;font-weight:600;color:var(--sub);margin-top:2px}
+  .source-note{margin-top:26px;padding-top:16px;border-top:1px solid var(--line2);font-size:12px;line-height:1.65;color:var(--sub)}
+  .updated{font-size:12px;font-weight:700;color:var(--muted);margin-top:6px}
+  .site-footer{margin:auto 2px 10px;padding-top:24px;text-align:center}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-bottom:8px}
+  .footer-link{font-size:12px;font-weight:700;color:var(--sub);padding:4px 6px}
+  .footer-sep{font-size:11px;color:var(--muted)}
+  .footnote{font-size:11.5px;color:var(--muted)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+"""
+
+GA = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RMCE30HKHN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RMCE30HKHN');
+</script>"""
+
+
+def head(title, desc, canonical, extra_ld, og_type="article", image="/og-cert.png"):
+    ld = "\n".join(
+        '<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False)
+        for x in extra_ld
+    )
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+{GA}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{BASE_URL}{canonical}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="10초컷">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{BASE_URL}{canonical}">
+<meta property="og:image" content="{BASE_URL}{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{BASE_URL}{image}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>{CSS}</style>
+{ld}
+</head>"""
+
+
+def topbar():
+    return """<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+      <span>10초컷</span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="/subsidy">지원금</a>
+      <a href="/cert">직무별 자격증</a>
+      <a href="/guide">가이드</a>
+    </nav>
+  </div>
+</header>"""
+
+
+FOOTER = """<footer data-shared-footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a class="footer-link" href="/about">소개</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="/privacy">개인정보처리방침</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="/terms">이용약관</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="/contact">문의하기</a>
+    </nav>
+    <p class="footnote">10초컷 · 입력하신 조건은 서버로 전송·저장되지 않아요 (방문 통계 GA4·광고 AdSense 별도)</p>
+  </footer>
+  <script src="/footer.js" defer></script>
+</body>
+</html>
+"""
+
+
+def breadcrumb_ld(name, url):
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": BASE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "직무별 자격증", "item": BASE_URL + "/cert"},
+            {"@type": "ListItem", "position": 3, "name": name, "item": BASE_URL + url},
+        ],
+    }
+
+
+def faq_ld(pairs):
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in pairs
+        ],
+    }
+
+
+def crumb_html(name, url):
+    return f"""<nav class="crumb" aria-label="현재 위치">
+      <a href="/">홈</a><span aria-hidden="true">›</span><a href="/cert">직무별 자격증</a><span aria-hidden="true">›</span><span>{esc(name)}</span>
+    </nav>"""
+
+
+def related_block(items, title="관련 링크"):
+    lis = "\n".join(
+        f'      <a class="rel-link" href="{href}"><span>{esc(label)}</span><small>바로가기</small></a>'
+        for href, label in items
+    )
+    return f"""<div class="cta-box">
+      <strong>{esc(title)}</strong>
+      <p>같은 주제의 다른 페이지도 함께 확인해 보세요.</p>
+      <div class="rel-list">
+{lis}
+      </div>
+    </div>"""
+
+
+def source_block():
+    return f"""<div class="source-note">
+      <b>자료 출처·이용 조건</b><br>{esc(SOURCE_NOTE)}
+      <p class="updated">{esc(UPDATED_LABEL)} · 10초컷 편집팀</p>
+    </div>"""
+
+
+def internal_link_block(mid):
+    """같은 직무·다른 직무·지원금·가이드로 가는 내부 링크 묶음."""
+    guides = GUIDE_LINKS.get(mid, DEFAULT_GUIDES)
+    links = [("", "지원금 10초 조회")] if False else []
+    lis = [
+        ("/subsidy", "내 지원금 10초 조회"),
+        ("/guide", "핵심 가이드 전체"),
+    ] + [(f"/{g}", label) for g, label in guides]
+    body = "\n".join(
+        f'      <a class="rel-link" href="{href}"><span>{esc(label)}</span><small>바로가기</small></a>'
+        for href, label in lis
+    )
+    return f"""<div class="cta-box">
+      <strong>함께 보면 좋은 페이지</strong>
+      <p>지원금과 가이드도 같은 기준으로 정리해 두었어요.</p>
+      <div class="rel-list">
+{body}
+      </div>
+    </div>"""
+
+
+# ---------------------------------------------------------------- 자격증 페이지
+def cert_faq(name, c):
+    q1 = f"{name} 응시자격은 어떻게 되나요?"
+    a1 = f"{c['eligibility']} 세부 기준(학점 이수·경력 인정 범위)은 주관기관 공지에서 확인해야 합니다."
+    r = R.rate_parts(name)
+    if r:
+        q2 = f"{name} 합격률은 어느 정도인가요?"
+        if r.get("mode") == "single":
+            rate, applicants, shown = r["single"]
+            body = (f"합격률 {rate}%(응시 {applicants:,}명)" if shown
+                    else f"응시 {applicants:,}명으로 표본이 적어 수치를 표시하지 않음")
+            a2 = (f"{r['tag']} 기준 단일 시험 " + body + f"이고 합격(취득)자는 {r['final']:,}명입니다. "
+                  + f"출처는 {r['src'] or QNET_TITLE}입니다. "
+                  + f"응시자 수가 {R.MIN_SAMPLE}명 미만이면 통계 참고가 어려워 수치를 숨깁니다.")
+        else:
+            parts = []
+            for label, key in (("필기", "p"), ("실기", "s")):
+                rate, applicants, shown = r[key]
+                if shown:
+                    parts.append(f"{label} {rate}%(응시 {applicants:,}명)")
+                else:
+                    parts.append(f"{label}은 응시 {applicants:,}명으로 표본이 적어 수치를 표시하지 않음")
+            a2 = (f"{r['tag']} 기준 " + ", ".join(parts)
+                  + f"이고 최종 취득자는 {r['final']:,}명입니다. 출처는 {r['src'] or QNET_TITLE}입니다. "
+                  + f"응시자 수가 {R.MIN_SAMPLE}명 미만인 구분은 통계 참고가 어려워 수치를 숨깁니다.")
+    else:
+        q2 = f"{name} 합격률은 공개되나요?"
+        a2 = (f"{c['examNote']}." if c.get("examNote")
+              else f"{c['issuer']}가 합격률을 공식 통계로 공개하지 않아 수치를 표기하지 않습니다. 회차별 공지에서 확인해 주세요.")
+    q3 = f"{name} 시험 일정과 응시료는 어디서 확인하나요?"
+    fee = R.fee_detail(c)
+    a3 = (f"운영 방식은 '{c['schedule']}'이고, " + (f"응시료는 {fee}입니다. " if fee else "응시료는 확인하지 못해 표기하지 않았습니다. ")
+          + f"정확한 접수 기간과 시험일은 {c['issuer']} 공식 일정에서 확인해야 하며, 접수 인원·지역에 따라 조기 마감될 수 있습니다.")
+    return [(q1, a1), (q2, a2), (q3, a3)]
+
+
+def rate_table_html(name):
+    r = R.rate_parts(name)
+    if not r:
+        note = DATA["certs"][name].get("examNote")
+        if note:
+            return f"""<p>{esc(note)}.</p>
+      <div class="callout">이 종목은 합격률 개념이 적용되지 않는 방식으로 운영됩니다.</div>"""
+        return f"""<p>이 종목은 {esc(DATA['certs'][name]['issuer'])}가 합격률을 공식 통계로 공개하지 않아 수치를 표기하지 않습니다.</p>
+      <div class="callout warn"><b>공식 통계 미확인.</b> 합격률을 임의로 추정해 넣지 않았습니다. 응시 전 주관기관의 회차별 결과 공지를 확인해 주세요.</div>"""
+
+    rows = []
+    if r.get("mode") == "single":
+        rate, applicants, shown = r["single"]
+        body = f"<b>{rate}%</b>" if shown else f"<b>{R.SAMPLE_HIDDEN_TEXT}</b>"
+        warn = "" if shown else (
+            f"\n      <div class=\"callout warn\"><b>표본이 적습니다.</b> 응시자 수가 {R.MIN_SAMPLE}명 미만이라 "
+            "합격률 수치를 표시하지 않습니다. 응시 인원이 적으면 한두 명 차이로 합격률이 크게 흔들리기 때문입니다.</div>")
+        return f"""<p><b>{esc(r['tag'])} 기준</b>입니다. 단일 시험으로 합격이 결정되는 종목이라 필기·실기 구분이 없습니다. 회차별 난이도 차이가 있어 절대적인 수치로 보기는 어렵습니다.</p>
+      <div class="table-wrap"><table>
+        <caption class="sr-only">{esc(name)} 합격률</caption>
+        <thead><tr><th scope="col">구분</th><th scope="col">응시자 수</th><th scope="col">합격률</th></tr></thead>
+        <tbody>
+          <tr><td>단일 시험</td><td>{applicants:,}명</td><td>{body}</td></tr>
+          <tr><td>합격(취득)</td><td colspan="2"><b>{r['final']:,}명</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="src-list">출처: {esc(r['src'] or r['tag'])} · {esc(DATA['certs'][name]['issuer'])}</p>{warn}"""
+
+    for label, key in (("필기", "p"), ("실기", "s")):
+        rate, applicants, shown = r[key]
+        if shown:
+            rows.append(f"<tr><td>{label}</td><td>{applicants:,}명</td><td><b>{rate}%</b></td></tr>")
+        else:
+            rows.append(f"<tr><td>{label}</td><td>{applicants:,}명</td><td><b>{R.SAMPLE_HIDDEN_TEXT}</b></td></tr>")
+    rows.append(f"<tr><td>2025년 최종 취득</td><td colspan=\"2\"><b>{r['final']:,}명</b></td></tr>")
+    hidden = [label for label, key in (("필기", "p"), ("실기", "s")) if not r[key][2]]
+    warn = ""
+    if hidden:
+        warn = (f"""
+      <div class="callout warn"><b>표본이 적은 구분이 있습니다.</b> {'·'.join(hidden)} 응시자 수가 {R.MIN_SAMPLE}명 미만이라
+      합격률 수치를 표시하지 않습니다. 응시 인원이 적으면 한두 명 차이로 합격률이 크게 흔들리기 때문입니다.</div>""")
+    return f"""<p><b>{QNET_TITLE} 기준</b>입니다. 회차·지역별 난이도 차이가 있어 절대적인 수치로 보기는 어렵습니다.</p>
+      <div class="table-wrap"><table>
+        <caption class="sr-only">{esc(name)} 합격률</caption>
+        <thead><tr><th scope="col">구분</th><th scope="col">응시자 수</th><th scope="col">합격률</th></tr></thead>
+        <tbody>
+          {''.join(rows)}
+        </tbody>
+      </table></div>
+      <p class="src-list">출처: {esc(r['src'] or QNET_TITLE)} ({esc(r['tag'])})</p>{warn}"""
+
+
+def cert_page(name, c):
+    url = f"/cert/{c['slug']}"
+    major_ids = CERT_MAJORS.get(name, [])
+    major_names = [MAJOR_BY_ID[m]["name"] for m in major_ids if m in MAJOR_BY_ID]
+    title = f"{name} 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷"
+    desc = (f"{name}({c.get('grade', '')}) 응시자격과 "
+            + (f"{_rate_label(name)} 공식 합격률" if QNET.get(name) else "시험 정보")
+            + f", 평균 준비 기간({c['prep']}), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 "
+            + f"주관기관 공식 안내와 {QNET_TITLE} 기준으로 정리했습니다.")
+
+    rate_html = rate_table_html(name)
+
+    if major_names:
+        majors_html = "\n".join(
+            f'        <a class="rel-link" href="/cert/{mid}"><span>{esc(MAJOR_BY_ID[mid]["name"])}</span><small>자격증 추천 보기</small></a>'
+            for mid in major_ids if mid in MAJOR_BY_ID
+        )
+        majors_section = f"""<h2>이 자격증이 유리한 직무</h2>
+      <p>아래 직무를 준비하는 분들이 이 자격증을 우선순위로 많이 선택합니다. 직무별 추천 목록에서 함께 준비하면 좋은 자격증을 확인해 보세요.</p>
+      <div class="rel-list">
+{majors_html}
+      </div>"""
+    else:
+        majors_section = ""
+
+    sibling = []
+    for mid in major_ids:
+        for it in RECS.get(mid, []):
+            if it["cert"] != name and it["cert"] in CERTS and it["cert"] not in [s[0] for s in sibling]:
+                sibling.append((it["cert"], f"/cert/{CERTS[it['cert']]['slug']}"))
+    related_items = [("/cert", "직무별 자격증 전체 보기")] + sibling[:4]
+    for g, label in GUIDE_LINKS.get(major_ids[0], DEFAULT_GUIDES) if major_ids else DEFAULT_GUIDES:
+        related_items.append((f"/{g}", label))
+
+    faq_pairs = cert_faq(name, c)
+    faq_html = "\n".join(
+        f"""      <div style="margin-bottom:14px">
+        <h3>{esc(qq)}</h3>
+        <p>{esc(aa)}</p>
+      </div>""" for qq, aa in faq_pairs
+    )
+
+    note = f'<div class="callout">※ {esc(c["note"])}</div>' if c.get("note") else ""
+    fee_row = R.fee_detail(c) or "공식 금액 미확인"
+    short_prep = R.prep_weeks_text(name) or c["prep"]
+
+    return head(title, desc, url, [
+        breadcrumb_ld(name, url),
+        faq_ld(faq_pairs),
+        {
+            "@context": "https://schema.org",
+            "@type": "EducationalOccupationalCredential",
+            "name": name,
+            "credentialCategory": c.get("grade", "자격증"),
+            "recognizedBy": {"@type": "Organization", "name": c["issuer"]},
+            "url": BASE_URL + url,
+            "description": c["why"],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": title,
+            "dateModified": TODAY,
+            "author": {"@type": "Organization", "name": "10초컷 편집팀"},
+        },
+    ]) + topbar() + f"""
+<main class="wrap">
+  {crumb_html(name, url)}
+  <article class="article">
+    <div class="badge-row">
+      <span class="tag">{esc(c.get('grade', '자격증'))}</span>
+      <span class="tag gray">{esc(c['issuer'])}</span>
+      <span class="tag gray">준비 {esc(short_prep)}</span>
+      {f'<span class="tag gray">응시료 {esc(R.fee_text(c))}</span>' if c.get('fee') else ''}
+    </div>
+    <h1>{esc(name)} 응시자격·합격률·시험일정</h1>
+    <p class="lead">{esc(c['why'])}</p>
+    <p class="meta">10초컷 편집팀 · {esc(UPDATED_LABEL)} · 자료: {esc(c['issuer'])} 공식 안내, {QNET_TITLE}</p>
+
+    <div class="summary-box">
+      <div class="summary-box-title">30초 요약</div>
+      <dl>
+        <dt>응시자격</dt><dd>{esc(c['eligibility'])}</dd>
+        <dt>합격률</dt><dd>{esc(R.rate_summary(name))}</dd>
+        <dt>준비 기간</dt><dd>{esc(c['prep'])} <span class="tag gray" style="margin-left:4px">편집 기준</span></dd>
+        <dt>응시료</dt><dd>{esc(fee_row)}</dd>
+        <dt>난이도</dt><dd>{esc(c.get('difficulty', '-'))}</dd>
+        <dt>시험 일정</dt><dd>{esc(c['schedule'])} · <a href="{esc(c.get('scheduleUrl') or c['url'])}" target="_blank" rel="noopener noreferrer" style="color:var(--deep);text-decoration:underline">{esc(c.get('scheduleSite', 'Q-Net'))}에서 확인</a></dd>
+      </dl>
+    </div>
+
+    <h2>응시자격</h2>
+    <p>{esc(c['eligibility'])}</p>
+    <p>국가기술자격은 등급(기사·산업기사·기능사)마다 학력·경력 인정 기준이 다르고, 같은 등급이라도 종목별로 관련학과 범위가 다릅니다. 학점은행제 학점으로 응시자격을 만드는 경우에는 별도 요건(새로 취득한 18학점 이상 등)이 붙으니 접수 전에 주관기관의 응시자격 자가진단을 이용해 확인하세요.</p>
+    <div class="callout"><b>확인 링크:</b> <a href="https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q" target="_blank" rel="noopener noreferrer">큐넷 국가자격 종목별 상세정보</a> · <a href="/guide-engineer-eligibility">기사 응시자격 총정리</a></div>
+
+    <h2>합격률</h2>
+    {rate_html}
+
+    <h2>준비 기간과 공부 전략</h2>
+    <p><b>평균 준비 기간은 {esc(c['prep'])}</b> 정도로 보고 있어요(편집 기준, 전공 기초에 따라 달라짐).</p>
+    <p>{esc(c['tip'])}</p>
+
+    <h2>응시료와 시험 일정</h2>
+    <p><b>응시료:</b> {esc(fee_row)}{f' · 출처: {esc(c["fee"]["src"])}' if c.get('fee') else ''}</p>
+    <p><b>운영 방식:</b> {esc(c['schedule'])}. 정확한 접수 기간·시험일은 해마다 공고되므로 공식 일정에서 확인하는 게 가장 정확합니다. 접수 첫날 오전에 몰리니 회원가입과 결제 수단을 미리 준비해 두세요.</p>
+    <p><a class="cta-btn" href="{esc(c.get('scheduleUrl') or c['url'])}" target="_blank" rel="noopener noreferrer">{esc(c.get('scheduleSite', 'Q-Net'))}에서 일정 확인 ↗</a></p>
+    {note}
+
+    {majors_section}
+
+    <h2>자주 묻는 질문</h2>
+{faq_html}
+
+    {related_block(related_items, '함께 보면 좋은 페이지')}
+    {internal_link_block(major_ids[0] if major_ids else 'public')}
+    {source_block()}
+  </article>
+</main>
+""" + FOOTER
+
+
+# ---------------------------------------------------------------- 직무 페이지
+def major_faq(m):
+    mid = m["id"]
+    items = sorted(RECS[mid], key=lambda x: x["prio"])
+    top = [it["cert"] for it in items if it["prio"] == 1][:3]
+    first = top or [items[0]["cert"]]
+    q1 = f"{m['name']} 준비에는 어떤 자격증을 먼저 보면 되나요?"
+    a1 = (f"10초컷 편집 기준으로는 {', '.join(first)} 등을 먼저 봅니다. "
+          "채용공고에서 우대·가산으로 자주 언급되는 자격증과 전공 연관성을 함께 고려했고, 공식 통계나 기업 설문에 근거한 순위는 아닙니다. "
+          "준비 기간이 짧고 응시자격이 열려 있는 자격부터 시작하면 학습 순서를 잡기 쉽습니다.")
+    q2 = "대학생인데 지금 바로 응시할 수 있나요?"
+    a2 = ("기사 등급은 관련학과 4년제 재학(졸업예정)부터, 산업기사는 관련학과 2년제 졸업(예정)이나 4년제 2학년 수료부터 응시할 수 있는 경우가 많습니다. "
+          "응시 제한이 없는 SQLD·ADsP·컴퓨터활용능력·한국사·오픽 같은 종목은 1~3학년 때 먼저 준비하기 좋습니다. "
+          "관련학과 범위와 경력 인정 기준은 종목마다 달라 접수 전 자가진단을 권합니다.")
+    q3 = "합격률과 응시료는 어디서 확인한 값인가요?"
+    a3 = (f"합격률은 {QNET_TITLE}에 수치가 있는 종목만 표시하고, 필기·실기 각각 응시자 {R.MIN_SAMPLE}명 이상일 때만 수치를 보여 드립니다. "
+          "표본이 작으면 '응시자 적어 통계 참고 어려움'으로만 표시합니다. "
+          "응시료는 2026년 12월 2일 기준 주관기관 공식 안내에서 확인한 필기+실기 합계이며, 확인하지 못한 종목은 비워 두었습니다.")
+    return [(q1, a1), (q2, a2), (q3, a3)]
+
+
+def major_table_rows(items):
+    rows = []
+    for it in items:
+        c = CERTS.get(it["cert"])
+        if not c:
+            continue
+        rows.append(f"""          <tr>
+            <td><a href="/cert/{c['slug']}" style="color:var(--deep);font-weight:800;text-decoration:underline">{esc(it['cert'])}</a>
+              <span class="row-note">{esc(PRIO_LABEL.get(it['prio'], ''))} · {esc(it['note'])}</span></td>
+            <td>{esc(c.get('grade', ''))}</td>
+            <td>{esc(R.rate_summary(it['cert']))}</td>
+            <td>{esc(c['prep'])}</td>
+            <td>{esc(R.eligibility_short(c))}</td>
+            <td>{esc(R.fee_text(c))}</td>
+          </tr>""")
+    return "\n".join(rows)
+
+
+def major_page(m):
+    mid = m["id"]
+    copy = MAJOR_COPY[mid]
+    url = f"/cert/{mid}"
+    items = sorted(RECS[mid], key=lambda x: x["prio"])
+    names = [it["cert"] for it in items if it["cert"] in CERTS]
+    title = f"{m['name']} 취업 자격증 추천 (2026) | 10초컷"
+    desc = (f"{m['name']} 취업을 준비할 때 먼저 보는 자격증 {len(names)}개를 정리했습니다. "
+            f"2025 큐넷 공식 합격률(응시자 {R.MIN_SAMPLE}명 이상만)·준비 기간·응시자격·응시료와 "
+            f"순위별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.")
+
+    reasons_html = "\n".join(
+        f"""      <h3>{it['prio']}순위 · {esc(it['cert'])}</h3>
+      <p>{esc(copy['reasons'][it['cert']])}</p>"""
+        for it in items if it["cert"] in copy["reasons"]
+    )
+    reasons_html += f"\n      <h3>정리 · 무엇을 먼저 끝낼까</h3>\n      <p>{esc(CLOSING[mid])}</p>"
+
+    route = R.build_roadmap(items, "univ_4")
+    route_items = "\n".join(
+        f'        <li>{i + 1}. {esc(it["cert"])}<span class="wk">{esc(R.prep_weeks_text(it["cert"]) or CERTS[it["cert"]]["prep"])} · {esc(R.eligibility_short(CERTS[it["cert"]]))}</span></li>'
+        for i, it in enumerate(route)
+    )
+
+    faq_pairs = major_faq(m)
+    faq_html = "\n".join(
+        f"""      <div style="margin-bottom:14px">
+        <h3>{esc(qq)}</h3>
+        <p>{esc(aa)}</p>
+      </div>""" for qq, aa in faq_pairs
+    )
+
+    related_items = [("/cert", "직무별 자격증 전체 보기")]
+    for other in MAJORS:
+        if other["id"] != mid and len(related_items) < 4:
+            related_items.append((f"/cert/{other['id']}", other["name"]))
+    for it in items[:4]:
+        c = CERTS.get(it["cert"])
+        if c:
+            related_items.append((f"/cert/{c['slug']}", f"{it['cert']} 상세"))
+
+    ld = [
+        breadcrumb_ld(m["name"], url),
+        faq_ld(faq_pairs),
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": f"{m['name']} 추천 자격증",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": it["cert"],
+                 "url": BASE_URL + "/cert/" + CERTS[it["cert"]]["slug"]}
+                for i, it in enumerate(items) if it["cert"] in CERTS
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": title,
+            "dateModified": TODAY,
+            "author": {"@type": "Organization", "name": "10초컷 편집팀"},
+        },
+    ]
+
+    summary = ", ".join(names[:3])
+    prior1 = sum(1 for it in items if it["prio"] == 1)
+
+    return head(title, desc, url, ld, og_type="website") + topbar() + f"""
+<main class="wrap">
+  {crumb_html(m['name'], url)}
+  <article class="article">
+    <div class="badge-row">
+      <span class="tag">직무별 자격증</span>
+      <span class="tag gray">추천 {len(names)}개</span>
+      <span class="tag gray">1순위 {prior1}개</span>
+    </div>
+    <h1>{esc(m['name'])} 취업 자격증 추천 (2026)</h1>
+    <p class="lead">{esc(copy['intro'])}</p>
+    <p class="meta">10초컷 편집팀 · {esc(UPDATED_LABEL)} · 자료: 각 주관기관 공식 안내, {QNET_TITLE}</p>
+
+    <div class="summary-box">
+      <div class="summary-box-title">30초 요약</div>
+      <dl>
+        <dt>먼저 볼 자격증</dt><dd>{esc(summary)}</dd>
+        <dt>추천 개수</dt><dd>{len(names)}개 (1순위 {prior1}개)</dd>
+        <dt>단기(4주 이내)</dt><dd>{sum(1 for n in names if R.is_short_term(n))}개</dd>
+        <dt>합격률 출처</dt><dd>{esc(QNET_TITLE)} · 응시자 {R.MIN_SAMPLE}명 이상만 표시</dd>
+        <dt>응시자격</dt><dd><a href="/guide-engineer-eligibility" style="color:var(--deep);text-decoration:underline">기사·산업기사 응시자격 총정리</a></dd>
+      </dl>
+    </div>
+
+    <h2>추천 자격증 목록</h2>
+    <p class="table-hint">표는 옆으로 밀어서 볼 수 있어요. 합격률은 응시자 {R.MIN_SAMPLE}명 이상인 구분만 표시합니다.</p>
+    <div class="table-wrap"><table>
+      <caption class="sr-only">{esc(m['name'])} 추천 자격증</caption>
+      <thead><tr>
+        <th scope="col">자격증명</th><th scope="col">구분</th><th scope="col">합격률(2025)</th>
+        <th scope="col">준비 기간</th><th scope="col">응시자격</th><th scope="col">응시료</th>
+      </tr></thead>
+      <tbody>
+{major_table_rows(items)}
+      </tbody>
+    </table></div>
+    <p class="src-list">순위와 준비 기간은 10초컷 편집 기준입니다(채용공고 우대 표현, 전공 연관성, 취득 순서 참고 — 공식 통계 아님). 합격률은 응시자 수가 {R.MIN_SAMPLE}명 이상인 구분만 표시합니다.</p>
+
+    <h2>{esc(m['name'])} 순위별 추천 이유</h2>
+    <p>아래 설명은 위 표의 순위를 왜 그렇게 두었는지, 각 종목이 이 직무에서 어떤 장면에 쓰이는지를 정리한 것입니다. 순위는 편집 기준이고, 지원하는 회사·직무의 공고를 함께 보면서 본인 상황에 맞게 조정하세요.</p>
+{reasons_html}
+
+    <h2>학년·시기별 학습 경로</h2>
+    <p>{esc(copy['path'])}</p>
+    <h3>준비 기간·응시자격 기준 추천 학습 순서</h3>
+    <ul class="route">
+{route_items}
+    </ul>
+    <p>준비 기간이 짧은 것 → 응시자격이 열려 있는 것 → 추천 순위가 높은 것 순으로 정렬한 제안입니다. 응시자격은 학과·이수 학점에 따라 달라지므로 접수 전 자가진단으로 확인하세요.</p>
+
+    <h2>응시자격은 어떻게 되나요?</h2>
+    <p>기사 등급은 관련학과 4년제 재학·졸업(예정)자가 기본이고, 산업기사는 2년제 이상 전문대 졸업(예정) 또는 4년제 2학년 수료, 기능사는 응시 제한이 없는 경우가 많습니다. 종목마다 관련학과 범위와 경력 인정 기준이 다르므로 접수 전에 응시자격 자가진단을 해보세요.</p>
+    <div class="callout"><b>확인 링크:</b> <a href="/guide-engineer-eligibility">기사 응시자격 총정리</a> · <a href="https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q" target="_blank" rel="noopener noreferrer">큐넷 종목별 상세정보</a></div>
+
+    <h2>시험 일정과 응시료 안내</h2>
+    <p>국가기술자격 기사·산업기사는 보통 연 3회, 기능사는 연 4회 정기검정이 있고 종목별로 시행 회차가 다릅니다. 응시료는 등급과 실기 방식에 따라 달라지며(필기 19,400원·기능사 14,500원, 실기는 종목별 상이), 접수 기간과 시험일은 해마다 공고되므로 아래 공식 일정에서 확인하는 게 가장 정확합니다.</p>
+    <p><a class="cta-btn" href="{esc(DATA['qnet_schedule_url'])}" target="_blank" rel="noopener noreferrer">큐넷 시험일정 확인 ↗</a></p>
+    <div class="callout warn"><b>2027년 변경:</b> 정보처리기사·산업안전기사·건축기사는 2027년 1월 1일부터 필기 과목이 개편되고, 토목기사는 2028년 1월 1일부터 개편될 예정이에요(큐넷 공고).</div>
+
+    <h2>자주 묻는 질문</h2>
+{faq_html}
+
+    {related_block(related_items, '다른 직무·자격증 보기')}
+
+    <div class="cta-box">
+      <strong>{esc(m['name'])} 자격증을 조건으로 바로 조회하기</strong>
+      <p>전공·목표·학년을 고르면 1순위부터 다시 정리해 드려요.</p>
+      <a class="cta-btn" href="/cert">직무별 자격증 조회하기</a>
+    </div>
+
+    {internal_link_block(mid)}
+    {source_block()}
+  </article>
+</main>
+""" + FOOTER
+
+
+def main():
+    missing_copy = [m["id"] for m in MAJORS if m["id"] not in MAJOR_COPY or m["id"] not in CLOSING]
+    if missing_copy:
+        raise SystemExit("직무 원고 누락: %s" % missing_copy)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    written = []
+    for m in MAJORS:
+        path = os.path.join(OUT_DIR, f"{m['id']}.html")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(major_page(m))
+        written.append(path)
+    for name, c in CERTS.items():
+        path = os.path.join(OUT_DIR, f"{c['slug']}.html")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(cert_page(name, c))
+        written.append(path)
+
+    # 데이터에 없는 이전 페이지 정리(예: 묶음 카드 시절 opic-toeic-speaking)
+    keep = {os.path.basename(p) for p in written}
+    removed = []
+    for fn in sorted(os.listdir(OUT_DIR)):
+        if fn.endswith(".html") and fn not in keep:
+            os.remove(os.path.join(OUT_DIR, fn))
+            removed.append(fn)
+
+    stems = [os.path.basename(p)[:-5] for p in written]
+    dup = {s for s in stems if stems.count(s) > 1}
+    print(f"generated {len(written)} pages ({len(MAJORS)} majors, {len(CERTS)} certs) dup_slugs={dup} removed_stale={removed}")
+
+
+if __name__ == "__main__":
+    main()
