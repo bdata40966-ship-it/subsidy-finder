@@ -43,6 +43,14 @@ SOURCE_NOTE = (
 )
 UPDATED_LABEL = "최종 업데이트: 2026.12"
 
+# 자격증 상세 페이지 추가 본문(시험 과목·관련 직무·비슷한 자격증과의 차이·준비 순서·응시 전 확인할 점)
+# cert_body.json 에 slug 가 있는 종목만 붙습니다. 근거 확인이 끝나지 않은 종목은 이 파일에 넣지 않습니다.
+_BODY_PATH = os.path.join(HERE, "cert_body.json")
+CERT_BODY = {}
+if os.path.exists(_BODY_PATH):
+    with open(_BODY_PATH, encoding="utf-8") as _f:
+        CERT_BODY = {k: v for k, v in json.load(_f).items() if not k.startswith("_")}
+
 DATA = R.DATA
 MAJORS = DATA["majors"]
 CERTS = DATA["certs"]
@@ -402,6 +410,19 @@ def rate_table_html(name):
       <p class="src-list">출처: {esc(r['src'] or QNET_TITLE)} ({esc(r['tag'])})</p>{warn}"""
 
 
+def body_block(c):
+    """cert_body.json 의 추가 본문. 소제목별 문단 + 출처 링크(확인일 TODAY)."""
+    b = CERT_BODY.get(c["slug"])
+    if not b:
+        return ""
+    parts = [f"<h2>{esc(h)}</h2>\n    <p>{esc(t)}</p>" for h, t in b["sections"]]
+    links = " · ".join(
+        f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>' for label, u in b["sources"]
+    )
+    parts.append(f'<div class="callout"><b>본문 출처(확인일 {TODAY}):</b> {links}</div>')
+    return "\n\n    " + "\n    ".join(parts)
+
+
 def cert_page(name, c):
     url = f"/cert/{c['slug']}"
     major_ids = CERT_MAJORS.get(name, [])
@@ -509,7 +530,7 @@ def cert_page(name, c):
     <p><b>응시료:</b> {esc(fee_row)}{f' · 출처: {esc(c["fee"]["src"])}' if c.get('fee') else ''}</p>
     <p><b>운영 방식:</b> {esc(c['schedule'])}. 정확한 접수 기간·시험일은 해마다 공고되므로 공식 일정에서 확인하는 게 가장 정확합니다. 접수 첫날 오전에 몰리니 회원가입과 결제 수단을 미리 준비해 두세요.</p>
     <p><a class="cta-btn" href="{esc(c.get('scheduleUrl') or c['url'])}" target="_blank" rel="noopener noreferrer">{esc(c.get('scheduleSite', 'Q-Net'))}에서 일정 확인 ↗</a></p>
-    {note}
+    {note}{body_block(c)}
 
     {majors_section}
 
