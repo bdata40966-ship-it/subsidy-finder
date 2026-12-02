@@ -1,0 +1,3418 @@
+{
+  "용접기술사": {
+    "pilExam": 106,
+    "pilPass": 12,
+    "silExam": 35,
+    "silPass": 18,
+    "finalPass": 18
+  },
+  "금형기술사": {
+    "pilExam": 147,
+    "pilPass": 62,
+    "silExam": 104,
+    "silPass": 41,
+    "finalPass": 41
+  },
+  "차량기술사": {
+    "pilExam": 88,
+    "pilPass": 22,
+    "silExam": 33,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "산업기계설비기술사": {
+    "pilExam": 27,
+    "pilPass": 13,
+    "silExam": 19,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "공조냉동기계기술사": {
+    "pilExam": 427,
+    "pilPass": 41,
+    "silExam": 94,
+    "silPass": 34,
+    "finalPass": 34
+  },
+  "건설기계기술사": {
+    "pilExam": 126,
+    "pilPass": 16,
+    "silExam": 36,
+    "silPass": 18,
+    "finalPass": 18
+  },
+  "금속제련기술사": {
+    "pilExam": 5,
+    "pilPass": 1,
+    "silExam": 2,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "금속재료기술사": {
+    "pilExam": 56,
+    "pilPass": 19,
+    "silExam": 28,
+    "silPass": 10,
+    "finalPass": 10
+  },
+  "표면처리기술사": {
+    "pilExam": 8,
+    "pilPass": 1,
+    "silExam": 2,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "금속가공기술사": {
+    "pilExam": 14,
+    "pilPass": 2,
+    "silExam": 7,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "화공기술사": {
+    "pilExam": 39,
+    "pilPass": 5,
+    "silExam": 12,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "발송배전기술사": {
+    "pilExam": 1512,
+    "pilPass": 22,
+    "silExam": 46,
+    "silPass": 19,
+    "finalPass": 19
+  },
+  "전기응용기술사": {
+    "pilExam": 257,
+    "pilPass": 12,
+    "silExam": 19,
+    "silPass": 11,
+    "finalPass": 11
+  },
+  "철도신호기술사": {
+    "pilExam": 98,
+    "pilPass": 11,
+    "silExam": 14,
+    "silPass": 10,
+    "finalPass": 10
+  },
+  "산업계측제어기술사": {
+    "pilExam": 49,
+    "pilPass": 11,
+    "silExam": 16,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "전자응용기술사": {
+    "pilExam": 28,
+    "pilPass": 2,
+    "silExam": 6,
+    "silPass": 3,
+    "finalPass": 3
+  },
+  "조선기술사": {
+    "pilExam": 29,
+    "pilPass": 13,
+    "silExam": 19,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "항공기체기술사": {
+    "pilExam": 11,
+    "pilPass": 3,
+    "silExam": 7,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "항공기관기술사": {
+    "pilExam": 9,
+    "pilPass": 5,
+    "silExam": 8,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "토질및기초기술사": {
+    "pilExam": 1212,
+    "pilPass": 90,
+    "silExam": 166,
+    "silPass": 78,
+    "finalPass": 78
+  },
+  "토목구조기술사": {
+    "pilExam": 455,
+    "pilPass": 25,
+    "silExam": 34,
+    "silPass": 24,
+    "finalPass": 24
+  },
+  "항만및해안기술사": {
+    "pilExam": 48,
+    "pilPass": 3,
+    "silExam": 3,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "도로및공항기술사": {
+    "pilExam": 269,
+    "pilPass": 17,
+    "silExam": 27,
+    "silPass": 15,
+    "finalPass": 15
+  },
+  "철도기술사": {
+    "pilExam": 211,
+    "pilPass": 15,
+    "silExam": 18,
+    "silPass": 17,
+    "finalPass": 17
+  },
+  "철도차량기술사": {
+    "pilExam": 62,
+    "pilPass": 19,
+    "silExam": 25,
+    "silPass": 16,
+    "finalPass": 16
+  },
+  "전기철도기술사": {
+    "pilExam": 103,
+    "pilPass": 8,
+    "silExam": 11,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "수자원개발기술사": {
+    "pilExam": 386,
+    "pilPass": 31,
+    "silExam": 42,
+    "silPass": 23,
+    "finalPass": 23
+  },
+  "상하수도기술사": {
+    "pilExam": 664,
+    "pilPass": 32,
+    "silExam": 63,
+    "silPass": 28,
+    "finalPass": 28
+  },
+  "농어업토목기술사": {
+    "pilExam": 63,
+    "pilPass": 14,
+    "silExam": 21,
+    "silPass": 13,
+    "finalPass": 13
+  },
+  "토목시공기술사": {
+    "pilExam": 3104,
+    "pilPass": 239,
+    "silExam": 404,
+    "silPass": 260,
+    "finalPass": 260
+  },
+  "토목품질시험기술사": {
+    "pilExam": 181,
+    "pilPass": 14,
+    "silExam": 24,
+    "silPass": 16,
+    "finalPass": 16
+  },
+  "건축구조기술사": {
+    "pilExam": 1290,
+    "pilPass": 31,
+    "silExam": 86,
+    "silPass": 44,
+    "finalPass": 44
+  },
+  "건축기계설비기술사": {
+    "pilExam": 628,
+    "pilPass": 38,
+    "silExam": 78,
+    "silPass": 32,
+    "finalPass": 32
+  },
+  "건축전기설비기술사": {
+    "pilExam": 1785,
+    "pilPass": 40,
+    "silExam": 72,
+    "silPass": 34,
+    "finalPass": 34
+  },
+  "건축시공기술사": {
+    "pilExam": 3134,
+    "pilPass": 222,
+    "silExam": 394,
+    "silPass": 200,
+    "finalPass": 200
+  },
+  "건축품질시험기술사": {
+    "pilExam": 49,
+    "pilPass": 1,
+    "silExam": 2,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "섬유기술사": {
+    "pilExam": 6,
+    "pilPass": 1,
+    "silExam": 2,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "의류기술사": {
+    "pilExam": 5,
+    "pilPass": 1,
+    "silExam": 7,
+    "silPass": 3,
+    "finalPass": 3
+  },
+  "화약류관리기술사": {
+    "pilExam": 12,
+    "pilPass": 1,
+    "silExam": 1,
+    "silPass": 0,
+    "finalPass": 0
+  },
+  "정보관리기술사": {
+    "pilExam": 1816,
+    "pilPass": 40,
+    "silExam": 66,
+    "silPass": 40,
+    "finalPass": 40
+  },
+  "컴퓨터시스템응용기술사": {
+    "pilExam": 79,
+    "pilPass": 9,
+    "silExam": 12,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "도시계획기술사": {
+    "pilExam": 479,
+    "pilPass": 17,
+    "silExam": 27,
+    "silPass": 16,
+    "finalPass": 16
+  },
+  "조경기술사": {
+    "pilExam": 222,
+    "pilPass": 13,
+    "silExam": 26,
+    "silPass": 12,
+    "finalPass": 12
+  },
+  "측량및지형공간정보기술사": {
+    "pilExam": 118,
+    "pilPass": 13,
+    "silExam": 20,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "지적기술사": {
+    "pilExam": 85,
+    "pilPass": 5,
+    "silExam": 26,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "해양기술사": {
+    "pilExam": 75,
+    "pilPass": 10,
+    "silExam": 12,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "수산양식기술사": {
+    "pilExam": 9,
+    "pilPass": 4,
+    "silExam": 6,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "어업기술사": {
+    "pilExam": 13,
+    "pilPass": 5,
+    "silExam": 5,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "기계안전기술사": {
+    "pilExam": 461,
+    "pilPass": 35,
+    "silExam": 56,
+    "silPass": 25,
+    "finalPass": 25
+  },
+  "화공안전기술사": {
+    "pilExam": 277,
+    "pilPass": 18,
+    "silExam": 39,
+    "silPass": 16,
+    "finalPass": 16
+  },
+  "전기안전기술사": {
+    "pilExam": 343,
+    "pilPass": 51,
+    "silExam": 72,
+    "silPass": 18,
+    "finalPass": 18
+  },
+  "건설안전기술사": {
+    "pilExam": 2951,
+    "pilPass": 122,
+    "silExam": 293,
+    "silPass": 99,
+    "finalPass": 99
+  },
+  "소방기술사": {
+    "pilExam": 2859,
+    "pilPass": 23,
+    "silExam": 55,
+    "silPass": 17,
+    "finalPass": 17
+  },
+  "산업위생관리기술사": {
+    "pilExam": 144,
+    "pilPass": 17,
+    "silExam": 48,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "가스기술사": {
+    "pilExam": 61,
+    "pilPass": 26,
+    "silExam": 26,
+    "silPass": 14,
+    "finalPass": 14
+  },
+  "공장관리기술사": {
+    "pilExam": 69,
+    "pilPass": 24,
+    "silExam": 43,
+    "silPass": 18,
+    "finalPass": 18
+  },
+  "품질관리기술사": {
+    "pilExam": 156,
+    "pilPass": 31,
+    "silExam": 77,
+    "silPass": 27,
+    "finalPass": 27
+  },
+  "포장기술사": {
+    "pilExam": 32,
+    "pilPass": 10,
+    "silExam": 16,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "세라믹기술사": {
+    "pilExam": 3,
+    "pilPass": 2,
+    "silExam": 2,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "식품기술사": {
+    "pilExam": 198,
+    "pilPass": 76,
+    "silExam": 115,
+    "silPass": 43,
+    "finalPass": 43
+  },
+  "산림기술사": {
+    "pilExam": 156,
+    "pilPass": 11,
+    "silExam": 19,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "비파괴검사기술사": {
+    "pilExam": 19,
+    "pilPass": 7,
+    "silExam": 16,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "수산제조기술사": {
+    "pilExam": 16,
+    "pilPass": 9,
+    "silExam": 11,
+    "silPass": 3,
+    "finalPass": 3
+  },
+  "지질및지반기술사": {
+    "pilExam": 93,
+    "pilPass": 21,
+    "silExam": 31,
+    "silPass": 20,
+    "finalPass": 20
+  },
+  "종자기술사": {
+    "pilExam": 15,
+    "pilPass": 3,
+    "silExam": 8,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "시설원예기술사": {
+    "pilExam": 43,
+    "pilPass": 2,
+    "silExam": 4,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "축산기술사": {
+    "pilExam": 20,
+    "pilPass": 7,
+    "silExam": 8,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "기계기술사": {
+    "pilExam": 57,
+    "pilPass": 7,
+    "silExam": 13,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "인간공학기술사": {
+    "pilExam": 105,
+    "pilPass": 31,
+    "silExam": 61,
+    "silPass": 21,
+    "finalPass": 21
+  },
+  "기상예보기술사": {
+    "pilExam": 21,
+    "pilPass": 8,
+    "silExam": 15,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "대기관리기술사": {
+    "pilExam": 70,
+    "pilPass": 7,
+    "silExam": 22,
+    "silPass": 10,
+    "finalPass": 10
+  },
+  "수질관리기술사": {
+    "pilExam": 145,
+    "pilPass": 16,
+    "silExam": 24,
+    "silPass": 10,
+    "finalPass": 10
+  },
+  "자연환경관리기술사": {
+    "pilExam": 207,
+    "pilPass": 8,
+    "silExam": 15,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "소음진동기술사": {
+    "pilExam": 55,
+    "pilPass": 3,
+    "silExam": 5,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "토양환경기술사": {
+    "pilExam": 23,
+    "pilPass": 7,
+    "silExam": 9,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "농화학기술사": {
+    "pilExam": 19,
+    "pilPass": 3,
+    "silExam": 3,
+    "silPass": 3,
+    "finalPass": 3
+  },
+  "교통기술사": {
+    "pilExam": 234,
+    "pilPass": 24,
+    "silExam": 34,
+    "silPass": 25,
+    "finalPass": 25
+  },
+  "제품디자인기술사": {
+    "pilExam": 29,
+    "pilPass": 9,
+    "silExam": 18,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "폐기물처리기술사": {
+    "pilExam": 61,
+    "pilPass": 16,
+    "silExam": 19,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "기계가공기능장": {
+    "pilExam": 499,
+    "pilPass": 236,
+    "silExam": 333,
+    "silPass": 161,
+    "finalPass": 161
+  },
+  "금형기능장": {
+    "pilExam": 87,
+    "pilPass": 28,
+    "silExam": 36,
+    "silPass": 19,
+    "finalPass": 19
+  },
+  "배관기능장": {
+    "pilExam": 1526,
+    "pilPass": 898,
+    "silExam": 1605,
+    "silPass": 522,
+    "finalPass": 522
+  },
+  "판금제관기능장": {
+    "pilExam": 40,
+    "pilPass": 13,
+    "silExam": 16,
+    "silPass": 12,
+    "finalPass": 12
+  },
+  "용접기능장": {
+    "pilExam": 1208,
+    "pilPass": 502,
+    "silExam": 1009,
+    "silPass": 210,
+    "finalPass": 210
+  },
+  "자동차정비기능장": {
+    "pilExam": 1020,
+    "pilPass": 417,
+    "silExam": 641,
+    "silPass": 80,
+    "finalPass": 80
+  },
+  "건설기계정비기능장": {
+    "pilExam": 277,
+    "pilPass": 115,
+    "silExam": 155,
+    "silPass": 45,
+    "finalPass": 45
+  },
+  "철도차량정비기능장": {
+    "pilExam": 117,
+    "pilPass": 53,
+    "silExam": 88,
+    "silPass": 24,
+    "finalPass": 24
+  },
+  "에너지관리기능장": {
+    "pilExam": 1961,
+    "pilPass": 973,
+    "silExam": 1658,
+    "silPass": 596,
+    "finalPass": 596
+  },
+  "주조기능장": {
+    "pilExam": 358,
+    "pilPass": 278,
+    "silExam": 336,
+    "silPass": 169,
+    "finalPass": 169
+  },
+  "표면처리기능장": {
+    "pilExam": 116,
+    "pilPass": 64,
+    "silExam": 86,
+    "silPass": 28,
+    "finalPass": 28
+  },
+  "금속재료기능장": {
+    "pilExam": 810,
+    "pilPass": 544,
+    "silExam": 839,
+    "silPass": 261,
+    "finalPass": 261
+  },
+  "제선기능장": {
+    "pilExam": 717,
+    "pilPass": 457,
+    "silExam": 586,
+    "silPass": 277,
+    "finalPass": 277
+  },
+  "제강기능장": {
+    "pilExam": 703,
+    "pilPass": 359,
+    "silExam": 478,
+    "silPass": 216,
+    "finalPass": 216
+  },
+  "압연기능장": {
+    "pilExam": 570,
+    "pilPass": 362,
+    "silExam": 507,
+    "silPass": 243,
+    "finalPass": 243
+  },
+  "위험물기능장": {
+    "pilExam": 7097,
+    "pilPass": 4062,
+    "silExam": 7007,
+    "silPass": 2688,
+    "finalPass": 2688
+  },
+  "가스기능장": {
+    "pilExam": 2295,
+    "pilPass": 742,
+    "silExam": 1078,
+    "silPass": 506,
+    "finalPass": 506
+  },
+  "전기기능장": {
+    "pilExam": 3847,
+    "pilPass": 1407,
+    "silExam": 2418,
+    "silPass": 356,
+    "finalPass": 356
+  },
+  "전자기능장": {
+    "pilExam": 278,
+    "pilPass": 152,
+    "silExam": 264,
+    "silPass": 111,
+    "finalPass": 111
+  },
+  "건축목재시공기능장": {
+    "pilExam": 37,
+    "pilPass": 25,
+    "silExam": 29,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "건축일반시공기능장": {
+    "pilExam": 33,
+    "pilPass": 14,
+    "silExam": 25,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "한복기능장": {
+    "pilExam": 25,
+    "pilPass": 14,
+    "silExam": 46,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "귀금속가공기능장": {
+    "pilExam": 9,
+    "pilPass": 7,
+    "silExam": 12,
+    "silPass": 0,
+    "finalPass": 0
+  },
+  "잠수기능장": {
+    "pilExam": 36,
+    "pilPass": 6,
+    "silExam": 11,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "조리기능장": {
+    "pilExam": 629,
+    "pilPass": 261,
+    "silExam": 506,
+    "silPass": 58,
+    "finalPass": 58
+  },
+  "제과기능장": {
+    "pilExam": 506,
+    "pilPass": 220,
+    "silExam": 406,
+    "silPass": 63,
+    "finalPass": 63
+  },
+  "미용장": {
+    "pilExam": 277,
+    "pilPass": 168,
+    "silExam": 351,
+    "silPass": 23,
+    "finalPass": 23
+  },
+  "이용장": {
+    "pilExam": 139,
+    "pilPass": 95,
+    "silExam": 156,
+    "silPass": 14,
+    "finalPass": 14
+  },
+  "일반기계기사": {
+    "pilExam": 12587,
+    "pilPass": 3148,
+    "silExam": 4408,
+    "silPass": 1944,
+    "finalPass": 1944
+  },
+  "용접기사": {
+    "pilExam": 581,
+    "pilPass": 98,
+    "silExam": 183,
+    "silPass": 58,
+    "finalPass": 58
+  },
+  "농업기계기사": {
+    "pilExam": 24,
+    "pilPass": 2,
+    "silExam": 2,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "사출금형기사": {
+    "pilExam": 47,
+    "pilPass": 16,
+    "silExam": 16,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "프레스금형기사": {
+    "pilExam": 39,
+    "pilPass": 12,
+    "silExam": 13,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "그린전동자동차기사": {
+    "pilExam": 174,
+    "pilPass": 36,
+    "silExam": 57,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "온실가스관리기사": {
+    "pilExam": 1394,
+    "pilPass": 901,
+    "silExam": 1061,
+    "silPass": 483,
+    "finalPass": 483
+  },
+  "환경위해관리기사": {
+    "pilExam": 203,
+    "pilPass": 129,
+    "silExam": 156,
+    "silPass": 13,
+    "finalPass": 13
+  },
+  "철도차량기사": {
+    "pilExam": 63,
+    "pilPass": 22,
+    "silExam": 23,
+    "silPass": 0,
+    "finalPass": 0
+  },
+  "건설기계설비기사": {
+    "pilExam": 1604,
+    "pilPass": 759,
+    "silExam": 1065,
+    "silPass": 611,
+    "finalPass": 611
+  },
+  "콘크리트기사": {
+    "pilExam": 3074,
+    "pilPass": 993,
+    "silExam": 1334,
+    "silPass": 672,
+    "finalPass": 672
+  },
+  "건설기계정비기사": {
+    "pilExam": 105,
+    "pilPass": 10,
+    "silExam": 13,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "궤도장비정비기사": {
+    "pilExam": 24,
+    "pilPass": 5,
+    "silExam": 4,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "자동차정비기사": {
+    "pilExam": 1053,
+    "pilPass": 196,
+    "silExam": 240,
+    "silPass": 99,
+    "finalPass": 99
+  },
+  "금속재료기사": {
+    "pilExam": 686,
+    "pilPass": 275,
+    "silExam": 347,
+    "silPass": 171,
+    "finalPass": 171
+  },
+  "화공기사": {
+    "pilExam": 2702,
+    "pilPass": 639,
+    "silExam": 1350,
+    "silPass": 345,
+    "finalPass": 345
+  },
+  "신재생에너지발전설비기사(태양광)": {
+    "pilExam": 2510,
+    "pilPass": 1375,
+    "silExam": 2089,
+    "silPass": 739,
+    "finalPass": 739
+  },
+  "임베디드기사": {
+    "pilExam": 102,
+    "pilPass": 67,
+    "silExam": 70,
+    "silPass": 24,
+    "finalPass": 24
+  },
+  "정밀화학기사": {
+    "pilExam": 15,
+    "pilPass": 3,
+    "silExam": 3,
+    "silPass": 0,
+    "finalPass": 0
+  },
+  "화약류제조기사": {
+    "pilExam": 108,
+    "pilPass": 27,
+    "silExam": 28,
+    "silPass": 17,
+    "finalPass": 17
+  },
+  "화약류관리기사": {
+    "pilExam": 358,
+    "pilPass": 140,
+    "silExam": 217,
+    "silPass": 84,
+    "finalPass": 84
+  },
+  "전기기사": {
+    "pilExam": 63601,
+    "pilPass": 19053,
+    "silExam": 41737,
+    "silPass": 13857,
+    "finalPass": 13857
+  },
+  "전기공사기사": {
+    "pilExam": 11679,
+    "pilPass": 6405,
+    "silExam": 7846,
+    "silPass": 4648,
+    "finalPass": 4648
+  },
+  "전자기사": {
+    "pilExam": 664,
+    "pilPass": 48,
+    "silExam": 39,
+    "silPass": 12,
+    "finalPass": 12
+  },
+  "의공기사": {
+    "pilExam": 615,
+    "pilPass": 220,
+    "silExam": 374,
+    "silPass": 77,
+    "finalPass": 77
+  },
+  "로봇기구개발기사": {
+    "pilExam": 53,
+    "pilPass": 17,
+    "silExam": 23,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "로봇소프트웨어개발기사": {
+    "pilExam": 65,
+    "pilPass": 34,
+    "silExam": 24,
+    "silPass": 11,
+    "finalPass": 11
+  },
+  "로봇하드웨어개발기사": {
+    "pilExam": 21,
+    "pilPass": 9,
+    "silExam": 10,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "조선선체기사": {
+    "pilExam": 68,
+    "pilPass": 26,
+    "silExam": 31,
+    "silPass": 26,
+    "finalPass": 26
+  },
+  "조선의장기사": {
+    "pilExam": 66,
+    "pilPass": 27,
+    "silExam": 47,
+    "silPass": 17,
+    "finalPass": 17
+  },
+  "항공기사": {
+    "pilExam": 67,
+    "pilPass": 8,
+    "silExam": 19,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "토목기사": {
+    "pilExam": 11907,
+    "pilPass": 3979,
+    "silExam": 8156,
+    "silPass": 3683,
+    "finalPass": 3683
+  },
+  "실내건축기사": {
+    "pilExam": 4040,
+    "pilPass": 2259,
+    "silExam": 2220,
+    "silPass": 1230,
+    "finalPass": 1230
+  },
+  "섬유기사": {
+    "pilExam": 10,
+    "pilPass": 0,
+    "silExam": 0,
+    "silPass": 0,
+    "finalPass": 0
+  },
+  "의류기사": {
+    "pilExam": 71,
+    "pilPass": 27,
+    "silExam": 54,
+    "silPass": 15,
+    "finalPass": 15
+  },
+  "정보처리기사": {
+    "pilExam": 66106,
+    "pilPass": 43034,
+    "silExam": 73664,
+    "silPass": 16301,
+    "finalPass": 16301
+  },
+  "전자계산기기사": {
+    "pilExam": 75,
+    "pilPass": 39,
+    "silExam": 47,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "전자계산기조직응용기사": {
+    "pilExam": 433,
+    "pilPass": 257,
+    "silExam": 363,
+    "silPass": 133,
+    "finalPass": 133
+  },
+  "에너지관리기사": {
+    "pilExam": 7626,
+    "pilPass": 2537,
+    "silExam": 5151,
+    "silPass": 1747,
+    "finalPass": 1747
+  },
+  "도시계획기사": {
+    "pilExam": 2389,
+    "pilPass": 1488,
+    "silExam": 1554,
+    "silPass": 1091,
+    "finalPass": 1091
+  },
+  "항로표지기사": {
+    "pilExam": 68,
+    "pilPass": 35,
+    "silExam": 49,
+    "silPass": 38,
+    "finalPass": 38
+  },
+  "조경기사": {
+    "pilExam": 5340,
+    "pilPass": 1120,
+    "silExam": 1733,
+    "silPass": 661,
+    "finalPass": 661
+  },
+  "측량및지형공간정보기사": {
+    "pilExam": 2169,
+    "pilPass": 724,
+    "silExam": 1150,
+    "silPass": 506,
+    "finalPass": 506
+  },
+  "지적기사": {
+    "pilExam": 1140,
+    "pilPass": 451,
+    "silExam": 710,
+    "silPass": 364,
+    "finalPass": 364
+  },
+  "인쇄설계기사": {
+    "pilExam": 12,
+    "pilPass": 3,
+    "silExam": 4,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "해양환경기사": {
+    "pilExam": 651,
+    "pilPass": 321,
+    "silExam": 486,
+    "silPass": 219,
+    "finalPass": 219
+  },
+  "해양자원개발기사": {
+    "pilExam": 18,
+    "pilPass": 5,
+    "silExam": 4,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "해양공학기사": {
+    "pilExam": 11,
+    "pilPass": 1,
+    "silExam": 4,
+    "silPass": 0,
+    "finalPass": 0
+  },
+  "산업안전기사": {
+    "pilExam": 89673,
+    "pilPass": 40548,
+    "silExam": 46242,
+    "silPass": 31080,
+    "finalPass": 31080
+  },
+  "건설안전기사": {
+    "pilExam": 30714,
+    "pilPass": 15464,
+    "silExam": 21736,
+    "silPass": 9189,
+    "finalPass": 9189
+  },
+  "화재감식평가기사": {
+    "pilExam": 5028,
+    "pilPass": 3330,
+    "silExam": 4221,
+    "silPass": 1595,
+    "finalPass": 1595
+  },
+  "농작업안전보건기사": {
+    "pilExam": 516,
+    "pilPass": 344,
+    "silExam": 359,
+    "silPass": 287,
+    "finalPass": 287
+  },
+  "방재기사": {
+    "pilExam": 1018,
+    "pilPass": 501,
+    "silExam": 621,
+    "silPass": 369,
+    "finalPass": 369
+  },
+  "가스기사": {
+    "pilExam": 3746,
+    "pilPass": 858,
+    "silExam": 1435,
+    "silPass": 313,
+    "finalPass": 313
+  },
+  "산업위생관리기사": {
+    "pilExam": 11795,
+    "pilPass": 5406,
+    "silExam": 7818,
+    "silPass": 3909,
+    "finalPass": 3909
+  },
+  "품질경영기사": {
+    "pilExam": 4752,
+    "pilPass": 1779,
+    "silExam": 2429,
+    "silPass": 917,
+    "finalPass": 917
+  },
+  "포장기사": {
+    "pilExam": 72,
+    "pilPass": 40,
+    "silExam": 58,
+    "silPass": 24,
+    "finalPass": 24
+  },
+  "제품디자인기사": {
+    "pilExam": 42,
+    "pilPass": 16,
+    "silExam": 9,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "광학기사": {
+    "pilExam": 78,
+    "pilPass": 30,
+    "silExam": 37,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "식품안전기사": {
+    "pilExam": 9121,
+    "pilPass": 3728,
+    "silExam": 6140,
+    "silPass": 1603,
+    "finalPass": 1603
+  },
+  "수산제조기사": {
+    "pilExam": 30,
+    "pilPass": 17,
+    "silExam": 13,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "식육가공기사": {
+    "pilExam": 43,
+    "pilPass": 20,
+    "silExam": 17,
+    "silPass": 14,
+    "finalPass": 14
+  },
+  "응용지질기사": {
+    "pilExam": 489,
+    "pilPass": 219,
+    "silExam": 262,
+    "silPass": 169,
+    "finalPass": 169
+  },
+  "승강기기사": {
+    "pilExam": 1104,
+    "pilPass": 325,
+    "silExam": 695,
+    "silPass": 221,
+    "finalPass": 221
+  },
+  "종자기사": {
+    "pilExam": 2734,
+    "pilPass": 1357,
+    "silExam": 1723,
+    "silPass": 824,
+    "finalPass": 824
+  },
+  "식물보호기사": {
+    "pilExam": 5221,
+    "pilPass": 3047,
+    "silExam": 3911,
+    "silPass": 1884,
+    "finalPass": 1884
+  },
+  "화학분석기사": {
+    "pilExam": 6156,
+    "pilPass": 1933,
+    "silExam": 3300,
+    "silPass": 539,
+    "finalPass": 539
+  },
+  "산림기사": {
+    "pilExam": 6115,
+    "pilPass": 2936,
+    "silExam": 4589,
+    "silPass": 1633,
+    "finalPass": 1633
+  },
+  "임업종묘기사": {
+    "pilExam": 86,
+    "pilPass": 51,
+    "silExam": 33,
+    "silPass": 29,
+    "finalPass": 29
+  },
+  "화훼장식기사": {
+    "pilExam": 313,
+    "pilPass": 238,
+    "silExam": 278,
+    "silPass": 157,
+    "finalPass": 157
+  },
+  "축산기사": {
+    "pilExam": 2101,
+    "pilPass": 1022,
+    "silExam": 1465,
+    "silPass": 621,
+    "finalPass": 621
+  },
+  "임산가공기사": {
+    "pilExam": 58,
+    "pilPass": 18,
+    "silExam": 21,
+    "silPass": 12,
+    "finalPass": 12
+  },
+  "유기농업기사": {
+    "pilExam": 1377,
+    "pilPass": 790,
+    "silExam": 802,
+    "silPass": 583,
+    "finalPass": 583
+  },
+  "기상기사": {
+    "pilExam": 464,
+    "pilPass": 222,
+    "silExam": 260,
+    "silPass": 191,
+    "finalPass": 191
+  },
+  "기상감정기사": {
+    "pilExam": 44,
+    "pilPass": 30,
+    "silExam": 34,
+    "silPass": 15,
+    "finalPass": 15
+  },
+  "방사선비파괴검사기사": {
+    "pilExam": 329,
+    "pilPass": 116,
+    "silExam": 151,
+    "silPass": 75,
+    "finalPass": 75
+  },
+  "초음파비파괴검사기사": {
+    "pilExam": 468,
+    "pilPass": 225,
+    "silExam": 334,
+    "silPass": 66,
+    "finalPass": 66
+  },
+  "자기비파괴검사기사": {
+    "pilExam": 416,
+    "pilPass": 222,
+    "silExam": 276,
+    "silPass": 127,
+    "finalPass": 127
+  },
+  "침투비파괴검사기사": {
+    "pilExam": 955,
+    "pilPass": 391,
+    "silExam": 506,
+    "silPass": 268,
+    "finalPass": 268
+  },
+  "와전류비파괴검사기사": {
+    "pilExam": 164,
+    "pilPass": 103,
+    "silExam": 101,
+    "silPass": 69,
+    "finalPass": 69
+  },
+  "누설비파괴검사기사": {
+    "pilExam": 161,
+    "pilPass": 93,
+    "silExam": 87,
+    "silPass": 41,
+    "finalPass": 41
+  },
+  "수산양식기사": {
+    "pilExam": 703,
+    "pilPass": 263,
+    "silExam": 312,
+    "silPass": 117,
+    "finalPass": 117
+  },
+  "건축기사": {
+    "pilExam": 22486,
+    "pilPass": 9390,
+    "silExam": 18269,
+    "silPass": 4940,
+    "finalPass": 4940
+  },
+  "건축설비기사": {
+    "pilExam": 11021,
+    "pilPass": 6636,
+    "silExam": 9068,
+    "silPass": 3276,
+    "finalPass": 3276
+  },
+  "어업생산관리기사": {
+    "pilExam": 43,
+    "pilPass": 20,
+    "silExam": 17,
+    "silPass": 12,
+    "finalPass": 12
+  },
+  "대기환경기사": {
+    "pilExam": 9571,
+    "pilPass": 3896,
+    "silExam": 7629,
+    "silPass": 2096,
+    "finalPass": 2096
+  },
+  "수질환경기사": {
+    "pilExam": 9570,
+    "pilPass": 2781,
+    "silExam": 5370,
+    "silPass": 1914,
+    "finalPass": 1914
+  },
+  "소음진동기사": {
+    "pilExam": 324,
+    "pilPass": 169,
+    "silExam": 223,
+    "silPass": 114,
+    "finalPass": 114
+  },
+  "공조냉동기계기사": {
+    "pilExam": 11868,
+    "pilPass": 5664,
+    "silExam": 9384,
+    "silPass": 1980,
+    "finalPass": 1980
+  },
+  "철도신호기사": {
+    "pilExam": 409,
+    "pilPass": 117,
+    "silExam": 148,
+    "silPass": 107,
+    "finalPass": 107
+  },
+  "전기철도기사": {
+    "pilExam": 408,
+    "pilPass": 212,
+    "silExam": 245,
+    "silPass": 93,
+    "finalPass": 93
+  },
+  "건설재료시험기사": {
+    "pilExam": 3344,
+    "pilPass": 1550,
+    "silExam": 1680,
+    "silPass": 1194,
+    "finalPass": 1194
+  },
+  "교통기사": {
+    "pilExam": 1170,
+    "pilPass": 657,
+    "silExam": 1032,
+    "silPass": 494,
+    "finalPass": 494
+  },
+  "철도토목기사": {
+    "pilExam": 267,
+    "pilPass": 120,
+    "silExam": 150,
+    "silPass": 85,
+    "finalPass": 85
+  },
+  "시설원예기사": {
+    "pilExam": 308,
+    "pilPass": 117,
+    "silExam": 115,
+    "silPass": 79,
+    "finalPass": 79
+  },
+  "시각디자인기사": {
+    "pilExam": 355,
+    "pilPass": 197,
+    "silExam": 212,
+    "silPass": 84,
+    "finalPass": 84
+  },
+  "바이오화학제품제조기사": {
+    "pilExam": 1730,
+    "pilPass": 828,
+    "silExam": 874,
+    "silPass": 444,
+    "finalPass": 444
+  },
+  "설비보전기사": {
+    "pilExam": 7423,
+    "pilPass": 2235,
+    "silExam": 4066,
+    "silPass": 1252,
+    "finalPass": 1252
+  },
+  "인간공학기사": {
+    "pilExam": 8584,
+    "pilPass": 5976,
+    "silExam": 7620,
+    "silPass": 2014,
+    "finalPass": 2014
+  },
+  "소방설비기사(기계분야)": {
+    "pilExam": 22738,
+    "pilPass": 10829,
+    "silExam": 16421,
+    "silPass": 6000,
+    "finalPass": 6000
+  },
+  "소방설비기사(전기분야)": {
+    "pilExam": 33479,
+    "pilPass": 16804,
+    "silExam": 29277,
+    "silPass": 7590,
+    "finalPass": 7590
+  },
+  "자연생태복원기사": {
+    "pilExam": 1365,
+    "pilPass": 858,
+    "silExam": 844,
+    "silPass": 414,
+    "finalPass": 414
+  },
+  "토양환경기사": {
+    "pilExam": 869,
+    "pilPass": 383,
+    "silExam": 656,
+    "silPass": 121,
+    "finalPass": 121
+  },
+  "폐기물처리기사": {
+    "pilExam": 2679,
+    "pilPass": 1213,
+    "silExam": 1655,
+    "silPass": 598,
+    "finalPass": 598
+  },
+  "컬러리스트기사": {
+    "pilExam": 1871,
+    "pilPass": 869,
+    "silExam": 867,
+    "silPass": 611,
+    "finalPass": 611
+  },
+  "생물분류기사(식물)": {
+    "pilExam": 361,
+    "pilPass": 234,
+    "silExam": 279,
+    "silPass": 152,
+    "finalPass": 152
+  },
+  "생물분류기사(동물)": {
+    "pilExam": 510,
+    "pilPass": 320,
+    "silExam": 343,
+    "silPass": 296,
+    "finalPass": 296
+  },
+  "버섯산업기사": {
+    "pilExam": 119,
+    "pilPass": 52,
+    "silExam": 56,
+    "silPass": 45,
+    "finalPass": 45
+  },
+  "기계조립산업기사": {
+    "pilExam": 160,
+    "pilPass": 43,
+    "silExam": 27,
+    "silPass": 15,
+    "finalPass": 15
+  },
+  "판금제관산업기사": {
+    "pilExam": 20,
+    "pilPass": 11,
+    "silExam": 4,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "컴퓨터응용가공산업기사": {
+    "pilExam": 1314,
+    "pilPass": 610,
+    "silExam": 670,
+    "silPass": 377,
+    "finalPass": 377
+  },
+  "용접산업기사": {
+    "pilExam": 2001,
+    "pilPass": 1166,
+    "silExam": 1481,
+    "silPass": 437,
+    "finalPass": 437
+  },
+  "농업기계산업기사": {
+    "pilExam": 338,
+    "pilPass": 81,
+    "silExam": 80,
+    "silPass": 66,
+    "finalPass": 66
+  },
+  "사출금형산업기사": {
+    "pilExam": 53,
+    "pilPass": 20,
+    "silExam": 14,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "프레스금형산업기사": {
+    "pilExam": 26,
+    "pilPass": 10,
+    "silExam": 8,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "철도차량산업기사": {
+    "pilExam": 19,
+    "pilPass": 3,
+    "silExam": 2,
+    "silPass": 0,
+    "finalPass": 0
+  },
+  "기계설계산업기사": {
+    "pilExam": 3091,
+    "pilPass": 929,
+    "silExam": 952,
+    "silPass": 515,
+    "finalPass": 515
+  },
+  "자동화설비산업기사": {
+    "pilExam": 1114,
+    "pilPass": 250,
+    "silExam": 249,
+    "silPass": 111,
+    "finalPass": 111
+  },
+  "설비보전산업기사": {
+    "pilExam": 4581,
+    "pilPass": 806,
+    "silExam": 1039,
+    "silPass": 545,
+    "finalPass": 545
+  },
+  "전기철도산업기사": {
+    "pilExam": 125,
+    "pilPass": 40,
+    "silExam": 35,
+    "silPass": 25,
+    "finalPass": 25
+  },
+  "건설기계설비산업기사": {
+    "pilExam": 90,
+    "pilPass": 25,
+    "silExam": 20,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "배관산업기사": {
+    "pilExam": 103,
+    "pilPass": 39,
+    "silExam": 27,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "철도운송산업기사": {
+    "pilExam": 1608,
+    "pilPass": 1045,
+    "silExam": 1145,
+    "silPass": 992,
+    "finalPass": 992
+  },
+  "콘크리트산업기사": {
+    "pilExam": 464,
+    "pilPass": 156,
+    "silExam": 166,
+    "silPass": 110,
+    "finalPass": 110
+  },
+  "건설기계정비산업기사": {
+    "pilExam": 655,
+    "pilPass": 193,
+    "silExam": 225,
+    "silPass": 124,
+    "finalPass": 124
+  },
+  "궤도장비정비산업기사": {
+    "pilExam": 27,
+    "pilPass": 5,
+    "silExam": 7,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "자동차정비산업기사": {
+    "pilExam": 5905,
+    "pilPass": 2091,
+    "silExam": 2553,
+    "silPass": 1287,
+    "finalPass": 1287
+  },
+  "패션머천다이징산업기사": {
+    "pilExam": 127,
+    "pilPass": 106,
+    "silExam": 83,
+    "silPass": 72,
+    "finalPass": 72
+  },
+  "금속재료산업기사": {
+    "pilExam": 826,
+    "pilPass": 354,
+    "silExam": 468,
+    "silPass": 243,
+    "finalPass": 243
+  },
+  "정밀측정산업기사": {
+    "pilExam": 347,
+    "pilPass": 143,
+    "silExam": 149,
+    "silPass": 109,
+    "finalPass": 109
+  },
+  "주조산업기사": {
+    "pilExam": 25,
+    "pilPass": 9,
+    "silExam": 8,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "표면처리산업기사": {
+    "pilExam": 81,
+    "pilPass": 23,
+    "silExam": 33,
+    "silPass": 23,
+    "finalPass": 23
+  },
+  "재료조직평가산업기사": {
+    "pilExam": 11,
+    "pilPass": 7,
+    "silExam": 6,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "광학기기산업기사": {
+    "pilExam": 7,
+    "pilPass": 0,
+    "silExam": 1,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "신재생에너지발전설비산업기사(태양광)": {
+    "pilExam": 1640,
+    "pilPass": 440,
+    "silExam": 766,
+    "silPass": 276,
+    "finalPass": 276
+  },
+  "화약류제조산업기사": {
+    "pilExam": 37,
+    "pilPass": 10,
+    "silExam": 9,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "위험물산업기사": {
+    "pilExam": 29906,
+    "pilPass": 15237,
+    "silExam": 20655,
+    "silPass": 10584,
+    "finalPass": 10584
+  },
+  "화약류관리산업기사": {
+    "pilExam": 67,
+    "pilPass": 32,
+    "silExam": 30,
+    "silPass": 16,
+    "finalPass": 16
+  },
+  "전기산업기사": {
+    "pilExam": 32676,
+    "pilPass": 7266,
+    "silExam": 14537,
+    "silPass": 5654,
+    "finalPass": 5654
+  },
+  "가구제작산업기사": {
+    "pilExam": 83,
+    "pilPass": 61,
+    "silExam": 71,
+    "silPass": 44,
+    "finalPass": 44
+  },
+  "전기공사산업기사": {
+    "pilExam": 2907,
+    "pilPass": 932,
+    "silExam": 1203,
+    "silPass": 426,
+    "finalPass": 426
+  },
+  "철도신호산업기사": {
+    "pilExam": 156,
+    "pilPass": 41,
+    "silExam": 44,
+    "silPass": 37,
+    "finalPass": 37
+  },
+  "전자산업기사": {
+    "pilExam": 297,
+    "pilPass": 22,
+    "silExam": 13,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "반도체커스텀레이아웃산업기사": {
+    "pilExam": 181,
+    "pilPass": 73,
+    "silExam": 48,
+    "silPass": 41,
+    "finalPass": 41
+  },
+  "의공산업기사": {
+    "pilExam": 49,
+    "pilPass": 22,
+    "silExam": 24,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "3D프린터개발산업기사": {
+    "pilExam": 61,
+    "pilPass": 36,
+    "silExam": 35,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "사무자동화산업기사": {
+    "pilExam": 12380,
+    "pilPass": 7267,
+    "silExam": 7537,
+    "silPass": 5485,
+    "finalPass": 5485
+  },
+  "조선산업기사": {
+    "pilExam": 48,
+    "pilPass": 19,
+    "silExam": 28,
+    "silPass": 11,
+    "finalPass": 11
+  },
+  "항공산업기사": {
+    "pilExam": 1280,
+    "pilPass": 493,
+    "silExam": 598,
+    "silPass": 371,
+    "finalPass": 371
+  },
+  "토목산업기사": {
+    "pilExam": 1367,
+    "pilPass": 332,
+    "silExam": 436,
+    "silPass": 255,
+    "finalPass": 255
+  },
+  "건축일반시공산업기사": {
+    "pilExam": 41,
+    "pilPass": 19,
+    "silExam": 19,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "건축목공산업기사": {
+    "pilExam": 107,
+    "pilPass": 65,
+    "silExam": 51,
+    "silPass": 27,
+    "finalPass": 27
+  },
+  "섬유디자인산업기사": {
+    "pilExam": 15,
+    "pilPass": 4,
+    "silExam": 2,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "섬유산업기사": {
+    "pilExam": 18,
+    "pilPass": 7,
+    "silExam": 7,
+    "silPass": 6,
+    "finalPass": 6
+  },
+  "실내건축산업기사": {
+    "pilExam": 1826,
+    "pilPass": 551,
+    "silExam": 521,
+    "silPass": 279,
+    "finalPass": 279
+  },
+  "정보처리산업기사": {
+    "pilExam": 7478,
+    "pilPass": 4411,
+    "silExam": 5717,
+    "silPass": 2513,
+    "finalPass": 2513
+  },
+  "패션디자인산업기사": {
+    "pilExam": 137,
+    "pilPass": 76,
+    "silExam": 62,
+    "silPass": 21,
+    "finalPass": 21
+  },
+  "신발산업기사": {
+    "pilExam": 28,
+    "pilPass": 21,
+    "silExam": 18,
+    "silPass": 17,
+    "finalPass": 17
+  },
+  "조경산업기사": {
+    "pilExam": 1592,
+    "pilPass": 270,
+    "silExam": 482,
+    "silPass": 54,
+    "finalPass": 54
+  },
+  "전자계산기제어산업기사": {
+    "pilExam": 43,
+    "pilPass": 17,
+    "silExam": 15,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "측량및지형공간정보산업기사": {
+    "pilExam": 768,
+    "pilPass": 266,
+    "silExam": 334,
+    "silPass": 228,
+    "finalPass": 228
+  },
+  "공간정보융합산업기사": {
+    "pilExam": 137,
+    "pilPass": 50,
+    "silExam": 96,
+    "silPass": 78,
+    "finalPass": 78
+  },
+  "지적산업기사": {
+    "pilExam": 841,
+    "pilPass": 306,
+    "silExam": 437,
+    "silPass": 243,
+    "finalPass": 243
+  },
+  "해양조사산업기사": {
+    "pilExam": 154,
+    "pilPass": 102,
+    "silExam": 100,
+    "silPass": 31,
+    "finalPass": 31
+  },
+  "항로표지산업기사": {
+    "pilExam": 32,
+    "pilPass": 12,
+    "silExam": 11,
+    "silPass": 3,
+    "finalPass": 3
+  },
+  "산업안전산업기사": {
+    "pilExam": 37867,
+    "pilPass": 14783,
+    "silExam": 18382,
+    "silPass": 11131,
+    "finalPass": 11131
+  },
+  "건설안전산업기사": {
+    "pilExam": 7728,
+    "pilPass": 2455,
+    "silExam": 3523,
+    "silPass": 1669,
+    "finalPass": 1669
+  },
+  "디지털인쇄산업기사": {
+    "pilExam": 23,
+    "pilPass": 10,
+    "silExam": 9,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "승강기산업기사": {
+    "pilExam": 399,
+    "pilPass": 65,
+    "silExam": 96,
+    "silPass": 57,
+    "finalPass": 57
+  },
+  "품질경영산업기사": {
+    "pilExam": 450,
+    "pilPass": 134,
+    "silExam": 168,
+    "silPass": 99,
+    "finalPass": 99
+  },
+  "포장산업기사": {
+    "pilExam": 27,
+    "pilPass": 8,
+    "silExam": 7,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "제품디자인산업기사": {
+    "pilExam": 40,
+    "pilPass": 21,
+    "silExam": 16,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "시각디자인산업기사": {
+    "pilExam": 711,
+    "pilPass": 415,
+    "silExam": 423,
+    "silPass": 251,
+    "finalPass": 251
+  },
+  "화재감식평가산업기사": {
+    "pilExam": 2814,
+    "pilPass": 1928,
+    "silExam": 2355,
+    "silPass": 750,
+    "finalPass": 750
+  },
+  "식품산업기사": {
+    "pilExam": 2030,
+    "pilPass": 764,
+    "silExam": 687,
+    "silPass": 522,
+    "finalPass": 522
+  },
+  "종자산업기사": {
+    "pilExam": 335,
+    "pilPass": 166,
+    "silExam": 150,
+    "silPass": 106,
+    "finalPass": 106
+  },
+  "가스산업기사": {
+    "pilExam": 5320,
+    "pilPass": 1638,
+    "silExam": 2884,
+    "silPass": 876,
+    "finalPass": 876
+  },
+  "산업위생관리산업기사": {
+    "pilExam": 1825,
+    "pilPass": 625,
+    "silExam": 874,
+    "silPass": 493,
+    "finalPass": 493
+  },
+  "산림산업기사": {
+    "pilExam": 1706,
+    "pilPass": 653,
+    "silExam": 748,
+    "silPass": 462,
+    "finalPass": 462
+  },
+  "축산산업기사": {
+    "pilExam": 802,
+    "pilPass": 273,
+    "silExam": 355,
+    "silPass": 159,
+    "finalPass": 159
+  },
+  "수산양식산업기사": {
+    "pilExam": 60,
+    "pilPass": 15,
+    "silExam": 16,
+    "silPass": 5,
+    "finalPass": 5
+  },
+  "잠수산업기사": {
+    "pilExam": 188,
+    "pilPass": 75,
+    "silExam": 98,
+    "silPass": 55,
+    "finalPass": 55
+  },
+  "건축산업기사": {
+    "pilExam": 3197,
+    "pilPass": 890,
+    "silExam": 1537,
+    "silPass": 541,
+    "finalPass": 541
+  },
+  "건축설비산업기사": {
+    "pilExam": 2852,
+    "pilPass": 1346,
+    "silExam": 2195,
+    "silPass": 673,
+    "finalPass": 673
+  },
+  "피아노조율산업기사": {
+    "pilExam": 61,
+    "pilPass": 45,
+    "silExam": 35,
+    "silPass": 11,
+    "finalPass": 11
+  },
+  "식물보호산업기사": {
+    "pilExam": 3057,
+    "pilPass": 1656,
+    "silExam": 2281,
+    "silPass": 1161,
+    "finalPass": 1161
+  },
+  "바이오화학제품제조산업기사": {
+    "pilExam": 325,
+    "pilPass": 192,
+    "silExam": 173,
+    "silPass": 119,
+    "finalPass": 119
+  },
+  "대기환경산업기사": {
+    "pilExam": 1130,
+    "pilPass": 286,
+    "silExam": 497,
+    "silPass": 159,
+    "finalPass": 159
+  },
+  "수질환경산업기사": {
+    "pilExam": 1265,
+    "pilPass": 252,
+    "silExam": 421,
+    "silPass": 96,
+    "finalPass": 96
+  },
+  "소음진동산업기사": {
+    "pilExam": 21,
+    "pilPass": 6,
+    "silExam": 8,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "공조냉동기계산업기사": {
+    "pilExam": 10238,
+    "pilPass": 2748,
+    "silExam": 4064,
+    "silPass": 2056,
+    "finalPass": 2056
+  },
+  "유기농업산업기사": {
+    "pilExam": 71,
+    "pilPass": 45,
+    "silExam": 41,
+    "silPass": 30,
+    "finalPass": 30
+  },
+  "건설재료시험산업기사": {
+    "pilExam": 332,
+    "pilPass": 110,
+    "silExam": 151,
+    "silPass": 90,
+    "finalPass": 90
+  },
+  "방사선비파괴검사산업기사": {
+    "pilExam": 55,
+    "pilPass": 20,
+    "silExam": 17,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "초음파비파괴검사산업기사": {
+    "pilExam": 59,
+    "pilPass": 21,
+    "silExam": 24,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "자기비파괴검사산업기사": {
+    "pilExam": 96,
+    "pilPass": 46,
+    "silExam": 37,
+    "silPass": 21,
+    "finalPass": 21
+  },
+  "침투비파괴검사산업기사": {
+    "pilExam": 605,
+    "pilPass": 230,
+    "silExam": 339,
+    "silPass": 157,
+    "finalPass": 157
+  },
+  "화훼장식산업기사": {
+    "pilExam": 215,
+    "pilPass": 189,
+    "silExam": 179,
+    "silPass": 82,
+    "finalPass": 82
+  },
+  "방수산업기사": {
+    "pilExam": 283,
+    "pilPass": 187,
+    "silExam": 199,
+    "silPass": 93,
+    "finalPass": 93
+  },
+  "어로산업기사": {
+    "pilExam": 93,
+    "pilPass": 62,
+    "silExam": 60,
+    "silPass": 22,
+    "finalPass": 22
+  },
+  "교통산업기사": {
+    "pilExam": 26,
+    "pilPass": 15,
+    "silExam": 11,
+    "silPass": 7,
+    "finalPass": 7
+  },
+  "귀금속가공산업기사": {
+    "pilExam": 56,
+    "pilPass": 39,
+    "silExam": 35,
+    "silPass": 28,
+    "finalPass": 28
+  },
+  "전자부품장착산업기사": {
+    "pilExam": 22,
+    "pilPass": 6,
+    "silExam": 7,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "보석디자인산업기사": {
+    "pilExam": 27,
+    "pilPass": 17,
+    "silExam": 11,
+    "silPass": 9,
+    "finalPass": 9
+  },
+  "소방설비산업기사(기계분야)": {
+    "pilExam": 3866,
+    "pilPass": 1592,
+    "silExam": 2097,
+    "silPass": 526,
+    "finalPass": 526
+  },
+  "소방설비산업기사(전기분야)": {
+    "pilExam": 8138,
+    "pilPass": 3750,
+    "silExam": 4872,
+    "silPass": 1849,
+    "finalPass": 1849
+  },
+  "자연생태복원산업기사": {
+    "pilExam": 53,
+    "pilPass": 29,
+    "silExam": 12,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "폐기물처리산업기사": {
+    "pilExam": 682,
+    "pilPass": 224,
+    "silExam": 359,
+    "silPass": 63,
+    "finalPass": 63
+  },
+  "에너지관리산업기사": {
+    "pilExam": 3134,
+    "pilPass": 985,
+    "silExam": 1588,
+    "silPass": 465,
+    "finalPass": 465
+  },
+  "한식조리산업기사": {
+    "pilExam": 925,
+    "pilPass": 380,
+    "silExam": 507,
+    "silPass": 145,
+    "finalPass": 145
+  },
+  "양식조리산업기사": {
+    "pilExam": 240,
+    "pilPass": 106,
+    "silExam": 103,
+    "silPass": 26,
+    "finalPass": 26
+  },
+  "일식조리산업기사": {
+    "pilExam": 117,
+    "pilPass": 58,
+    "silExam": 37,
+    "silPass": 15,
+    "finalPass": 15
+  },
+  "중식조리산업기사": {
+    "pilExam": 171,
+    "pilPass": 72,
+    "silExam": 70,
+    "silPass": 15,
+    "finalPass": 15
+  },
+  "복어조리산업기사": {
+    "pilExam": 131,
+    "pilPass": 71,
+    "silExam": 77,
+    "silPass": 26,
+    "finalPass": 26
+  },
+  "보석감정산업기사": {
+    "pilExam": 35,
+    "pilPass": 17,
+    "silExam": 21,
+    "silPass": 8,
+    "finalPass": 8
+  },
+  "컬러리스트산업기사": {
+    "pilExam": 1623,
+    "pilPass": 783,
+    "silExam": 758,
+    "silPass": 493,
+    "finalPass": 493
+  },
+  "제과산업기사": {
+    "pilExam": 826,
+    "pilPass": 652,
+    "silExam": 859,
+    "silPass": 376,
+    "finalPass": 376
+  },
+  "제빵산업기사": {
+    "pilExam": 857,
+    "pilPass": 602,
+    "silExam": 751,
+    "silPass": 338,
+    "finalPass": 338
+  },
+  "직업상담사1급": {
+    "pilExam": 481,
+    "pilPass": 267,
+    "silExam": 363,
+    "silPass": 31,
+    "finalPass": 31
+  },
+  "사회조사분석사1급": {
+    "pilExam": 150,
+    "pilPass": 102,
+    "silExam": 90,
+    "silPass": 44,
+    "finalPass": 44
+  },
+  "컨벤션기획사1급": {
+    "pilExam": 15,
+    "pilPass": 9,
+    "silExam": 5,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "소비자전문상담사1급": {
+    "pilExam": 43,
+    "pilPass": 28,
+    "silExam": 30,
+    "silPass": 21,
+    "finalPass": 21
+  },
+  "임상심리사1급": {
+    "pilExam": 2329,
+    "pilPass": 1720,
+    "silExam": 1705,
+    "silPass": 1102,
+    "finalPass": 1102
+  },
+  "직업상담사2급": {
+    "pilExam": 15470,
+    "pilPass": 8807,
+    "silExam": 10919,
+    "silPass": 3402,
+    "finalPass": 3402
+  },
+  "사회조사분석사2급": {
+    "pilExam": 11602,
+    "pilPass": 6552,
+    "silExam": 6223,
+    "silPass": 5154,
+    "finalPass": 5154
+  },
+  "컨벤션기획사2급": {
+    "pilExam": 1254,
+    "pilPass": 904,
+    "silExam": 500,
+    "silPass": 267,
+    "finalPass": 267
+  },
+  "소비자전문상담사2급": {
+    "pilExam": 420,
+    "pilPass": 226,
+    "silExam": 226,
+    "silPass": 120,
+    "finalPass": 120
+  },
+  "임상심리사2급": {
+    "pilExam": 9218,
+    "pilPass": 6167,
+    "silExam": 8149,
+    "silPass": 3728,
+    "finalPass": 3728
+  },
+  "국제의료관광코디네이터": {
+    "pilExam": 195,
+    "pilPass": 136,
+    "silExam": 140,
+    "silPass": 70,
+    "finalPass": 70
+  },
+  "텔레마케팅관리사": {
+    "pilExam": 2779,
+    "pilPass": 1979,
+    "silExam": 1820,
+    "silPass": 1186,
+    "finalPass": 1186
+  },
+  "멀티미디어콘텐츠제작전문가": {
+    "pilExam": 2141,
+    "pilPass": 966,
+    "silExam": 1023,
+    "silPass": 664,
+    "finalPass": 664
+  },
+  "스포츠경영관리사": {
+    "pilExam": 2624,
+    "pilPass": 1454,
+    "silExam": 1456,
+    "silPass": 629,
+    "finalPass": 629
+  },
+  "이러닝운영관리사": {
+    "pilExam": 471,
+    "pilPass": 360,
+    "silExam": 524,
+    "silPass": 207,
+    "finalPass": 207
+  },
+  "컴퓨터응용선반기능사": {
+    "pilExam": 8675,
+    "pilPass": 1965,
+    "silExam": 2991,
+    "silPass": 2012,
+    "finalPass": 2012
+  },
+  "컴퓨터응용밀링기능사": {
+    "pilExam": 8744,
+    "pilPass": 2007,
+    "silExam": 3999,
+    "silPass": 2545,
+    "finalPass": 2545
+  },
+  "반도체설비보전기능사": {
+    "pilExam": 1478,
+    "pilPass": 323,
+    "silExam": 750,
+    "silPass": 616,
+    "finalPass": 616
+  },
+  "기계가공조립기능사": {
+    "pilExam": 1673,
+    "pilPass": 809,
+    "silExam": 892,
+    "silPass": 559,
+    "finalPass": 559
+  },
+  "궤도장비정비기능사": {
+    "pilExam": 34,
+    "pilPass": 11,
+    "silExam": 5,
+    "silPass": 3,
+    "finalPass": 3
+  },
+  "금형기능사": {
+    "pilExam": 144,
+    "pilPass": 28,
+    "silExam": 294,
+    "silPass": 256,
+    "finalPass": 256
+  },
+  "정밀측정기능사": {
+    "pilExam": 183,
+    "pilPass": 70,
+    "silExam": 144,
+    "silPass": 92,
+    "finalPass": 92
+  },
+  "전산응용기계제도기능사": {
+    "pilExam": 9720,
+    "pilPass": 3338,
+    "silExam": 3384,
+    "silPass": 1713,
+    "finalPass": 1713
+  },
+  "판금제관기능사": {
+    "pilExam": 8,
+    "pilPass": 5,
+    "silExam": 3,
+    "silPass": 1,
+    "finalPass": 1
+  },
+  "의료전자기능사": {
+    "pilExam": 252,
+    "pilPass": 64,
+    "silExam": 71,
+    "silPass": 51,
+    "finalPass": 51
+  },
+  "배관기능사": {
+    "pilExam": 1008,
+    "pilPass": 394,
+    "silExam": 429,
+    "silPass": 258,
+    "finalPass": 258
+  },
+  "피복아크용접기능사": {
+    "pilExam": 11726,
+    "pilPass": 3528,
+    "silExam": 5242,
+    "silPass": 2316,
+    "finalPass": 2316
+  },
+  "가스텅스텐아크용접기능사": {
+    "pilExam": 5987,
+    "pilPass": 2453,
+    "silExam": 2985,
+    "silPass": 1882,
+    "finalPass": 1882
+  },
+  "이산화탄소가스아크용접기능사": {
+    "pilExam": 5522,
+    "pilPass": 2039,
+    "silExam": 3199,
+    "silPass": 1563,
+    "finalPass": 1563
+  },
+  "자동차정비기능사": {
+    "pilExam": 15231,
+    "pilPass": 6517,
+    "silExam": 7826,
+    "silPass": 5264,
+    "finalPass": 5264
+  },
+  "자동차차체수리기능사": {
+    "pilExam": 1677,
+    "pilPass": 639,
+    "silExam": 897,
+    "silPass": 762,
+    "finalPass": 762
+  },
+  "항공기정비기능사": {
+    "pilExam": 2636,
+    "pilPass": 555,
+    "silExam": 744,
+    "silPass": 667,
+    "finalPass": 667
+  },
+  "항공전기·전자정비기능사": {
+    "pilExam": 940,
+    "pilPass": 324,
+    "silExam": 663,
+    "silPass": 628,
+    "finalPass": 628
+  },
+  "건설기계정비기능사": {
+    "pilExam": 1785,
+    "pilPass": 1001,
+    "silExam": 989,
+    "silPass": 657,
+    "finalPass": 657
+  },
+  "농업기계정비기능사": {
+    "pilExam": 1275,
+    "pilPass": 892,
+    "silExam": 900,
+    "silPass": 690,
+    "finalPass": 690
+  },
+  "농기계운전기능사": {
+    "pilExam": 1347,
+    "pilPass": 930,
+    "silExam": 812,
+    "silPass": 520,
+    "finalPass": 520
+  },
+  "공조냉동기계기능사": {
+    "pilExam": 8822,
+    "pilPass": 2463,
+    "silExam": 3847,
+    "silPass": 1708,
+    "finalPass": 1708
+  },
+  "가스기능사": {
+    "pilExam": 15313,
+    "pilPass": 2984,
+    "silExam": 4693,
+    "silPass": 3308,
+    "finalPass": 3308
+  },
+  "항로표지기능사": {
+    "pilExam": 148,
+    "pilPass": 101,
+    "silExam": 93,
+    "silPass": 86,
+    "finalPass": 86
+  },
+  "철도차량정비기능사": {
+    "pilExam": 193,
+    "pilPass": 81,
+    "silExam": 77,
+    "silPass": 69,
+    "finalPass": 69
+  },
+  "축로기능사": {
+    "pilExam": 97,
+    "pilPass": 34,
+    "silExam": 37,
+    "silPass": 31,
+    "finalPass": 31
+  },
+  "자동화설비기능사": {
+    "pilExam": 5627,
+    "pilPass": 1003,
+    "silExam": 2268,
+    "silPass": 1714,
+    "finalPass": 1714
+  },
+  "열처리기능사": {
+    "pilExam": 704,
+    "pilPass": 277,
+    "silExam": 259,
+    "silPass": 242,
+    "finalPass": 242
+  },
+  "주조기능사": {
+    "pilExam": 66,
+    "pilPass": 30,
+    "silExam": 17,
+    "silPass": 16,
+    "finalPass": 16
+  },
+  "표면처리기능사": {
+    "pilExam": 230,
+    "pilPass": 42,
+    "silExam": 58,
+    "silPass": 56,
+    "finalPass": 56
+  },
+  "금속재료시험기능사": {
+    "pilExam": 373,
+    "pilPass": 165,
+    "silExam": 185,
+    "silPass": 111,
+    "finalPass": 111
+  },
+  "제선기능사": {
+    "pilExam": 1172,
+    "pilPass": 524,
+    "silExam": 660,
+    "silPass": 200,
+    "finalPass": 200
+  },
+  "제강기능사": {
+    "pilExam": 1063,
+    "pilPass": 482,
+    "silExam": 563,
+    "silPass": 199,
+    "finalPass": 199
+  },
+  "압연기능사": {
+    "pilExam": 1244,
+    "pilPass": 589,
+    "silExam": 673,
+    "silPass": 214,
+    "finalPass": 214
+  },
+  "화학분석기능사": {
+    "pilExam": 4580,
+    "pilPass": 1713,
+    "silExam": 3000,
+    "silPass": 2240,
+    "finalPass": 2240
+  },
+  "유기농업기능사": {
+    "pilExam": 4861,
+    "pilPass": 2544,
+    "silExam": 2989,
+    "silPass": 1782,
+    "finalPass": 1782
+  },
+  "위험물기능사": {
+    "pilExam": 17350,
+    "pilPass": 6816,
+    "silExam": 8362,
+    "silPass": 3899,
+    "finalPass": 3899
+  },
+  "철도전기신호기능사": {
+    "pilExam": 500,
+    "pilPass": 201,
+    "silExam": 768,
+    "silPass": 700,
+    "finalPass": 700
+  },
+  "전자캐드기능사": {
+    "pilExam": 2228,
+    "pilPass": 858,
+    "silExam": 1002,
+    "silPass": 570,
+    "finalPass": 570
+  },
+  "전자기능사": {
+    "pilExam": 1438,
+    "pilPass": 191,
+    "silExam": 2510,
+    "silPass": 1924,
+    "finalPass": 1924
+  },
+  "전자출판기능사": {
+    "pilExam": 727,
+    "pilPass": 586,
+    "silExam": 1090,
+    "silPass": 971,
+    "finalPass": 971
+  },
+  "석공예기능사": {
+    "pilExam": 3,
+    "pilPass": 3,
+    "silExam": 2,
+    "silPass": 2,
+    "finalPass": 2
+  },
+  "제품응용모델링기능사": {
+    "pilExam": 29,
+    "pilPass": 24,
+    "silExam": 23,
+    "silPass": 15,
+    "finalPass": 15
+  },
+  "임베디드기능사": {
+    "pilExam": 1454,
+    "pilPass": 582,
+    "silExam": 812,
+    "silPass": 626,
+    "finalPass": 626
+  },
+  "표면실장장비기능사": {
+    "pilExam": 974,
+    "pilPass": 319,
+    "silExam": 517,
+    "silPass": 482,
+    "finalPass": 482
+  },
+  "자동차보수도장기능사": {
+    "pilExam": 2354,
+    "pilPass": 1129,
+    "silExam": 1170,
+    "silPass": 1011,
+    "finalPass": 1011
+  },
+  "설비보전기능사": {
+    "pilExam": 5872,
+    "pilPass": 896,
+    "silExam": 1907,
+    "silPass": 1255,
+    "finalPass": 1255
+  },
+  "정보기기운용기능사": {
+    "pilExam": 2484,
+    "pilPass": 1390,
+    "silExam": 2180,
+    "silPass": 1881,
+    "finalPass": 1881
+  },
+  "선체설계기능사": {
+    "pilExam": 26,
+    "pilPass": 19,
+    "silExam": 26,
+    "silPass": 26,
+    "finalPass": 26
+  },
+  "선체건조기능사": {
+    "pilExam": 42,
+    "pilPass": 20,
+    "silExam": 44,
+    "silPass": 36,
+    "finalPass": 36
+  },
+  "프로그래밍기능사": {
+    "pilExam": 13735,
+    "pilPass": 9772,
+    "silExam": 11923,
+    "silPass": 4912,
+    "finalPass": 4912
+  },
+  "선박기관정비기능사": {
+    "pilExam": 103,
+    "pilPass": 63,
+    "silExam": 100,
+    "silPass": 81,
+    "finalPass": 81
+  },
+  "측량기능사": {
+    "pilExam": 1905,
+    "pilPass": 803,
+    "silExam": 1913,
+    "silPass": 1419,
+    "finalPass": 1419
+  },
+  "공간정보융합기능사": {
+    "pilExam": 165,
+    "pilPass": 89,
+    "silExam": 99,
+    "silPass": 39,
+    "finalPass": 39
+  },
+  "석공기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 88,
+    "silPass": 60,
+    "finalPass": 60
+  },
+  "철도토목기능사": {
+    "pilExam": 61,
+    "pilPass": 17,
+    "silExam": 26,
+    "silPass": 26,
+    "finalPass": 26
+  },
+  "콘크리트기능사": {
+    "pilExam": 2542,
+    "pilPass": 1212,
+    "silExam": 1202,
+    "silPass": 965,
+    "finalPass": 965
+  },
+  "방수기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 15834,
+    "silPass": 8061,
+    "finalPass": 8061
+  },
+  "전산응용건축제도기능사": {
+    "pilExam": 13391,
+    "pilPass": 8901,
+    "silExam": 7779,
+    "silPass": 5030,
+    "finalPass": 5030
+  },
+  "조적기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 116,
+    "silPass": 60,
+    "finalPass": 60
+  },
+  "전산응용토목제도기능사": {
+    "pilExam": 2461,
+    "pilPass": 1415,
+    "silExam": 1604,
+    "silPass": 987,
+    "finalPass": 987
+  },
+  "철근기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 683,
+    "silPass": 368,
+    "finalPass": 368
+  },
+  "금속재창호기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 579,
+    "silPass": 298,
+    "finalPass": 298
+  },
+  "플라스틱창호기능사": {
+    "pilExam": 87,
+    "pilPass": 58,
+    "silExam": 96,
+    "silPass": 47,
+    "finalPass": 47
+  },
+  "미장기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 101,
+    "silPass": 61,
+    "finalPass": 61
+  },
+  "신재생에너지발전설비기능사(태양광)": {
+    "pilExam": 3292,
+    "pilPass": 1322,
+    "silExam": 1835,
+    "silPass": 571,
+    "finalPass": 571
+  },
+  "비계기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 1540,
+    "silPass": 943,
+    "finalPass": 943
+  },
+  "건축목공기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 2226,
+    "silPass": 1318,
+    "finalPass": 1318
+  },
+  "건설재료시험기능사": {
+    "pilExam": 1309,
+    "pilPass": 562,
+    "silExam": 700,
+    "silPass": 488,
+    "finalPass": 488
+  },
+  "가구제작기능사": {
+    "pilExam": 1043,
+    "pilPass": 684,
+    "silExam": 743,
+    "silPass": 358,
+    "finalPass": 358
+  },
+  "건축도장기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 23256,
+    "silPass": 13650,
+    "finalPass": 13650
+  },
+  "유리시공기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 118,
+    "silPass": 50,
+    "finalPass": 50
+  },
+  "실내건축기능사": {
+    "pilExam": 4356,
+    "pilPass": 2981,
+    "silExam": 2032,
+    "silPass": 1573,
+    "finalPass": 1573
+  },
+  "온수온돌기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 13465,
+    "silPass": 8062,
+    "finalPass": 8062
+  },
+  "거푸집기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 3011,
+    "silPass": 2147,
+    "finalPass": 2147
+  },
+  "도배기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 5772,
+    "silPass": 2718,
+    "finalPass": 2718
+  },
+  "타일기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 3825,
+    "silPass": 1941,
+    "finalPass": 1941
+  },
+  "염색기능사(침염)": {
+    "pilExam": 6,
+    "pilPass": 0,
+    "silExam": 104,
+    "silPass": 104,
+    "finalPass": 104
+  },
+  "염색기능사(날염)": {
+    "pilExam": 1,
+    "pilPass": 0,
+    "silExam": 19,
+    "silPass": 19,
+    "finalPass": 19
+  },
+  "금속도장기능사": {
+    "pilExam": 182,
+    "pilPass": 71,
+    "silExam": 80,
+    "silPass": 58,
+    "finalPass": 58
+  },
+  "귀금속가공기능사": {
+    "pilExam": 355,
+    "pilPass": 210,
+    "silExam": 299,
+    "silPass": 251,
+    "finalPass": 251
+  },
+  "방사선비파괴검사기능사": {
+    "pilExam": 365,
+    "pilPass": 114,
+    "silExam": 107,
+    "silPass": 71,
+    "finalPass": 71
+  },
+  "초음파비파괴검사기능사": {
+    "pilExam": 785,
+    "pilPass": 246,
+    "silExam": 383,
+    "silPass": 123,
+    "finalPass": 123
+  },
+  "자기비파괴검사기능사": {
+    "pilExam": 1366,
+    "pilPass": 469,
+    "silExam": 695,
+    "silPass": 399,
+    "finalPass": 399
+  },
+  "침투비파괴검사기능사": {
+    "pilExam": 1591,
+    "pilPass": 583,
+    "silExam": 780,
+    "silPass": 555,
+    "finalPass": 555
+  },
+  "목공예기능사": {
+    "pilExam": 285,
+    "pilPass": 186,
+    "silExam": 213,
+    "silPass": 115,
+    "finalPass": 115
+  },
+  "축산기능사": {
+    "pilExam": 969,
+    "pilPass": 343,
+    "silExam": 1201,
+    "silPass": 1166,
+    "finalPass": 1166
+  },
+  "식육처리기능사": {
+    "pilExam": 1627,
+    "pilPass": 1033,
+    "silExam": 838,
+    "silPass": 485,
+    "finalPass": 485
+  },
+  "천공기운전기능사": {
+    "pilExam": 1064,
+    "pilPass": 835,
+    "silExam": 1007,
+    "silPass": 544,
+    "finalPass": 544
+  },
+  "인쇄기능사": {
+    "pilExam": 38,
+    "pilPass": 15,
+    "silExam": 27,
+    "silPass": 25,
+    "finalPass": 25
+  },
+  "식품가공기능사": {
+    "pilExam": 1923,
+    "pilPass": 862,
+    "silExam": 1729,
+    "silPass": 1367,
+    "finalPass": 1367
+  },
+  "잠수기능사": {
+    "pilExam": 955,
+    "pilPass": 592,
+    "silExam": 618,
+    "silPass": 365,
+    "finalPass": 365
+  },
+  "종자기능사": {
+    "pilExam": 2934,
+    "pilPass": 1599,
+    "silExam": 2139,
+    "silPass": 1635,
+    "finalPass": 1635
+  },
+  "화훼장식기능사": {
+    "pilExam": 5364,
+    "pilPass": 4006,
+    "silExam": 3833,
+    "silPass": 1778,
+    "finalPass": 1778
+  },
+  "임업종묘기능사": {
+    "pilExam": 235,
+    "pilPass": 116,
+    "silExam": 176,
+    "silPass": 165,
+    "finalPass": 165
+  },
+  "버섯종균기능사": {
+    "pilExam": 998,
+    "pilPass": 495,
+    "silExam": 508,
+    "silPass": 455,
+    "finalPass": 455
+  },
+  "산림기능사": {
+    "pilExam": 5841,
+    "pilPass": 3157,
+    "silExam": 3303,
+    "silPass": 2574,
+    "finalPass": 2574
+  },
+  "목재가공기능사": {
+    "pilExam": 29,
+    "pilPass": 5,
+    "silExam": 4,
+    "silPass": 4,
+    "finalPass": 4
+  },
+  "펄프종이제조기능사": {
+    "pilExam": 15,
+    "pilPass": 2,
+    "silExam": 0,
+    "silPass": 0,
+    "finalPass": 0
+  },
+  "지적기능사": {
+    "pilExam": 883,
+    "pilPass": 491,
+    "silExam": 607,
+    "silPass": 383,
+    "finalPass": 383
+  },
+  "도화기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 67,
+    "silPass": 22,
+    "finalPass": 22
+  },
+  "항공사진기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 469,
+    "silPass": 331,
+    "finalPass": 331
+  },
+  "지도제작기능사": {
+    "pilExam": 0,
+    "pilPass": 0,
+    "silExam": 1618,
+    "silPass": 1068,
+    "finalPass": 1068
+  },
+  "수산양식기능사": {
+    "pilExam": 120,
+    "pilPass": 46,
+    "silExam": 130,
+    "silPass": 130,
+    "finalPass": 130
+  },
+  "한복기능사": {
+    "pilExam": 126,
+    "pilPass": 87,
+    "silExam": 115,
+    "silPass": 43,
+    "finalPass": 43
+  },
+  "에너지관리기능사": {
+    "pilExam": 9098,
+    "pilPass": 3892,
+    "silExam": 5070,
+    "silPass": 3054,
+    "finalPass": 3054
+  },
+  "전기기능사": {
+    "pilExam": 66612,
+    "pilPass": 25145,
+    "silExam": 37324,
+    "silPass": 26844,
+    "finalPass": 26844
+  },
+  "3D프린터운용기능사": {
+    "pilExam": 8065,
+    "pilPass": 3861,
+    "silExam": 4571,
+    "silPass": 3174,
+    "finalPass": 3174
+  },
+  "사진기능사": {
+    "pilExam": 1801,
+    "pilPass": 1018,
+    "silExam": 1493,
+    "silPass": 858,
+    "finalPass": 858
+  },
+  "컴퓨터그래픽기능사": {
+    "pilExam": 9079,
+    "pilPass": 5117,
+    "silExam": 7269,
+    "silPass": 5654,
+    "finalPass": 5654
+  },
+  "웹디자인개발기능사": {
+    "pilExam": 4535,
+    "pilPass": 2561,
+    "silExam": 2383,
+    "silPass": 1236,
+    "finalPass": 1236
+  },
+  "타워크레인운전기능사": {
+    "pilExam": 842,
+    "pilPass": 720,
+    "silExam": 883,
+    "silPass": 435,
+    "finalPass": 435
+  },
+  "컨테이너크레인운전기능사": {
+    "pilExam": 553,
+    "pilPass": 366,
+    "silExam": 431,
+    "silPass": 224,
+    "finalPass": 224
+  },
+  "기중기운전기능사": {
+    "pilExam": 3406,
+    "pilPass": 2937,
+    "silExam": 3726,
+    "silPass": 1640,
+    "finalPass": 1640
+  },
+  "굴착기운전기능사": {
+    "pilExam": 34719,
+    "pilPass": 27520,
+    "silExam": 46712,
+    "silPass": 17422,
+    "finalPass": 17422
+  },
+  "불도저운전기능사": {
+    "pilExam": 956,
+    "pilPass": 750,
+    "silExam": 933,
+    "silPass": 272,
+    "finalPass": 272
+  },
+  "천장크레인운전기능사": {
+    "pilExam": 2682,
+    "pilPass": 2365,
+    "silExam": 2188,
+    "silPass": 1485,
+    "finalPass": 1485
+  },
+  "로더운전기능사": {
+    "pilExam": 6134,
+    "pilPass": 4774,
+    "silExam": 6615,
+    "silPass": 3145,
+    "finalPass": 3145
+  },
+  "롤러운전기능사": {
+    "pilExam": 3859,
+    "pilPass": 2885,
+    "silExam": 3833,
+    "silPass": 1637,
+    "finalPass": 1637
+  },
+  "지게차운전기능사": {
+    "pilExam": 109830,
+    "pilPass": 80758,
+    "silExam": 126136,
+    "silPass": 60473,
+    "finalPass": 60473
+  },
+  "보석가공기능사": {
+    "pilExam": 12,
+    "pilPass": 4,
+    "silExam": 12,
+    "silPass": 12,
+    "finalPass": 12
+  },
+  "도자공예기능사": {
+    "pilExam": 706,
+    "pilPass": 439,
+    "silExam": 533,
+    "silPass": 441,
+    "finalPass": 441
+  },
+  "제과기능사": {
+    "pilExam": 46911,
+    "pilPass": 15750,
+    "silExam": 24025,
+    "silPass": 9763,
+    "finalPass": 9763
+  },
+  "제빵기능사": {
+    "pilExam": 47865,
+    "pilPass": 16057,
+    "silExam": 25462,
+    "silPass": 12087,
+    "finalPass": 12087
+  },
+  "조경기능사": {
+    "pilExam": 16275,
+    "pilPass": 8129,
+    "silExam": 8743,
+    "silPass": 6533,
+    "finalPass": 6533
+  },
+  "원예기능사": {
+    "pilExam": 1047,
+    "pilPass": 420,
+    "silExam": 466,
+    "silPass": 380,
+    "finalPass": 380
+  },
+  "신발제조기능사": {
+    "pilExam": 12,
+    "pilPass": 10,
+    "silExam": 28,
+    "silPass": 28,
+    "finalPass": 28
+  },
+  "이용사": {
+    "pilExam": 6747,
+    "pilPass": 4291,
+    "silExam": 5603,
+    "silPass": 2318,
+    "finalPass": 2318
+  },
+  "한식조리기능사": {
+    "pilExam": 61024,
+    "pilPass": 24135,
+    "silExam": 38753,
+    "silPass": 14218,
+    "finalPass": 14218
+  },
+  "양식조리기능사": {
+    "pilExam": 30170,
+    "pilPass": 11841,
+    "silExam": 16691,
+    "silPass": 6243,
+    "finalPass": 6243
+  },
+  "일식조리기능사": {
+    "pilExam": 9755,
+    "pilPass": 5026,
+    "silExam": 5799,
+    "silPass": 2185,
+    "finalPass": 2185
+  },
+  "중식조리기능사": {
+    "pilExam": 13025,
+    "pilPass": 6403,
+    "silExam": 8447,
+    "silPass": 3479,
+    "finalPass": 3479
+  },
+  "복어조리기능사": {
+    "pilExam": 1728,
+    "pilPass": 1009,
+    "silExam": 1317,
+    "silPass": 341,
+    "finalPass": 341
+  },
+  "조주기능사": {
+    "pilExam": 6524,
+    "pilPass": 4038,
+    "silExam": 5214,
+    "silPass": 3515,
+    "finalPass": 3515
+  },
+  "피아노조율기능사": {
+    "pilExam": 76,
+    "pilPass": 43,
+    "silExam": 54,
+    "silPass": 11,
+    "finalPass": 11
+  },
+  "환경기능사": {
+    "pilExam": 6986,
+    "pilPass": 1877,
+    "silExam": 2560,
+    "silPass": 2205,
+    "finalPass": 2205
+  },
+  "양화장치운전기능사": {
+    "pilExam": 249,
+    "pilPass": 149,
+    "silExam": 215,
+    "silPass": 83,
+    "finalPass": 83
+  },
+  "남성복기능사": {
+    "pilExam": 107,
+    "pilPass": 67,
+    "silExam": 66,
+    "silPass": 42,
+    "finalPass": 42
+  },
+  "여성복기능사": {
+    "pilExam": 908,
+    "pilPass": 549,
+    "silExam": 688,
+    "silPass": 245,
+    "finalPass": 245
+  },
+  "미용사(일반)": {
+    "pilExam": 53765,
+    "pilPass": 15906,
+    "silExam": 29039,
+    "silPass": 10163,
+    "finalPass": 10163
+  },
+  "승강기기능사": {
+    "pilExam": 15388,
+    "pilPass": 3333,
+    "silExam": 4406,
+    "silPass": 3405,
+    "finalPass": 3405
+  },
+  "미용사(피부)": {
+    "pilExam": 31677,
+    "pilPass": 15004,
+    "silExam": 25383,
+    "silPass": 9362,
+    "finalPass": 9362
+  },
+  "미용사(네일)": {
+    "pilExam": 28012,
+    "pilPass": 10710,
+    "silExam": 18113,
+    "silPass": 6243,
+    "finalPass": 6243
+  },
+  "세탁기능사": {
+    "pilExam": 524,
+    "pilPass": 330,
+    "silExam": 327,
+    "silPass": 253,
+    "finalPass": 253
+  },
+  "미용사(메이크업)": {
+    "pilExam": 22209,
+    "pilPass": 8718,
+    "silExam": 16427,
+    "silPass": 5370,
+    "finalPass": 5370
+  },
+  "화약취급기능사": {
+    "pilExam": 228,
+    "pilPass": 115,
+    "silExam": 143,
+    "silPass": 105,
+    "finalPass": 105
+  },
+  "보석감정사": {
+    "pilExam": 680,
+    "pilPass": 381,
+    "silExam": 410,
+    "silPass": 296,
+    "finalPass": 296
+  },
+  "떡제조기능사": {
+    "pilExam": 6242,
+    "pilPass": 3809,
+    "silExam": 4668,
+    "silPass": 2334,
+    "finalPass": 2334
+  }
+}
