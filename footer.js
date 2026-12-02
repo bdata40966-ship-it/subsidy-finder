@@ -8,5 +8,20 @@
     if (copy) {
       copy.textContent = note ? BASE_TEXT + ' · ' + note : BASE_TEXT;
     }
+    /* 순위 산정 방법(/method) 링크: 푸터 링크 묶음 끝에 한 번만 붙입니다.
+       모든 페이지가 /footer.js 를 불러오므로 페이지마다 HTML 을 고칠 필요가 없습니다. */
+    var nav = footer.querySelector('.footer-links');
+    if (nav && !nav.querySelector('a[href="/method"]')) {
+      var sep = document.createElement('span');
+      sep.className = 'footer-sep';
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
+      var link = document.createElement('a');
+      link.className = 'footer-link';
+      link.href = '/method';
+      link.textContent = '순위 산정 방법';
+      nav.appendChild(sep);
+      nav.appendChild(link);
+    }
   }
 })();

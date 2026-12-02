@@ -66,18 +66,20 @@
   <url><loc>https://www.check10.kr/cert/international-trade-1</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/korean-history-1</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/logistics-manager</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.check10.kr/cert/opic-toeic-speaking</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.check10.kr/cert/opic</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/quality-management-engineer</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/search-ad-marketer-ga4</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/semiconductor-custom-layout</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/semiconductor-equipment-maintenance</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/social-worker-1</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/sqld</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://www.check10.kr/cert/toeic-speaking</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/water-quality-engineer</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/web-design-development-craftsman</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/subsidy</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.check10.kr/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.check10.kr/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.check10.kr/method</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.check10.kr/privacy</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.check10.kr/terms</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
