@@ -848,14 +848,12 @@
   </section>
 
   <div class="actions">
-    <button class="btn btn-ghost" type="button" id="resetBtn" disabled aria-disabled="true" style="opacity:.45;cursor:not-allowed">조건 초기화</button>
-    <button class="btn btn-primary" type="button" id="searchBtn" disabled aria-disabled="true" style="opacity:.45;cursor:not-allowed">내 지원금 조회하기</button>
+    <button class="btn btn-ghost" type="button" id="resetBtn">조건 초기화</button>
+    <button class="btn btn-primary" type="button" id="searchBtn">내 지원금 조회하기</button>
   </div>
-  <p id="subsidyPrepNote" style="margin:8px 0 0;text-align:center;font-size:13px;font-weight:700;color:#64748b">준비 중이에요 — 공공데이터(온통청년 API) 연동 완료 후 바로 조회할 수 있어요.</p>
-
-  <div class="notice" id="sampleNotice">
+  <div class="notice" id="sampleNotice" hidden>
     <span class="ico">ⓘ</span>
-    <div><b>내 지원금 찾기 서비스는 현재 공공데이터(온통청년 API) 연동 준비 중입니다.</b><br>실제 공고 데이터 연동이 완료되는 즉시 정식 오픈할 예정입니다. 지금은 <a href="/unemployment" style="text-decoration:underline;font-weight:800">실업급여 계산기</a>, <a href="/severance" style="text-decoration:underline;font-weight:800">퇴직금 계산기</a>, <a href="/cert" style="text-decoration:underline;font-weight:800">직무별 자격증</a>, <a href="/guide" style="text-decoration:underline;font-weight:800">핵심 가이드</a>를 바로 이용해 주세요.</div>
+    <div><b>지금은 예시 데이터로 보여드리고 있어요.</b><br>온통청년 공공데이터 연결이 잠시 지연되고 있습니다. 잠시 후 다시 조회해 주세요.</div>
   </div>
 
   <!-- ===================== Results ===================== -->
@@ -1164,7 +1162,7 @@
     </button>
     <button class="nav-item" type="button" data-main-tab="subsidy" id="mainTabSubsidy">
       <span class="nico" aria-hidden="true">💰</span>
-      <span>내 지원금 찾기 (준비 중)<span class="ndesc">공공데이터 연동 후 오픈 예정</span></span>
+      <span>내 지원금 찾기<span class="ndesc">나이·지역·상태로 10초 조회</span></span>
     </button>
     <button class="nav-item" type="button" data-main-tab="cert" id="mainTabCert">
       <span class="nico" aria-hidden="true">🎓</span>
@@ -1308,12 +1306,12 @@
 /* ---------------------------------------------------------------------
  * 1) DATA SOURCE CONFIG
  * ------------------------------------------------------------------- */
-const SUBSIDY_ENABLED = false;
+const SUBSIDY_ENABLED = true;
 
 const DATA_SOURCE_CONFIG = {
   provider: '온통청년(한국고용정보원) 청년정책API',
-  useLiveApi: false,          // 승인 후 true 로 바꾸면 실제 정책 데이터를 사용합니다.
-  apiKey: '',                 // 온통청년 마이페이지 > OPEN API 에서 발급받은 인증키
+  useLiveApi: true,           // 실제 정책 데이터를 사용합니다.
+  apiKey: '',                 // 서버리스 중계(proxyUrl)를 쓰면 비워 둡니다. 인증키는 서버 환경변수에만 둡니다.
 
   // 2026년 현재 정책 목록 API (JSON). 문서 기준 파라미터: apiKeyNm / pageNum / pageSize / rtnType
   endpoint: 'https://www.youthcenter.go.kr/go/ythip/getPlcy',
@@ -1328,52 +1326,149 @@ const DATA_SOURCE_CONFIG = {
   legacyPageParam: 'pageIndex',
   legacySizeParam: 'display',
 
-  // 브라우저 CORS 대응: 서버리스 중계 주소를 넣으면 이 주소로 호출합니다. ('' 이면 endpoint 직접 호출)
-  proxyUrl: '',
+  // 브라우저 CORS 대응: 서버리스 중계 주소로 호출합니다. ('' 이면 endpoint 직접 호출)
+  proxyUrl: '/api/policies',
+
+  // 한 번에 모아올 페이지 수 (pageSize 100 × n). 온통청년 API가 지역 필터를 지원하지 않아
+  // 최신 공고를 여러 페이지 모아 화면에서 나이·지역 조건을 맞춥니다.
+  maxPages: 3,
 
   // API 호출이 실패하면 예시 데이터로 되돌릴지 여부
   fallbackToSample: true,
 };
 
 /* 온통청년 API 응답 필드 → 화면 모델 매핑
- * 승인 후 실제 응답을 한 번 받아보고 필드명이 다르면 이 표만 고치면 됩니다.
- * (plcyNo, plcyNm, sprvInstNm, plcyExplnCn, plcySprtCn, sprtTrgtMinAge, sprtTrgtMaxAge,
- *  zipCd, aplyYmd, plcyKywdNm, pblancUrl, aplyUrlAddr)
+ * 실제 getPlcy 응답(2026.12 기준) 필드명에 맞춰 정리했습니다.
+ * 기관명·링크처럼 우선순위가 있는 값은 배열로 두고 앞에서부터 값이 있는 것을 씁니다.
  */
 const API_FIELD_MAP = {
   id: 'plcyNo',
   title: 'plcyNm',
-  org: 'sprvInstNm',
+  org: ['sprvsnInstCdNm', 'operInstCdNm', 'rgtrInstCdNm', 'sprvInstNm'],
   desc: 'plcyExplnCn',
   benefit: 'plcySprtCn',
+  keywords: 'plcyKywdNm',
+  lclsf: 'lclsfNm',
+  mclsf: 'mclsfNm',
+  period: 'aplyYmd',
+  periodEtc: 'bizPrdEtcCn',
   ageMin: 'sprtTrgtMinAge',
   ageMax: 'sprtTrgtMaxAge',
-  keywords: 'plcyKywdNm',
-  period: 'aplyYmd',
-  url: 'aplyUrlAddr',
-  urlAlt: 'pblancUrl',
+  ageLmtYn: 'sprtTrgtAgeLmtYn',
+  zip: 'zipCd',
+  link: ['aplyUrlAddr', 'refUrlAddr1', 'refUrlAddr2', 'pblancUrl'],
+  target: 'addAplyQlfcCndCn',
+  targetAlt: 'ptcpPrpTrgtCn',
+  support: 'plcySprtCn',
+  docs: 'sbmsnDcmntCn',
+  method: 'plcyAplyMthdCn',
 };
+
+/* 지역 판별 — 응답의 zipCd는 법정동 5자리 코드를 쉼표로 이은 값입니다.
+ * 앞 두 자리가 시·도 코드이고, 전국 정책은 시군구 코드를 200개 이상 달고 옵니다.
+ * (2026년 행정구역 기준: 광주·전남은 통합되어 코드 '12'를 함께 씁니다)
+ * 코드가 비어 있는 예외 건은 기관·정책명에 들어 있는 지역명으로 추정하고,
+ * 그래도 알 수 없으면(중앙부처 등) '전국'으로 봅니다.
+ */
+const REGION_CODE_PREFIX = {
+  서울: '11', 광주: '12', 전남: '12', 부산: '26', 대구: '27', 인천: '28',
+  대전: '30', 울산: '31', 세종: '36', 경기: '41', 충북: '43', 충남: '44',
+  경북: '47', 경남: '48', 제주: '50', 강원: '51', 전북: '52',
+};
+const REGION_ALIASES = {
+  서울: ['서울'], 부산: ['부산'], 대구: ['대구'], 인천: ['인천'], 광주: ['광주'],
+  대전: ['대전'], 울산: ['울산'], 세종: ['세종'], 경기: ['경기'], 강원: ['강원'],
+  충북: ['충북', '충청북도'], 충남: ['충남', '충청남도'], 전북: ['전북', '전라북도'],
+  전남: ['전남', '전라남도'], 경북: ['경북', '경상북도'], 경남: ['경남', '경상남도'],
+  제주: ['제주'],
+};
+const NATIONWIDE_CODE_MIN = 200;
+
+function regionFromInstName(item) {
+  const text = ['rgtrInstCdNm', 'sprvsnInstCdNm', 'rgtrHghrkInstCdNm', 'operInstCdNm', 'sprvInstNm', 'plcyNm']
+    .map(function (k) { return String(item[k] || ''); }).join(' ');
+  for (const name in REGION_ALIASES) {
+    const hit = REGION_ALIASES[name].some(function (alias) { return text.indexOf(alias) !== -1; });
+    if (hit) return name;
+  }
+  return '';
+}
+
+function regionsFromPolicy(item) {
+  const codes = String(item[API_FIELD_MAP.zip] || '')
+    .split(',').map(function (c) { return c.trim(); }).filter(Boolean);
+  if (codes.length >= NATIONWIDE_CODE_MIN) return ['전국'];
+  const found = [];
+  for (const name in REGION_CODE_PREFIX) {
+    const prefix = REGION_CODE_PREFIX[name];
+    const hit = codes.some(function (c) { return c.indexOf(prefix) === 0; });
+    if (hit && found.indexOf(name) === -1) found.push(name);
+  }
+  if (found.length) return found;
+  const named = regionFromInstName(item);
+  return named ? [named] : ['전국'];
+}
+
+/** 대분류·중분류·키워드로 화면의 4가지 혜택 유형을 정합니다. */
+function pickType(item) {
+  const hay = [item.lclsfNm, item.mclsfNm, item.plcyKywdNm].join(' ');
+  if (/학자금|장학|등록금|학비|교육비/.test(hay)) return '학자금·장학';
+  if (/주거|주택|임대|월세|전세|보증금|교통|보금자리|기숙사/.test(hay)) return '주거·교통';
+  if (/취업|일자리|구직|인턴|자격증|훈련|채용|창업|직무|면접/.test(hay)) return '취업·자격증';
+  return '현금·수당';
+}
+
+/** 지원 내용·제출 서류처럼 줄바꿈·불릿으로 이어진 긴 문장을 목록 항목으로 나눕니다. */
+function splitBullets(text, fallback) {
+  const raw = String(text || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\r/g, '');
+  const parts = raw
+    .split(/\n+|[•·▶■◆○※★]+|(?:^|\s)[-–]\s+/)
+    .map(function (s) { return s.replace(/\s+/g, ' ').replace(/^[-–•·※]\s*/, '').trim(); })
+    .filter(function (s) { return s.length > 1; });
+  const out = [];
+  parts.forEach(function (s) {
+    if (out.indexOf(s) === -1) out.push(s.length > 120 ? s.slice(0, 118) + '…' : s);
+  });
+  const list = out.slice(0, 6);
+  return list.length ? list : (fallback || []);
+}
 
 /* ---------------------------------------------------------------------
  * 2) API 어댑터
  * ------------------------------------------------------------------- */
+function apiValue(item, key) {
+  const fields = API_FIELD_MAP[key];
+  const list = Array.isArray(fields) ? fields : [fields];
+  for (let i = 0; i < list.length; i++) {
+    const value = list[i] ? item[list[i]] : '';
+    if (value != null && String(value).trim()) return String(value).trim();
+  }
+  return '';
+}
+
 /**
  * 온통청년 청년정책API에서 정책 목록을 가져와 화면 모델로 변환합니다.
- * @param {string} apiKey  온통청년에서 발급받은 인증키
- * @param {object} filters { pageNum, pageSize, keyword, mclsfNm } — 검색 조건(선택)
+ * @param {string} apiKey  온통청년 인증키 — 서버리스 중계(proxyUrl)를 쓰면 비워도 됩니다.
+ * @param {object} filters { pageNum, pageSize, keyword, mclsfNm, zipCd } — 검색 조건(선택)
  * @returns {Promise<Array>} 카드 모델 배열
  */
 async function fetchYouthPoliciesFromApi(apiKey, filters = {}) {
   const cfg = DATA_SOURCE_CONFIG;
-  if (!apiKey) throw new Error('인증키가 없습니다. DATA_SOURCE_CONFIG.apiKey 를 채워주세요.');
+  const viaProxy = Boolean(cfg.proxyUrl);
+  if (!viaProxy && !apiKey) throw new Error('인증키가 없습니다. DATA_SOURCE_CONFIG.apiKey 를 채워주세요.');
 
   const params = new URLSearchParams();
-  params.set(cfg.keyParam, apiKey);
+  if (!viaProxy && apiKey) params.set(cfg.keyParam, apiKey); // 키는 프록시에서만 붙입니다 (클라이언트 노출 금지)
   params.set('rtnType', 'json');
   params.set(cfg.pageParam, String(filters.pageNum || 1));
   params.set(cfg.sizeParam, String(filters.pageSize || cfg.pageSize));
   if (filters.keyword) params.set('plcyKywdNm', filters.keyword); // 정책 키워드 검색
   if (filters.mclsfNm) params.set('mclsfNm', filters.mclsfNm);    // 정책 중분류
+  if (filters.zipCd) params.set('zipCd', filters.zipCd);          // 법정동 코드
 
   const base = cfg.proxyUrl || cfg.endpoint;
   const url = base + (base.includes('?') ? '&' : '?') + params.toString();
@@ -1414,45 +1509,61 @@ function parseYouthPolicyPayload(raw) {
 /** API 원본 1건 → 화면 카드 모델 */
 function normalizeApiPolicy(item) {
   if (!item) return null;
-  const pick = function (key) { const field = API_FIELD_MAP[key]; return field ? (item[field] || '') : ''; };
-  const title = String(pick('title')).trim();
+  const title = String(apiValue(item, 'title')).trim();
   if (!title) return null;
 
-  const ageMin = parseInt(pick('ageMin'), 10);
-  const ageMax = parseInt(pick('ageMax'), 10);
-  const keywords = String(pick('keywords') || '').split(/[,·]/).map(function (s) { return s.trim(); }).filter(Boolean);
-  const benefit = stripHtml(String(pick('benefit') || pick('desc'))).split(/[.\n]/)[0].slice(0, 60);
+  // 나이 제한은 sprtTrgtAgeLmtYn = 'Y' 이고 값이 0보다 클 때만 적용 (0은 제한 없음)
+  const ageLimited = String(apiValue(item, 'ageLmtYn')).toUpperCase() === 'Y';
+  const minAge = parseInt(apiValue(item, 'ageMin'), 10);
+  const maxAge = parseInt(apiValue(item, 'ageMax'), 10);
+  const ageMin = ageLimited && minAge > 0 ? minAge : null;
+  const ageMax = ageLimited && maxAge > 0 ? maxAge : null;
+
+  const keywords = apiValue(item, 'keywords').split(/[,·]/)
+    .map(function (s) { return s.trim(); }).filter(Boolean);
+  const regions = regionsFromPolicy(item);
+  const supportText = apiValue(item, 'support');
+  const supportLines = splitBullets(supportText, []);
+  const benefitLine = supportLines.filter(function (line) { return !/^(사업|신청|접수)\s*기간/.test(line); })[0] || supportLines[0];
+  const benefit = (benefitLine || stripHtml(apiValue(item, 'desc')) || '지원 내용은 공고 확인')
+    .replace(/\s+/g, ' ').slice(0, 60);
+  const periodText = apiValue(item, 'period') || apiValue(item, 'periodEtc');
+  const targetText = [apiValue(item, 'target'), apiValue(item, 'targetAlt')].filter(Boolean).join('\n');
+
+  // 링크는 'www.bokjiro.go.kr'처럼 스킴 없이 오는 경우가 있어 https를 붙여 줍니다.
+  let link = apiValue(item, 'link');
+  if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link.replace(/^\/+/, '');
+
+  // 기관명이 '도시건축과'처럼 지역을 밝히지 않는 경우가 많아, 지자체 정책은 지역을 앞에 붙입니다.
+  const orgName = stripHtml(apiValue(item, 'org')) || '온통청년';
+  const aliases = REGION_ALIASES[regions[0]] || [];
+  const needsRegion = regions[0] !== '전국' && !aliases.some(function (a) { return orgName.indexOf(a) !== -1; });
 
   return {
-    id: pick('id') || title,
-    org: stripHtml(String(pick('org'))) || '온통청년',
+    id: apiValue(item, 'id') || title,
+    org: needsRegion ? regions[0] + ' · ' + orgName : orgName,
     title: title,
-    benefit: benefit || '지원 내용은 공고 확인',
-    desc: stripHtml(String(pick('desc'))).slice(0, 90),
-    type: guessTypeFromKeywords(keywords),
-    tags: keywords.slice(0, 3).map(function (k) { return '#' + k; }),
-    deadline: parseApiPeriod(pick('period')),
-    period: formatApiPeriod(pick('period')),
-    region: '전국',                    // zipCd 기반 지역 매칭은 승인 후 확장 지점
-    ageMin: isNaN(ageMin) ? null : ageMin,
-    ageMax: isNaN(ageMax) ? null : ageMax,
+    benefit: benefit,
+    desc: stripHtml(apiValue(item, 'desc')).slice(0, 90) || title,
+    type: pickType(item),
+    tags: (keywords.length ? keywords : [apiValue(item, 'lclsf'), apiValue(item, 'mclsf')])
+      .filter(Boolean).slice(0, 3)
+      .map(function (k) { return '#' + k.replace(/^#/, ''); }),
+    deadline: parseApiPeriod(apiValue(item, 'period')),
+    period: formatApiPeriod(periodText),
+    region: regions[0],
+    regions: regions,
+    ageMin: ageMin,
+    ageMax: ageMax,
     statuses: ['student', 'graduate', 'jobseeker', 'worker'],
     incomes: ['all'],
-    target: ['지원 대상은 공고문에서 확인해 주세요.'],
-    support: ['지원 내용은 공고문에서 확인해 주세요.'],
-    docs: ['신청서', '신분증'],
-    link: pick('url') || pick('urlAlt') || '',
+    target: splitBullets(targetText, ['지원 대상은 공고문에서 확인해 주세요.']),
+    support: splitBullets(supportText, ['지원 내용은 공고문에서 확인해 주세요.']),
+    docs: splitBullets(apiValue(item, 'docs'), ['공고문에서 제출 서류를 확인해 주세요.']),
+    link: link,
     linkLabel: '공식 공고 보기',
     source: 'live',
   };
-}
-
-function guessTypeFromKeywords(keywords) {
-  const s = keywords.join(' ');
-  if (/주거|월세|전세|교통|버팀목|보증금/.test(s)) return '주거·교통';
-  if (/학자금|장학|등록금|대출/.test(s)) return '학자금·장학';
-  if (/취업|자격증|훈련|면접|일자리/.test(s)) return '취업·자격증';
-  return '현금·수당';
 }
 
 /** "20261201 ~ 20261231" 형태 → 'YYYY-MM-DD' (상시/파싱 불가는 null) */
@@ -1772,9 +1883,10 @@ function matchesAge(p) {
 
 function matchesRegion(p) {
   if (!state.region) return true;
-  if (p.region === '전국') return true;
-  if (state.region === '기타') return REGION_OPTIONS.indexOf(p.region) === -1;
-  return p.region === state.region;
+  const regions = p.regions && p.regions.length ? p.regions : [p.region];
+  if (regions.indexOf('전국') !== -1) return true;
+  if (state.region === '기타') return regions.every(function (r) { return REGION_OPTIONS.indexOf(r) === -1; });
+  return regions.indexOf(state.region) !== -1;
 }
 
 function matchesStatus(p) {
@@ -2135,7 +2247,7 @@ function openSheet(id) {
     '<div class="sheet-cta">' +
       (p.link
         ? '<a class="btn btn-primary" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + esc(p.linkLabel || '공식 페이지에서 신청하기') + ' ↗</a>'
-        : '<button class="btn btn-ghost" type="button">온라인 신청 경로 준비 중</button>') +
+        : '<button class="btn btn-ghost" type="button">신청 링크는 공고문에서 확인</button>') +
       '<span class="sub-link">공식 페이지에서 최종 자격·금액을 확인하세요</span>' +
     '</div>' +
     '<p class="sheet-warn">' + (p.source === 'live'
@@ -2472,12 +2584,27 @@ function toast(msg) {
  * ------------------------------------------------------------------- */
 async function loadPolicies() {
   const cfg = DATA_SOURCE_CONFIG;
-  if (!cfg.useLiveApi || !cfg.apiKey) {
+  if (!cfg.useLiveApi || (!cfg.apiKey && !cfg.proxyUrl)) {
     ALL_POLICIES = SAMPLE_POLICIES.slice();
     return { mode: 'sample' };
   }
   try {
-    const items = await fetchYouthPoliciesFromApi(cfg.apiKey, { pageSize: cfg.pageSize });
+    // 온통청년 API는 지역 필터를 지원하지 않아 최신 공고를 여러 페이지 모아 화면에서 조건을 맞춥니다.
+    const pageCount = Math.max(1, cfg.maxPages || 1);
+    const requests = [];
+    for (let i = 1; i <= pageCount; i++) {
+      requests.push(fetchYouthPoliciesFromApi(cfg.apiKey, { pageNum: i, pageSize: cfg.pageSize }));
+    }
+    const chunks = await Promise.all(requests);
+    const seen = {};
+    const items = [];
+    chunks.forEach(function (list) {
+      list.forEach(function (p) {
+        if (!p || seen[p.id]) return;
+        seen[p.id] = true;
+        items.push(p);
+      });
+    });
     if (!items.length) throw new Error('API 응답에 정책이 없습니다.');
     ALL_POLICIES = items;
     return { mode: 'live', count: items.length };
@@ -3769,12 +3896,19 @@ async function init() {
 
   const note = $('#sourceNote');
   const notice = $('#sampleNotice');
+  const badge = $('#sampleDataBadge');
   if (result.mode === 'live') {
     if (note) note.textContent = '온통청년 실시간';
     if (notice) notice.hidden = true;
-  } else if (result.error) {
-    if (note) note.textContent = 'API 연결 실패 · 예시';
+    if (badge) {
+      badge.textContent = '실시간 연동';
+      badge.style.background = '#dcfce7';
+      badge.style.color = '#166534';
+    }
+  } else {
+    if (note) note.textContent = result.error ? 'API 연결 실패 · 예시' : '예시 데이터';
     if (notice) notice.hidden = false;
+    if (badge) badge.textContent = '예시 데이터';
   }
   render();
   bindEvents();
