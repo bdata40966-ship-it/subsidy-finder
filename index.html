@@ -321,6 +321,7 @@
   .meta3 .mv{color:var(--ink-2);font-weight:600;min-width:0}
   .meta3 .mv.amount{color:var(--blue-strong);font-weight:800}
   .policy-badges .badge{margin-left:0}
+  .count-extra{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;color:var(--sub);vertical-align:middle}
   .unknown-note{
     margin-top:9px;font-size:11.5px;line-height:1.5;color:var(--sub);
     background:#FFF9E6;border:1px solid #FCE8A8;border-radius:10px;padding:8px 10px;
@@ -1028,7 +1029,7 @@
   <!-- ===================== Results ===================== -->
   <section class="result-head" id="resultHead" hidden>
     <div class="card summary">
-      <h2>내 조건에 맞는 지원금 <strong id="countNum">0</strong>건 <span id="sampleDataBadge" style="display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;vertical-align:middle">예시 데이터</span><span id="dataDate" class="data-date" hidden></span></h2>
+      <h2><span id="countLabel">내 조건에 맞는 지원금</span> <strong id="countNum">0</strong>건 <span id="countExtra" class="count-extra" hidden></span> <span id="sampleDataBadge" style="display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;vertical-align:middle">예시 데이터</span><span id="dataDate" class="data-date" hidden></span></h2>
       <div class="lead-row">
         <p class="lead">받을 수 있는 혜택 한눈에 보기</p>
       </div>
@@ -3113,7 +3114,21 @@ function render() {
   const urgent = list.filter(function (p) { const d = daysLeft(p.deadline); return d != null && d >= 0 && d <= URGENT_DAYS; }).length;
   const always = list.filter(function (p) { return p.deadline == null; }).length;
   const hasDeadline = list.filter(function (p) { return p.deadline != null; }).length;
-  $('#countNum').textContent = conditionBase.length.toLocaleString('ko-KR');
+  // 요약 제목: 입력한 조건을 모두 확인할 수 있는 지원금만 '내 조건에 맞는' 건수로 세고,
+  // 요건 정보가 비어 있어 공고 확인이 필요한 건수는 따로 보여 줍니다. 조건을 하나도 고르지 않았으면 '전체' 건수입니다.
+  const hasAnyCondition = state.ageExact != null || Boolean(state.ageBand) || Boolean(state.region) ||
+    Boolean(state.status) || Boolean(state.income);
+  const needCheck = hasAnyCondition
+    ? conditionBase.filter(function (p) { return fitStatus(p).key === 'unknown'; }).length
+    : 0;
+  const countLabel = $('#countLabel');
+  if (countLabel) countLabel.textContent = hasAnyCondition ? '내 조건에 맞는 지원금' : '전체 지원금';
+  $('#countNum').textContent = (conditionBase.length - needCheck).toLocaleString('ko-KR');
+  const countExtra = $('#countExtra');
+  if (countExtra) {
+    countExtra.hidden = !needCheck;
+    countExtra.textContent = needCheck ? '+ 공고 확인 필요 ' + needCheck.toLocaleString('ko-KR') + '건' : '';
+  }
   $('#statUrgent').textContent = urgent;
   const urgentLabel = $('#urgentLabel');
   if (urgentLabel) urgentLabel.textContent = '마감 임박(' + URGENT_DAYS + '일 이내)';
@@ -3131,7 +3146,10 @@ function render() {
   const line = activeLineText();
   const activeEl = $('#activeLine');
   if (line) { activeEl.hidden = false; activeEl.textContent = '내 조건 · ' + line; }
-  else { activeEl.hidden = true; }
+  else {
+    activeEl.hidden = false;
+    activeEl.textContent = '조건을 고르지 않아 전체 공고를 보여드려요. 나이·지역·상태·소득을 고르면 나에게 맞는 지원금만 남겨요.';
+  }
 
   // 소득을 모르겠다고 고른 경우 안내
   const unknownNote = $('#unknownNote');
