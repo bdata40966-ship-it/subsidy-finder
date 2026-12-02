@@ -107,9 +107,9 @@ with sync_playwright() as pw:
     cv2 = page.locator('#policyList .card.policy', has_text='연령 무관 생활안정 쿠폰').first.inner_text()
     check('신청할 수 있어요' not in cv2 and '나이 요건이 비어' not in cv2, '0~99·N: 나이 제한 없음으로 처리')
     cv3 = page.locator('#policyList .card.policy', has_text='지역 생활지원 상품권').first.inner_text()
-    check('나이 요건이 비어 있어요' in cv3, '제한 여부 Y인데 나이 숫자 0/0: 나이 요건 비어 있음 안내')
+    check('나이 요건이 비어 있어요' in cv3, '제한 여부 Y이고 나이 숫자 0/0: 나이 요건 비어 있음 안내')
     cv4 = page.locator('#policyList .card.policy', has_text='청년 문화생활 지원금').first.inner_text()
-    check('나이 요건이 비어' not in cv4 and '신청할 수 있어요' not in cv4, '제한 여부 N이고 0/0: 나이 제한 없음으로 처리')
+    check('나이 요건이 비어 있어요' in cv4, '제한 여부 N이고 0/0: Y와 똑같이 나이 요건 비어 있음 안내(Y/N 뜻은 공식 명세에 없어 판단에 쓰지 않음)')
     far = page.locator('#policyList .card.policy', has_text='청년도약 인재양성 부트캠프').first
     ft = far.inner_text().replace('\n', ' | ')
     print('FAR454', ft[:260])

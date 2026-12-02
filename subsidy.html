@@ -2318,8 +2318,9 @@ function normalizeApiPolicy(item) {
   // 나이는 지원대상최소·최대연령(sprtTrgtMinAge·MaxAge) 숫자가 0보다 크면 연령 제한 여부 값(sprtTrgtAgeLmtYn)과 관계없이 씁니다.
   // 실데이터(2026-12-03, 2,344건, R9-5): 'N'이면서 나이 숫자가 있는 공고 1,130건·'Y'이면서 숫자가 있는 공고 454건·'Y'이고 0/0인 공고 714건·'N'이고 0/0인 공고 46건.
   // 'N' 공고의 숫자는 위원 모집 만 19~39세, 고교 취업연계 장려금 만 17~21세처럼 실제 제한과 맞아서, 'Y'일 때만 숫자를 쓰면 나이 조건이 무시됩니다.
-  // 숫자가 하나도 없는데 'Y'인 공고는 나이 정보가 비어 있다고 보고 예전처럼 '공고 확인 필요'로 둡니다. 상한 99 이상은 상한 없음으로 봅니다.
-  const ageFlagY = String(apiValue(item, 'ageLmtYn')).toUpperCase() === 'Y';
+  // 공식 명세(data.go.kr 15143273)에는 이 필드의 Y/N 뜻이 적혀 있지 않습니다. 실데이터에서는 Y이면서 0/0인 공고가 714건, N이면서 0/0인 공고가 46건이라
+  // Y가 '제한 없음'을 뜻할 가능성이 있지만 근거 자료가 없어서, 제한 여부 값은 판단에 쓰지 않습니다.
+  // 나이 숫자가 둘 다 0이면 Y·N과 관계없이 '나이 요건이 비어 있음 → 공고 확인 필요'로 둡니다(숫자가 비어 있다는 사실만 사용). 상한 99 이상은 상한 없음으로 봅니다.
   const minAge = parseInt(apiValue(item, 'ageMin'), 10);
   const maxAge = parseInt(apiValue(item, 'ageMax'), 10);
   const hasAgeNumber = minAge > 0 || maxAge > 0;
@@ -2370,7 +2371,7 @@ function normalizeApiPolicy(item) {
     scopeLabel: regionScopeLabel(regions, sigungu),
     ageMin: ageMin,
     ageMax: ageMax,
-    ageKnown: hasAgeNumber || !ageFlagY,
+    ageKnown: hasAgeNumber,
     statusKnown: Boolean(String(item.schoolCd || '').trim() || String(item.jobCd || '').trim()),
     incomeKnown: incomeRequirementKnown(item),
     statuses: statusesFromPolicy(item),
