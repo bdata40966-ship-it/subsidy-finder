@@ -1,3 +1,8 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "functions": {
+    "api/policies.js": {
+      "maxDuration": 60
+    }
+  }
 }
