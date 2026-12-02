@@ -244,6 +244,7 @@
   .toolbar .chips{gap:6px}
   .fsec #localChips{margin-top:8px}
   .fsec #localChips .local-chip{padding:8px 12px;font-size:12.5px}
+  .local-n{margin-left:2px;font-weight:700;color:var(--sub)}
   /* display 규칙(.chips·.local-chip)에 묻혀 hidden 이 먹지 않던 문제 — 시·도 미선택 시 '내 지역만'을 숨깁니다. */
   .chips[hidden],.local-chip[hidden]{display:none}
   .local-chip{
@@ -2912,6 +2913,17 @@ function render() {
   // 요약 제목의 모수 — 유형 탭·'내 지역만'과 무관하게 조건에 맞는 전체 건수
   const conditionBase = conditionPolicies();
   const base = conditionBase.filter(matchesLocalOnly);
+
+  // '내 지역만' 버튼에 건수를 붙입니다. 전국 공통 정책이 결과의 대부분을 차지하는 경우가 많아, 지역 전용이 몇 건인지 바로 보이게 합니다.
+  const localBtnCount = $('#localOnlyBtn');
+  if (localBtnCount && state.region) {
+    const localN = conditionBase.filter(function (p) {
+      const rg = p.regions && p.regions.length ? p.regions : [p.region];
+      return rg.indexOf('전국') === -1;
+    }).length;
+    localBtnCount.innerHTML = '<span class="cbx" aria-hidden="true"></span>내 지역만 <span class="local-n">' + localN.toLocaleString('ko-KR') + '건</span>';
+    localBtnCount.title = '전국 공통 ' + (conditionBase.length - localN).toLocaleString('ko-KR') + '건은 빼고 ' + state.region + ' 전용 정책만 보여줘요';
+  }
 
   // 유형별 개수 (다른 조건은 반영, 유형 필터는 제외한 모수)
   const counts = { '전체': base.length };
