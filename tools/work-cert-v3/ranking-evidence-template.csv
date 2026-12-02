@@ -1,0 +1,4 @@
+jobId,certId,sampleSize,mentionRequired,mentionPreferred,relevance,legalRequirement,legalNote,targetGroup,collectedAt,source,note
+semi,electronics-engineer,48,9,5,high,false,,large,2026-12,"예시 행 — 실제 채용공고 집계로 교체","대기업 공고 48건 중 14건(29.2%) 언급. 아래 숫자는 형식 예시이며 실제 집계값이 아닙니다."
+osat,quality-management-engineer,31,6,3,mid,false,,all,2026-12,"예시 행 — 실제 채용공고 집계로 교체","공고 31건 중 9건(29.0%) 언급. 형식 예시입니다."
+elec,electrical-engineer,0,0,0,high,true,"전기안전관리자 선임 자격(전기안전관리법 제22조·시행규칙 별표 8)","all",2026-12,"예시 행 — 법령 원문을 직접 확인한 뒤 조항으로 교체","법령 근거만 있는 항목은 sampleSize 0, mention 0 으로 두고 legalNote 에 조항을 적습니다."
