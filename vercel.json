@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/cert", "destination": "/cert.html" }
+  ],
   "functions": {
     "api/policies.js": {
       "maxDuration": 60
