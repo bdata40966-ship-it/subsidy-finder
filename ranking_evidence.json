@@ -222,5 +222,55 @@
       "source": "사회복지사업법 제13조, 같은 법 시행령 별표 1 (국가법령정보센터, 2026-12 확인)",
       "note": "사회복지 프로그램 개발·운영, 입소자 생활지도, 상담 업무는 사회복지사로 채용해야 합니다(1급·2급 모두 해당)."
     }
-  ]
+  ],
+  "nationalUsage": {
+    "title": "「채용시장에서의 국가기술자격 활용도」 분석 결과",
+    "publisher": "고용노동부·한국산업인력공단",
+    "publishedAt": "2024-11-27",
+    "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=17284",
+    "period": "2023",
+    "populationPostings": 1674560,
+    "certifiedPostings": 127612,
+    "shareOfAllPostings": 0.0762,
+    "basis": "고용24 2023년 전체 채용공고 가운데 국가기술자격을 채용요건·우대로 적은 공고",
+    "note": "비중은 전체 공고(1,674,560건)가 아니라 자격을 요건·우대로 적은 공고(127,612건)를 분모로 한 값입니다. 직무별로 수집한 표본과 모수가 달라 티어 순위에는 쓰지 않고, 카드의 전국 참고 줄과 /method 표에만 표시합니다.",
+    "certs": [
+      {
+        "certId": "electrical-engineer",
+        "rank": 3,
+        "count": 6910,
+        "share": 0.054
+      },
+      {
+        "certId": "architectural-engineer",
+        "rank": 4,
+        "count": 6820,
+        "share": 0.053
+      },
+      {
+        "certId": "civil-engineer",
+        "rank": 7,
+        "count": 4769,
+        "share": 0.037
+      },
+      {
+        "certId": "information-processing-engineer",
+        "rank": 11,
+        "count": 2025,
+        "share": 0.016
+      },
+      {
+        "certId": "industrial-safety-engineer",
+        "rank": 12,
+        "count": 1993,
+        "share": 0.016
+      },
+      {
+        "certId": "air-environment-engineer",
+        "rank": 17,
+        "count": 1426,
+        "share": 0.011
+      }
+    ]
+  }
 }

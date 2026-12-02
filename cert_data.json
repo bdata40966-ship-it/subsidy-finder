@@ -476,7 +476,25 @@
       "eduRule": "open",
       "scheduleUrl": "https://www.q-net.or.kr/man001.do?gId=61&gSite=L&id=",
       "difficulty": "전공 무관 · 암기 비중 높음",
-      "scheduleSite": "Q-Net"
+      "scheduleSite": "Q-Net",
+      "fee": {
+        "total": 20000,
+        "parts": "단일 필기 20,000",
+        "src": "큐넷 물류관리사 수수료(물류정책기본법 시행규칙 제13조)",
+        "code": "9746",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 2653,
+        "pilExam": 7948,
+        "silPass": null,
+        "silExam": null,
+        "final": 2653,
+        "year": 2025,
+        "src": "큐넷 물류관리사 자격시험 통계 현황(2021~2025), 제29회(2025.7.26 시행)",
+        "note": "단일 필기시험으로 합격이 결정되는 국가전문자격입니다."
+      }
     },
     "신용분석사 / AFPK": {
       "issuer": "한국금융연수원 / FPSB",
@@ -491,7 +509,14 @@
       "eduRule": "open",
       "scheduleUrl": "https://www.kbi.or.kr",
       "difficulty": "경제·회계 기초 필요",
-      "scheduleSite": "한국금융연수원"
+      "scheduleSite": "한국금융연수원",
+      "fee": {
+        "total": 66000,
+        "parts": "전과목 66,000(신용분석사·AFPK 각각)",
+        "src": "한국금융연수원 신용분석사·한국재무설계협회 AFPK 응시료 안내",
+        "code": "",
+        "asOf": "2026-12-02"
+      }
     },
     "정보보안기사": {
       "issuer": "한국방송통신전파진흥원(KCA)",
@@ -506,7 +531,25 @@
       "eduRule": "engineer-no-major",
       "scheduleUrl": "https://www.cq.or.kr",
       "difficulty": "전공 기초 필요 · 실기 난이도 높음",
-      "scheduleSite": "KCA"
+      "scheduleSite": "KCA",
+      "fee": {
+        "total": 42000,
+        "parts": "필기 19,400 + 실기 22,600",
+        "src": "KCA 정보보안기사 국가기술자격검정 안내",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "two",
+        "pilPass": 3019,
+        "pilExam": 7899,
+        "silPass": 1139,
+        "silExam": 4832,
+        "final": 1139,
+        "year": 2025,
+        "src": "한국방송통신전파진흥원(KCA) 자격검정통계 종목별 필·실기시험 현황(2025년)",
+        "note": "국가기술자격 기사 중 시행기관이 KCA인 종목입니다."
+      }
     },
     "빅데이터분석기사": {
       "issuer": "한국데이터산업진흥원(KDATA)",
@@ -521,7 +564,25 @@
       "eduRule": "engineer-no-major",
       "scheduleUrl": "https://www.dataq.or.kr/www/accept/schedule.do",
       "difficulty": "파이썬 실습 필요",
-      "scheduleSite": "KDATA"
+      "scheduleSite": "KDATA",
+      "fee": {
+        "total": 58600,
+        "parts": "필기 17,800 + 실기 40,800",
+        "src": "KDATA 데이터자격검정 수수료",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "two",
+        "pilPass": 8724,
+        "pilExam": 16538,
+        "silPass": 5844,
+        "silExam": 9370,
+        "final": 5844,
+        "year": 2025,
+        "src": "2026 국가기술자격 통계연보(2025년 실적) · 국가통계포털 종목별 시험현황",
+        "note": "필기 합격 후 응시자격 서류심사를 거쳐 실기에 응시합니다."
+      }
     },
     "검색광고마케터 1급 / GA4": {
       "issuer": "KAIT / Google",
@@ -536,7 +597,25 @@
       "eduRule": "open",
       "scheduleUrl": "https://www.ihd.or.kr",
       "difficulty": "비전공자 가능",
-      "scheduleSite": "한국디지털융합진흥원"
+      "scheduleSite": "한국디지털융합진흥원",
+      "fee": {
+        "total": 50000,
+        "parts": "1급 50,000(단일)",
+        "src": "KAIT 자격검정 종목 안내",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 1673,
+        "pilExam": 3285,
+        "silPass": null,
+        "silExam": null,
+        "final": 1673,
+        "year": 2025,
+        "src": "민간자격정보서비스 자격취득현황(한국정보통신진흥협회 검색광고마케터, 2025년 합산)",
+        "note": "1급 단일 시험입니다(민간등록자격)."
+      }
     },
     "전기기사": {
       "issuer": "한국산업인력공단(Q-Net)",
@@ -639,7 +718,25 @@
       "eduRule": "open",
       "scheduleUrl": "https://www.dataq.or.kr/www/accept/schedule.do",
       "difficulty": "비전공자 가능",
-      "scheduleSite": "KDATA"
+      "scheduleSite": "KDATA",
+      "fee": {
+        "total": 50000,
+        "parts": "단일 50,000",
+        "src": "KDATA 데이터자격검정 수수료",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 26121,
+        "pilExam": 62664,
+        "silPass": null,
+        "silExam": null,
+        "final": 26121,
+        "year": 2025,
+        "src": "민간자격정보서비스 자격취득현황(KDATA SQL 개발자, 2025년 4회 합산)",
+        "note": "민간자격정보서비스는 발급기관이 직접 입력한 값입니다."
+      }
     },
     "ADsP (데이터분석 준전문가)": {
       "issuer": "한국데이터산업진흥원(KDATA)",
@@ -654,7 +751,25 @@
       "eduRule": "open",
       "scheduleUrl": "https://www.dataq.or.kr/www/accept/schedule.do",
       "difficulty": "비전공자 가능",
-      "scheduleSite": "KDATA"
+      "scheduleSite": "KDATA",
+      "fee": {
+        "total": 50000,
+        "parts": "단일 50,000",
+        "src": "KDATA 데이터자격검정 수수료",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 48900,
+        "pilExam": 72708,
+        "silPass": null,
+        "silExam": null,
+        "final": 48900,
+        "year": 2025,
+        "src": "민간자격정보서비스 자격취득현황(KDATA 데이터분석 준전문가, 2025년 4회 합산)",
+        "note": "민간자격정보서비스는 발급기관이 직접 입력한 값입니다."
+      }
     },
     "일반기계기사": {
       "issuer": "한국산업인력공단(Q-Net)",
@@ -705,7 +820,14 @@
         "final": 345
       },
       "difficulty": "전공 지식 필요",
-      "scheduleSite": "Q-Net"
+      "scheduleSite": "Q-Net",
+      "fee": {
+        "total": 75100,
+        "parts": "필기 19,400 + 실기 55,700",
+        "src": "큐넷 화공기사(1110) 수수료",
+        "code": "1110",
+        "asOf": "2026-12-02"
+      }
     },
     "위험물산업기사": {
       "issuer": "한국산업인력공단(Q-Net)",
@@ -873,6 +995,24 @@
         "mode": "rolling",
         "text": "상시 접수 · 지점·시험일 선택",
         "asOf": "2026-12-02"
+      },
+      "fee": {
+        "total": 45500,
+        "parts": "필기 20,500 + 실기 25,000",
+        "src": "대한상공회의소 자격평가사업단 종목 안내(인터넷 접수 수수료 1,200 별도)",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "two",
+        "pilPass": 40760,
+        "pilExam": 151464,
+        "silPass": 14270,
+        "silExam": 161799,
+        "final": 14270,
+        "year": 2025,
+        "src": "2026 국가기술자격 통계연보(2025년 실적) · 대한상공회의소 시행",
+        "note": "상시검정이라 같은 사람이 여러 번 응시할 수 있어 응시 건 기준 비율입니다."
       }
     },
     "한국사능력검정시험 1급": {
@@ -888,7 +1028,25 @@
       "eduRule": "open",
       "scheduleUrl": "https://www.historyexam.go.kr",
       "difficulty": "비전공자 가능 · 암기 중심",
-      "scheduleSite": "국사편찬위원회"
+      "scheduleSite": "국사편찬위원회",
+      "fee": {
+        "total": 27000,
+        "parts": "심화 27,000(1~3급)",
+        "src": "국사편찬위원회 한국사능력검정시험 응시수수료",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 10558,
+        "pilExam": 61119,
+        "silPass": null,
+        "silExam": null,
+        "final": 10558,
+        "year": 2025,
+        "src": "국사편찬위원회 제76회 한국사능력검정시험 결과(2025.10.18 시행, 심화 응시자·1급 합격자)",
+        "note": "심화 시험 응시자 가운데 1급 합격자 비율입니다(2·3급 합격자 제외)."
+      }
     },
     "재경관리사": {
       "issuer": "삼일회계법인",
@@ -903,7 +1061,25 @@
       "eduRule": "open",
       "scheduleUrl": "https://www.samilexam.com",
       "difficulty": "회계 기초 필요",
-      "scheduleSite": "삼일회계법인"
+      "scheduleSite": "삼일회계법인",
+      "fee": {
+        "total": 70000,
+        "parts": "응시료 70,000(자격증 발급 5,000 별도)",
+        "src": "삼일회계법인 재경관리사 시험 안내",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 6117,
+        "pilExam": 24624,
+        "silPass": null,
+        "silExam": null,
+        "final": 6117,
+        "year": 2025,
+        "src": "민간자격정보서비스 자격취득현황(삼일회계법인 재경관리사, 2025년 8회 합산)",
+        "note": "세 과목 각 70점 이상이어야 합격합니다."
+      }
     },
     "국제무역사 1급": {
       "issuer": "한국무역협회",
@@ -918,7 +1094,25 @@
       "eduRule": "open",
       "scheduleUrl": "https://academy.kita.net",
       "difficulty": "무역 실무 기초 필요",
-      "scheduleSite": "한국무역협회"
+      "scheduleSite": "한국무역협회",
+      "fee": {
+        "total": 55000,
+        "parts": "1회 55,000(VAT 포함)",
+        "src": "한국무역협회 무역아카데미 시험 안내",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 3144,
+        "pilExam": 10918,
+        "silPass": null,
+        "silExam": null,
+        "final": 3144,
+        "year": 2025,
+        "src": "민간자격정보서비스 자격취득현황(한국무역협회 국제무역사, 2025년 합산)",
+        "note": "민간자격정보서비스는 발급기관이 직접 입력한 값입니다."
+      }
     },
     "GTQ 1급 (포토샵)": {
       "issuer": "한국생산성본부(KPC)",
@@ -938,6 +1132,24 @@
         "mode": "rolling",
         "text": "매월 1회 접수(회차 공지 확인)",
         "asOf": "2026-12-02"
+      },
+      "fee": {
+        "total": 42000,
+        "parts": "실기 42,000(1급)",
+        "src": "한국생산성본부 GTQ 응시료 안내",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 25478,
+        "pilExam": 38185,
+        "silPass": null,
+        "silExam": null,
+        "final": 25478,
+        "year": 2025,
+        "src": "민간자격정보서비스 자격취득현황(한국생산성본부 GTQ 1급, 2025년 12회 합산)",
+        "note": "필기 없이 실기만 보는 단일 시험입니다."
       }
     },
     "웹디자인개발기능사": {
@@ -960,7 +1172,14 @@
         "final": 1236
       },
       "difficulty": "비전공자 가능 · 실기 작업형",
-      "scheduleSite": "Q-Net"
+      "scheduleSite": "Q-Net",
+      "fee": {
+        "total": 34600,
+        "parts": "필기 14,500 + 실기 20,100",
+        "src": "큐넷 웹디자인개발기능사(7798) 수수료",
+        "code": "7798",
+        "asOf": "2026-12-02"
+      }
     },
     "보건의료정보관리사 / BLS": {
       "issuer": "국시원 / 대한심폐소생협회",
@@ -976,7 +1195,25 @@
       "scheduleUrl": "https://www.kuksiwon.or.kr",
       "examNote": "BLS는 이수형(합격 개념 없음) · 국시 합격률은 국시원 공지 확인",
       "difficulty": "전공 지식 필요 · 국시 대비",
-      "scheduleSite": "국시원"
+      "scheduleSite": "국시원",
+      "fee": {
+        "total": 110000,
+        "parts": "필기 110,000(단일)",
+        "src": "한국보건의료인국가시험원 시행계획 공고",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 1190,
+        "pilExam": 2075,
+        "silPass": null,
+        "silExam": null,
+        "final": 1190,
+        "year": 2025,
+        "src": "한국보건의료인국가시험원 제42회 보건의료정보관리사 국가시험(2025.12.6 시행) 결과",
+        "note": "국가시험 단일 필기로 합격이 결정됩니다."
+      }
     },
     "사회복지사 1급": {
       "issuer": "한국산업인력공단(Q-Net)",
@@ -991,7 +1228,25 @@
       "eduRule": "custom",
       "scheduleUrl": "https://www.q-net.or.kr/man001.do?gbn=1&gSite=Q",
       "difficulty": "전공 과목 이수 필요",
-      "scheduleSite": "Q-Net"
+      "scheduleSite": "Q-Net",
+      "fee": {
+        "total": 25000,
+        "parts": "필기 25,000(단일)",
+        "src": "큐넷 사회복지사 1급 수수료(사회복지사업법 제12조③)",
+        "code": "",
+        "asOf": "2026-12-02"
+      },
+      "stats": {
+        "mode": "single",
+        "pilPass": 9830,
+        "pilExam": 25305,
+        "silPass": null,
+        "silExam": null,
+        "final": 9830,
+        "year": 2025,
+        "src": "큐넷 사회복지사 1급 통계자료(~2026), 제23회(2025.1.11 시행)",
+        "note": "제24회(2026.1.17)는 응시 24,783명·합격 9,192명(37.1%)입니다."
+      }
     },
     "식품안전기사": {
       "issuer": "한국산업인력공단(Q-Net)",
@@ -2160,6 +2415,16 @@
         ],
         "note": "3~4주 단기 취득 · 데이터 스펙 보강",
         "rankReason": "3~4주로 데이터 스펙을 보강하는 3순위 선택지예요."
+      },
+      {
+        "cert": "산업안전기사",
+        "prio": 3,
+        "goals": [
+          "major_corp",
+          "mid_corp"
+        ],
+        "note": "팹 안전관리자 선임·설비 셋업 안전 업무로 넓힐 때",
+        "rankReason": "팹은 안전관리자 선임 대상 사업장이라 공정·설비 안전(EHS)으로 넓힐 때 가산이 돼요."
       }
     ],
     "cs": [
@@ -3052,6 +3317,149 @@
       "f": 4648,
       "pe": 11679,
       "se": 7846
+    },
+    "물류관리사": {
+      "p": 33.4,
+      "pe": 7948,
+      "s": null,
+      "se": null,
+      "f": 2653,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 큐넷",
+      "src": "큐넷 물류관리사 자격시험 통계 현황(2021~2025), 제29회(2025.7.26 시행)"
+    },
+    "정보보안기사": {
+      "p": 38.2,
+      "pe": 7899,
+      "s": 23.6,
+      "se": 4832,
+      "f": 1139,
+      "mode": "two",
+      "year": 2025,
+      "tag": "2025 KCA",
+      "src": "한국방송통신전파진흥원(KCA) 자격검정통계 종목별 필·실기시험 현황(2025년)"
+    },
+    "빅데이터분석기사": {
+      "p": 52.8,
+      "pe": 16538,
+      "s": 62.4,
+      "se": 9370,
+      "f": 5844,
+      "mode": "two",
+      "year": 2025,
+      "tag": "2025 큐넷",
+      "src": "2026 국가기술자격 통계연보(2025년 실적) · 국가통계포털 종목별 시험현황"
+    },
+    "컴퓨터활용능력 1급": {
+      "p": 26.9,
+      "pe": 151464,
+      "s": 8.8,
+      "se": 161799,
+      "f": 14270,
+      "mode": "two",
+      "year": 2025,
+      "tag": "2025 큐넷",
+      "src": "2026 국가기술자격 통계연보(2025년 실적) · 대한상공회의소 시행"
+    },
+    "한국사능력검정시험 1급": {
+      "p": 17.3,
+      "pe": 61119,
+      "s": null,
+      "se": null,
+      "f": 10558,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 국사편찬위",
+      "src": "국사편찬위원회 제76회 한국사능력검정시험 결과(2025.10.18 시행, 심화 응시자·1급 합격자)"
+    },
+    "SQLD (SQL개발자)": {
+      "p": 41.7,
+      "pe": 62664,
+      "s": null,
+      "se": null,
+      "f": 26121,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 민간자격정보",
+      "src": "민간자격정보서비스 자격취득현황(KDATA SQL 개발자, 2025년 4회 합산)"
+    },
+    "ADsP (데이터분석 준전문가)": {
+      "p": 67.3,
+      "pe": 72708,
+      "s": null,
+      "se": null,
+      "f": 48900,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 민간자격정보",
+      "src": "민간자격정보서비스 자격취득현황(KDATA 데이터분석 준전문가, 2025년 4회 합산)"
+    },
+    "재경관리사": {
+      "p": 24.8,
+      "pe": 24624,
+      "s": null,
+      "se": null,
+      "f": 6117,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 민간자격정보",
+      "src": "민간자격정보서비스 자격취득현황(삼일회계법인 재경관리사, 2025년 8회 합산)"
+    },
+    "GTQ 1급 (포토샵)": {
+      "p": 66.7,
+      "pe": 38185,
+      "s": null,
+      "se": null,
+      "f": 25478,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 민간자격정보",
+      "src": "민간자격정보서비스 자격취득현황(한국생산성본부 GTQ 1급, 2025년 12회 합산)"
+    },
+    "국제무역사 1급": {
+      "p": 28.8,
+      "pe": 10918,
+      "s": null,
+      "se": null,
+      "f": 3144,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 민간자격정보",
+      "src": "민간자격정보서비스 자격취득현황(한국무역협회 국제무역사, 2025년 합산)"
+    },
+    "검색광고마케터 1급 / GA4": {
+      "p": 50.9,
+      "pe": 3285,
+      "s": null,
+      "se": null,
+      "f": 1673,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 민간자격정보",
+      "src": "민간자격정보서비스 자격취득현황(한국정보통신진흥협회 검색광고마케터, 2025년 합산)"
+    },
+    "보건의료정보관리사 / BLS": {
+      "p": 57.3,
+      "pe": 2075,
+      "s": null,
+      "se": null,
+      "f": 1190,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 국시원",
+      "src": "한국보건의료인국가시험원 제42회 보건의료정보관리사 국가시험(2025.12.6 시행) 결과"
+    },
+    "사회복지사 1급": {
+      "p": 38.9,
+      "pe": 25305,
+      "s": null,
+      "se": null,
+      "f": 9830,
+      "mode": "single",
+      "year": 2025,
+      "tag": "2025 큐넷",
+      "src": "큐넷 사회복지사 1급 통계자료(~2026), 제23회(2025.1.11 시행)"
     }
   },
   "sqf_keyword_rules": [
@@ -3158,8 +3566,10 @@
       "식품기사 → 식품안전기사(2025년 개편, 큐넷 종목 안내 문구)"
     ],
     "no_stats": "큐넷 통계연보에 없는 종목(민간·국가공인·국가전문자격 등)은 합격률 수치를 표시하지 않음",
-    "fee": "응시료는 2026-12-02 기준 큐넷 종목별 수수료·주관기관 공식 안내에서 확인한 필기 1회 + 실기 1회 합계입니다. 확인하지 못한 종목은 표시하지 않습니다.",
-    "sample_rule": "합격률은 필기·실기 각각 응시자 수가 MIN_SAMPLE(100명) 이상일 때만 수치를 표시하고, 그보다 적으면 '응시자 적어 통계 참고 어려움'으로만 안내합니다."
+    "fee": "응시료는 2026-12-02 기준 각 주관기관 공식 안내(큐넷·KCA·KDATA·대한상공회의소·국사편찬위원회·국시원·삼일회계법인·한국무역협회·한국생산성본부·KAIT·금융연수원·한국재무설계협회)에서 확인한 1회 응시료입니다. 확인하지 못한 종목은 표시하지 않습니다.",
+    "sample_rule": "합격률은 필기·실기 각각 응시자 수가 MIN_SAMPLE(100명) 이상일 때만 수치를 표시하고, 그보다 적으면 '응시자 적어 통계 참고 어려움'으로만 안내합니다.",
+    "stats_2025": "합격률·응시자 수는 2025년 시행 회차 기준 1차 공식 자료입니다. 국가기술자격은 국가기술자격 통계연보(큐넷)·KCA, 그 밖의 자격은 주관기관 발표와 민간자격정보서비스 자격취득현황을 씁니다. 단일 시험 종목은 필기·실기 구분 없이 한 줄로 표시합니다.",
+    "national_usage": "전국 채용공고 활용 통계는 고용노동부·한국산업인력공단 「채용시장에서의 국가기술자격 활용도」(2024-11-27 발표, 2023년 고용24 채용공고 1,674,560건 분석)를 그대로 옮겼습니다. 직무별 표본과 모수가 달라 순위 계산에는 쓰지 않고 참고로만 표시합니다."
   },
   "constants": {
     "MIN_SAMPLE": 100,

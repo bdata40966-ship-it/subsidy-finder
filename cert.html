@@ -1036,7 +1036,6 @@
       <div class="fsec">
         <div class="fsec-head">
           <span class="fnum">3</span><h2>최종학력 · 경력</h2>
-          <span class="fhint">응시자격 안내</span>
         </div>
         <div class="chips" id="eduChips" role="group" aria-label="최종학력 및 경력">
           <button class="chip" type="button" data-edu="hs" aria-pressed="false">고졸 · 기타</button>
@@ -2918,7 +2917,25 @@ const CERTS = {
     eduRule: "open",
     scheduleUrl: "https://www.q-net.or.kr/man001.do?gId=61&gSite=L&id=",
     difficulty: "전공 무관 · 암기 비중 높음",
-    scheduleSite: "Q-Net"
+    scheduleSite: "Q-Net",
+    fee: {
+      total: 20000,
+      parts: "단일 필기 20,000",
+      src: "큐넷 물류관리사 수수료(물류정책기본법 시행규칙 제13조)",
+      code: "9746",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 2653,
+      pilExam: 7948,
+      silPass: null,
+      silExam: null,
+      final: 2653,
+      year: 2025,
+      src: "큐넷 물류관리사 자격시험 통계 현황(2021~2025), 제29회(2025.7.26 시행)",
+      note: "단일 필기시험으로 합격이 결정되는 국가전문자격입니다."
+    }
   },
   "신용분석사 / AFPK": {
     issuer: "한국금융연수원 / FPSB",
@@ -2933,7 +2950,14 @@ const CERTS = {
     eduRule: "open",
     scheduleUrl: "https://www.kbi.or.kr",
     difficulty: "경제·회계 기초 필요",
-    scheduleSite: "한국금융연수원"
+    scheduleSite: "한국금융연수원",
+    fee: {
+      total: 66000,
+      parts: "전과목 66,000(신용분석사·AFPK 각각)",
+      src: "한국금융연수원 신용분석사·한국재무설계협회 AFPK 응시료 안내",
+      code: "",
+      asOf: "2026-12-02"
+    }
   },
   "정보보안기사": {
     issuer: "한국방송통신전파진흥원(KCA)",
@@ -2948,7 +2972,25 @@ const CERTS = {
     eduRule: "engineer-no-major",
     scheduleUrl: "https://www.cq.or.kr",
     difficulty: "전공 기초 필요 · 실기 난이도 높음",
-    scheduleSite: "KCA"
+    scheduleSite: "KCA",
+    fee: {
+      total: 42000,
+      parts: "필기 19,400 + 실기 22,600",
+      src: "KCA 정보보안기사 국가기술자격검정 안내",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "two",
+      pilPass: 3019,
+      pilExam: 7899,
+      silPass: 1139,
+      silExam: 4832,
+      final: 1139,
+      year: 2025,
+      src: "한국방송통신전파진흥원(KCA) 자격검정통계 종목별 필·실기시험 현황(2025년)",
+      note: "국가기술자격 기사 중 시행기관이 KCA인 종목입니다."
+    }
   },
   "빅데이터분석기사": {
     issuer: "한국데이터산업진흥원(KDATA)",
@@ -2963,7 +3005,25 @@ const CERTS = {
     eduRule: "engineer-no-major",
     scheduleUrl: "https://www.dataq.or.kr/www/accept/schedule.do",
     difficulty: "파이썬 실습 필요",
-    scheduleSite: "KDATA"
+    scheduleSite: "KDATA",
+    fee: {
+      total: 58600,
+      parts: "필기 17,800 + 실기 40,800",
+      src: "KDATA 데이터자격검정 수수료",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "two",
+      pilPass: 8724,
+      pilExam: 16538,
+      silPass: 5844,
+      silExam: 9370,
+      final: 5844,
+      year: 2025,
+      src: "2026 국가기술자격 통계연보(2025년 실적) · 국가통계포털 종목별 시험현황",
+      note: "필기 합격 후 응시자격 서류심사를 거쳐 실기에 응시합니다."
+    }
   },
   "검색광고마케터 1급 / GA4": {
     issuer: "KAIT / Google",
@@ -2978,7 +3038,25 @@ const CERTS = {
     eduRule: "open",
     scheduleUrl: "https://www.ihd.or.kr",
     difficulty: "비전공자 가능",
-    scheduleSite: "한국디지털융합진흥원"
+    scheduleSite: "한국디지털융합진흥원",
+    fee: {
+      total: 50000,
+      parts: "1급 50,000(단일)",
+      src: "KAIT 자격검정 종목 안내",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 1673,
+      pilExam: 3285,
+      silPass: null,
+      silExam: null,
+      final: 1673,
+      year: 2025,
+      src: "민간자격정보서비스 자격취득현황(한국정보통신진흥협회 검색광고마케터, 2025년 합산)",
+      note: "1급 단일 시험입니다(민간등록자격)."
+    }
   },
   "전기기사": {
     issuer: "한국산업인력공단(Q-Net)",
@@ -3081,7 +3159,25 @@ const CERTS = {
     eduRule: "open",
     scheduleUrl: "https://www.dataq.or.kr/www/accept/schedule.do",
     difficulty: "비전공자 가능",
-    scheduleSite: "KDATA"
+    scheduleSite: "KDATA",
+    fee: {
+      total: 50000,
+      parts: "단일 50,000",
+      src: "KDATA 데이터자격검정 수수료",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 26121,
+      pilExam: 62664,
+      silPass: null,
+      silExam: null,
+      final: 26121,
+      year: 2025,
+      src: "민간자격정보서비스 자격취득현황(KDATA SQL 개발자, 2025년 4회 합산)",
+      note: "민간자격정보서비스는 발급기관이 직접 입력한 값입니다."
+    }
   },
   "ADsP (데이터분석 준전문가)": {
     issuer: "한국데이터산업진흥원(KDATA)",
@@ -3096,7 +3192,25 @@ const CERTS = {
     eduRule: "open",
     scheduleUrl: "https://www.dataq.or.kr/www/accept/schedule.do",
     difficulty: "비전공자 가능",
-    scheduleSite: "KDATA"
+    scheduleSite: "KDATA",
+    fee: {
+      total: 50000,
+      parts: "단일 50,000",
+      src: "KDATA 데이터자격검정 수수료",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 48900,
+      pilExam: 72708,
+      silPass: null,
+      silExam: null,
+      final: 48900,
+      year: 2025,
+      src: "민간자격정보서비스 자격취득현황(KDATA 데이터분석 준전문가, 2025년 4회 합산)",
+      note: "민간자격정보서비스는 발급기관이 직접 입력한 값입니다."
+    }
   },
   "일반기계기사": {
     issuer: "한국산업인력공단(Q-Net)",
@@ -3147,7 +3261,14 @@ const CERTS = {
       final: 345
     },
     difficulty: "전공 지식 필요",
-    scheduleSite: "Q-Net"
+    scheduleSite: "Q-Net",
+    fee: {
+      total: 75100,
+      parts: "필기 19,400 + 실기 55,700",
+      src: "큐넷 화공기사(1110) 수수료",
+      code: "1110",
+      asOf: "2026-12-02"
+    }
   },
   "위험물산업기사": {
     issuer: "한국산업인력공단(Q-Net)",
@@ -3315,6 +3436,24 @@ const CERTS = {
       mode: "rolling",
       text: "상시 접수 · 지점·시험일 선택",
       asOf: "2026-12-02"
+    },
+    fee: {
+      total: 45500,
+      parts: "필기 20,500 + 실기 25,000",
+      src: "대한상공회의소 자격평가사업단 종목 안내(인터넷 접수 수수료 1,200 별도)",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "two",
+      pilPass: 40760,
+      pilExam: 151464,
+      silPass: 14270,
+      silExam: 161799,
+      final: 14270,
+      year: 2025,
+      src: "2026 국가기술자격 통계연보(2025년 실적) · 대한상공회의소 시행",
+      note: "상시검정이라 같은 사람이 여러 번 응시할 수 있어 응시 건 기준 비율입니다."
     }
   },
   "한국사능력검정시험 1급": {
@@ -3330,7 +3469,25 @@ const CERTS = {
     eduRule: "open",
     scheduleUrl: "https://www.historyexam.go.kr",
     difficulty: "비전공자 가능 · 암기 중심",
-    scheduleSite: "국사편찬위원회"
+    scheduleSite: "국사편찬위원회",
+    fee: {
+      total: 27000,
+      parts: "심화 27,000(1~3급)",
+      src: "국사편찬위원회 한국사능력검정시험 응시수수료",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 10558,
+      pilExam: 61119,
+      silPass: null,
+      silExam: null,
+      final: 10558,
+      year: 2025,
+      src: "국사편찬위원회 제76회 한국사능력검정시험 결과(2025.10.18 시행, 심화 응시자·1급 합격자)",
+      note: "심화 시험 응시자 가운데 1급 합격자 비율입니다(2·3급 합격자 제외)."
+    }
   },
   "재경관리사": {
     issuer: "삼일회계법인",
@@ -3345,7 +3502,25 @@ const CERTS = {
     eduRule: "open",
     scheduleUrl: "https://www.samilexam.com",
     difficulty: "회계 기초 필요",
-    scheduleSite: "삼일회계법인"
+    scheduleSite: "삼일회계법인",
+    fee: {
+      total: 70000,
+      parts: "응시료 70,000(자격증 발급 5,000 별도)",
+      src: "삼일회계법인 재경관리사 시험 안내",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 6117,
+      pilExam: 24624,
+      silPass: null,
+      silExam: null,
+      final: 6117,
+      year: 2025,
+      src: "민간자격정보서비스 자격취득현황(삼일회계법인 재경관리사, 2025년 8회 합산)",
+      note: "세 과목 각 70점 이상이어야 합격합니다."
+    }
   },
   "국제무역사 1급": {
     issuer: "한국무역협회",
@@ -3360,7 +3535,25 @@ const CERTS = {
     eduRule: "open",
     scheduleUrl: "https://academy.kita.net",
     difficulty: "무역 실무 기초 필요",
-    scheduleSite: "한국무역협회"
+    scheduleSite: "한국무역협회",
+    fee: {
+      total: 55000,
+      parts: "1회 55,000(VAT 포함)",
+      src: "한국무역협회 무역아카데미 시험 안내",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 3144,
+      pilExam: 10918,
+      silPass: null,
+      silExam: null,
+      final: 3144,
+      year: 2025,
+      src: "민간자격정보서비스 자격취득현황(한국무역협회 국제무역사, 2025년 합산)",
+      note: "민간자격정보서비스는 발급기관이 직접 입력한 값입니다."
+    }
   },
   "GTQ 1급 (포토샵)": {
     issuer: "한국생산성본부(KPC)",
@@ -3380,6 +3573,24 @@ const CERTS = {
       mode: "rolling",
       text: "매월 1회 접수(회차 공지 확인)",
       asOf: "2026-12-02"
+    },
+    fee: {
+      total: 42000,
+      parts: "실기 42,000(1급)",
+      src: "한국생산성본부 GTQ 응시료 안내",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 25478,
+      pilExam: 38185,
+      silPass: null,
+      silExam: null,
+      final: 25478,
+      year: 2025,
+      src: "민간자격정보서비스 자격취득현황(한국생산성본부 GTQ 1급, 2025년 12회 합산)",
+      note: "필기 없이 실기만 보는 단일 시험입니다."
     }
   },
   "웹디자인개발기능사": {
@@ -3402,7 +3613,14 @@ const CERTS = {
       final: 1236
     },
     difficulty: "비전공자 가능 · 실기 작업형",
-    scheduleSite: "Q-Net"
+    scheduleSite: "Q-Net",
+    fee: {
+      total: 34600,
+      parts: "필기 14,500 + 실기 20,100",
+      src: "큐넷 웹디자인개발기능사(7798) 수수료",
+      code: "7798",
+      asOf: "2026-12-02"
+    }
   },
   "보건의료정보관리사 / BLS": {
     issuer: "국시원 / 대한심폐소생협회",
@@ -3418,7 +3636,25 @@ const CERTS = {
     scheduleUrl: "https://www.kuksiwon.or.kr",
     examNote: "BLS는 이수형(합격 개념 없음) · 국시 합격률은 국시원 공지 확인",
     difficulty: "전공 지식 필요 · 국시 대비",
-    scheduleSite: "국시원"
+    scheduleSite: "국시원",
+    fee: {
+      total: 110000,
+      parts: "필기 110,000(단일)",
+      src: "한국보건의료인국가시험원 시행계획 공고",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 1190,
+      pilExam: 2075,
+      silPass: null,
+      silExam: null,
+      final: 1190,
+      year: 2025,
+      src: "한국보건의료인국가시험원 제42회 보건의료정보관리사 국가시험(2025.12.6 시행) 결과",
+      note: "국가시험 단일 필기로 합격이 결정됩니다."
+    }
   },
   "사회복지사 1급": {
     issuer: "한국산업인력공단(Q-Net)",
@@ -3433,7 +3669,25 @@ const CERTS = {
     eduRule: "custom",
     scheduleUrl: "https://www.q-net.or.kr/man001.do?gbn=1&gSite=Q",
     difficulty: "전공 과목 이수 필요",
-    scheduleSite: "Q-Net"
+    scheduleSite: "Q-Net",
+    fee: {
+      total: 25000,
+      parts: "필기 25,000(단일)",
+      src: "큐넷 사회복지사 1급 수수료(사회복지사업법 제12조③)",
+      code: "",
+      asOf: "2026-12-02"
+    },
+    stats: {
+      mode: "single",
+      pilPass: 9830,
+      pilExam: 25305,
+      silPass: null,
+      silExam: null,
+      final: 9830,
+      year: 2025,
+      src: "큐넷 사회복지사 1급 통계자료(~2026), 제23회(2025.1.11 시행)",
+      note: "제24회(2026.1.17)는 응시 24,783명·합격 9,192명(37.1%)입니다."
+    }
   },
   "식품안전기사": {
     issuer: "한국산업인력공단(Q-Net)",
@@ -4603,6 +4857,16 @@ const MAJOR_RECS = {
       ],
       note: "3~4주 단기 취득 · 데이터 스펙 보강",
       rankReason: "3~4주로 데이터 스펙을 보강하는 3순위 선택지예요."
+    },
+    {
+      cert: "산업안전기사",
+      prio: 3,
+      goals: [
+        "major_corp",
+        "mid_corp"
+      ],
+      note: "팹 안전관리자 선임·설비 셋업 안전 업무로 넓힐 때",
+      rankReason: "팹은 안전관리자 선임 대상 사업장이라 공정·설비 안전(EHS)으로 넓힐 때 가산이 돼요."
     }
   ],
   cs: [
@@ -5798,6 +6062,10 @@ function openCertModal(certName, recNote, prio) {
  */
 const RANKING_EVIDENCE = [ { "jobId": "elec", "certId": "electrical-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "전기안전관리자 선임 자격(전기안전관리법 제22조·시행규칙 별표 8, 자격 취득 후 실무경력 요건 별도)", "targetGroup": "all", "collectedAt": "2026-12", "source": "전기안전관리법 제22조·시행규칙 별표 8 (국가법령정보센터, 2026-12 확인)", "note": "전기기사는 모든 전기설비는 실무경력 2년 이상, 10만V 미만·2,000kW 미만 설비는 1년 이상 기준에 이름이 적혀 있습니다." }, { "jobId": "elec", "certId": "electrical-construction-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "전기공사 시공관리책임자 지정 대상(전기공사업법 제16조·제17조, 전기공사기술자 인정 필요)", "targetGroup": "all", "collectedAt": "2026-12", "source": "전기공사업법 제16조·제17조, 같은 법 시행령 별표 4·4의2 (국가법령정보센터, 2026-12 확인)", "note": "자격증만으로는 부족하고 전기공사기술자 인정(경력수첩)을 받아야 시공관리책임자가 될 수 있습니다. 등급에 따라 맡을 수 있는 전압 범위가 달라집니다." }, { "jobId": "safety", "certId": "industrial-safety-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "안전관리자 선임 자격(산업안전보건법 시행령 제17조·별표 4 제2호)", "targetGroup": "all", "collectedAt": "2026-12", "source": "산업안전보건법 시행령 제17조·별표 4 (국가법령정보센터, 2026-12 확인)", "note": "별표 4 제2호는 '산업안전산업기사 이상'으로 적혀 있어 산업안전기사가 포함됩니다. 상시근로자 500명 이상 사업장은 기사급이 1명 이상 필요합니다." }, { "jobId": "safety", "certId": "hazardous-materials-industrial", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "위험물안전관리자 선임 자격(위험물안전관리법 시행령 제13조·별표 6)", "targetGroup": "all", "collectedAt": "2026-12", "source": "위험물안전관리법 시행령 제11조·제13조·별표 5·별표 6 (국가법령정보센터, 2026-12 확인)", "note": "제조소등의 종류·규모에 따라 위험물산업기사 이상이 안전관리자 자격에 들어갑니다." }, { "jobId": "safety", "certId": "air-environment-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "대기환경기술인 임명 자격(환경기술 및 환경산업 지원법 시행령 별표 3, 대기 1종 사업장 1명 이상)", "targetGroup": "all", "collectedAt": "2026-12", "source": "환경기술 및 환경산업 지원법 시행령 제10조·별표 3 (국가법령정보센터, 2026-12 확인)", "note": "연간 대기오염물질 발생량 80톤 이상(1종) 사업장은 대기환경기사가 1명 이상 필요합니다." }, { "jobId": "safety", "certId": "water-quality-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "수질환경기술인 임명 자격(환경기술 및 환경산업 지원법 시행령 별표 3, 수질 1종 사업장 1명 이상)", "targetGroup": "all", "collectedAt": "2026-12", "source": "환경기술 및 환경산업 지원법 시행령 제10조·별표 3 (국가법령정보센터, 2026-12 확인)", "note": "1일 폐수배출량 2,000㎥ 이상(1종) 사업장은 수질환경기사가 1명 이상 필요합니다." }, { "jobId": "chem", "certId": "chemical-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "유해화학물질관리자 자격(화학물질관리법 시행령 제12조 제2항 제2호)", "targetGroup": "all", "collectedAt": "2026-12", "source": "화학물질관리법 제32조, 같은 법 시행령 제12조 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "chem", "certId": "hazardous-materials-industrial", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "위험물안전관리자·유해화학물질관리자 자격(위험물안전관리법 시행령 별표 6, 화학물질관리법 시행령 제12조 제2항 제3호)", "targetGroup": "all", "collectedAt": "2026-12", "source": "위험물안전관리법 시행령 별표 6, 화학물질관리법 시행령 제12조 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "chem", "certId": "industrial-safety-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "mid", "legalRequirement": true, "legalNote": "유해화학물질관리자 자격(화학물질관리법 시행령 제12조 제2항 제2호)", "targetGroup": "all", "collectedAt": "2026-12", "source": "화학물질관리법 시행령 제12조 제2항 제2호 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "energy_nuclear", "certId": "electrical-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "전기안전관리자 선임 자격(전기안전관리법 제22조·시행규칙 별표 8, 발전·송배전설비 포함)", "targetGroup": "all", "collectedAt": "2026-12", "source": "전기안전관리법 제22조·시행규칙 별표 8 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "energy_nuclear", "certId": "air-environment-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "대기환경기술인 임명 자격(환경기술 및 환경산업 지원법 시행령 별표 3, 대기 1종 사업장 1명 이상)", "targetGroup": "all", "collectedAt": "2026-12", "source": "환경기술 및 환경산업 지원법 시행령 제10조·별표 3 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "energy_nuclear", "certId": "water-quality-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "수질환경기술인 임명 자격(환경기술 및 환경산업 지원법 시행령 별표 3, 수질 1종 사업장 1명 이상)", "targetGroup": "all", "collectedAt": "2026-12", "source": "환경기술 및 환경산업 지원법 시행령 제10조·별표 3 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "mech", "certId": "general-mechanical-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "기계설비유지관리자 자격(기계설비법 시행령 제15조·별표 5의2, 일반기계 분야 기사)", "targetGroup": "all", "collectedAt": "2026-12", "source": "기계설비법 제15조, 같은 법 시행령 별표 5의2 (국가법령정보센터, 2026-12 확인)", "note": "기사 자격만으로는 초급이고, 실무경력에 따라 등급이 올라갑니다." }, { "jobId": "arch", "certId": "architectural-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "건축공사업 등록기준 기술능력(건설산업기본법 시행령 제13조·별표 2, 건축기사 2명 포함)", "targetGroup": "all", "collectedAt": "2026-12", "source": "건설산업기본법 시행령 제13조·별표 2 (국가법령정보센터, 2026-12 확인)", "note": "회사가 건축공사업을 등록하려면 상시 근무 건축기사가 2명 포함돼야 하는 기준입니다. 개인 채용 공고의 필수 요건과는 다릅니다." }, { "jobId": "arch", "certId": "civil-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "토목공사업 등록기준 기술능력(건설산업기본법 시행령 제13조·별표 2, 토목기사 2명 포함)", "targetGroup": "all", "collectedAt": "2026-12", "source": "건설산업기본법 시행령 제13조·별표 2 (국가법령정보센터, 2026-12 확인)", "note": "회사가 토목공사업을 등록하려면 상시 근무 토목기사가 2명 포함돼야 하는 기준입니다. 개인 채용 공고의 필수 요건과는 다릅니다." }, { "jobId": "edu_welfare", "certId": "social-worker-1", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "사회복지시설 사회복지사 채용 의무(사회복지사업법 제13조)", "targetGroup": "all", "collectedAt": "2026-12", "source": "사회복지사업법 제13조, 같은 법 시행령 별표 1 (국가법령정보센터, 2026-12 확인)", "note": "사회복지 프로그램 개발·운영, 입소자 생활지도, 상담 업무는 사회복지사로 채용해야 합니다(1급·2급 모두 해당)." } ];
 
+/* 전국 채용공고 활용 통계(고용노동부·한국산업인력공단, 2023년 고용24 공고 분석).
+ * 직무별 표본과 모수가 달라 티어 계산에는 쓰지 않고, 카드와 /method 에 참고로만 표시합니다. */
+const NATIONAL_USAGE = { "title": "「채용시장에서의 국가기술자격 활용도」 분석 결과", "publisher": "고용노동부·한국산업인력공단", "publishedAt": "2024-11-27", "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=17284", "period": "2023", "populationPostings": 1674560, "certifiedPostings": 127612, "shareOfAllPostings": 0.0762, "basis": "고용24 2023년 전체 채용공고 가운데 국가기술자격을 채용요건·우대로 적은 공고", "note": "비중은 전체 공고(1,674,560건)가 아니라 자격을 요건·우대로 적은 공고(127,612건)를 분모로 한 값입니다. 직무별로 수집한 표본과 모수가 달라 티어 순위에는 쓰지 않고, 카드의 전국 참고 줄과 /method 표에만 표시합니다.", "certs": [ { "certId": "electrical-engineer", "rank": 3, "count": 6910, "share": 0.054 }, { "certId": "architectural-engineer", "rank": 4, "count": 6820, "share": 0.053 }, { "certId": "civil-engineer", "rank": 7, "count": 4769, "share": 0.037 }, { "certId": "information-processing-engineer", "rank": 11, "count": 2025, "share": 0.016 }, { "certId": "industrial-safety-engineer", "rank": 12, "count": 1993, "share": 0.016 }, { "certId": "air-environment-engineer", "rank": 17, "count": 1426, "share": 0.011 } ] };
+
 /* 근거 데이터의 certId(slug) → 자격증명. 카드와 조인할 때 씁니다. */
 const CERT_SLUG_TO_NAME = { "logistics-manager": "물류관리사", "credit-analyst-afpk": "신용분석사 / AFPK", "information-security-engineer": "정보보안기사", "bigdata-analysis-engineer": "빅데이터분석기사", "search-ad-marketer-ga4": "검색광고마케터 1급 / GA4", "electrical-engineer": "전기기사", "electronics-engineer": "전자기사", "information-processing-engineer": "정보처리기사", "sqld": "SQLD (SQL개발자)", "adsp": "ADsP (데이터분석 준전문가)", "general-mechanical-engineer": "일반기계기사", "chemical-engineer": "화공기사", "hazardous-materials-industrial": "위험물산업기사", "industrial-safety-engineer": "산업안전기사", "quality-management-engineer": "품질경영기사", "architectural-engineer": "건축기사", "civil-engineer": "토목기사", "computer-literacy-1": "컴퓨터활용능력 1급", "korean-history-1": "한국사능력검정시험 1급", "business-accounting-manager": "재경관리사", "international-trade-1": "국제무역사 1급", "gtq-1-photoshop": "GTQ 1급 (포토샵)", "web-design-development-craftsman": "웹디자인개발기능사", "health-medical-info-manager-bls": "보건의료정보관리사 / BLS", "social-worker-1": "사회복지사 1급", "food-safety-engineer": "식품안전기사", "air-environment-engineer": "대기환경기사", "water-quality-engineer": "수질환경기사", "semiconductor-custom-layout": "반도체커스텀레이아웃산업기사", "semiconductor-equipment-maintenance": "반도체설비보전기능사", "electrical-construction-engineer": "전기공사기사", "opic": "오픽(OPIc)", "toeic-speaking": "토익스피킹(TOEIC Speaking)" };
 
@@ -5812,7 +6080,7 @@ const CERT_SLUG_TO_NAME = { "logistics-manager": "물류관리사", "credit-anal
  */
 const TIER_CONFIG = {"MIN_SAMPLE": 20, "TIER1_RATIO": 0.3, "TIER2_RATIO": 0.1, "FALLBACK_MODE": true};
 
-const QNET_2025 = { "전기기사": { "p": 30.0, "s": 33.2, "f": 13857, "pe": 63601, "se": 41737 }, "전자기사": { "p": 7.2, "s": 30.8, "f": 12, "pe": 664, "se": 39 }, "정보처리기사": { "p": 65.1, "s": 22.1, "f": 16301, "pe": 66106, "se": 73664 }, "일반기계기사": { "p": 25.0, "s": 44.1, "f": 1944, "pe": 12587, "se": 4408 }, "화공기사": { "p": 23.6, "s": 25.6, "f": 345, "pe": 2702, "se": 1350 }, "위험물산업기사": { "p": 50.9, "s": 51.2, "f": 10584, "pe": 29906, "se": 20655 }, "산업안전기사": { "p": 45.2, "s": 67.2, "f": 31080, "pe": 89673, "se": 46242 }, "품질경영기사": { "p": 37.4, "s": 37.8, "f": 917, "pe": 4752, "se": 2429 }, "건축기사": { "p": 41.8, "s": 27.0, "f": 4940, "pe": 22486, "se": 18269 }, "토목기사": { "p": 33.4, "s": 45.2, "f": 3683, "pe": 11907, "se": 8156 }, "웹디자인개발기능사": { "p": 56.5, "s": 51.9, "f": 1236, "pe": 4535, "se": 2383 }, "식품안전기사": { "p": 40.9, "s": 26.1, "f": 1603, "pe": 9121, "se": 6140 }, "대기환경기사": { "p": 40.7, "s": 27.5, "f": 2096, "pe": 9571, "se": 7629 }, "수질환경기사": { "p": 29.1, "s": 35.6, "f": 1914, "pe": 9570, "se": 5370 }, "반도체커스텀레이아웃산업기사": { "p": 40.3, "s": 85.4, "f": 41, "pe": 181, "se": 48 }, "반도체설비보전기능사": { "p": 21.9, "s": 82.1, "f": 616, "pe": 1478, "se": 750 }, "전기공사기사": { "p": 54.8, "s": 59.2, "f": 4648, "pe": 11679, "se": 7846 } };
+const QNET_2025 = { "전기기사": { "p": 30.0, "s": 33.2, "f": 13857, "pe": 63601, "se": 41737 }, "전자기사": { "p": 7.2, "s": 30.8, "f": 12, "pe": 664, "se": 39 }, "정보처리기사": { "p": 65.1, "s": 22.1, "f": 16301, "pe": 66106, "se": 73664 }, "일반기계기사": { "p": 25.0, "s": 44.1, "f": 1944, "pe": 12587, "se": 4408 }, "화공기사": { "p": 23.6, "s": 25.6, "f": 345, "pe": 2702, "se": 1350 }, "위험물산업기사": { "p": 50.9, "s": 51.2, "f": 10584, "pe": 29906, "se": 20655 }, "산업안전기사": { "p": 45.2, "s": 67.2, "f": 31080, "pe": 89673, "se": 46242 }, "품질경영기사": { "p": 37.4, "s": 37.8, "f": 917, "pe": 4752, "se": 2429 }, "건축기사": { "p": 41.8, "s": 27.0, "f": 4940, "pe": 22486, "se": 18269 }, "토목기사": { "p": 33.4, "s": 45.2, "f": 3683, "pe": 11907, "se": 8156 }, "웹디자인개발기능사": { "p": 56.5, "s": 51.9, "f": 1236, "pe": 4535, "se": 2383 }, "식품안전기사": { "p": 40.9, "s": 26.1, "f": 1603, "pe": 9121, "se": 6140 }, "대기환경기사": { "p": 40.7, "s": 27.5, "f": 2096, "pe": 9571, "se": 7629 }, "수질환경기사": { "p": 29.1, "s": 35.6, "f": 1914, "pe": 9570, "se": 5370 }, "반도체커스텀레이아웃산업기사": { "p": 40.3, "s": 85.4, "f": 41, "pe": 181, "se": 48 }, "반도체설비보전기능사": { "p": 21.9, "s": 82.1, "f": 616, "pe": 1478, "se": 750 }, "전기공사기사": { "p": 54.8, "s": 59.2, "f": 4648, "pe": 11679, "se": 7846 }, "물류관리사": { "p": 33.4, "pe": 7948, "s": null, "se": null, "f": 2653, "mode": "single", "year": 2025, "tag": "2025 큐넷", "src": "큐넷 물류관리사 자격시험 통계 현황(2021~2025), 제29회(2025.7.26 시행)" }, "정보보안기사": { "p": 38.2, "pe": 7899, "s": 23.6, "se": 4832, "f": 1139, "mode": "two", "year": 2025, "tag": "2025 KCA", "src": "한국방송통신전파진흥원(KCA) 자격검정통계 종목별 필·실기시험 현황(2025년)" }, "빅데이터분석기사": { "p": 52.8, "pe": 16538, "s": 62.4, "se": 9370, "f": 5844, "mode": "two", "year": 2025, "tag": "2025 큐넷", "src": "2026 국가기술자격 통계연보(2025년 실적) · 국가통계포털 종목별 시험현황" }, "컴퓨터활용능력 1급": { "p": 26.9, "pe": 151464, "s": 8.8, "se": 161799, "f": 14270, "mode": "two", "year": 2025, "tag": "2025 큐넷", "src": "2026 국가기술자격 통계연보(2025년 실적) · 대한상공회의소 시행" }, "한국사능력검정시험 1급": { "p": 17.3, "pe": 61119, "s": null, "se": null, "f": 10558, "mode": "single", "year": 2025, "tag": "2025 국사편찬위", "src": "국사편찬위원회 제76회 한국사능력검정시험 결과(2025.10.18 시행, 심화 응시자·1급 합격자)" }, "SQLD (SQL개발자)": { "p": 41.7, "pe": 62664, "s": null, "se": null, "f": 26121, "mode": "single", "year": 2025, "tag": "2025 민간자격정보", "src": "민간자격정보서비스 자격취득현황(KDATA SQL 개발자, 2025년 4회 합산)" }, "ADsP (데이터분석 준전문가)": { "p": 67.3, "pe": 72708, "s": null, "se": null, "f": 48900, "mode": "single", "year": 2025, "tag": "2025 민간자격정보", "src": "민간자격정보서비스 자격취득현황(KDATA 데이터분석 준전문가, 2025년 4회 합산)" }, "재경관리사": { "p": 24.8, "pe": 24624, "s": null, "se": null, "f": 6117, "mode": "single", "year": 2025, "tag": "2025 민간자격정보", "src": "민간자격정보서비스 자격취득현황(삼일회계법인 재경관리사, 2025년 8회 합산)" }, "GTQ 1급 (포토샵)": { "p": 66.7, "pe": 38185, "s": null, "se": null, "f": 25478, "mode": "single", "year": 2025, "tag": "2025 민간자격정보", "src": "민간자격정보서비스 자격취득현황(한국생산성본부 GTQ 1급, 2025년 12회 합산)" }, "국제무역사 1급": { "p": 28.8, "pe": 10918, "s": null, "se": null, "f": 3144, "mode": "single", "year": 2025, "tag": "2025 민간자격정보", "src": "민간자격정보서비스 자격취득현황(한국무역협회 국제무역사, 2025년 합산)" }, "검색광고마케터 1급 / GA4": { "p": 50.9, "pe": 3285, "s": null, "se": null, "f": 1673, "mode": "single", "year": 2025, "tag": "2025 민간자격정보", "src": "민간자격정보서비스 자격취득현황(한국정보통신진흥협회 검색광고마케터, 2025년 합산)" }, "보건의료정보관리사 / BLS": { "p": 57.3, "pe": 2075, "s": null, "se": null, "f": 1190, "mode": "single", "year": 2025, "tag": "2025 국시원", "src": "한국보건의료인국가시험원 제42회 보건의료정보관리사 국가시험(2025.12.6 시행) 결과" }, "사회복지사 1급": { "p": 38.9, "pe": 25305, "s": null, "se": null, "f": 9830, "mode": "single", "year": 2025, "tag": "2025 큐넷", "src": "큐넷 사회복지사 1급 통계자료(~2026), 제23회(2025.1.11 시행)" } };
 const QNET_STATS_TITLE = "2025 큐넷 국가기술자격통계연보";
 
 /* ---- 기준 상수: cert_data.json 의 constants 한 곳에서만 관리합니다 ---- */
@@ -6080,39 +6348,70 @@ function prepBadge(certName) {
 }
 
 /* 합격률: 필기·실기 각각 응시자 수가 MIN_SAMPLE 이상일 때만 수치를 노출합니다.
-   합격률은 순위 계산에 쓰지 않고 카드 하단 '난이도 참고' 영역에만 표시합니다. */
+   합격률은 순위 계산에 쓰지 않고 카드 하단 '난이도 참고' 영역에만 표시합니다.
+   qnet_2025 항목은 두 단계(two)와 단일 시험(single)을 모두 담습니다.
+   tag·src·year 는 종목별 출처 표기입니다(없으면 2025 큐넷 통계연보). */
 const SAMPLE_HIDDEN_TEXT = '응시자 적어 통계 참고 어려움';
 function rateInfo(certName) {
   const q = QNET_2025[certName];
   if (!q) return null;
   const enough = n => typeof n === 'number' && n >= MIN_SAMPLE;
-  return {
-    p: { rate: q.p, applicants: q.pe, shown: enough(q.pe) },
-    s: { rate: q.s, applicants: q.se, shown: enough(q.se) },
-    final: q.f
+  const meta = {
+    mode: q.mode === 'single' ? 'single' : 'two',
+    year: q.year || 2025,
+    tag: q.tag || '2025 큐넷',
+    src: q.src || QNET_STATS_TITLE
   };
+  if (meta.mode === 'single') {
+    meta.single = { rate: q.p, applicants: q.pe, shown: enough(q.pe) };
+    meta.final = q.f;
+    return meta;
+  }
+  meta.p = { rate: q.p, applicants: q.pe, shown: enough(q.pe) };
+  meta.s = { rate: q.s, applicants: q.se, shown: enough(q.se) };
+  meta.final = q.f;
+  return meta;
 }
 
 /* 합격률 태그(난이도 참고 영역에서만 사용) */
 function certRateTags(certName) {
   const r = rateInfo(certName);
   if (!r) return '';
+  if (r.mode === 'single') {
+    if (r.single.shown) {
+      return '<span class="tag" style="background:#F2F4F6;color:#333D4B" title="출처: ' + r.src + '">합격률 '
+        + r.single.rate + '% · 응시 ' + r.single.applicants.toLocaleString() + '명 · ' + r.tag + '</span>';
+    }
+    return '<span class="tag" style="background:#FFF4E5;color:#B45309;font-weight:700" title="응시자 수가 '
+      + MIN_SAMPLE + '명 미만이라 합격률을 표시하지 않습니다">' + SAMPLE_HIDDEN_TEXT + '</span>';
+  }
   const tags = [];
   if (r.p.shown && r.s.shown) {
-    tags.push('<span class="tag" style="background:#F2F4F6;color:#333D4B" title="출처: ' + QNET_STATS_TITLE + '">필기 ' + r.p.rate + '% · 실기 ' + r.s.rate + '% · 2025 큐넷</span>');
+    tags.push('<span class="tag" style="background:#F2F4F6;color:#333D4B" title="출처: ' + r.src + '">필기 ' + r.p.rate + '% · 실기 ' + r.s.rate + '% · ' + r.tag + '</span>');
     return tags.join('');
   }
   const shown = [];
   if (r.p.shown) shown.push('필기 ' + r.p.rate + '%');
   if (r.s.shown) shown.push('실기 ' + r.s.rate + '%');
   if (shown.length) {
-    tags.push('<span class="tag" style="background:#F2F4F6;color:#333D4B" title="출처: ' + QNET_STATS_TITLE + '">' + shown.join(' · ') + ' · 2025 큐넷</span>');
+    tags.push('<span class="tag" style="background:#F2F4F6;color:#333D4B" title="출처: ' + r.src + '">' + shown.join(' · ') + ' · ' + r.tag + '</span>');
   }
   const hidden = [];
   if (!r.p.shown) hidden.push('필기');
   if (!r.s.shown) hidden.push('실기');
   tags.push('<span class="tag" style="background:#FFF4E5;color:#B45309;font-weight:700" title="응시자 수가 ' + MIN_SAMPLE + '명 미만이라 합격률을 표시하지 않습니다">' + hidden.join('·') + ' ' + SAMPLE_HIDDEN_TEXT + '</span>');
   return tags.join('');
+}
+
+/* 전국 채용공고 활용 통계 한 건(참고용) */
+function nationalUsageFor(certName) {
+  if (!NATIONAL_USAGE || !NATIONAL_USAGE.certs) return null;
+  const c = CERTS[certName];
+  if (!c || !c.slug) return null;
+  for (let i = 0; i < NATIONAL_USAGE.certs.length; i++) {
+    if (NATIONAL_USAGE.certs[i].certId === c.slug) return NATIONAL_USAGE.certs[i];
+  }
+  return null;
 }
 
 /* 카드 하단 '난이도 참고' 영역: 합격률(참고)과 난이도를 순위와 분리해 보여줍니다. */
@@ -6134,15 +6433,21 @@ function certDifficultyHtml(certName) {
 function certRateHtml(certName, c) {
   const r = rateInfo(certName);
   if (r) {
+    const hiddenNote = '<br><span style="font-size:12.5px;color:#B45309;font-weight:700">※ 응시자 수가 ' + MIN_SAMPLE + '명 미만인 구분은 합격률을 표시하지 않습니다(응시자가 적어 통계 참고가 어려움).</span>';
+    if (r.mode === 'single') {
+      const line = r.single.shown
+        ? r.single.rate + '% (응시 ' + r.single.applicants.toLocaleString() + '명)'
+        : '응시 ' + r.single.applicants.toLocaleString() + '명 · 수치 미표시';
+      return '<b>' + r.src + ' 기준</b> 단일 시험 합격률 ' + line + ' · 합격(취득) ' + r.final.toLocaleString() + '명'
+        + '<br><span style="font-size:12.5px;color:var(--sub)">출처: ' + r.src + ' (' + r.tag + ').</span>'
+        + (r.single.shown ? '' : hiddenNote);
+    }
     const line = part => part.shown
       ? part.rate + '% (응시 ' + part.applicants.toLocaleString() + '명)'
       : '응시 ' + part.applicants.toLocaleString() + '명 · 수치 미표시';
-    const hiddenNote = (!r.p.shown || !r.s.shown)
-      ? '<br><span style="font-size:12.5px;color:#B45309;font-weight:700">※ 응시자 수가 ' + MIN_SAMPLE + '명 미만인 구분은 합격률을 표시하지 않습니다(응시자가 적어 통계 참고가 어려움).</span>'
-      : '';
-    return '<b>' + QNET_STATS_TITLE + ' 기준</b> 필기 ' + line(r.p) + ' · 실기 ' + line(r.s) + ' · 2025년 최종 취득 ' + r.final.toLocaleString() + '명'
-      + '<br><span style="font-size:12.5px;color:var(--sub)">출처: ' + QNET_STATS_TITLE + '(2025년 시행 회차). 회차·지역별 난이도 차이가 있어요.</span>'
-      + hiddenNote;
+    return '<b>' + r.src + ' 기준</b> 필기 ' + line(r.p) + ' · 실기 ' + line(r.s) + ' · ' + r.year + '년 최종 취득 ' + r.final.toLocaleString() + '명'
+      + '<br><span style="font-size:12.5px;color:var(--sub)">출처: ' + r.src + ' (' + r.tag + '). 회차·지역별 난이도 차이가 있어요.</span>'
+      + ((!r.p.shown || !r.s.shown) ? hiddenNote : '');
   }
   if (c.examNote) return '<b>합격률</b> ' + c.examNote;
   return '<b>합격률</b> 공식 통계 미확인 · 주관기관(' + c.issuer + ') 공지 확인';
@@ -6272,13 +6577,20 @@ function renderRoadmap(items, edu) {
 }
 
 /* 응시료·다음 접수·난이도: 값이 있는 줄만 그립니다. */
-function certFactsHtml(c) {
+function certFactsHtml(c, certName) {
   const rows = [];
   if (c.fee) {
     rows.push('<div class="cert-fact"><span class="k">응시료</span><span class="v">' + feeText(c) + '</span><span class="sub">' + c.fee.parts + ' · ' + c.fee.asOf + ' 확인</span></div>');
   }
   const nw = nextWindowText(c);
   if (nw) rows.push('<div class="cert-fact"><span class="k">다음 접수</span><span class="v">' + nw + '</span></div>');
+  const nat = nationalUsageFor(certName);
+  if (nat && NATIONAL_USAGE) {
+    const pctNat = Math.round(nat.share * 1000) / 10;
+    rows.push('<div class="cert-fact"><span class="k">전국 채용공고</span><span class="v">' + nat.count.toLocaleString()
+      + '건 · ' + pctNat.toFixed(1) + '%</span><span class="sub">' + NATIONAL_USAGE.period + '년 고용24 공고 중 자격 요건·우대 '
+      + NATIONAL_USAGE.certifiedPostings.toLocaleString() + '건 기준 · ' + NATIONAL_USAGE.publisher + '</span></div>');
+  }
   return rows.length ? '<div class="cert-facts">' + rows.join('') + '</div>' : '';
 }
 
@@ -6391,7 +6703,7 @@ function renderCertResults() {
           prepBadge(item.cert) +
         '</div>' +
         verdictHtml(c, certState.edu) +
-        certFactsHtml(c) +
+        certFactsHtml(c, item.cert) +
         certDifficultyHtml(item.cert) +
         '<div class="policy-foot">' +
           '<button class="more" type="button">자세히 보기</button>' +
