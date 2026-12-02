@@ -357,9 +357,20 @@ document.querySelectorAll('#weekHourChips .chip').forEach(btn => {
 
 function fmt(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
 
-function calcRetirementTax(gross, tenureDays) {
+/* 근속연수 — 입사일부터 달력 기준으로 만 N년이 지나면 N년이고, 1년 미만의 단수가 남으면 1년으로 올림합니다.
+ * 일수를 365로 나눠 올림하면 윤년이 낀 '정확히 N년'(예: 2023-01-01~2026-01-01, 1,096일)이 N+1년이 되어
+ * 근속연수공제가 커지고 퇴직소득세가 적게 나오므로, 날짜로 직접 셉니다.
+ * s: 입사일, e: 퇴직일(마지막 근무일의 다음 날) */
+function addYears(d, n) { const x = new Date(d); x.setFullYear(d.getFullYear() + n); return x; }
+function serviceYearsOf(s, e) {
+  let y = e.getFullYear() - s.getFullYear();
+  while (y > 0 && addYears(s, y).getTime() > e.getTime()) y--;
+  return Math.max(1, addYears(s, y).getTime() === e.getTime() ? y : y + 1);
+}
+
+function calcRetirementTax(gross, tenureDays, serviceYears) {
   if (gross <= 0 || tenureDays <= 0) return { incomeTax: 0, localTax: 0 };
-  const years = Math.max(1, Math.ceil(tenureDays / 365));
+  const years = serviceYears || Math.max(1, Math.ceil(tenureDays / 365));
 
   let serviceDed = 0;
   if (years <= 5) serviceDed = 1000000 * years;
@@ -442,7 +453,7 @@ function calculate() {
   const dailyAvg = (pay3m + bonus3m + leave3m) / days3m;
 
   const grossSeverance = dailyAvg * 30 * (tenureDays / 365);
-  const { incomeTax, localTax } = calcRetirementTax(grossSeverance, tenureDays);
+  const { incomeTax, localTax } = calcRetirementTax(grossSeverance, tenureDays, serviceYearsOf(s, e));
   const totalTax = incomeTax + localTax;
   const netSeverance = Math.max(0, grossSeverance - totalTax);
 

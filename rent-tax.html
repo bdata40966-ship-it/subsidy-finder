@@ -174,7 +174,7 @@
       <div class="field">
         <label for="subsidyAmt">청년월세지원 수령액 (월)</label>
         <div class="input-row">
-          <input type="number" id="subsidyAmt" value="20" min="0" max="200" inputmode="numeric">
+          <input type="number" id="subsidyAmt" value="0" min="0" max="200" inputmode="numeric">
           <span class="unit">만 원</span>
         </div>
       </div>
@@ -209,9 +209,9 @@
   <button type="button" class="calc-btn" id="calcBtn">예상 환급액 10초 계산하기</button>
 
   <div class="result-card" id="resultBox" hidden>
-    <span class="res-badge" id="resBadge">공제 가능 · 연말정산 환급 예상</span>
-    <div class="res-big" id="resBig">연 816,000원 환급 예상</div>
-    <p class="res-sub" id="resSub">실제 결정세액 범위 안에서 전액 공제됩니다.</p>
+    <span class="res-badge" id="resBadge"></span>
+    <div class="res-big" id="resBig"></div>
+    <p class="res-sub" id="resSub"></p>
     <div class="breakdown" id="resBreakdown"></div>
     <div class="res-actions">
       <button type="button" class="btn-sub" id="shareCalcBtn">내 결과 한 줄 요약 공유</button>
