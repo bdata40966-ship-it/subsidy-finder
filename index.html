@@ -20,7 +20,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.check10.kr/" />
 <meta property="og:title" content="10초컷 — 로그인 없이 10초 만에 찾는 지원금 · 자격증 · 가이드" />
-<meta property="og:description" content="로그인·개인정보 저장 없이 10초 만에 내 지원금, 직무별 자격증, 핵심 가이드를 바로 확인하세요." />
+<meta property="og:description" content="로그인·개인정보 저장 없이 10초 만에 내 지원금, 직무별 추천 자격증, 핵심 가이드를 한 번에 확인하세요." />
 <meta property="og:image" content="https://www.check10.kr/og-home.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -29,6 +29,7 @@
 <meta name="twitter:description" content="로그인·개인정보 저장 없이 내가 받을 수 있는 지원금을 10초 만에 조회하세요." />
 <meta name="twitter:image" content="https://www.check10.kr/og-home.png" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   /* ===================== Design tokens ===================== */
@@ -649,15 +650,21 @@
 </style>
 </head>
 <body>
+<script>
+  (function () {
+    var p = location.pathname.replace(/\/+$/, '');
+    window.__INIT_TAB__ = p === '/subsidy' ? 'subsidy' : p === '/cert' ? 'cert' : p === '/guide' ? 'guide' : 'home';
+  })();
+</script>
 
 <!-- ===================== App bar ===================== -->
 <div class="appbar">
   <div class="appbar-in">
-    <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="10초컷 홈으로 이동">
+    <a class="brand" id="brandHomeBtn" href="/" aria-label="10초컷 홈으로 이동">
       <span class="brand-mark" id="brandMark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l2.3 10L12 8.2 17.2 17l2.3-10"/><path d="M7 11.2h10"/><path d="M7.7 14.2h8.6"/></svg>
       </span><span id="brandText">10초컷</span>
-    </div>
+    </a>
     <button class="menu-btn" type="button" id="openMenuBtn" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-controls="navDrawer">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
         <line x1="4" y1="6" x2="20" y2="6"/>
@@ -680,7 +687,7 @@
   </section>
 
   <div class="home-grid">
-    <button class="home-card" type="button" data-go-tab="subsidy">
+    <a class="home-card" href="/subsidy" data-go-tab="subsidy">
       <div class="home-card-top">
         <div class="home-title">내 지원금<br>찾기</div>
         <span class="home-arrow" aria-hidden="true">›</span>
@@ -693,9 +700,9 @@
           <circle cx="35" cy="13" r="6" fill="#FFD666" stroke="#1B64DA" stroke-width="2"/>
         </svg>
       </div>
-    </button>
+    </a>
 
-    <button class="home-card" type="button" data-go-tab="cert">
+    <a class="home-card" href="/cert" data-go-tab="cert">
       <div class="home-card-top">
         <div class="home-title">직무별<br>자격증</div>
         <span class="home-arrow" aria-hidden="true">›</span>
@@ -708,7 +715,7 @@
           <circle cx="40" cy="33" r="2.5" fill="#FFD666" stroke="#1B64DA" stroke-width="1.8"/>
         </svg>
       </div>
-    </button>
+    </a>
 
     <a class="home-card" href="/unemployment">
       <div class="home-card-top">
@@ -743,7 +750,7 @@
         </svg>
       </div>
     </a>
-<button class="home-card" type="button" data-go-tab="guide" style="order:99">
+<a class="home-card" href="/guide" data-go-tab="guide" style="order:99">
       <div class="home-card-top">
         <div class="home-title">핵심<br>가이드</div>
         <span class="home-arrow" aria-hidden="true">›</span>
@@ -756,12 +763,12 @@
           <path d="M38 36l3 3" stroke="#1B64DA" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </div>
-    </button>
+    </a>
   </div>
 
   <div class="home-subhead">
     <span>많이 보는 핵심 가이드</span>
-    <a class="home-more" href="/guide">전체 보기 ›</a>
+    <a class="home-more" href="/guide" data-go-tab="guide">전체 보기 ›</a>
   </div>
   <div class="guide-list" id="homeGuidePreview">
     <a class="g-item" href="/guide-severance"><span class="g-cat">노동·급여</span><div class="g-title">2026 퇴직금 계산 방법·지급기한 총정리 (상여금·연차수당·세금)</div></a>
@@ -773,7 +780,7 @@
   <div id="subsidyView" hidden>
   <!-- ===================== Hero ===================== -->
   <section class="hero">
-    <h2 class="hero-title">로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h2>
+    <h1 class="hero-title">로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h1>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
       <span class="pill pill-gray">개인정보 저장 X</span>
@@ -906,7 +913,7 @@
   <!-- ===================== 전공별 추천 자격증 View ===================== -->
   <div id="certView" hidden>
     <section class="hero">
-      <h2 class="hero-title">내 취업 분야에서 <em>꼭 따야 할</em><br>자격증 10초 추천</h2>
+      <h1 class="hero-title">내 취업 분야에서 <em>꼭 따야 할</em><br>자격증 10초 추천</h1>
       <div class="hero-badges">
         <span class="pill pill-gray">로그인 X</span>
         <span class="pill pill-gray">추천 순서 · 합격률</span>
@@ -1018,7 +1025,7 @@
   <!-- ===================== FAQ ===================== -->
     <div id="guideView" hidden>
   <section class="hero">
-    <h2 class="hero-title">헷갈리는 기준만 모은<br><em>핵심 가이드</em></h2>
+    <h1 class="hero-title">헷갈리는 기준만 모은<br><em>핵심 가이드</em></h1>
     <div class="hero-badges">
       <span class="pill pill-gray">2026 최신 기준</span>
       <span class="pill pill-gray">핵심 요약</span>
@@ -1049,7 +1056,7 @@
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" hidden>
-          2026년 보건복지부 고시 기준 중위소득 100% 월액은 <b>1인 256만 원, 2인 420만 원, 3인 536만 원, 4인 649만 원</b>입니다(150%는 1.5배). 정확한 수치가 기억나지 않으면 상단 4단계의 <b>10초 계산기</b>에서 월 소득·건강보험료·국가장학금 구간 중 아는 값 하나로 추정하거나 <b>잘 모르겠어요</b>를 선택해 조건 있는 지원금까지 함께 확인하실 수 있어요.
+          2026년 보건복지부 고시 기준 중위소득 100% 월액은 <b>1인 256만 원, 2인 420만 원, 3인 536만 원, 4인 649만 원</b>입니다(150%는 1.5배). 수치를 모르시면 상단 4단계의 <b>10초 계산기</b>에서 월 소득·건강보험료·국가장학금 구간 중 아는 값 하나로 추정하거나 <b>잘 모르겠어요</b>를 선택해 조건 있는 지원금까지 함께 확인하실 수 있어요.
         </div>
       </div>
 
@@ -1134,6 +1141,17 @@
       </div>
     </div>
   </section>
+  <script>
+    (function () {
+      var t = window.__INIT_TAB__ || 'home';
+      document.getElementById('homeView').hidden = t !== 'home';
+      document.getElementById('subsidyView').hidden = t !== 'subsidy';
+      document.getElementById('certView').hidden = t !== 'cert';
+      document.getElementById('guideView').hidden = t !== 'guide';
+      document.getElementById('subsidyFaq').hidden = t !== 'subsidy';
+      document.getElementById('certFaq').hidden = t !== 'cert';
+    })();
+  </script>
 
   <footer data-shared-footer class="site-footer">
     <nav class="footer-links" aria-label="사이트 정보">
@@ -1167,18 +1185,18 @@
       <h2 id="navDrawerTitle">메뉴</h2>
       <button class="nav-close" type="button" id="closeMenuBtn" aria-label="메뉴 닫기">✕</button>
     </div>
-    <button class="nav-item" type="button" data-main-tab="home" aria-current="page" id="mainTabHome">
+    <a class="nav-item" href="/" data-main-tab="home" aria-current="page" id="mainTabHome">
       <span class="nico" aria-hidden="true">🏠</span>
       <span>10초컷 홈<span class="ndesc">모든 10초 조회 도구 한눈에 보기</span></span>
-    </button>
-    <button class="nav-item" type="button" data-main-tab="subsidy" id="mainTabSubsidy">
+    </a>
+    <a class="nav-item" href="/subsidy" data-main-tab="subsidy" id="mainTabSubsidy">
       <span class="nico" aria-hidden="true">💰</span>
       <span>내 지원금 찾기<span class="ndesc">나이·지역·상태로 10초 조회</span></span>
-    </button>
-    <button class="nav-item" type="button" data-main-tab="cert" id="mainTabCert">
+    </a>
+    <a class="nav-item" href="/cert" data-main-tab="cert" id="mainTabCert">
       <span class="nico" aria-hidden="true">🎓</span>
       <span>직무별 자격증<span class="ndesc">취업 분야별 핵심 · 스펙 · 참고</span></span>
-    </button>
+    </a>
     <a class="nav-item" href="/unemployment">
       <span class="nico" aria-hidden="true">💸</span>
       <span>실업급여 계산기<span class="ndesc">2026 실업급여 수령액 10초 계산</span></span>
@@ -1187,10 +1205,10 @@
       <span class="nico" aria-hidden="true">💼</span>
       <span>퇴직금 계산기<span class="ndesc">상여금·연차·퇴직소득세 10초 계산</span></span>
     </a>
-    <button class="nav-item" type="button" data-main-tab="guide" id="mainTabGuide">
+    <a class="nav-item" href="/guide" data-main-tab="guide" id="mainTabGuide">
       <span class="nico" aria-hidden="true">📖</span>
       <span>핵심 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
-    </button>
+    </a>
     <a class="nav-item" href="/about">
       <span class="nico" aria-hidden="true">ℹ️</span>
       <span>소개<span class="ndesc">10초컷 서비스 소개 및 편집 기준</span></span>
@@ -2196,14 +2214,22 @@ function policyCardHtml(p) {
   const applyBtn = p.link
     ? '<a class="apply" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">신청하기</a>'
     : '<span class="apply off">신청 경로 확인</span>';
+  const isSample = p.source === 'sample';
+  const sampleBadge = isSample ? '<span class="badge badge-income">예시</span>' : '';
+  const ageBadge = (p.ageMin != null && p.ageMax != null && p.ageMin === p.ageMax)
+    ? '<span class="badge badge-income">만 ' + esc(p.ageMin) + '세 대상</span>'
+    : '';
   const incomes = p.incomes || ['all'];
   const incomeBadge = (state.income === 'unknown' && incomes.indexOf('all') === -1)
     ? '<span class="badge badge-income">소득 조건 확인</span>'
     : '';
+  const sampleNote = isSample
+    ? '<span style="font-size:11.5px;color:var(--sub)">예시 데이터이니 공식 공고에서 확인하세요</span>'
+    : '';
   return '' +
     '<article class="card policy" data-id="' + esc(p.id) + '">' +
       '<div class="policy-top"><span class="org">' + esc(p.org) + '</span>' +
-        '<span class="policy-badges">' + incomeBadge + badgeHtml(p) + '</span></div>' +
+        '<span class="policy-badges">' + sampleBadge + ageBadge + incomeBadge + badgeHtml(p) + '</span></div>' +
       '<h3>' + esc(p.title) + '</h3>' +
       '<p class="benefit">' + esc(p.benefit) + '</p>' +
       '<p class="pdesc">' + esc(p.desc) + '</p>' +
@@ -2211,6 +2237,7 @@ function policyCardHtml(p) {
       '<div class="policy-foot">' +
         '<button class="more" type="button" data-open="' + esc(p.id) + '">자세히 보기</button>' +
         applyBtn +
+        sampleNote +
       '</div>' +
     '</article>';
 }
@@ -2831,7 +2858,7 @@ function buildShareSummary() {
     if (count > 0) return `[10초컷] 내 직무 추천 자격증 ${count}개 확인했어요!`;
     return '내 취업 분야에 맞는 필수·우대 자격증을 10초 만에 확인해 보세요!';
   }
-  const subCount = document.querySelectorAll('#results .card.policy').length;
+  const subCount = document.querySelectorAll('#policyList .card.policy').length;
   if (subCount > 0) return `[10초컷] 내 조건으로 받을 수 있는 지원금 ${subCount}건 찾았어요!`;
   return '내 조건에 맞는 지원금을 10초 만에 찾아보세요!';
 }
@@ -3597,7 +3624,12 @@ const MAJOR_RECS = {
 };
 
 let SQF_JOBS = [];
-fetch('./sqf-jobs.json').then(r => r.ok ? r.json() : []).then(d => { SQF_JOBS = Array.isArray(d) ? d : []; }).catch(() => {});
+let sqfJobsLoaded = false;
+function ensureSqfJobsLoaded() {
+  if (sqfJobsLoaded) return;
+  sqfJobsLoaded = true;
+  fetch('./sqf-jobs.json').then(r => r.ok ? r.json() : []).then(d => { SQF_JOBS = Array.isArray(d) ? d : []; }).catch(() => { sqfJobsLoaded = false; });
+}
 
 const NCS_TO_MAJOR = {
   '정보통신': 'sw_dev',
@@ -3717,23 +3749,12 @@ function openGuideModal(guideId) {
 
 function renderGuides() {
   const mkCard = g => `
-    <button class="guide-card" type="button" data-guide-id="${g.id}">
+    <a class="guide-card" href="${g.href}" data-guide-id="${g.id}">
       <div class="guide-meta"><span class="guide-cat">${g.cat}</span></div>
       <div class="guide-h">${g.title}</div>
       <div class="guide-p">${g.summary}</div>
-    </button>
+    </a>
   `;
-  const prev = $('#homeGuidePreview');
-  const subhead = prev ? prev.previousElementSibling : null;
-  if (prev) {
-    if (false && GUIDES.length) {
-      prev.innerHTML = GUIDES.slice(0, 3).map(mkCard).join('');
-      if (subhead) subhead.hidden = false;
-    } else {
-      prev.innerHTML = '';
-      if (subhead) subhead.hidden = true;
-    }
-  }
   const full = $('#guideFullList');
   if (full) {
     full.innerHTML = GUIDES.length
@@ -3741,7 +3762,7 @@ function renderGuides() {
       : '<div class="card" style="padding:32px 18px;text-align:center;color:var(--sub);font-size:14.5px;line-height:1.6"><b>핵심 가이드</b> 콘텐츠를 준비하고 있어요.<br>지원금·자격증 핵심 정리가 곧 올라올 예정입니다.</div>';
   }
   document.querySelectorAll('[data-guide-id]').forEach(btn => {
-    btn.onclick = () => openGuideModal(btn.dataset.guideId);
+    btn.onclick = (e) => { e.preventDefault(); openGuideModal(btn.dataset.guideId); };
   });
 }
 
@@ -3770,12 +3791,30 @@ function switchMainTab(tab, opts) {
     cert: '직무별 자격증 — 로그인 없이 10초 만에 추천 | 10초컷',
     guide: '핵심 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷'
   };
+  const pageDescs = {
+    home: '로그인·개인정보 저장 없이 10초 만에 내 지원금, 직무별 추천 자격증, 핵심 가이드를 한 번에 확인하세요.',
+    subsidy: '나이·지역·상태·소득 구간만 고르면 받을 수 있는 지원금을 10초 만에 찾아드려요.',
+    cert: '내 취업 분야와 목표 기업에 맞는 필수·우대 자격증을 10초 만에 추천해 드려요.',
+    guide: '중위소득, 기사 응시자격, 실업급여·퇴직금, 월세 지원 등 헷갈리는 기준을 2026 최신 기준으로 정리했어요.'
+  };
   const pathMap = { home: '/', subsidy: '/subsidy', cert: '/cert', guide: '/guide' };
 
   $('#brandText').textContent = brandNames[tab];
   document.title = pageTitles[tab];
+  const fullUrl = 'https://www.check10.kr' + pathMap[tab];
   const canon = $('#canonicalLink');
-  if (canon) canon.setAttribute('href', 'https://www.check10.kr' + pathMap[tab]);
+  if (canon) canon.setAttribute('href', fullUrl);
+  const metaDesc = $('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', pageDescs[tab]);
+  const ogTitle = $('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', pageTitles[tab]);
+  const ogDesc = $('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute('content', pageDescs[tab]);
+  const ogUrl = $('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute('content', fullUrl);
+
+  if (tab === 'subsidy') ensurePoliciesLoaded();
+  if (tab === 'cert') ensureSqfJobsLoaded();
 
   const targetPath = pathMap[tab];
   if ((!opts || opts.pushState !== false) && location.pathname !== targetPath) {
@@ -4106,7 +4145,7 @@ function bindCertView() {
     if (e.target === $('#navBackdrop')) closeNavDrawer();
   });
   $$('[data-main-tab]').forEach(btn => {
-    btn.addEventListener('click', () => switchMainTab(btn.dataset.mainTab));
+    btn.addEventListener('click', (e) => { e.preventDefault(); switchMainTab(btn.dataset.mainTab); closeNavDrawer(); });
   });
 
   const searchInput = $('#majorSearch');
@@ -4186,7 +4225,7 @@ function bindCertView() {
     }
     if (!certState.majorId) {
       if (warnEl) warnEl.hidden = false;
-      showToast('취업 분야를 먼저 선택해 주세요');
+      toast('취업 분야를 먼저 선택해 주세요');
       return;
     }
     if (warnEl) warnEl.hidden = true;
@@ -4231,8 +4270,6 @@ function bindCertView() {
 async function init() {
   readUrl();
   syncChips();
-  applySourceState({ mode: 'live' });   // 기본 표시. 데이터는 첫 조회 전에 미리 받아 둡니다.
-  ensurePoliciesLoaded();
   render();
   bindEvents();
   bindCalc();
@@ -4240,14 +4277,11 @@ async function init() {
   bindCertView();
   renderGuides();
   document.querySelectorAll('[data-go-tab]').forEach(el => {
-    el.addEventListener('click', () => switchMainTab(el.dataset.goTab));
+    el.addEventListener('click', e => { e.preventDefault(); switchMainTab(el.dataset.goTab); });
   });
   const brandBtn = $('#brandHomeBtn');
   if (brandBtn) {
-    brandBtn.addEventListener('click', () => switchMainTab('home'));
-    brandBtn.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchMainTab('home'); }
-    });
+    brandBtn.addEventListener('click', e => { e.preventDefault(); switchMainTab('home'); });
   }
   const pathToTab = p => {
     const c = p.replace(/\/+$/, '');
