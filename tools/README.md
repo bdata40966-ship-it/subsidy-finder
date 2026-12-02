@@ -23,6 +23,7 @@ tools/
 | `work-cert-v3/build_evidence.py` | 채용공고 근거 CSV → 근거 JSON 변환 + 검증 | `ranking-evidence-template.csv`, `../subsidy-finder/cert_data.json`(검증용) | `../subsidy-finder/ranking_evidence.json` ⚠ (`--check`는 읽기만) |
 | `work-cert-v3/build_national_usage.py` | 고용노동부 「국가기술자격 활용도」 표 → 근거 JSON의 `nationalUsage` 절 | `national-usage.csv`, `cert_data.json` | `ranking_evidence.json` ⚠ (`--check`는 읽기만) |
 | `work-cert-v3/build_cert_v3.py` | (v3) `engine_v3.js`에 근거·설정·데이터를 채워 두 HTML의 자격증 엔진 블록·문구·CSS 교체 | `ranking_evidence.json`, `engine_v3.js`, `cert_data.json` | **`cert.html`, `index.html`** ⚠ (멱등) |
+| `work-cert-v3/apply_wording_audit.py` | 문구 근거 검수(2026-12-02) 반영 — 근거 없는 빈도·우대·가산점 표현을 `wording_audit.json`의 확정 문구로 교체(멱등). `평균 준비`→`예상 준비(편집 기준)` 라벨 포함 | `wording_audit.json`, `cert_data.json`, `cert.html`, `index.html`, `subsidy.html` | **`cert_data.json`, `cert.html`, `index.html`, `subsidy.html`** ⚠ |
 | `work-cert-v3/build_method_page.py` | `/method`(자격증 추천 기준) 페이지 전체 생성 | `ranking_evidence.json`, `cert_data.json`, `build_cert_v3.TIER_CONFIG` | **`method.html`** ⚠ (파일 전체 새로 씀) |
 | `work-cert-v3/apply_official_stats.py` | **1회성** 보강 패치(응시료 16종·합격률 13종·semi 추천 1건) | `cert_data.json`, `../work-cert-v2/overlay_meta.py`(FEE) | **`cert_data.json`** ⚠ + `work-cert-v3/backup-before/cert_data.2026-12-02.json` (멱등) |
 
@@ -44,6 +45,7 @@ tools/
 1. 백업: `cert_data.json`, `cert/`, `cert.html`, `index.html`, `method.html`
 2. `cd subsidy-finder && python3 generate_cert_pages.py` → `cert/*.html` 63장
 3. `cd work-cert-v3 && python3 build_cert_v3.py` → `cert.html`·`index.html` 엔진 블록
+3-1. `python3 apply_wording_audit.py` → 내장 데이터(note·why·tip)와 `cert_data.json`을 검수 확정 문구로 맞춤 (`build_cert_v3.py` 다음, `generate_cert_pages.py` 앞에 실행하는 것이 안전)
 4. `python3 build_method_page.py` → `method.html`
 5. `cd subsidy-finder && python3 generate_sitemap.py` (사이트맵, 이 폴더 밖)
 6. 배포 전 검증: `verify_cert_site.py`, `test_cert_module.py` (이 폴더 밖)

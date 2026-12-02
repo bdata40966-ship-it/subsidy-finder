@@ -1207,7 +1207,7 @@
     </div>
   </section>
 
-  <footer class="site-footer">
+  <footer data-shared-footer class="site-footer">
     <nav class="footer-links" aria-label="사이트 정보">
       <a class="footer-link" href="/about">소개</a>
       <span class="footer-sep" aria-hidden="true">·</span>
@@ -3928,7 +3928,7 @@ const CERTS = {
     quick: false,
     schedule: '연 2회',
     eligibility: '전공 무관 4년제 졸업(예정)자',
-    why: 'ADsP의 상위 국가기술자격으로, 데이터 분석가·AI 직군 지원 시 Python/R 실기 역량까지 증명해요.',
+    why: '국가기술자격(기사)으로, 필기 이론과 Python/R 실기(모델링)를 함께 평가합니다. ADsP와는 별개 종목입니다.',
     tip: '실기 작업형(머신러닝 모델링)은 pandas·scikit-learn 템플릿을 손에 익히면 빠르게 통과해요.',
     url: 'https://www.dataq.or.kr'
   },
@@ -3940,7 +3940,7 @@ const CERTS = {
     schedule: '연 4회 / 상시',
     eligibility: '응시 제한 없음',
     why: '퍼포먼스 마케팅·디지털 에이전시·커머스 기업 지원 시 매체 운영과 데이터 트래킹 이해도를 보여줘요.',
-    tip: 'GA4 무료 인증은 1~2일이면 딸 수 있고, 검색광고마케터는 기출 반복으로 2주 완성 가능해요.',
+    tip: 'GA4 인증은 Google이 무료로 제공하는 인증이에요. 검색광고마케터는 기출 반복 학습을 권해요.',
     url: 'https://www.ihd.or.kr'
   },
   '반도체설계기사': {
@@ -3973,7 +3973,7 @@ const CERTS = {
     schedule: '연 3회',
     eligibility: '관련학과 4학년 재학·졸업(예정)자',
     why: '반도체·전장·디스플레이·하드웨어 개발 직무 지원 시 기초 전공 역량을 보여주기 좋아요.',
-    tip: '전기기사보다 범위가 좁고 전자회로·디지털공학 비중이 커서 전자/반도체 전공자에게 유리해요.',
+    tip: '전자회로·디지털공학 등 전자·반도체 전공 과목과 겹치는 부분이 있어요.',
     url: 'https://www.q-net.or.kr'
   },
   '정보처리기사': {
@@ -3995,7 +3995,7 @@ const CERTS = {
     schedule: '연 4회',
     eligibility: '응시 제한 없음 (전공·학년 무관)',
     why: 'SW·데이터 직무뿐 아니라 반도체 수율 분석, 경영·마케팅 데이터 추출 역량을 어필하기 좋은 가성비 최고 자격증이에요.',
-    tip: '비전공자도 노랭이 기출문제집 2~3회독이면 3주 내 충분히 합격할 수 있어요.',
+    tip: '2025년 합격률 41.7%(응시 62,664명). 비전공자는 기출문제집 2~3회독 중심으로 준비하는 방식이 있어요.',
     url: 'https://www.dataq.or.kr'
   },
   'ADsP (데이터분석 준전문가)': {
@@ -4038,7 +4038,7 @@ const CERTS = {
     quick: true,
     schedule: '연 3회',
     eligibility: '관련학과 2년제 이상 재학·졸업 또는 4년제 수료자',
-    why: '화학·배터리·반도체 제조 현장 및 공기업 안전/생산관리 직무에서 법정 선임 및 가산점용으로 많이 찾아요.',
+    why: '위험물안전관리자 선임 자격에 포함됩니다(위험물안전관리법 시행령 제13조·별표 6).',
     tip: '화학식과 유별(1~6류) 위험물 성질 암기가 전부라 3~4주 단기 취득에 딱 맞아요.',
     url: 'https://www.q-net.or.kr'
   },
@@ -4049,8 +4049,8 @@ const CERTS = {
     quick: false,
     schedule: '연 3회',
     eligibility: '관련학과 4학년 재학·졸업(예정)자 (경영 등 일부 비관련도 경력/학점 조건 확인)',
-    why: '중대재해처벌법 이후 제조업·건설업·반도체·공기업 전 분야에서 수요가 폭증한 실속형 기사예요.',
-    tip: '과목 수가 6과목이지만 기출 문제은행 비중이 높아 합격률이 높은 편이에요.',
+    why: '안전관리자 선임 자격에 해당합니다(산업안전보건법 시행령 제17조·별표 4).',
+    tip: '2025년 필기 합격률 45.2%·실기 67.2%. 6과목이라 과목별 기출 문제를 반복해서 푸는 방식을 권해요.',
     url: 'https://www.q-net.or.kr'
   },
   '품질경영기사': {
@@ -4060,7 +4060,7 @@ const CERTS = {
     quick: false,
     schedule: '연 3회',
     eligibility: '관련학과(공학·경영 등 폭넓게 인정) 4학년 재학·졸업(예정)자',
-    why: '반도체 OSAT·자동차·제조업 품질보증(QA)/품질관리(QC) 직무에서 전공을 막론하고 우대받아요.',
+    why: '품질보증·품질관리 직무의 통계적 품질관리·실험계획법을 다루는 자격입니다.',
     tip: '실험계획법·통계적 품질관리 공식만 익히면 비전공자도 충분히 도전할 수 있어요.',
     url: 'https://www.q-net.or.kr'
   },
@@ -4094,7 +4094,7 @@ const CERTS = {
     schedule: '상시 시험',
     eligibility: '응시 제한 없음',
     why: '공기업 서류 가산점 1티어이자, 사무·경영·행정 직무에서 엑셀/DB 실무 능력을 증명하는 국민 자격증이에요.',
-    tip: '필기는 기출 CBT 3일~1주면 충분하고, 실기 엑셀 함수·프로시저·액세스는 인강으로 기출 10회분 이상 직접 손으로 풀어보세요.',
+    tip: '2025년 필기 합격률 26.9%·실기 8.8%(응시 건 기준). 필기는 기출 CBT를 반복하고, 실기는 엑셀 함수·프로시저·액세스 기출을 직접 풀어 보며 준비하세요.',
     url: 'https://license.korcham.net'
   },
   '한국사능력검정시험 1급': {
@@ -4104,7 +4104,7 @@ const CERTS = {
     quick: true,
     schedule: '연 4~5회',
     eligibility: '응시 제한 없음',
-    why: '거의 모든 공기업·공무원·언론사 서류 가산점의 기본 조건으로 쓰여요.',
+    why: '국가공무원 7급 공채에서 한국사 과목을 대체하는 요건(2급 이상)을 충족합니다. 공기업·공공기관의 가산점은 기관별 채용공고로 확인해야 합니다.',
     tip: '유튜브 무료 강의 1회독 후 최신 기출문제 10회분만 풀어도 1급(80점 이상)에 쉽게 도달해요.',
     url: 'https://www.historyexam.go.kr'
   },
@@ -4115,7 +4115,7 @@ const CERTS = {
     quick: false,
     schedule: '연 6회',
     eligibility: '응시 제한 없음',
-    why: '대기업 재무·회계·세무팀 지원 시 전산회계보다 한 단계 위 스펙으로 인정받아요.',
+    why: '재무회계·세무회계·원가관리회계 3과목을 평가하는 민간자격입니다.',
     tip: '재무회계·세무회계·원가관리회계 3과목 평균 70점(과락 40점) 기준이에요.',
     url: 'https://www.samilexam.com'
   },
@@ -4126,7 +4126,7 @@ const CERTS = {
     quick: false,
     schedule: '연 2회',
     eligibility: '응시 제한 없음',
-    why: '상사·무역·해외영업·물류 직무 서류에서 무역 실무 지식을 증명하는 대표 자격증이에요.',
+    why: '무역 실무 지식을 평가하는 자격입니다.',
     tip: '무역영어 1급과 범위가 70% 이상 겹쳐 연달아 준비하면 효율이 좋아요.',
     url: 'https://academy.kita.net'
   },
@@ -4149,7 +4149,7 @@ const CERTS = {
     schedule: '매월 1회',
     eligibility: '응시 제한 없음',
     why: '디자인·마케팅·콘텐츠 직무 입문자가 가장 빠르게 툴 숙련도를 보여줄 수 있는 국가공인 자격이에요.',
-    tip: '1~4번 문제 유형이 완전히 고정돼 있어 기출 5회분만 시간 재고 풀면 고득점이 가능해요.',
+    tip: '2025년 합격률 66.7%(응시 38,185명). 기출 5회분 정도를 시간을 재고 풀어 보며 문제 유형에 익숙해지는 방식을 권해요.',
     url: 'https://license.kpc.or.kr'
   },
   '웹디자인개발기능사': {
@@ -4160,7 +4160,7 @@ const CERTS = {
     schedule: '연 4회',
     eligibility: '응시 제한 없음',
     why: '웹 퍼블리싱·UI/UX·콘텐츠 제작 직무에서 HTML/CSS/JS 기본기를 보여주기 좋아요.',
-    tip: '실기 공개도면 12개 레이아웃만 익히면 합격률이 매우 높아요.',
+    tip: '2025년 필기 합격률 56.5%·실기 51.9%. 실기는 공개도면 레이아웃을 반복 연습하는 방식을 권해요.',
     url: 'https://www.q-net.or.kr'
   },
   '식품기사': {
@@ -4213,98 +4213,98 @@ const MAJOR_RECS = {
   semi_equip: [
     { cert: '전자기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '반도체 장비 제어·전장 회로 이해 필수' },
     { cert: '일반기계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '장비 기구부·진공·배관 설계/유지보수 핵심' },
-    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '팹(Fab) 내 장비 셋업·안전 작업 우대' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '안전관리자 선임 자격에 해당(산업안전보건법 시행령 별표 4)' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '외국계 장비사(ASML·AMAT 등) 필수 어학' }
   ],
   game_dev: [
-    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '게임 서버·클라이언트 개발자 기본 스펙' },
+    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '게임 서버·클라이언트 개발 직무의 소프트웨어 개발 지식을 다루는 국가기술자격' },
     { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '게임 로그·유저 데이터 분석 및 서버 DB' },
     { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '게임 기획·밸런싱 데이터 분석' }
   ],
   sales_b2b: [
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: 'B2B 대기업·중견 영업직 기본 어학 요건' },
     { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['mid_corp', 'quick'], note: '매출/견적/재고 관리 엑셀 실무' },
-    { cert: '국제무역사 1급', prio: 2, goals: ['major_corp', 'mid_corp'], note: '수출입·기술영업 직무 우대' }
+    { cert: '국제무역사 1급', prio: 2, goals: ['major_corp', 'mid_corp'], note: '수출입·기술영업에 필요한 무역 실무 지식을 평가하는 자격' }
   ],
   law_ip: [
-    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['public', 'mid_corp', 'quick'], note: '공공기관 법무·행정 기본 가산점' },
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['public', 'mid_corp', 'quick'], note: '공공기관 법무·행정 사무의 엑셀·데이터베이스 실무 역량을 평가하는 자격' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '영문 계약서·대기업 법무/IP팀 필수' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 법무·감사직 가산점' }
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' }
   ],
   edu_welfare: [
     { cert: '사회복지사 1급', prio: 1, goals: ['public', 'mid_corp'], note: '공공복지기관·종합사회복지관 필수 자격' },
-    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '복지재단·공공기관 행정 가산점' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공공기관 가산점 대비' }
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '복지기관·공공기관 행정 사무의 엑셀·데이터베이스 실무 역량' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' }
   ],
   agri_vet: [
     { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '조경·환경·생태 관련 공기업/기업 필수' },
-    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '현장 안전관리 우대' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '농어촌공사·산림조합 등 공기업 가산점' }
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '안전관리자 선임 자격에 해당(산업안전보건법 시행령 별표 4)' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' }
   ],
   energy_nuclear: [
-    { cert: '전기기사', prio: 1, goals: ['major_corp', 'public'], note: '발전 공기업·신재생에너지 플랜트 최우선' },
+    { cert: '전기기사', prio: 1, goals: ['major_corp', 'public'], note: '발전·신재생 전기 설비 직무의 전공 지식을 다루는 국가기술자격' },
     { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'ESG·탄소중립·환경영향평가 핵심' },
-    { cert: '산업안전기사', prio: 2, goals: ['major_corp', 'public'], note: '발전소·에너지 설비 안전관리 우대' }
+    { cert: '산업안전기사', prio: 2, goals: ['major_corp', 'public'], note: '안전관리자 선임 자격에 해당(산업안전보건법 시행령 별표 4)' }
   ],
   osat: [
     { cert: '반도체설계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: 'OSAT·반도체 패키징/테스트 직무 핵심 전공 자격' },
-    { cert: '품질경영기사', prio: 1, goals: ['mid_corp', 'major_corp'], note: '후공정 수율·신뢰성·QA 직무에서 가장 선호' },
+    { cert: '품질경영기사', prio: 1, goals: ['mid_corp', 'major_corp'], note: '후공정 수율·신뢰성 검증에 쓰는 통계적 품질관리·실험계획법을 다루는 자격' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '앰코·스태츠칩팩 등 외국계/대기업 서류 필수' },
     { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['mid_corp', 'major_corp', 'quick'], note: '공정/테스트 데이터 추출·수율 분석 실무 어필' },
     { cert: '전자기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '테스트 장비·하드웨어 제어 이해도 증명' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '3~4주 단기 · 공정 데이터 분석 역량 보강' }
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '공정 데이터 분석 역량 보강' }
   ],
   data_ai: [
-    { cert: 'SQLD (SQL개발자)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '데이터 분석·AI 직무 기본 중의 기본' },
+    { cert: 'SQLD (SQL개발자)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '데이터 분석·AI 직무에서 쓰는 SQL 질의·모델링 기초를 평가하는 자격' },
     { cert: '빅데이터분석기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'Python 모델링 실무까지 증명하는 국가자격' },
     { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['mid_corp', 'quick'], note: '3~4주 단기 입문 · 비전공자 필수' },
-    { cert: '정보처리기사', prio: 2, goals: ['major_corp', 'public'], note: '공기업 데이터직·IT 대기업 서류 기본' },
+    { cert: '정보처리기사', prio: 2, goals: ['major_corp', 'public'], note: '공기업 전산직·IT 기업의 소프트웨어 개발 지식을 다루는 국가기술자격' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 데이터 직군 어학 요건' }
   ],
   sec: [
     { cert: '정보보안기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '보안관제·컨설팅·공기업 보안직 최상위 자격' },
-    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '인프라·시스템·보안 직무 기본 자격' },
+    { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '인프라·시스템·보안 직무의 소프트웨어 개발·운영 지식을 다루는 국가기술자격' },
     { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['mid_corp', 'quick'], note: 'DB 보안 및 로그 분석 기초' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 보안팀 서류 기본 요건' }
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '어학 성적을 요구하는 보안 직군 공고에서 제출할 수 있는 성적' }
   ],
   qa_prod: [
     { cert: '품질경영기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '제조업 QA/QC·생산관리 직무와 관련이 깊은 자격' },
-    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '생산현장 안전·선임 겸직 가능해 중견기업 최우대' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '안전관리자 선임 자격에 해당해 생산현장 안전 업무에 활용(산업안전보건법 시행령 별표 4)' },
     { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '품질/생산 데이터 분석 역량 어필' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 생산관리 서류 기본 요건' }
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '어학 성적을 요구하는 생산관리 공고에서 제출할 수 있는 성적' }
   ],
   trade: [
     { cert: '국제무역사 1급', prio: 1, goals: ['major_corp', 'mid_corp'], note: '상사·무역·해외영업 필수 대표 자격' },
     { cert: '물류관리사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'SCM·물류·유통 대기업 실무 핵심 자격' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '해외영업·포워딩 어학 능력 필수 증명' },
-    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['mid_corp', 'public', 'quick'], note: '발주·재고 엑셀 실무 및 공기업 가산점' }
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['mid_corp', 'public', 'quick'], note: '발주·재고 관리의 엑셀 실무 역량' }
   ],
   hr: [
     { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '인사·총무 급여/데이터 엑셀 실무 필수' },
-    { cert: '한국사능력검정시험 1급', prio: 2, goals: ['public', 'quick'], note: '공기업 인사/총무직 서류 가산점' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 HR 서류 기본 요건' },
-    { cert: '사회복지사 1급', prio: 3, goals: ['public'], note: '공공기관 노무·복지 담당 가산' }
+    { cert: '한국사능력검정시험 1급', prio: 2, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '어학 성적을 요구하는 HR 공고에서 제출할 수 있는 성적' },
+    { cert: '사회복지사 1급', prio: 3, goals: ['public'], note: '복지 업무와 관련된 국가전문자격 · 공공기관 노무·복지 담당 요건은 기관별 채용공고 확인' }
   ],
   fin: [
     { cert: '신용분석사 / AFPK', prio: 1, goals: ['major_corp', 'mid_corp'], note: '은행·금융권·기업 자금팀 대표 핵심 자격' },
     { cert: '재경관리사', prio: 2, goals: ['major_corp', 'mid_corp'], note: '기업 재무·회계 분석 역량 증명' },
-    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '금융공기업(산은·기은 등) 서류 가산점' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '시중은행·금융사 어학 기준' }
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '사무 직무의 엑셀·데이터베이스 실무 역량 · 금융공기업 가산점은 기관별 채용공고 확인' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '금융사 채용에서 요구될 때 제출하는 말하기 성적(기준은 공고별)' }
   ],
   aero: [
     { cert: '일반기계기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '항공기계·방산·우주항공 엔지니어 핵심' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: 'KAI·한화에어로스페이스·항공사 필수' },
-    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '정비·생산 현장 안전관리 우대' }
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '안전관리자 선임 자격에 해당(산업안전보건법 시행령 별표 4)' }
   ],
   realty: [
     { cert: '재경관리사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '부동산 자산운용·리츠·디벨로퍼 재무 분석' },
     { cert: '건축기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '개발·시행·자산관리 기술 이해도' },
-    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: 'LH·부동산원 등 공기업 가산점' }
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '사무 직무의 엑셀·데이터베이스 실무 역량 · LH·부동산원 가산점은 기관별 채용공고 확인' }
   ],
   hotel: [
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '특급호텔·항공사·관광 직군 최우선 어학 스펙' },
-    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'mid_corp', 'quick'], note: '관광공사 등 공공기관 가산점' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 관광·행정직 가산점' }
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'mid_corp', 'quick'], note: '사무 직무의 엑셀·데이터베이스 실무 역량 · 관광공사 가산점은 기관별 채용공고 확인' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' }
   ],
   semi: [
     { cert: '반도체설계기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '삼성·하이닉스·OSAT 설계·공정 직무 핵심 자격' },
@@ -4312,89 +4312,89 @@ const MAJOR_RECS = {
     { cert: '전자기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '하드웨어·장비·공기업 전자직 실무 검증' },
     { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '공정 데이터·수율 분석 역량 어필' },
     { cert: '품질경영기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: 'OSAT·중견 제조 품질보증(QA) 실무 직결' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '3~4주 단기 취득 · 데이터 스펙 보강' }
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '데이터 기초 스펙 보강' }
   ],
   cs: [
     { cert: '정보처리기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'IT·SI·공기업 전산직 대표 필수 자격' },
     { cert: 'SQLD (SQL개발자)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '백엔드·데이터 직무 실무 필수' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: 'AI·데이터 직무 입문 및 단기 스펙' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 SW 직군 서류 기본 요건' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 전산직 가산점 대비' }
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: 'AI·데이터 직무 입문용 데이터 스펙' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '어학 성적을 요구하는 SW 공고에서 제출할 수 있는 성적' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' }
   ],
   mech: [
     { cert: '일반기계기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '기계·장비·공기업 기계직 절대 표준' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '완성차·중공업·반도체 장비 대기업 필수' },
-    { cert: '품질경영기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '중견·강소 제조업 품질관리(QC/QA) 우대' },
-    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '생산·설비·현장 안전관리 실무 우대' },
-    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 서류 가산점용' }
+    { cert: '품질경영기사', prio: 2, goals: ['mid_corp', 'major_corp'], note: '제조업 품질관리(QC/QA) 직무의 통계적 품질관리 지식을 다루는 자격' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'public'], note: '안전관리자 선임 자격에 해당(산업안전보건법 시행령 별표 4)' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '사무 직무의 엑셀·데이터베이스 실무 역량 · 공기업 가산점은 기관별 채용공고 확인' }
   ],
   chem: [
     { cert: '화공기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '정유·배터리·반도체 공정 핵심 자격' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '화학·배터리 대기업 서류 기본 요건' },
-    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'public', 'quick'], note: '1개월 단기 · 중견 현장 법정 선임 및 공기업 가산' },
-    { cert: '산업안전기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '공정안전(PSM)·EHS 직무 우대' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '어학 성적을 요구하는 화학·배터리 공고에서 제출할 수 있는 성적' },
+    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'public', 'quick'], note: '화학·배터리 현장의 위험물 취급 안전 업무와 연결되는 자격' },
+    { cert: '산업안전기사', prio: 2, goals: ['major_corp', 'mid_corp', 'public'], note: '공정안전(PSM)·EHS 직무와 연결되는 안전 자격' },
     { cert: '품질경영기사', prio: 3, goals: ['mid_corp'], note: '소재·배터리 중견기업 QA/QC 직무 추천' }
   ],
   elec: [
     { cert: '전기기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '한전·발전사·대기업 설비 최상위 자격' },
-    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '전기+안전 조합으로 현장 채용 최우대' },
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '안전관리자 선임 자격에 해당(산업안전보건법 시행령 별표 4)' },
     { cert: '한국사능력검정시험 1급', prio: 2, goals: ['public', 'quick'], note: '전력 공기업 서류 가산점 필수' },
-    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 추가 가산점' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 설비·기술직 서류 기준' }
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '사무 직무의 엑셀·데이터베이스 실무 역량 · 공기업 가산점은 기관별 채용공고 확인' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '어학 성적을 요구하는 설비·기술직 공고에서 제출할 수 있는 성적' }
   ],
   arch: [
     { cert: '건축기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '건축 설계·시공·공기업 필수 자격' },
     { cert: '토목기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '인프라 공기업·건설사 토목직 필수' },
-    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '건설 현장 안전관리 우대' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: 'LH·도로공사 등 공기업 가산점' },
-    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 서류 가산점' }
+    { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '안전관리자 선임 자격에 해당(산업안전보건법 시행령 별표 4)' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '사무 직무의 엑셀·데이터베이스 실무 역량 · 공기업 가산점은 기관별 채용공고 확인' }
   ],
   biz: [
-    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '사무·공기업 기본 중의 기본 스펙' },
+    { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '사무 직무의 엑셀·데이터베이스 처리 실무 역량' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '대기업·중견 영업·경영지원 필수' },
     { cert: '재경관리사', prio: 2, goals: ['major_corp', 'mid_corp'], note: '재무·회계·세무 직무 핵심 자격' },
-    { cert: '국제무역사 1급', prio: 2, goals: ['major_corp', 'mid_corp'], note: '해외영업·무역·물류 직무 우대' },
+    { cert: '국제무역사 1급', prio: 2, goals: ['major_corp', 'mid_corp'], note: '해외영업·무역에 필요한 무역 실무 지식을 평가하는 자격' },
     { cert: 'SQLD (SQL개발자)', prio: 3, goals: ['major_corp', 'quick'], note: '데이터 기반 경영기획 역량 어필' }
   ],
   mkt: [
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '대기업·중견 마케팅/기획 서류 기본' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '어학 성적을 요구하는 마케팅·기획 공고에서 제출할 수 있는 성적' },
     { cert: 'ADsP (데이터분석 준전문가)', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '퍼포먼스·데이터 마케팅 역량 증명' },
-    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: 'IT·커머스 서비스 기획자 우대' },
+    { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '서비스 기획에서 데이터를 직접 추출하는 SQL 역량' },
     { cert: '검색광고마케터 1급 / GA4', prio: 1, goals: ['major_corp', 'mid_corp', 'quick'], note: '퍼포먼스 마케팅·매체 운영 실무 필수' },
-    { cert: 'GTQ 1급 (포토샵)', prio: 2, goals: ['mid_corp', 'quick'], note: '중견·스타트업 콘텐츠 제작 실무 우대' },
-    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['mid_corp', 'public', 'quick'], note: '엑셀 데이터 정리 및 공공 홍보 가산점' }
+    { cert: 'GTQ 1급 (포토샵)', prio: 2, goals: ['mid_corp', 'quick'], note: '콘텐츠 제작 실무의 포토샵 운용 능력을 평가하는 국가공인 자격' },
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['mid_corp', 'public', 'quick'], note: '엑셀 데이터 정리 실무 역량' }
   ],
   public: [
     { cert: '컴퓨터활용능력 1급', prio: 1, goals: ['public', 'mid_corp', 'quick'], note: '공기업·공공기관 서류 가산점 1티어' },
     { cert: '한국사능력검정시험 1급', prio: 1, goals: ['public', 'quick'], note: '거의 모든 공기업 가산점 필수 조건' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['public', 'major_corp', 'quick'], note: '공기업 어학 기준 및 사기업 행정직 대비' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['public', 'major_corp', 'quick'], note: '공기업·사기업 행정직에서 어학 성적을 요구할 때 제출하는 성적' },
     { cert: '사회복지사 1급', prio: 2, goals: ['public'], note: '복지공단·공공복지 직무 핵심 자격' },
-    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['public', 'mid_corp', 'quick'], note: '최근 공기업 디지털 역량 우대' }
+    { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['public', 'mid_corp', 'quick'], note: '데이터 분석 입문 자격' }
   ],
   design: [
-    { cert: 'GTQ 1급 (포토샵)', prio: 1, goals: ['mid_corp', 'major_corp', 'quick'], note: '단기 2주 · 디자인 툴 기본 인증' },
+    { cert: 'GTQ 1급 (포토샵)', prio: 1, goals: ['mid_corp', 'major_corp', 'quick'], note: '포토샵 운용 능력을 평가하는 국가공인 자격' },
     { cert: '웹디자인개발기능사', prio: 2, goals: ['mid_corp', 'quick'], note: 'UI/UX·퍼블리싱 기초 역량 증명' },
     { cert: 'ADsP (데이터분석 준전문가)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '콘텐츠·그로스 기획 차별화 스펙' },
-    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '공기업 홍보·디자인직 가산점' }
+    { cert: '컴퓨터활용능력 1급', prio: 3, goals: ['public', 'quick'], note: '사무 직무의 엑셀·데이터베이스 실무 역량 · 공기업 가산점은 기관별 채용공고 확인' }
   ],
   med: [
     { cert: '보건의료정보관리사 / BLS', prio: 1, goals: ['major_corp', 'mid_corp', 'public', 'quick'], note: '병원 취업 필수(BLS) + 보건행정 핵심' },
-    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '공공의료기관·건보공단 가산점' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '공공기관 행정·보건직 가산점' },
-    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대형 대학병원·제약·임상 직무 우대' }
+    { cert: '컴퓨터활용능력 1급', prio: 2, goals: ['public', 'quick'], note: '사무 직무의 엑셀·데이터베이스 실무 역량 · 건보공단·공공의료기관 가산점은 기관별 공고 확인' },
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' },
+    { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '어학 성적을 요구하는 병원·제약 공고에서 제출할 수 있는 성적' }
   ],
   bio: [
     { cert: '식품기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '식품·바이오 품질관리/R&D 핵심 자격' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 1, goals: ['major_corp', 'quick'], note: '제약·바이오·식품 대기업 서류 필수' },
-    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'quick'], note: '실험실·생산 공정 안전관리 단기 스펙' },
-    { cert: '품질경영기사', prio: 2, goals: ['major_corp', 'mid_corp'], note: 'GMP·품질보증(QA) 직무 우대' },
+    { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'quick'], note: '위험물안전관리자 선임 자격에 해당(위험물안전관리법 시행령 별표 6)' },
+    { cert: '품질경영기사', prio: 2, goals: ['major_corp', 'mid_corp'], note: 'GMP·품질보증(QA) 직무의 통계적 품질관리 지식을 다루는 자격' },
     { cert: 'ADsP (데이터분석 준전문가)', prio: 3, goals: ['mid_corp', 'quick'], note: '바이오 데이터 분석 역량 보강' }
   ],
   safety: [
     { cert: '산업안전기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: '전 산업 안전관리자 선임 핵심 자격' },
     { cert: '대기환경기사 / 수질환경기사', prio: 1, goals: ['major_corp', 'mid_corp', 'public'], note: 'EHS(환경안전) 및 환경공기업 필수' },
     { cert: '위험물산업기사', prio: 2, goals: ['mid_corp', 'public', 'quick'], note: '1개월 단기 · 화학/소방 분야 필수 보강' },
-    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '안전·환경 공기업 가산점' }
+    { cert: '한국사능력검정시험 1급', prio: 3, goals: ['public', 'quick'], note: '국가공무원 7급 공채 한국사 요건(2급 이상) 충족 · 기관별 가산점은 공고 확인' }
   ]
 };
 
@@ -4733,7 +4733,7 @@ function openCertModal(certName, recNote, prio) {
 
   const subEl = document.createElement('p');
   subEl.style.cssText = 'font-size:13px;color:var(--sub);margin-top:4px';
-  subEl.textContent = `${c.issuer} · 평균 준비 ${c.prep}`;
+  subEl.textContent = `${c.issuer} · 예상 준비 ${c.prep}(편집 기준)`;
 
   const closeBtn = document.createElement('button');
   closeBtn.className = 'sheet-close';
@@ -5075,5 +5075,6 @@ async function init() {
 
 init();
 </script>
+  <script src="/footer.js" defer></script>
 </body>
 </html>

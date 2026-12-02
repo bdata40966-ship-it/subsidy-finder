@@ -280,7 +280,7 @@ function prepBadge(certName) {
   if (!c) return '';
   const w = prepWeeks(certName);
   const text = w ? '준비 ' + fmtWeeks(w) : '준비 ' + c.prep;
-  return '<span class="tag" title="편집 기준 평균 준비 기간 ' + c.prep + '">' + text + '</span>';
+  return '<span class="tag" title="편집 기준 예상 준비 기간 ' + c.prep + '">' + text + '</span>';
 }
 
 /* 합격률: 필기·실기 각각 응시자 수가 MIN_SAMPLE 이상일 때만 수치를 노출합니다.
