@@ -573,18 +573,20 @@ async function loadAllRows() {
   }));
 
   const pages = [{ pageNum: 1, page: first }].concat(settled);
-  const missing = pages.filter(function (p) { return !p.page; }).map(function (p) { return p.pageNum; });
 
-  // 실패한 페이지는 잠시 뒤 한 번 더 시도합니다.
-  if (missing.length) {
-    await new Promise(function (resolve) { setTimeout(resolve, 250); });
-    for (const pageNum of missing) {
+  // 실패한 페이지는 잠시 뒤 다시 시도합니다(최대 3번, 간격을 점점 늘립니다).
+  // 한 페이지(1,000건)만 빠져도 시·도별 목록이 크게 줄어 보이므로 끝까지 채워 봅니다.
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const still = pages.filter(function (p) { return !p.page; }).map(function (p) { return p.pageNum; });
+    if (!still.length) break;
+    await new Promise(function (resolve) { setTimeout(resolve, attempt * 400); });
+    for (const pageNum of still) {
       try {
         const page = await fetchPage(pageNum);
         const slot = pages.filter(function (p) { return p.pageNum === pageNum; })[0];
         if (slot) slot.page = page;
       } catch (err) {
-        console.error('[policies] page ' + pageNum + ' 재시도 실패: ' + (err && err.message));
+        console.error('[policies] page ' + pageNum + ' 재시도 ' + attempt + ' 실패: ' + (err && err.message));
       }
     }
   }
@@ -674,7 +676,7 @@ module.exports = async function handler(req, res) {
     // 일부 페이지를 못 받아온 응답은 짧게만 캐시해서 다음 요청에서 다시 채웁니다.
     res.setHeader('Cache-Control', collected.complete
       ? 'public, max-age=600, s-maxage=21600, stale-while-revalidate=86400'
-      : 'public, max-age=60, s-maxage=300, stale-while-revalidate=60');
+      : 'public, max-age=0, s-maxage=10');   // 일부만 받은 응답은 엣지에 오래 두지 않습니다
     res.status(200).send(JSON.stringify({
       resultCode: 200,
       resultMessage: '성공적으로 데이터를 가지고 왔습니다.',

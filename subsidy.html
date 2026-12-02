@@ -938,6 +938,10 @@
     <span class="ico">ⓘ</span>
     <div><b>지금은 예시 데이터로 보여드리고 있어요.</b><br>온통청년 공공데이터 연결이 잠시 지연되고 있습니다. 잠시 후 다시 조회해 주세요.</div>
   </div>
+  <div class="notice" id="partialNotice" hidden>
+    <span class="ico">ⓘ</span>
+    <div><b>정책 일부를 아직 다 불러오지 못했어요.</b><br>온통청년 쪽 응답이 일부 비어 있어 목록이 평소보다 적을 수 있습니다. 잠시 뒤 '내 지원금 조회하기'를 다시 눌러 주세요.</div>
+  </div>
 
   <!-- ===================== Results ===================== -->
   <section class="result-head" id="resultHead" hidden>
@@ -2133,6 +2137,7 @@ async function fetchYouthPoliciesFromApi(apiKey, filters = {}) {
   if (filters.mclsfNm) params.set('mclsfNm', filters.mclsfNm);    // 정책 중분류
   if (filters.zipCd) params.set('zipCd', filters.zipCd);          // 법정동 코드
   if (filters.region) params.set('region', filters.region);       // 시·도 (서버가 전국 + 해당 지역만 골라 줍니다)
+  if (filters.nocache) params.set('_', String(Date.now()));       // 일부만 받은 응답을 엣지 캐시에서 다시 받지 않도록
 
   const base = cfg.proxyUrl || cfg.endpoint;
   const url = base + (base.includes('?') ? '&' : '?') + params.toString();
@@ -2142,7 +2147,10 @@ async function fetchYouthPoliciesFromApi(apiKey, filters = {}) {
 
   const raw = await res.text();
   const items = parseYouthPolicyPayload(raw);
-  return items.map(normalizeApiPolicy).filter(Boolean);
+  const list = items.map(normalizeApiPolicy).filter(Boolean);
+  // 서버가 온통청년 페이지 일부를 못 받았을 때 pagging.partial 이 true 로 옵니다. 완전한 목록으로 착각해 저장하지 않게 표시해 둡니다.
+  list.partial = /"partial"\s*:\s*true/.test(raw.slice(0, 600));
+  return list;
 }
 
 /** JSON 응답과 XML 응답을 모두 받아 정책 배열로 돌려줍니다. */
@@ -3662,12 +3670,23 @@ async function loadPolicies(region) {
   }
   try {
     // 서버(/api/policies)가 전국 + 선택한 시·도 정책을 모아 내려줍니다. (서버가 3,000건 넘는 전체를 캐시)
-    const items = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '' });
+    let items = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '' });
+    // 일부 페이지만 받은 응답이면 잠시 뒤 캐시를 건너뛰고 두 번까지 다시 받아, 가장 많이 받은 쪽을 씁니다.
+    for (let retry = 1; items.partial && retry <= 2; retry++) {
+      await new Promise(function (resolve) { setTimeout(resolve, retry * 1200); });
+      try {
+        const again = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '', nocache: true });
+        if (again.length >= items.length) items = again;
+      } catch (retryErr) {
+        console.warn('[내 지원금] 일부 응답 재요청 실패:', retryErr);
+        break;
+      }
+    }
     if (!items.length) throw new Error('API 응답에 정책이 없습니다.');
     ALL_POLICIES = dedupePolicies(items);
     // 배지 옆 '데이터 기준일'에 쓰는 실제 수신 시각 (하드코딩하지 않습니다)
     DATA_FETCHED_AT = new Date();
-    return { mode: 'live', count: items.length };
+    return { mode: 'live', count: items.length, partial: Boolean(items.partial) };
   } catch (err) {
     console.warn('[내 지원금] 온통청년 API 호출 실패:', err);
     if (!cfg.fallbackToSample) throw err;
@@ -3681,15 +3700,19 @@ function ensurePoliciesLoaded() {
   const region = state.region || '';
   if (POLICY_CACHE[region]) {
     ALL_POLICIES = POLICY_CACHE[region];
+    const partialNote = $('#partialNotice');
+    if (partialNote) partialNote.hidden = true;   // 저장해 둔 목록은 모두 받은 것만 들어 있습니다
     return Promise.resolve({ mode: 'live' });
   }
   if (policiesPromise && policiesPromiseRegion === region) return policiesPromise;
   policiesPromiseRegion = region;
   policiesPromise = loadPolicies(region).then(function (result) {
-    if (result.mode === 'live') {
+    if (result.mode === 'live' && !result.partial) {
       POLICY_CACHE[region] = ALL_POLICIES.slice();
       if (policiesPromiseRegion === region) ALL_POLICIES = POLICY_CACHE[region];
     }
+    // 일부만 받았으면 저장하지 않고, 다음 조회 때 처음부터 다시 받습니다.
+    if (result.partial && policiesPromiseRegion === region) policiesPromise = null;
     applySourceState(result);
     if (state.hasSearched && policiesPromiseRegion === region) render();
     return result;
@@ -3703,13 +3726,15 @@ function applySourceState(result) {
   const notice = $('#sampleNotice');
   const badge = $('#sampleDataBadge');
   const dataDate = $('#dataDate');
+  const partialNotice = $('#partialNotice');
+  if (partialNotice) partialNotice.hidden = !(result.mode === 'live' && result.partial);
   if (result.mode === 'live') {
     if (note) note.textContent = '온통청년 실시간';
     if (notice) notice.hidden = true;
     if (badge) {
-      badge.textContent = '실시간 연동';
-      badge.style.background = '#dcfce7';
-      badge.style.color = '#166534';
+      badge.textContent = result.partial ? '일부만 불러옴' : '실시간 연동';
+      badge.style.background = result.partial ? '#fef3c7' : '#dcfce7';
+      badge.style.color = result.partial ? '#92400e' : '#166534';
     }
     if (dataDate) {
       const at = DATA_FETCHED_AT || new Date();
