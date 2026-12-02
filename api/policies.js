@@ -253,8 +253,8 @@ module.exports = async function handler(req, res) {
     // 시·도 필터를 안 쓰는 화면을 위해 원본 전체 건수도 함께 남깁니다.
     // 일부 페이지를 못 받아온 응답은 짧게만 캐시해서 다음 요청에서 다시 채웁니다.
     res.setHeader('Cache-Control', collected.complete
-      ? 'public, s-maxage=21600, stale-while-revalidate=86400'
-      : 'public, s-maxage=300, stale-while-revalidate=60');
+      ? 'public, max-age=600, s-maxage=21600, stale-while-revalidate=86400'
+      : 'public, max-age=60, s-maxage=300, stale-while-revalidate=60');
     res.status(200).send(JSON.stringify({
       resultCode: 200,
       resultMessage: '성공적으로 데이터를 가지고 왔습니다.',
