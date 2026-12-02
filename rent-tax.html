@@ -12,8 +12,8 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>연말정산 월세 세액공제 환급 계산기 (청년월세지원 차감) | 10초컷</title>
-<meta name="description" content="청년월세지원을 받고 있을 때도 연말정산 월세 세액공제 환급액을 10초 만에 정확히 계산해 보세요. 총급여 5,500만·8,000만 원 구간, 연 1,000만 원 한도, 전입신고·세대주 조건까지 자동 판정합니다.">
+<title>연말정산 월세 세액공제 환급 계산기 (청년월세 지원사업 차감) | 10초컷</title>
+<meta name="description" content="청년월세 지원사업을 받고 있을 때도 연말정산 월세 세액공제 환급액을 10초 만에 정확히 계산해 보세요. 총급여 5,500만·8,000만 원 구간, 연 1,000만 원 한도, 전입신고·세대주 조건까지 자동 판정합니다.">
 <meta name="naver-site-verification" content="4a668fde5800d53f3c9af4f6eaf57ca4bc2584d5">
 <link rel="canonical" href="https://www.check10.kr/rent-tax">
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website">
 <meta property="og:title" content="연말정산 월세 세액공제 환급 계산기 | 10초컷">
-<meta property="og:description" content="월세에서 청년월세지원 차감 후 실제 환급액과 공제 가능 여부를 10초 만에 계산해 보세요.">
+<meta property="og:description" content="월세에서 청년월세 지원금 차감 후 실제 환급액과 공제 가능 여부를 10초 만에 계산해 보세요.">
 <meta property="og:url" content="https://www.check10.kr/rent-tax">
 <meta property="og:image" content="https://www.check10.kr/og-rent-tax.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -139,7 +139,7 @@
   .article-section .art-links{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:12.5px;line-height:1.7;color:var(--sub)}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"청년월세 한시 특별지원을 받으면 세액공제도 같이 되나요?","acceptedAnswer":{"@type":"Answer","text":"지원받은 금액을 제외한 본인이 실제 부담한 월세액에 대해서만 세액공제를 받을 수 있습니다."}},{"@type":"Question","name":"집주인 동의가 있어야 신청할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"임대인 동의 없이도 임대차계약서, 주민등록등본, 월세 이체 내역서만으로 연말정산 공제가 가능합니다."}},{"@type":"Question","name":"지난 연말정산 때 놓쳤으면 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"최대 5년 이내 홈택스 경정청구를 통해 소급 환급받을 수 있습니다."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"청년월세 지원사업(구 청년월세 한시 특별지원)을 받으면 세액공제도 같이 되나요?","acceptedAnswer":{"@type":"Answer","text":"본인이 부담한 월세는 공제받을 수 있지만, 지원금을 받은 달의 지원금 상당액은 뺍니다. 국세청은 국가·지방자치단체에서 지원받는 월세액 상당액은 월세액 세액공제 대상 금액에서 제외된다고 회신했습니다(국세청 서면-2024-법규소득-0214, 2025. 1. 31.)."}},{"@type":"Question","name":"집주인 동의가 있어야 신청할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"월세 세액공제 요건에 임대인 동의는 들어 있지 않습니다. 국세청이 안내하는 구비서류는 주민등록표등본, 임대차계약증서 사본, 계좌이체 영수증·무통장입금증 등 월세액 지급 증빙이며, 회사 연말정산 때 제출합니다."}},{"@type":"Question","name":"지난 연말정산 때 놓쳤으면 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"받을 수 있습니다. 근로소득자는 연말정산 세액의 납부기한이 지난 후 5년 이내에 홈택스 경정청구로 환급을 신청할 수 있습니다(국세기본법 제45조의2 제1항·제5항). 계약서와 월세 지급 증빙을 준비하세요."}}]}
 </script>
 </head>
 <body>
@@ -158,7 +158,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>연말정산 월세 세액공제<br><em>10초 환급 계산기</em></h1>
-    <p>국세청 조세특례제한법 제95조의2 기준 · 청년월세지원 차감 및 연 1,000만 원 한도 자동 반영</p>
+    <p>국세청 조세특례제한법 제95조의2 기준 · 청년월세 지원금 차감 및 연 1,000만 원 한도 자동 반영</p>
   </section>
 
   <section class="card">
@@ -185,6 +185,14 @@
         <input type="number" id="months" value="12" min="1" max="12" inputmode="numeric">
         <span class="unit">개월</span>
       </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="subMonths">그중 청년월세 지원금을 받은 개월 수</label>
+      <div class="input-row">
+        <input type="number" id="subMonths" value="12" min="0" max="12" inputmode="numeric">
+        <span class="unit">개월</span>
+      </div>
+      <span class="sec-hint">지원금 수령액이 0이면 신경 쓰지 않아도 돼요. 2026년 신규 선정자는 5월분부터 지급돼 2026년에는 최대 8개월이에요.</span>
     </div>
   </section>
 
@@ -239,7 +247,7 @@
     <li>세액공제액은 6,600,000원 × 15% = 990,000원입니다(가상 예시).</li>
   </ol>
   <p>같은 조건에서 총급여가 5,200만원이고 합산 종합소득금액이 4,500만원 이하라면 17%가 적용되어 1,122,000원이 됩니다. 공제액이 결정세액을 넘으면 넘는 부분은 환급되지 않습니다.</p>
-  <p>이 계산기는 월세에서 청년월세지원 수령액을 뺀 금액에 연 1,000만원 한도를 적용하고, 선택한 총급여 구간의 공제율을 곱합니다. 공제율을 총급여 구간만 보고 정하므로, 총급여 5,500만원 이하라도 합산 종합소득금액이 4,500만원을 넘는지는 직접 확인해야 합니다.</p>
+  <p>이 계산기는 월세에서 청년월세 지원금을 받은 달의 금액만(월 수령액 × 지원금을 받은 개월 수) 뺀 금액에 연 1,000만원 한도를 적용하고, 선택한 총급여 구간의 공제율을 곱합니다. 지원금을 뺀다는 기준은 조문이 아니라 국세청 법령해석(서면-2024-법규소득-0214, 2025. 1. 31.)에 근거합니다. 공제율을 총급여 구간만 보고 정하므로, 총급여 5,500만원 이하라도 합산 종합소득금액이 4,500만원을 넘는지는 직접 확인해야 합니다.</p>
 
   <h2>공식 확인처</h2>
   <p>국세청 <a href="https://www.nts.go.kr" target="_blank" rel="noopener">홈택스·국세청</a>의 월세 세액공제 안내, 국가법령정보센터의 조세특례제한법 <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261202&amp;joNo=009502&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">제95조의2</a>·시행령 <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261202&amp;joNo=009500&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">제95조</a>, 국세상담센터(126)에서 확인할 수 있습니다. 세법은 개정되는 경우가 있으니 연말정산 때는 해당 연도 국세청 안내를 함께 확인하세요.</p>
@@ -256,16 +264,16 @@
     </ul>
     <h2>자주 묻는 질문</h2>
     <div class="seo-faq-item">
-      <p class="seo-faq-q">Q. 청년월세 한시 특별지원을 받으면 세액공제도 같이 되나요?</p>
-      <p class="seo-faq-a">국토부 청년월세지원금으로 지원받은 금액을 제외한 본인이 실제 부담한 월세액에 대해서만 세액공제를 받을 수 있습니다.</p>
+      <p class="seo-faq-q">Q. 청년월세 지원사업(구 청년월세 한시 특별지원)을 받으면 세액공제도 같이 되나요?</p>
+      <p class="seo-faq-a">본인이 부담한 월세는 공제받을 수 있지만, 지원금을 받은 달의 지원금 상당액은 뺍니다. 국세청은 국가·지방자치단체에서 지원받는 월세액 상당액은 월세액 세액공제 대상 금액에서 제외된다고 회신했습니다(국세청 서면-2024-법규소득-0214, 2025. 1. 31.).</p>
     </div>
     <div class="seo-faq-item">
       <p class="seo-faq-q">Q. 집주인 동의가 있어야 신청할 수 있나요?</p>
-      <p class="seo-faq-a">아니요. 임대인의 동의 없이도 임대차계약서, 주민등록등본, 계좌이체 내역서만 회사 연말정산에 제출하면 공제받을 수 있습니다.</p>
+      <p class="seo-faq-a">월세 세액공제 요건에 임대인 동의는 들어 있지 않습니다. 국세청이 안내하는 구비서류는 주민등록표등본, 임대차계약증서 사본, 계좌이체 영수증·무통장입금증 등 월세액 지급 증빙이며, 회사 연말정산 때 제출합니다.</p>
     </div>
     <div class="seo-faq-item">
       <p class="seo-faq-q">Q. 지난 연말정산 때 놓쳤으면 못 받나요?</p>
-      <p class="seo-faq-a">이체 내역과 계약서가 있다면 퇴사 후나 다음 해에도 최대 5년 이내 홈택스 경정청구로 환급받을 수 있습니다.</p>
+      <p class="seo-faq-a">받을 수 있습니다. 근로소득자는 연말정산 세액의 납부기한이 지난 후 5년 이내에 홈택스 경정청구로 환급을 신청할 수 있습니다(국세기본법 제45조의2 제1항·제5항). 계약서와 월세 지급 증빙을 준비하세요.</p>
     </div>
   </section>
 
@@ -333,7 +341,9 @@ function calculate() {
   const months = Math.min(12, Math.max(1, Number(document.getElementById('months').value) || 1));
 
   const totalRent = rent * months;
-  const totalSub = Math.min(rent, sub) * months;
+  const subMonthsRaw = document.getElementById('subMonths').value.trim();
+  const subMonths = subMonthsRaw === '' ? months : Math.min(months, Math.max(0, Math.floor(Number(subMonthsRaw) || 0)));
+  const totalSub = Math.min(rent, sub) * subMonths;
   const actualPaid = Math.max(0, totalRent - totalSub);
   const cappedPaid = Math.min(10000000, actualPaid);
 
@@ -349,7 +359,7 @@ function calculate() {
 
   const bdRows = [
     ['연간 총 월세 (' + months + '개월)', fmt(totalRent)],
-    ['청년월세지원 차감액', '-' + fmt(totalSub)],
+    [totalSub > 0 ? '청년월세 지원금 차감액 (' + subMonths + '개월)' : '청년월세 지원금 차감액', totalSub > 0 ? '-' + fmt(totalSub) : fmt(0)],
     ['실제 본인 부담 월세', fmt(actualPaid)],
     ['공제 대상 인정액 (연 1,000만 원 한도)', fmt(cappedPaid)]
   ];
@@ -374,7 +384,7 @@ function calculate() {
     big.textContent = '연 ' + fmt(refund) + ' 환급 예상';
     subTxt.textContent = actualPaid > 10000000
       ? '본인 부담 월세가 연 1,000만 원을 넘어 최대 한도(1,000만 원) 기준으로 계산했어요.'
-      : '결정세액(내가 낸 소득세) 범위 안에서 지방소득세 포함 시 약 10% 추가 절세 효과가 있어요.';
+      : '월세 세액공제로 소득세가 줄면 연말정산 때 개인지방소득세(소득세 결정세액의 10%)도 같은 비율로 줄어 함께 환급돼요. 공제액의 약 10%가 더 돌아오는 셈이에요(지방세법 제103조의15 제1항). 단 내가 낸 소득세(결정세액) 범위 안에서만 공제되고, 지자체 조례로 세율을 가감할 수 있어 지역에 따라 조금 다를 수 있어요.';
     bdRows.push(['예상 세액공제 환급액 (' + pct + '%)', fmt(refund), true]);
     lastShareText = `[10초컷] 내 연말정산 월세 환급 예상액 ${fmt(refund)} 확인했어요!`;
   }
@@ -387,7 +397,7 @@ function calculate() {
   box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-['monthlyRent', 'subsidyAmt', 'months', 'chkHomeless', 'chkMoveIn', 'chkHouse'].forEach(id => {
+['monthlyRent', 'subsidyAmt', 'months', 'subMonths', 'chkHomeless', 'chkMoveIn', 'chkHouse'].forEach(id => {
   document.getElementById(id).addEventListener('input', resetResult);
   document.getElementById(id).addEventListener('change', resetResult);
 });
