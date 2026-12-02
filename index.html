@@ -348,7 +348,7 @@
 
 
   /* ===== cert-v3 CSS (자동 생성: work-cert-v3/build_cert_v3.py) ===== */
-  /* ===================== 순위 근거 표시 ===================== */
+  /* ===================== 추천 근거 표시 ===================== */
   .cert-evidence-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px;font-size:12px;line-height:1.5;color:var(--sub)}
   .cert-ev-text{font-weight:600;color:var(--sub)}
   .cert-ev-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
@@ -1069,7 +1069,7 @@
       <h1 class="hero-title">내 취업 분야에서 <em>먼저 볼</em><br>자격증 10초 추천</h1>
       <div class="hero-badges">
         <span class="pill pill-gray">로그인 X</span>
-        <span class="pill pill-gray">추천 순서 · 공고 근거 기반</span>
+        <span class="pill pill-gray">추천 순서 · 편집 기준</span>
       </div>
     </section>
 
@@ -1144,7 +1144,7 @@
 
     <div class="notice">
       <span class="ico">ⓘ</span>
-      <div><b>채용공고 언급 비율과 법령 요건</b>으로 순위를 계산하고, 합격률은 난이도 참고로만 보여드려요. 계산 방법은 <a href="/method" style="color:var(--primary);text-decoration:underline">순위 산정 방법</a>에서, 세부 응시자격은 Q-Net 등 기관 안내에서 확인해 주세요.</div>
+      <div><b>10초컷 편집 기준</b>으로 정리한 추천 순서예요. 법령상 선임·배치 요건이 확인된 자격증에는 ‘법령 요건’ 표시를 달았고, 합격률은 난이도 참고로만 보여드려요. 기준은 <a href="/method" style="color:var(--primary);text-decoration:underline">자격증 추천 기준</a>에서, 세부 응시자격은 Q-Net 등 기관 안내에서 확인해 주세요.</div>
     </div>
 
     <!-- ===================== Cert Results ===================== -->
@@ -1156,7 +1156,7 @@
         </div>
         <p class="cert-goal-notice" id="certGoalNotice" hidden></p>
         <div class="stats">
-          <span class="stat-pill urgent"><b id="certStatPrio1">0</b> 1순위권</span>
+          <span class="stat-pill urgent"><b id="certStatPrio1">0</b> 핵심 추천</span>
           <span class="stat-pill always"><b id="certStatQuick">0</b> 단기(4주 이내)</span>
         </div>
       </div>
@@ -1167,15 +1167,15 @@
           <span>준비 기간 · 응시자격 기준</span>
         </div>
         <ol class="cert-route" id="certRoadmapList"></ol>
-        <p class="cert-route-note" id="certRoadmapNote">준비 기간이 짧은 순 → 응시자격이 열려 있는 순 → 추천 순위 순으로 정렬했어요. 순서는 편집 기준 제안이고, 응시자격·일정은 기관 공지에서 확인해 주세요.</p>
+        <p class="cert-route-note" id="certRoadmapNote">준비 기간이 짧은 순 → 응시자격이 열려 있는 순 → 추천 단계 순으로 정렬했어요. 순서는 10초컷 편집 기준 제안이고, 응시자격·일정은 기관 공지에서 확인해 주세요.</p>
       </div>
 
       <div class="card toolbar">
-        <div class="chips" id="certPrioChips" role="group" aria-label="추천 순위 필터">
+        <div class="chips" id="certPrioChips" role="group" aria-label="추천 단계 필터">
           <button class="type-chip" type="button" data-prio="all" aria-pressed="true">전체</button>
-          <button class="type-chip" type="button" data-prio="1" aria-pressed="false">1순위 핵심</button>
-          <button class="type-chip" type="button" data-prio="2" aria-pressed="false">2순위 직무 스펙</button>
-          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">3순위 가산점·참고</button>
+          <button class="type-chip" type="button" data-prio="1" aria-pressed="false">핵심 추천</button>
+          <button class="type-chip" type="button" data-prio="2" aria-pressed="false">직무 스펙 추천</button>
+          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">가산점·참고</button>
         </div>
       </div>
 
@@ -1321,11 +1321,11 @@
     <div class="faq-list" id="certFaqList">
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="true" aria-controls="cfaq-a-1" id="cfaq-q-1">
-          <span>추천 순위(1·2·3순위)는 어떤 기준으로 정해지나요?</span>
+          <span>추천 단계(핵심·직무 스펙·가산점)는 어떤 기준으로 정해지나요?</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="faq-a" id="cfaq-a-1" role="region" aria-labelledby="cfaq-q-1">
-          순위는 <b>채용공고 근거</b>로 계산해요. 공고에서 자격증을 필수·우대로 적은 비율(표본 20건 이상), 전공 연관성, 법령상 선임·배치 요건을 기준으로 1·2·3순위를 정하고, 카드 배지 아래에 근거를 한 줄로 적었어요. 표본이 아직 모자란 자격증은 순위를 올리지 않고 <b>근거 부족</b>·<b>근거 집계 중</b>으로 표시합니다. <b>공식 통계나 기업 인사담당자 설문에 근거한 순위는 아니에요.</b> 자세한 계산 방법은 <a href="/method" style="color:var(--primary);text-decoration:underline">순위 산정 방법</a>에서 확인해 주세요.
+          추천 단계는 <b>10초컷 편집 기준</b>이에요. 직무와의 연관성과 일반적인 취득 순서를 참고해 <b>핵심 추천</b>, <b>직무 스펙 추천</b>, <b>가산점·참고</b>로 나눴고, <b>채용공고 통계나 기업 설문으로 계산한 순위는 아니에요.</b> 법령상 선임·배치 요건이 확인된 자격증에는 카드에 <b>법령 요건</b> 표시와 조항을 적었어요. 합격률은 난이도를 가늠하는 참고값으로만 보여드리고 추천 단계에는 반영하지 않아요. 지원하는 회사·직무의 공고를 함께 보시고 <b>핵심 추천</b>부터 잡은 뒤 넓혀 가는 걸 권해요. 자세한 기준은 <a href="/method" style="color:var(--primary);text-decoration:underline">자격증 추천 기준</a>에서 확인해 주세요.
         </div>
       </div>
 
@@ -5079,8 +5079,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "장비 제어·전장 회로 이해를 자주 확인",
-      rankReason: "장비 제어보드·전장부를 읽는 직무라 전자 기사 중에서도 먼저 봐요."
+      note: "장비 제어·전장 회로 이해를 자주 확인"
     },
     {
       cert: "일반기계기사",
@@ -5089,8 +5088,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "장비 기구부·진공·배관 설계/유지보수에 자주 연결",
-      rankReason: "챔버·배관·구동계 설계와 유지보수를 맡는 자리라 기계 기사로 기구 이해를 보여줘요."
+      note: "장비 기구부·진공·배관 설계/유지보수에 자주 연결"
     },
     {
       cert: "반도체설비보전기능사",
@@ -5100,8 +5098,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "장비 점검·보전 실무를 가장 직접적으로 보여주는 자격",
-      rankReason: "현장 점검·보전을 바로 맡길 수 있는지 보는 자격이라 실무 직무에서 앞에 둬요."
+      note: "장비 점검·보전 실무를 가장 직접적으로 보여주는 자격"
     },
     {
       cert: "전기기사",
@@ -5110,8 +5107,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "장비 전원·수배전 설비 이해와 안전관리",
-      rankReason: "전원·수배전 계통과 안전관리까지 붙는 자리라 2순위로 두고 전자·기계와 조합을 봐요."
+      note: "장비 전원·수배전 설비 이해와 안전관리"
     },
     {
       cert: "산업안전기사",
@@ -5120,8 +5116,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "major_corp"
       ],
-      note: "팹(Fab) 내 장비 셋업·안전 작업 우대",
-      rankReason: "팹 안전관리자 선임과 장비 셋업 안전 업무가 함께 붙어 2순위예요."
+      note: "팹(Fab) 내 장비 셋업·안전 작업 우대"
     },
     {
       cert: "오픽(OPIc)",
@@ -5131,8 +5126,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "외국계 장비사(ASML·AMAT 등)에서 자주 보는 말하기 성적",
-      rankReason: "외국계 장비사 면접·매뉴얼 대응을 보는 자리라 어학은 말하기 성적을 먼저 봐요."
+      note: "외국계 장비사(ASML·AMAT 등)에서 자주 보는 말하기 성적"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5142,8 +5136,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "장비사 어학 요건을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "말하기 성적을 토스로 준비하는 지원자가 많아 오픽과 같은 순위에 뒀어요."
+      note: "장비사 어학 요건을 토스로 맞출 때(오픽과 택 1)"
     }
   ],
   game_dev: [
@@ -5154,8 +5147,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "게임 서버·클라이언트 개발자 기본 스펙",
-      rankReason: "서버·클라이언트 모두 지원 서류에서 가장 자주 언급되는 기본 자격이에요."
+      note: "게임 서버·클라이언트 개발자 기본 스펙"
     },
     {
       cert: "SQLD (SQL개발자)",
@@ -5165,8 +5157,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "게임 로그·유저 데이터 분석 및 서버 DB",
-      rankReason: "로그·유저 데이터를 다루는 서버 직무에서 실무 역량을 짧게 보여줄 수 있어요."
+      note: "게임 로그·유저 데이터 분석 및 서버 DB"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -5175,8 +5166,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "게임 기획·밸런싱 데이터 분석",
-      rankReason: "기획·밸런싱으로 방향을 넓힐 때 데이터 분석 기초를 보여주는 자격이에요."
+      note: "게임 기획·밸런싱 데이터 분석"
     }
   ],
   sales_b2b: [
@@ -5188,8 +5178,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "B2B 영업·바이어 응대에서 보는 말하기 성적",
-      rankReason: "고객·바이어 응대가 붙는 직무라 어학은 말하기 성적을 먼저 봐요."
+      note: "B2B 영업·바이어 응대에서 보는 말하기 성적"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5199,8 +5188,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "영업직 어학 요건을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "영업직 어학 요건을 토스로 맞추는 공고가 많아 같은 순위에 뒀어요."
+      note: "영업직 어학 요건을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -5209,8 +5197,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "매출/견적/재고 관리 엑셀 실무",
-      rankReason: "견적·매출·재고를 엑셀로 다루는 업무가 많아 실무 도구 자격을 함께 봐요."
+      note: "매출/견적/재고 관리 엑셀 실무"
     },
     {
       cert: "국제무역사 1급",
@@ -5219,8 +5206,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "수출입·기술영업 직무 우대",
-      rankReason: "수출입·기술영업으로 범위가 넓어질 때 무역 실무 지식을 보여줘요."
+      note: "수출입·기술영업 직무 우대"
     }
   ],
   law_ip: [
@@ -5232,8 +5218,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "공공기관 법무·행정 기본 가산점",
-      rankReason: "공공기관 법무·행정 직무의 서류 가산점으로 자주 쓰여 1순위예요."
+      note: "공공기관 법무·행정 기본 가산점"
     },
     {
       cert: "오픽(OPIc)",
@@ -5242,8 +5227,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "영문 계약서·대기업 법무/IP팀에서 자주 요구",
-      rankReason: "영문 계약서 검토와 대기업 IP팀을 노리면 말하기 성적을 함께 봐요."
+      note: "영문 계약서·대기업 법무/IP팀에서 자주 요구"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5252,8 +5236,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "법무·IP팀 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "법무·IP팀 어학을 토스로 맞추는 경우가 있어 같은 순위에 뒀어요."
+      note: "법무·IP팀 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -5262,8 +5245,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공기업 법무·감사직 가산점",
-      rankReason: "공기업 법무·감사직 가산점으로 3순위예요."
+      note: "공기업 법무·감사직 가산점"
     }
   ],
   edu_welfare: [
@@ -5274,8 +5256,7 @@ const MAJOR_RECS = {
         "public",
         "mid_corp"
       ],
-      note: "공공복지기관·종합사회복지관에서 요구하는 자격",
-      rankReason: "복지기관 채용에서 자격 자체가 지원 조건이 되는 경우가 많아 1순위예요."
+      note: "공공복지기관·종합사회복지관에서 요구하는 자격"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -5284,8 +5265,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "복지재단·공공기관 행정 가산점",
-      rankReason: "복지재단·공공기관 행정 가산점으로 2순위에 뒀어요."
+      note: "복지재단·공공기관 행정 가산점"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -5294,8 +5274,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공공기관 가산점 대비",
-      rankReason: "공공기관 가산점을 겸할 때 3순위로 둬요."
+      note: "공공기관 가산점 대비"
     }
   ],
   agri_vet: [
@@ -5307,8 +5286,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "조경·환경·생태 관련 공기업/기업에서 자주 요구",
-      rankReason: "조경·환경·생태 쪽 공기업·기업에서 요구해 1순위예요."
+      note: "조경·환경·생태 관련 공기업/기업에서 자주 요구"
     },
     {
       cert: "수질환경기사",
@@ -5318,8 +5296,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "조경·수질·환경 관련 공기업/기업에서 자주 요구",
-      rankReason: "수질·환경 업무를 함께 보는 공고가 많아 1순위로 나란히 뒀어요."
+      note: "조경·수질·환경 관련 공기업/기업에서 자주 요구"
     },
     {
       cert: "산업안전기사",
@@ -5328,8 +5305,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "현장 안전관리 우대",
-      rankReason: "현장 안전관리까지 겸하는 자리에서 우대돼 2순위예요."
+      note: "현장 안전관리 우대"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -5338,8 +5314,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "농어촌공사·산림조합 등 공기업 가산점",
-      rankReason: "농어촌공사·산림조합 등 공기업 가산점으로 3순위예요."
+      note: "농어촌공사·산림조합 등 공기업 가산점"
     }
   ],
   energy_nuclear: [
@@ -5350,8 +5325,7 @@ const MAJOR_RECS = {
         "major_corp",
         "public"
       ],
-      note: "발전 공기업·신재생에너지 플랜트 최우선",
-      rankReason: "발전·신재생 플랜트 지원에서 가장 먼저 보는 자격이라 1순위예요."
+      note: "발전 공기업·신재생에너지 플랜트 최우선"
     },
     {
       cert: "대기환경기사",
@@ -5361,8 +5335,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "ESG·탄소중립·환경영향평가 업무에 연결",
-      rankReason: "환경영향평가·탄소중립 업무가 붙어 1순위로 함께 봐요."
+      note: "ESG·탄소중립·환경영향평가 업무에 연결"
     },
     {
       cert: "수질환경기사",
@@ -5372,8 +5345,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "ESG·탄소중립·환경영향평가 업무에 연결",
-      rankReason: "발전소 수처리와 환경 규제 대응까지 묶여 1순위예요."
+      note: "ESG·탄소중립·환경영향평가 업무에 연결"
     },
     {
       cert: "산업안전기사",
@@ -5382,8 +5354,7 @@ const MAJOR_RECS = {
         "major_corp",
         "public"
       ],
-      note: "발전소·에너지 설비 안전관리 우대",
-      rankReason: "발전소·에너지 설비 안전관리 선임 요건으로 2순위예요."
+      note: "발전소·에너지 설비 안전관리 우대"
     }
   ],
   osat: [
@@ -5394,8 +5365,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "테스트 장비·하드웨어 제어 이해도를 증명하는 현행 기사",
-      rankReason: "테스트 장비·하드웨어 제어 이해를 기사 등급으로 보여줄 수 있어 1순위예요."
+      note: "테스트 장비·하드웨어 제어 이해도를 증명하는 현행 기사"
     },
     {
       cert: "품질경영기사",
@@ -5404,8 +5374,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "major_corp"
       ],
-      note: "후공정 수율·신뢰성·QA 직무에서 가장 선호",
-      rankReason: "후공정 수율·신뢰성·QA 업무와 바로 연결돼 1순위로 뒀어요."
+      note: "후공정 수율·신뢰성·QA 직무에서 가장 선호"
     },
     {
       cert: "오픽(OPIc)",
@@ -5415,8 +5384,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "앰코·스태츠칩팩 등 외국계/대기업 공고에서 자주 언급",
-      rankReason: "앰코·스태츠칩팩 등 외국계·대기업 공고에서 어학을 함께 보므로 1순위예요."
+      note: "앰코·스태츠칩팩 등 외국계/대기업 공고에서 자주 언급"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5426,8 +5394,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "후공정 어학 요건을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "후공정 어학 요건을 토스로 맞추는 지원자를 위해 같은 순위에 뒀어요."
+      note: "후공정 어학 요건을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "반도체커스텀레이아웃산업기사",
@@ -5436,8 +5403,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "패키지·테스트 보드 설계와 레이아웃 이해도 보강",
-      rankReason: "패키지·테스트 보드 설계 이해를 보강하는 자격이라 2순위예요."
+      note: "패키지·테스트 보드 설계와 레이아웃 이해도 보강"
     },
     {
       cert: "반도체설비보전기능사",
@@ -5446,8 +5412,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "테스트·본딩 장비 유지보수(PM) 직무에 바로 연결",
-      rankReason: "테스트·본딩 장비 PM 직무에 바로 연결돼 2순위로 뒀어요."
+      note: "테스트·본딩 장비 유지보수(PM) 직무에 바로 연결"
     },
     {
       cert: "SQLD (SQL개발자)",
@@ -5457,8 +5422,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "공정/테스트 데이터 추출·수율 분석 실무 어필",
-      rankReason: "공정·테스트 데이터 추출과 수율 분석을 보여줄 수 있어 2순위예요."
+      note: "공정/테스트 데이터 추출·수율 분석 실무 어필"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -5467,8 +5431,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "3~4주 단기 · 공정 데이터 분석 역량 보강",
-      rankReason: "데이터 분석 역량을 짧게 보강하는 3순위 선택지예요."
+      note: "3~4주 단기 · 공정 데이터 분석 역량 보강"
     }
   ],
   data_ai: [
@@ -5480,8 +5443,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "데이터 분석·AI 직무 기본 중의 기본",
-      rankReason: "데이터 직무 지원에서 가장 먼저 확인하는 실무 자격이라 1순위예요."
+      note: "데이터 분석·AI 직무 기본 중의 기본"
     },
     {
       cert: "빅데이터분석기사",
@@ -5491,8 +5453,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "Python 모델링 실무까지 증명하는 국가자격",
-      rankReason: "파이썬 모델링까지 국가자격으로 보여줄 수 있어 1순위로 뒀어요."
+      note: "Python 모델링 실무까지 증명하는 국가자격"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -5501,8 +5462,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "3~4주 단기 입문 · 비전공자도 많이 시작",
-      rankReason: "3~4주로 끝나는 입문 자격이라 2순위예요."
+      note: "3~4주 단기 입문 · 비전공자도 많이 시작"
     },
     {
       cert: "정보처리기사",
@@ -5511,8 +5471,7 @@ const MAJOR_RECS = {
         "major_corp",
         "public"
       ],
-      note: "공기업 데이터직·IT 대기업 서류 기본",
-      rankReason: "공기업 데이터직·IT 대기업 서류 기본값으로 2순위예요."
+      note: "공기업 데이터직·IT 대기업 서류 기본"
     },
     {
       cert: "오픽(OPIc)",
@@ -5521,8 +5480,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "대기업 데이터 직군 어학 요건",
-      rankReason: "대기업 데이터 직군에서 어학을 함께 볼 때 3순위로 뒀어요."
+      note: "대기업 데이터 직군 어학 요건"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5531,8 +5489,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "데이터 직군 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "데이터 직군 어학을 토스로 맞추는 경우를 위해 같은 순위예요."
+      note: "데이터 직군 어학을 토스로 맞출 때(오픽과 택 1)"
     }
   ],
   sec: [
@@ -5544,8 +5501,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "보안관제·컨설팅·공기업 보안직에서 상위로 보는 자격",
-      rankReason: "보안관제·컨설팅·공기업 보안직에서 상위로 보는 자격이라 1순위예요."
+      note: "보안관제·컨설팅·공기업 보안직에서 상위로 보는 자격"
     },
     {
       cert: "정보처리기사",
@@ -5555,8 +5511,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "인프라·시스템·보안 직무 기본 자격",
-      rankReason: "인프라·시스템 직무의 기본 자격으로 나란히 1순위예요."
+      note: "인프라·시스템·보안 직무 기본 자격"
     },
     {
       cert: "SQLD (SQL개발자)",
@@ -5565,8 +5520,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "DB 보안 및 로그 분석 기초",
-      rankReason: "DB 보안·로그 분석 기초를 보여주는 2순위 자격이에요."
+      note: "DB 보안 및 로그 분석 기초"
     },
     {
       cert: "오픽(OPIc)",
@@ -5575,8 +5529,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "대기업 보안팀 서류 기본 요건",
-      rankReason: "대기업 보안팀 서류에서 어학을 볼 때 3순위예요."
+      note: "대기업 보안팀 서류 기본 요건"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5585,8 +5538,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "보안 직군 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "보안 직군 어학을 토스로 맞추는 경우를 위해 같은 순위예요."
+      note: "보안 직군 어학을 토스로 맞출 때(오픽과 택 1)"
     }
   ],
   qa_prod: [
@@ -5597,8 +5549,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "제조업 QA/QC·생산관리에서 1순위로 보는 자격",
-      rankReason: "제조업 QA/QC·생산관리에서 1순위로 보는 자격이에요."
+      note: "제조업 QA/QC·생산관리 직무와 관련이 깊은 자격"
     },
     {
       cert: "산업안전기사",
@@ -5608,8 +5559,7 @@ const MAJOR_RECS = {
         "major_corp",
         "public"
       ],
-      note: "생산현장 안전·선임 겸직 가능해 중견기업 최우대",
-      rankReason: "생산현장 안전관리까지 겸할 수 있어 중견기업에서 2순위로 봐요."
+      note: "생산현장 안전·선임 겸직 가능해 중견기업 최우대"
     },
     {
       cert: "SQLD (SQL개발자)",
@@ -5619,8 +5569,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "품질/생산 데이터 분석 역량 어필",
-      rankReason: "품질·생산 데이터를 다루는 역량을 보여줘 2순위예요."
+      note: "품질/생산 데이터 분석 역량 어필"
     },
     {
       cert: "오픽(OPIc)",
@@ -5629,8 +5578,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "대기업 생산관리 서류 기본 요건",
-      rankReason: "대기업 생산관리 서류에서 어학을 함께 볼 때 2순위예요."
+      note: "대기업 생산관리 서류 기본 요건"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5639,8 +5587,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "생산관리 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "생산관리 어학을 토스로 맞추는 지원자를 위해 같은 순위예요."
+      note: "생산관리 어학을 토스로 맞출 때(오픽과 택 1)"
     }
   ],
   trade: [
@@ -5651,8 +5598,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "상사·무역·해외영업에서 대표로 보는 자격",
-      rankReason: "무역·해외영업에서 대표로 보는 자격이라 1순위예요."
+      note: "상사·무역·해외영업에서 대표로 보는 자격"
     },
     {
       cert: "물류관리사",
@@ -5662,8 +5608,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "SCM·물류·유통 대기업 실무에 자주 연결",
-      rankReason: "SCM·물류·유통 실무에 연결돼 1순위로 나란히 뒀어요."
+      note: "SCM·물류·유통 대기업 실무에 자주 연결"
     },
     {
       cert: "오픽(OPIc)",
@@ -5673,8 +5618,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "해외영업·포워딩 어학 능력을 보여주는 성적",
-      rankReason: "해외영업·포워딩은 어학을 실제로 쓰므로 1순위예요."
+      note: "해외영업·포워딩 어학 능력을 보여주는 성적"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5684,8 +5628,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "무역·포워딩 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "무역·포워딩 어학을 토스로 맞추는 경우가 많아 같은 순위예요."
+      note: "무역·포워딩 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -5695,8 +5638,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "발주·재고 엑셀 실무 및 공기업 가산점",
-      rankReason: "발주·재고 엑셀 실무와 공기업 가산점으로 3순위예요."
+      note: "발주·재고 엑셀 실무 및 공기업 가산점"
     }
   ],
   hr: [
@@ -5709,8 +5651,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "인사·총무 급여/데이터 엑셀 실무에 바로 쓰임",
-      rankReason: "급여·인사 데이터를 엑셀로 다루는 업무가 많아 1순위예요."
+      note: "인사·총무 급여/데이터 엑셀 실무에 바로 쓰임"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -5719,8 +5660,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공기업 인사/총무직 서류 가산점",
-      rankReason: "공기업 인사·총무직 가산점으로 2순위에 뒀어요."
+      note: "공기업 인사/총무직 서류 가산점"
     },
     {
       cert: "오픽(OPIc)",
@@ -5729,8 +5669,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "대기업 HR 서류 기본 요건",
-      rankReason: "대기업 HR 서류에서 어학을 함께 볼 때 2순위예요."
+      note: "대기업 HR 서류 기본 요건"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5739,8 +5678,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "HR 어학 요건을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "HR 어학 요건을 토스로 맞추는 경우를 위해 같은 순위예요."
+      note: "HR 어학 요건을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "사회복지사 1급",
@@ -5748,8 +5686,7 @@ const MAJOR_RECS = {
       goals: [
         "public"
       ],
-      note: "공공기관 노무·복지 담당 가산",
-      rankReason: "공공기관 노무·복지 담당으로 넓힐 때 3순위예요."
+      note: "공공기관 노무·복지 담당 가산"
     }
   ],
   fin: [
@@ -5760,8 +5697,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "은행·금융권·기업 자금팀에서 대표로 보는 자격",
-      rankReason: "은행·금융권·기업 자금팀에서 대표로 보는 자격이라 1순위예요."
+      note: "은행·금융권·기업 자금팀에서 대표로 보는 자격"
     },
     {
       cert: "재경관리사",
@@ -5770,8 +5706,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "기업 재무·회계 분석 역량 증명",
-      rankReason: "기업 재무·회계 분석을 보여주는 2순위 자격이에요."
+      note: "기업 재무·회계 분석 역량 증명"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -5780,8 +5715,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "금융공기업(산은·기은 등) 서류 가산점",
-      rankReason: "금융공기업 서류 가산점으로 2순위에 뒀어요."
+      note: "금융공기업(산은·기은 등) 서류 가산점"
     },
     {
       cert: "오픽(OPIc)",
@@ -5790,8 +5724,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "시중은행·금융사 어학 기준",
-      rankReason: "시중은행·금융사 어학 기준을 맞출 때 2순위예요."
+      note: "시중은행·금융사 어학 기준"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5800,8 +5733,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "금융권 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "금융권 어학을 토스로 맞추는 경우를 위해 같은 순위예요."
+      note: "금융권 어학을 토스로 맞출 때(오픽과 택 1)"
     }
   ],
   aero: [
@@ -5813,8 +5745,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "항공기계·방산·우주항공 엔지니어에서 자주 보는 자격",
-      rankReason: "항공기계·방산·우주항공 엔지니어 지원에서 먼저 보는 자격이에요."
+      note: "항공기계·방산·우주항공 엔지니어에서 자주 보는 자격"
     },
     {
       cert: "오픽(OPIc)",
@@ -5823,8 +5754,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "KAI·한화에어로스페이스·항공사 공고에서 자주 언급",
-      rankReason: "KAI·한화에어로스페이스·항공사 공고에서 어학을 함께 봐요."
+      note: "KAI·한화에어로스페이스·항공사 공고에서 자주 언급"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5833,8 +5763,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "항공·방산 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "항공·방산 어학을 토스로 준비하는 지원자를 위해 같은 순위예요."
+      note: "항공·방산 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "산업안전기사",
@@ -5843,8 +5772,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "정비·생산 현장 안전관리 우대",
-      rankReason: "정비·생산 현장 안전관리 우대로 2순위예요."
+      note: "정비·생산 현장 안전관리 우대"
     }
   ],
   realty: [
@@ -5855,8 +5783,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "부동산 자산운용·리츠·디벨로퍼 재무 분석",
-      rankReason: "자산운용·리츠·디벨로퍼에서 재무 분석을 보여줘 1순위예요."
+      note: "부동산 자산운용·리츠·디벨로퍼 재무 분석"
     },
     {
       cert: "건축기사",
@@ -5866,8 +5793,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "개발·시행·자산관리 기술 이해도",
-      rankReason: "개발·시행에서 건축 기술 이해를 보여주는 2순위 자격이에요."
+      note: "개발·시행·자산관리 기술 이해도"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -5876,8 +5802,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "LH·부동산원 등 공기업 가산점",
-      rankReason: "LH·부동산원 등 공기업 가산점으로 3순위예요."
+      note: "LH·부동산원 등 공기업 가산점"
     }
   ],
   hotel: [
@@ -5889,8 +5814,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "특급호텔·항공사·관광 직군에서 먼저 보는 어학 스펙",
-      rankReason: "특급호텔·항공사·관광 직군에서 어학을 가장 먼저 봐요."
+      note: "특급호텔·항공사·관광 직군에서 먼저 보는 어학 스펙"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5900,8 +5824,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "호텔·관광 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "호텔·관광 어학을 토스로 맞추는 경우가 많아 같은 순위예요."
+      note: "호텔·관광 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -5911,8 +5834,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "관광공사 등 공공기관 가산점",
-      rankReason: "관광공사 등 공공기관 가산점으로 2순위예요."
+      note: "관광공사 등 공공기관 가산점"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -5921,8 +5843,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공기업 관광·행정직 가산점",
-      rankReason: "공기업 관광·행정직 가산점으로 3순위예요."
+      note: "공기업 관광·행정직 가산점"
     }
   ],
   semi: [
@@ -5933,8 +5854,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "반도체·하드웨어 직무의 전공 기초를 증명하는 현행 기사",
-      rankReason: "반도체·하드웨어 전공 기초를 기사 등급으로 보여줘 1순위예요."
+      note: "반도체·하드웨어 직무의 전공 기초를 증명하는 현행 기사"
     },
     {
       cert: "반도체커스텀레이아웃산업기사",
@@ -5943,8 +5863,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "회로도면→레이아웃 설계·검증 실무를 직접 보여주는 반도체 특화 자격",
-      rankReason: "회로도면에서 레이아웃 설계·검증까지 다루는 특화 자격이라 1순위예요."
+      note: "회로도면→레이아웃 설계·검증 실무를 직접 보여주는 반도체 특화 자격"
     },
     {
       cert: "오픽(OPIc)",
@@ -5954,8 +5873,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "대기업 다수가 지원 기준으로 요구 · 중견기업 우대 어학",
-      rankReason: "대기업 다수가 지원 기준으로 어학을 요구해 1순위예요."
+      note: "대기업 다수가 지원 기준으로 요구 · 중견기업 우대 어학"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -5965,8 +5883,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "반도체 지원 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "반도체 지원 어학을 토스로 맞추는 지원자를 위해 같은 순위예요."
+      note: "반도체 지원 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "품질경영기사",
@@ -5975,8 +5892,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "major_corp"
       ],
-      note: "공정·수율 데이터를 다루는 품질 직무로 확장할 때",
-      rankReason: "공정·수율 데이터를 다루는 품질 직무로 넓힐 때 2순위예요."
+      note: "공정·수율 데이터를 다루는 품질 직무로 확장할 때"
     },
     {
       cert: "SQLD (SQL개발자)",
@@ -5986,8 +5902,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "공정 데이터·수율 분석 역량 어필",
-      rankReason: "공정 데이터·수율 분석 역량을 보여주는 2순위예요."
+      note: "공정 데이터·수율 분석 역량 어필"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -5996,8 +5911,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "3~4주 단기 취득 · 데이터 스펙 보강",
-      rankReason: "3~4주로 데이터 스펙을 보강하는 3순위 선택지예요."
+      note: "3~4주 단기 취득 · 데이터 스펙 보강"
     },
     {
       cert: "산업안전기사",
@@ -6006,8 +5920,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "팹 안전관리자 선임·설비 셋업 안전 업무로 넓힐 때",
-      rankReason: "팹은 안전관리자 선임 대상 사업장이라 공정·설비 안전(EHS)으로 넓힐 때 가산이 돼요."
+      note: "팹 안전관리자 선임·설비 셋업 안전 업무로 넓힐 때"
     }
   ],
   cs: [
@@ -6019,8 +5932,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "IT·SI·공기업 전산직에서 대표로 보는 자격",
-      rankReason: "IT·SI·공기업 전산직에서 대표로 보는 기본 자격이에요."
+      note: "IT·SI·공기업 전산직에서 대표로 보는 자격"
     },
     {
       cert: "SQLD (SQL개발자)",
@@ -6030,8 +5942,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "백엔드·데이터 직무 실무에서 자주 확인",
-      rankReason: "백엔드·데이터 직무 실무에서 바로 확인하는 자격이라 1순위예요."
+      note: "백엔드·데이터 직무 실무에서 자주 확인"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -6041,8 +5952,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "AI·데이터 직무 입문 및 단기 스펙",
-      rankReason: "AI·데이터 직무 입문과 단기 스펙을 겸해 2순위예요."
+      note: "AI·데이터 직무 입문 및 단기 스펙"
     },
     {
       cert: "오픽(OPIc)",
@@ -6051,8 +5961,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "대기업 SW 직군 서류 기본 요건",
-      rankReason: "대기업 SW 직군 서류에서 어학을 함께 볼 때 2순위예요."
+      note: "대기업 SW 직군 서류 기본 요건"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6061,8 +5970,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "SW 직군 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "SW 직군 어학을 토스로 맞추는 경우를 위해 같은 순위예요."
+      note: "SW 직군 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -6071,8 +5979,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공기업 전산직 가산점 대비",
-      rankReason: "공기업 전산직 가산점으로 3순위예요."
+      note: "공기업 전산직 가산점 대비"
     }
   ],
   mech: [
@@ -6084,8 +5991,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "기계·장비·공기업 기계직에서 폭넓게 인정",
-      rankReason: "기계·장비·공기업 기계직에서 폭넓게 인정돼 1순위예요."
+      note: "기계·장비·공기업 기계직에서 폭넓게 인정"
     },
     {
       cert: "오픽(OPIc)",
@@ -6094,8 +6000,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "완성차·중공업·반도체 장비 대기업에서 자주 요구",
-      rankReason: "완성차·중공업·반도체 장비 대기업에서 어학을 함께 봐요."
+      note: "완성차·중공업·반도체 장비 대기업에서 자주 요구"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6104,8 +6009,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "기계·장비 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "기계·장비 어학을 토스로 맞추는 지원자를 위해 같은 순위예요."
+      note: "기계·장비 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "품질경영기사",
@@ -6114,8 +6018,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "major_corp"
       ],
-      note: "중견·강소 제조업 품질관리(QC/QA) 우대",
-      rankReason: "중견·강소 제조업 QC/QA로 넓힐 때 2순위예요."
+      note: "중견·강소 제조업 품질관리(QC/QA) 우대"
     },
     {
       cert: "산업안전기사",
@@ -6124,8 +6027,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "생산·설비·현장 안전관리 실무 우대",
-      rankReason: "생산·설비·현장 안전관리 실무 우대로 2순위예요."
+      note: "생산·설비·현장 안전관리 실무 우대"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -6134,8 +6036,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공기업 서류 가산점용",
-      rankReason: "공기업 서류 가산점용으로 3순위예요."
+      note: "공기업 서류 가산점용"
     }
   ],
   chem: [
@@ -6147,8 +6048,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "정유·배터리·반도체 공정에 연결되는 자격",
-      rankReason: "정유·배터리·반도체 공정에서 전공 기초를 보여줘 1순위예요."
+      note: "정유·배터리·반도체 공정에 연결되는 자격"
     },
     {
       cert: "오픽(OPIc)",
@@ -6157,8 +6057,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "화학·배터리 대기업 서류 기본 요건",
-      rankReason: "화학·배터리 대기업 서류에서 어학을 함께 봐요."
+      note: "화학·배터리 대기업 서류 기본 요건"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6167,8 +6066,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "화학·배터리 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "화학·배터리 어학을 토스로 맞추는 지원자를 위해 같은 순위예요."
+      note: "화학·배터리 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "위험물산업기사",
@@ -6178,8 +6076,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "1개월 단기 · 중견 현장 법정 선임 및 공기업 가산",
-      rankReason: "1개월 단기로 현장 법정 선임 요건을 갖출 수 있어 2순위예요."
+      note: "1개월 단기 · 중견 현장 법정 선임 및 공기업 가산"
     },
     {
       cert: "산업안전기사",
@@ -6189,8 +6086,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "공정안전(PSM)·EHS 직무 우대",
-      rankReason: "PSM·EHS 직무로 넓힐 때 2순위로 봐요."
+      note: "공정안전(PSM)·EHS 직무 우대"
     },
     {
       cert: "품질경영기사",
@@ -6198,8 +6094,7 @@ const MAJOR_RECS = {
       goals: [
         "mid_corp"
       ],
-      note: "소재·배터리 중견기업 QA/QC 직무 추천",
-      rankReason: "소재·배터리 중견기업 QA/QC로 3순위예요."
+      note: "소재·배터리 중견기업 QA/QC 직무 추천"
     }
   ],
   elec: [
@@ -6211,8 +6106,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "한전·발전사·대기업 설비에서 상위로 보는 자격",
-      rankReason: "한전·발전사·대기업 설비에서 상위로 보는 자격이라 1순위예요."
+      note: "한전·발전사·대기업 설비에서 상위로 보는 자격"
     },
     {
       cert: "전기공사기사",
@@ -6221,8 +6115,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "수변전·전력 설비 시공·감리 실무 보강",
-      rankReason: "수변전·전력 설비 시공·감리로 범위를 넓힐 때 2순위예요."
+      note: "수변전·전력 설비 시공·감리 실무 보강"
     },
     {
       cert: "산업안전기사",
@@ -6232,8 +6125,7 @@ const MAJOR_RECS = {
         "major_corp",
         "public"
       ],
-      note: "전기+안전 조합으로 현장 채용 최우대",
-      rankReason: "전기+안전 조합을 현장에서 선호해 2순위예요."
+      note: "전기+안전 조합으로 현장 채용 최우대"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -6242,8 +6134,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "전력 공기업 서류 가산점으로 자주 쓰임",
-      rankReason: "전력 공기업 서류 가산점으로 2순위에 뒀어요."
+      note: "전력 공기업 서류 가산점으로 자주 쓰임"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -6252,8 +6143,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공기업 추가 가산점",
-      rankReason: "공기업 추가 가산점으로 3순위예요."
+      note: "공기업 추가 가산점"
     },
     {
       cert: "오픽(OPIc)",
@@ -6262,8 +6152,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "대기업 설비·기술직 서류 기준",
-      rankReason: "대기업 설비·기술직 서류에서 어학을 볼 때 3순위예요."
+      note: "대기업 설비·기술직 서류 기준"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6272,8 +6161,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "전기·설비 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "전기·설비 어학을 토스로 맞추는 경우를 위해 같은 순위예요."
+      note: "전기·설비 어학을 토스로 맞출 때(오픽과 택 1)"
     }
   ],
   arch: [
@@ -6285,8 +6173,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "건축 설계·시공·공기업에서 요구하는 자격",
-      rankReason: "건축 설계·시공·공기업에서 요구하는 자격이라 1순위예요."
+      note: "건축 설계·시공·공기업에서 요구하는 자격"
     },
     {
       cert: "토목기사",
@@ -6296,8 +6183,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "인프라 공기업·건설사 토목직에서 요구",
-      rankReason: "인프라 공기업·건설사 토목직에서 요구해 1순위로 나란히 뒀어요."
+      note: "인프라 공기업·건설사 토목직에서 요구"
     },
     {
       cert: "산업안전기사",
@@ -6307,8 +6193,7 @@ const MAJOR_RECS = {
         "major_corp",
         "public"
       ],
-      note: "건설 현장 안전관리 우대",
-      rankReason: "건설 현장 안전관리 우대로 2순위예요."
+      note: "건설 현장 안전관리 우대"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -6317,8 +6202,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "LH·도로공사 등 공기업 가산점",
-      rankReason: "LH·도로공사 등 공기업 가산점으로 3순위예요."
+      note: "LH·도로공사 등 공기업 가산점"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -6327,8 +6211,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공기업 서류 가산점",
-      rankReason: "공기업 서류 가산점으로 3순위예요."
+      note: "공기업 서류 가산점"
     }
   ],
   biz: [
@@ -6341,8 +6224,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "사무·공기업 기본 중의 기본 스펙",
-      rankReason: "사무·공기업에서 가장 기본으로 보는 자격이라 1순위예요."
+      note: "사무·공기업 기본 중의 기본 스펙"
     },
     {
       cert: "오픽(OPIc)",
@@ -6352,8 +6234,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "대기업·중견 영업·경영지원에서 자주 요구",
-      rankReason: "대기업·중견 영업·경영지원에서 어학을 함께 봐요."
+      note: "대기업·중견 영업·경영지원에서 자주 요구"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6363,8 +6244,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "경영지원 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "경영지원 어학을 토스로 맞추는 지원자를 위해 같은 순위예요."
+      note: "경영지원 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "재경관리사",
@@ -6373,8 +6253,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "재무·회계·세무 직무에 연결되는 자격",
-      rankReason: "재무·회계·세무 직무로 좁힐 때 2순위예요."
+      note: "재무·회계·세무 직무에 연결되는 자격"
     },
     {
       cert: "국제무역사 1급",
@@ -6383,8 +6262,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "해외영업·무역·물류 직무 우대",
-      rankReason: "해외영업·무역·물류로 넓힐 때 2순위예요."
+      note: "해외영업·무역·물류 직무 우대"
     },
     {
       cert: "SQLD (SQL개발자)",
@@ -6393,8 +6271,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "데이터 기반 경영기획 역량 어필",
-      rankReason: "데이터 기반 경영기획을 보여주는 3순위예요."
+      note: "데이터 기반 경영기획 역량 어필"
     }
   ],
   mkt: [
@@ -6406,8 +6283,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "대기업·중견 마케팅/기획 서류 기본",
-      rankReason: "대기업·중견 마케팅/기획 서류에서 어학을 먼저 봐요."
+      note: "대기업·중견 마케팅/기획 서류 기본"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6417,8 +6293,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "마케팅 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "마케팅 어학을 토스로 맞추는 지원자를 위해 같은 순위예요."
+      note: "마케팅 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -6428,8 +6303,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "퍼포먼스·데이터 마케팅 역량 증명",
-      rankReason: "퍼포먼스·데이터 마케팅 역량을 보여줘 1순위로 뒀어요."
+      note: "퍼포먼스·데이터 마케팅 역량 증명"
     },
     {
       cert: "SQLD (SQL개발자)",
@@ -6439,8 +6313,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "IT·커머스 서비스 기획자 우대",
-      rankReason: "IT·커머스 서비스 기획으로 넓힐 때 2순위예요."
+      note: "IT·커머스 서비스 기획자 우대"
     },
     {
       cert: "검색광고마케터 1급 / GA4",
@@ -6450,8 +6323,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "퍼포먼스 마케팅·매체 운영 실무에 바로 쓰임",
-      rankReason: "매체 운영 실무를 바로 보여줄 수 있어 1순위예요."
+      note: "퍼포먼스 마케팅·매체 운영 실무에 바로 쓰임"
     },
     {
       cert: "GTQ 1급 (포토샵)",
@@ -6460,8 +6332,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "중견·스타트업 콘텐츠 제작 실무 우대",
-      rankReason: "중견·스타트업 콘텐츠 제작 실무 우대로 2순위예요."
+      note: "중견·스타트업 콘텐츠 제작 실무 우대"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -6471,8 +6342,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "엑셀 데이터 정리 및 공공 홍보 가산점",
-      rankReason: "엑셀 데이터 정리와 공공 홍보 가산점으로 3순위예요."
+      note: "엑셀 데이터 정리 및 공공 홍보 가산점"
     }
   ],
   public: [
@@ -6484,8 +6354,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "공기업·공공기관 서류 가산점 상위권",
-      rankReason: "공기업·공공기관 서류 가산점 상위권이라 1순위예요."
+      note: "공기업·공공기관 서류 가산점 상위권"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -6494,8 +6363,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "많은 공기업이 가산점으로 인정",
-      rankReason: "많은 공기업이 가산점으로 인정해 1순위로 나란히 뒀어요."
+      note: "많은 공기업이 가산점으로 인정"
     },
     {
       cert: "오픽(OPIc)",
@@ -6505,8 +6373,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "공기업 어학 기준 및 사기업 행정직 대비",
-      rankReason: "공기업 어학 기준과 사기업 행정직 대비로 2순위예요."
+      note: "공기업 어학 기준 및 사기업 행정직 대비"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6516,8 +6383,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "공기업·행정직 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "공기업·행정직 어학을 토스로 맞추는 지원자를 위해 같은 순위예요."
+      note: "공기업·행정직 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "사회복지사 1급",
@@ -6525,8 +6391,7 @@ const MAJOR_RECS = {
       goals: [
         "public"
       ],
-      note: "복지공단·공공복지 직무에 연결되는 자격",
-      rankReason: "복지공단·공공복지 직무로 좁힐 때 2순위예요."
+      note: "복지공단·공공복지 직무에 연결되는 자격"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -6536,8 +6401,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "최근 공기업 디지털 역량 우대",
-      rankReason: "공기업 디지털 역량 우대로 3순위예요."
+      note: "최근 공기업 디지털 역량 우대"
     }
   ],
   design: [
@@ -6549,8 +6413,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "단기 2주 · 디자인 툴 기본 인증",
-      rankReason: "디자인 툴 기본 인증으로 2~3주에 끝나 1순위예요."
+      note: "단기 2주 · 디자인 툴 기본 인증"
     },
     {
       cert: "웹디자인개발기능사",
@@ -6559,8 +6422,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "UI/UX·퍼블리싱 기초 역량 증명",
-      rankReason: "UI/UX·퍼블리싱 기초 역량을 보여주는 2순위예요."
+      note: "UI/UX·퍼블리싱 기초 역량 증명"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -6570,8 +6432,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "콘텐츠·그로스 기획 차별화 스펙",
-      rankReason: "콘텐츠·그로스 기획 차별화로 2순위예요."
+      note: "콘텐츠·그로스 기획 차별화 스펙"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -6580,8 +6441,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공기업 홍보·디자인직 가산점",
-      rankReason: "공기업 홍보·디자인직 가산점으로 3순위예요."
+      note: "공기업 홍보·디자인직 가산점"
     }
   ],
   med: [
@@ -6594,8 +6454,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "병원 취업에서 자주 보는 BLS + 보건행정 자격",
-      rankReason: "병원 취업에서 BLS를 먼저 보고 보건행정 자격을 함께 봐요."
+      note: "병원 취업에서 자주 보는 BLS + 보건행정 자격"
     },
     {
       cert: "컴퓨터활용능력 1급",
@@ -6604,8 +6463,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공공의료기관·건보공단 가산점",
-      rankReason: "공공의료기관·건보공단 가산점으로 2순위예요."
+      note: "공공의료기관·건보공단 가산점"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -6614,8 +6472,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "공공기관 행정·보건직 가산점",
-      rankReason: "공공기관 행정·보건직 가산점으로 3순위예요."
+      note: "공공기관 행정·보건직 가산점"
     },
     {
       cert: "오픽(OPIc)",
@@ -6624,8 +6481,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "대형 대학병원·제약·임상 직무 우대",
-      rankReason: "대형 대학병원·제약·임상 직무에서 어학을 볼 때 3순위예요."
+      note: "대형 대학병원·제약·임상 직무 우대"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6634,8 +6490,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "병원·임상 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "병원·임상 어학을 토스로 맞추는 경우를 위해 같은 순위예요."
+      note: "병원·임상 어학을 토스로 맞출 때(오픽과 택 1)"
     }
   ],
   bio: [
@@ -6647,8 +6502,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "식품·바이오 품질관리/R&D에 연결되는 자격",
-      rankReason: "식품·바이오 품질관리/R&D에서 자주 요구해 1순위예요."
+      note: "식품·바이오 품질관리/R&D에 연결되는 자격"
     },
     {
       cert: "오픽(OPIc)",
@@ -6657,8 +6511,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "제약·바이오·식품 대기업 공고에서 자주 언급",
-      rankReason: "제약·바이오·식품 대기업 공고에서 어학을 함께 봐요."
+      note: "제약·바이오·식품 대기업 공고에서 자주 언급"
     },
     {
       cert: "토익스피킹(TOEIC Speaking)",
@@ -6667,8 +6520,7 @@ const MAJOR_RECS = {
         "major_corp",
         "quick"
       ],
-      note: "바이오 어학을 토스로 맞출 때(오픽과 택 1)",
-      rankReason: "바이오 어학을 토스로 맞추는 지원자를 위해 같은 순위예요."
+      note: "바이오 어학을 토스로 맞출 때(오픽과 택 1)"
     },
     {
       cert: "위험물산업기사",
@@ -6677,8 +6529,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "실험실·생산 공정 안전관리 단기 스펙",
-      rankReason: "실험실·생산 공정 안전관리를 1개월로 보강할 수 있어 2순위예요."
+      note: "실험실·생산 공정 안전관리 단기 스펙"
     },
     {
       cert: "품질경영기사",
@@ -6687,8 +6538,7 @@ const MAJOR_RECS = {
         "major_corp",
         "mid_corp"
       ],
-      note: "GMP·품질보증(QA) 직무 우대",
-      rankReason: "GMP·QA 직무로 넓힐 때 2순위예요."
+      note: "GMP·품질보증(QA) 직무 우대"
     },
     {
       cert: "ADsP (데이터분석 준전문가)",
@@ -6697,8 +6547,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "quick"
       ],
-      note: "바이오 데이터 분석 역량 보강",
-      rankReason: "바이오 데이터 분석 역량 보강으로 3순위예요."
+      note: "바이오 데이터 분석 역량 보강"
     }
   ],
   safety: [
@@ -6710,8 +6559,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "전 산업 안전관리자 선임에 쓰이는 자격",
-      rankReason: "전 산업 안전관리자 선임에 쓰여 1순위예요."
+      note: "전 산업 안전관리자 선임에 쓰이는 자격"
     },
     {
       cert: "대기환경기사",
@@ -6721,8 +6569,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "EHS(환경안전) 및 환경공기업에서 자주 요구",
-      rankReason: "EHS·환경공기업에서 자주 요구해 1순위로 나란히 뒀어요."
+      note: "EHS(환경안전) 및 환경공기업에서 자주 요구"
     },
     {
       cert: "수질환경기사",
@@ -6732,8 +6579,7 @@ const MAJOR_RECS = {
         "mid_corp",
         "public"
       ],
-      note: "EHS(환경안전) 및 환경공기업에서 자주 요구",
-      rankReason: "EHS·환경공기업에서 대기환경기사와 함께 봐요."
+      note: "EHS(환경안전) 및 환경공기업에서 자주 요구"
     },
     {
       cert: "위험물산업기사",
@@ -6743,8 +6589,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "1개월 단기 · 화학/소방 분야 보강용",
-      rankReason: "1개월 단기로 화학·소방 분야를 보강해 2순위예요."
+      note: "1개월 단기 · 화학/소방 분야 보강용"
     },
     {
       cert: "한국사능력검정시험 1급",
@@ -6753,8 +6598,7 @@ const MAJOR_RECS = {
         "public",
         "quick"
       ],
-      note: "안전·환경 공기업 가산점",
-      rankReason: "안전·환경 공기업 가산점으로 3순위예요."
+      note: "안전·환경 공기업 가산점"
     }
   ]
 };
@@ -7142,7 +6986,7 @@ function openCertModal(certName, recNote, prio) {
   const body = $('#sheetBody');
   head.innerHTML = '';
 
-  const prioLabel = prio === 1 ? '1순위 핵심' : prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·참고';
+  const prioLabel = prio === 1 ? '핵심 추천' : prio === 2 ? '직무 스펙 추천' : '가산점·참고';
   const prioCls = prio === 1 ? 'badge-prio-1' : prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
 
   const topRow = document.createElement('div');
@@ -7174,7 +7018,7 @@ function openCertModal(certName, recNote, prio) {
         <p>${c.why}</p>
       </div>
       <div>
-        <h3>합격률(참고) · 준비 팁</h3><p style="font-size:12px;color:var(--sub);margin-bottom:6px">합격률은 난이도를 가늠하는 참고값이며 추천 순위에는 쓰지 않아요.</p>
+        <h3>합격률(참고) · 준비 팁</h3><p style="font-size:12px;color:var(--sub);margin-bottom:6px">합격률은 난이도를 가늠하는 참고값이며 추천 단계에는 쓰지 않아요.</p>
         <p>${certRateHtml(certName, c)}<br><b>추천 전략:</b> ${c.tip}</p>
       </div>
       <div>
@@ -7205,27 +7049,28 @@ function openCertModal(certName, recNote, prio) {
  * cert.html 과 index.html 의 자격증 모듈은 이 블록 하나에서 나옵니다.
  * ------------------------------------------------------------- */
 
-/* ---- 순위 근거 데이터 (subsidy-finder/ranking_evidence.json 을 빌드 때 인라인) ----
+/* ---- 추천 근거 데이터 (subsidy-finder/ranking_evidence.json 을 빌드 때 인라인) ----
+ * 현재 담긴 근거는 법령상 선임·배치 요건(조항 확인된 것)뿐이며, 채용공고 표본은 없습니다(sampleSize 0).
  * 필드: jobId, certId(slug), sampleSize, mentionRequired, mentionPreferred, relevance,
  *       legalRequirement, legalNote, targetGroup, collectedAt, source, note
  */
 const RANKING_EVIDENCE = [ { "jobId": "elec", "certId": "electrical-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "전기안전관리자 선임 자격(전기안전관리법 제22조·시행규칙 별표 8, 자격 취득 후 실무경력 요건 별도)", "targetGroup": "all", "collectedAt": "2026-12", "source": "전기안전관리법 제22조·시행규칙 별표 8 (국가법령정보센터, 2026-12 확인)", "note": "전기기사는 모든 전기설비는 실무경력 2년 이상, 10만V 미만·2,000kW 미만 설비는 1년 이상 기준에 이름이 적혀 있습니다." }, { "jobId": "elec", "certId": "electrical-construction-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "전기공사 시공관리책임자 지정 대상(전기공사업법 제16조·제17조, 전기공사기술자 인정 필요)", "targetGroup": "all", "collectedAt": "2026-12", "source": "전기공사업법 제16조·제17조, 같은 법 시행령 별표 4·4의2 (국가법령정보센터, 2026-12 확인)", "note": "자격증만으로는 부족하고 전기공사기술자 인정(경력수첩)을 받아야 시공관리책임자가 될 수 있습니다. 등급에 따라 맡을 수 있는 전압 범위가 달라집니다." }, { "jobId": "safety", "certId": "industrial-safety-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "안전관리자 선임 자격(산업안전보건법 시행령 제17조·별표 4 제2호)", "targetGroup": "all", "collectedAt": "2026-12", "source": "산업안전보건법 시행령 제17조·별표 4 (국가법령정보센터, 2026-12 확인)", "note": "별표 4 제2호는 '산업안전산업기사 이상'으로 적혀 있어 산업안전기사가 포함됩니다. 상시근로자 500명 이상 사업장은 기사급이 1명 이상 필요합니다." }, { "jobId": "safety", "certId": "hazardous-materials-industrial", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "위험물안전관리자 선임 자격(위험물안전관리법 시행령 제13조·별표 6)", "targetGroup": "all", "collectedAt": "2026-12", "source": "위험물안전관리법 시행령 제11조·제13조·별표 5·별표 6 (국가법령정보센터, 2026-12 확인)", "note": "제조소등의 종류·규모에 따라 위험물산업기사 이상이 안전관리자 자격에 들어갑니다." }, { "jobId": "safety", "certId": "air-environment-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "대기환경기술인 임명 자격(환경기술 및 환경산업 지원법 시행령 별표 3, 대기 1종 사업장 1명 이상)", "targetGroup": "all", "collectedAt": "2026-12", "source": "환경기술 및 환경산업 지원법 시행령 제10조·별표 3 (국가법령정보센터, 2026-12 확인)", "note": "연간 대기오염물질 발생량 80톤 이상(1종) 사업장은 대기환경기사가 1명 이상 필요합니다." }, { "jobId": "safety", "certId": "water-quality-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "수질환경기술인 임명 자격(환경기술 및 환경산업 지원법 시행령 별표 3, 수질 1종 사업장 1명 이상)", "targetGroup": "all", "collectedAt": "2026-12", "source": "환경기술 및 환경산업 지원법 시행령 제10조·별표 3 (국가법령정보센터, 2026-12 확인)", "note": "1일 폐수배출량 2,000㎥ 이상(1종) 사업장은 수질환경기사가 1명 이상 필요합니다." }, { "jobId": "chem", "certId": "chemical-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "유해화학물질관리자 자격(화학물질관리법 시행령 제12조 제2항 제2호)", "targetGroup": "all", "collectedAt": "2026-12", "source": "화학물질관리법 제32조, 같은 법 시행령 제12조 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "chem", "certId": "hazardous-materials-industrial", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "위험물안전관리자·유해화학물질관리자 자격(위험물안전관리법 시행령 별표 6, 화학물질관리법 시행령 제12조 제2항 제3호)", "targetGroup": "all", "collectedAt": "2026-12", "source": "위험물안전관리법 시행령 별표 6, 화학물질관리법 시행령 제12조 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "chem", "certId": "industrial-safety-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "mid", "legalRequirement": true, "legalNote": "유해화학물질관리자 자격(화학물질관리법 시행령 제12조 제2항 제2호)", "targetGroup": "all", "collectedAt": "2026-12", "source": "화학물질관리법 시행령 제12조 제2항 제2호 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "energy_nuclear", "certId": "electrical-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "전기안전관리자 선임 자격(전기안전관리법 제22조·시행규칙 별표 8, 발전·송배전설비 포함)", "targetGroup": "all", "collectedAt": "2026-12", "source": "전기안전관리법 제22조·시행규칙 별표 8 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "energy_nuclear", "certId": "air-environment-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "대기환경기술인 임명 자격(환경기술 및 환경산업 지원법 시행령 별표 3, 대기 1종 사업장 1명 이상)", "targetGroup": "all", "collectedAt": "2026-12", "source": "환경기술 및 환경산업 지원법 시행령 제10조·별표 3 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "energy_nuclear", "certId": "water-quality-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "수질환경기술인 임명 자격(환경기술 및 환경산업 지원법 시행령 별표 3, 수질 1종 사업장 1명 이상)", "targetGroup": "all", "collectedAt": "2026-12", "source": "환경기술 및 환경산업 지원법 시행령 제10조·별표 3 (국가법령정보센터, 2026-12 확인)" }, { "jobId": "mech", "certId": "general-mechanical-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "기계설비유지관리자 자격(기계설비법 시행령 제15조·별표 5의2, 일반기계 분야 기사)", "targetGroup": "all", "collectedAt": "2026-12", "source": "기계설비법 제15조, 같은 법 시행령 별표 5의2 (국가법령정보센터, 2026-12 확인)", "note": "기사 자격만으로는 초급이고, 실무경력에 따라 등급이 올라갑니다." }, { "jobId": "arch", "certId": "architectural-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "건축공사업 등록기준 기술능력(건설산업기본법 시행령 제13조·별표 2, 건축기사 2명 포함)", "targetGroup": "all", "collectedAt": "2026-12", "source": "건설산업기본법 시행령 제13조·별표 2 (국가법령정보센터, 2026-12 확인)", "note": "회사가 건축공사업을 등록하려면 상시 근무 건축기사가 2명 포함돼야 하는 기준입니다. 개인 채용 공고의 필수 요건과는 다릅니다." }, { "jobId": "arch", "certId": "civil-engineer", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "토목공사업 등록기준 기술능력(건설산업기본법 시행령 제13조·별표 2, 토목기사 2명 포함)", "targetGroup": "all", "collectedAt": "2026-12", "source": "건설산업기본법 시행령 제13조·별표 2 (국가법령정보센터, 2026-12 확인)", "note": "회사가 토목공사업을 등록하려면 상시 근무 토목기사가 2명 포함돼야 하는 기준입니다. 개인 채용 공고의 필수 요건과는 다릅니다." }, { "jobId": "edu_welfare", "certId": "social-worker-1", "sampleSize": 0, "mentionRequired": 0, "mentionPreferred": 0, "relevance": "high", "legalRequirement": true, "legalNote": "사회복지시설 사회복지사 채용 의무(사회복지사업법 제13조)", "targetGroup": "all", "collectedAt": "2026-12", "source": "사회복지사업법 제13조, 같은 법 시행령 별표 1 (국가법령정보센터, 2026-12 확인)", "note": "사회복지 프로그램 개발·운영, 입소자 생활지도, 상담 업무는 사회복지사로 채용해야 합니다(1급·2급 모두 해당)." } ];
 
 /* 전국 채용공고 활용 통계(고용노동부·한국산업인력공단, 2023년 고용24 공고 분석).
- * 직무별 표본과 모수가 달라 티어 계산에는 쓰지 않고, 카드와 /method 에 참고로만 표시합니다. */
-const NATIONAL_USAGE = { "title": "「채용시장에서의 국가기술자격 활용도」 분석 결과", "publisher": "고용노동부·한국산업인력공단", "publishedAt": "2024-11-27", "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=17284", "period": "2023", "populationPostings": 1674560, "certifiedPostings": 127612, "shareOfAllPostings": 0.0762, "basis": "고용24 2023년 전체 채용공고 가운데 국가기술자격을 채용요건·우대로 적은 공고", "note": "비중은 전체 공고(1,674,560건)가 아니라 자격을 요건·우대로 적은 공고(127,612건)를 분모로 한 값입니다. 직무별로 수집한 표본과 모수가 달라 티어 순위에는 쓰지 않고, 카드의 전국 참고 줄과 /method 표에만 표시합니다.", "certs": [ { "certId": "electrical-engineer", "rank": 3, "count": 6910, "share": 0.054 }, { "certId": "architectural-engineer", "rank": 4, "count": 6820, "share": 0.053 }, { "certId": "civil-engineer", "rank": 7, "count": 4769, "share": 0.037 }, { "certId": "information-processing-engineer", "rank": 11, "count": 2025, "share": 0.016 }, { "certId": "industrial-safety-engineer", "rank": 12, "count": 1993, "share": 0.016 }, { "certId": "air-environment-engineer", "rank": 17, "count": 1426, "share": 0.011 } ] };
+ * 직무별 표본과 모수가 달라 추천 단계 계산에는 쓰지 않고, 카드와 /method 에 참고로만 표시합니다. */
+const NATIONAL_USAGE = { "title": "「채용시장에서의 국가기술자격 활용도」 분석 결과", "publisher": "고용노동부·한국산업인력공단", "publishedAt": "2024-11-27", "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=17284", "period": "2023", "populationPostings": 1674560, "certifiedPostings": 127612, "shareOfAllPostings": 0.0762, "basis": "고용24 2023년 전체 채용공고 가운데 국가기술자격을 채용요건·우대로 적은 공고", "note": "비중은 전체 공고(1,674,560건)가 아니라 자격을 요건·우대로 적은 공고(127,612건)를 분모로 한 값입니다. 직무별로 수집한 표본과 모수가 달라 추천 단계에는 쓰지 않고, 카드의 전국 참고 줄과 /method 표에만 표시합니다.", "certs": [ { "certId": "electrical-engineer", "rank": 3, "count": 6910, "share": 0.054 }, { "certId": "architectural-engineer", "rank": 4, "count": 6820, "share": 0.053 }, { "certId": "civil-engineer", "rank": 7, "count": 4769, "share": 0.037 }, { "certId": "information-processing-engineer", "rank": 11, "count": 2025, "share": 0.016 }, { "certId": "industrial-safety-engineer", "rank": 12, "count": 1993, "share": 0.016 }, { "certId": "air-environment-engineer", "rank": 17, "count": 1426, "share": 0.011 } ] };
 
 /* 근거 데이터의 certId(slug) → 자격증명. 카드와 조인할 때 씁니다. */
 const CERT_SLUG_TO_NAME = { "logistics-manager": "물류관리사", "credit-analyst-afpk": "신용분석사 / AFPK", "information-security-engineer": "정보보안기사", "bigdata-analysis-engineer": "빅데이터분석기사", "search-ad-marketer-ga4": "검색광고마케터 1급 / GA4", "electrical-engineer": "전기기사", "electronics-engineer": "전자기사", "information-processing-engineer": "정보처리기사", "sqld": "SQLD (SQL개발자)", "adsp": "ADsP (데이터분석 준전문가)", "general-mechanical-engineer": "일반기계기사", "chemical-engineer": "화공기사", "hazardous-materials-industrial": "위험물산업기사", "industrial-safety-engineer": "산업안전기사", "quality-management-engineer": "품질경영기사", "architectural-engineer": "건축기사", "civil-engineer": "토목기사", "computer-literacy-1": "컴퓨터활용능력 1급", "korean-history-1": "한국사능력검정시험 1급", "business-accounting-manager": "재경관리사", "international-trade-1": "국제무역사 1급", "gtq-1-photoshop": "GTQ 1급 (포토샵)", "web-design-development-craftsman": "웹디자인개발기능사", "health-medical-info-manager-bls": "보건의료정보관리사 / BLS", "social-worker-1": "사회복지사 1급", "food-safety-engineer": "식품안전기사", "air-environment-engineer": "대기환경기사", "water-quality-engineer": "수질환경기사", "semiconductor-custom-layout": "반도체커스텀레이아웃산업기사", "semiconductor-equipment-maintenance": "반도체설비보전기능사", "electrical-construction-engineer": "전기공사기사", "opic": "오픽(OPIc)", "toeic-speaking": "토익스피킹(TOEIC Speaking)" };
 
 /* ---- 티어 규칙 설정: 이 객체 한 곳에서만 관리합니다 ----
  * 근거
- *  - MIN_SAMPLE 20: 표본이 20건 미만이면 비율(30%/10%)이 한두 건 차이로 뒤집혀 순위로 쓰기 어렵습니다.
+ *  - MIN_SAMPLE 20: 표본이 20건 미만이면 비율(30%/10%)이 한두 건 차이로 뒤집혀 단계 기준으로 쓰기 어렵습니다.
  *    20건은 '비율을 문구에 써도 되는 최소선'으로 잡은 초기값입니다.
- *  - TIER1_RATIO 0.30: 공고 10건 중 3건 이상이 언급하면 1순위 후보로 보는 기준(초기값).
- *  - TIER2_RATIO 0.10: 공고 10건 중 1건 이상이면 2순위 후보로 보는 기준(초기값).
- *  - FALLBACK_MODE true: 근거가 아직 없는 조합은 기존 추천 순서를 유지하고 카드에 '근거 집계 중'을 표시.
- * 세 값 모두 편집 기준의 초기값이며, 근거가 쌓이면 실측 분포를 보고 조정해야 합니다.
+ *  - TIER1_RATIO 0.30: 공고 10건 중 3건 이상이 언급하면 '핵심 추천' 후보로 보는 기준(초기값).
+ *  - TIER2_RATIO 0.10: 공고 10건 중 1건 이상이면 '직무 스펙 추천' 후보로 보는 기준(초기값).
+ *  - FALLBACK_MODE true: 근거 데이터가 없는 조합은 10초컷 편집 기준(prio)을 그대로 쓰고, 카드에는 근거 표시를 달지 않습니다.
+ * 세 값 모두 공고 표본이 20건 이상 쌓인 뒤에만 쓰이는 초기값이며, 지금은 이 경로로 정해지는 항목이 없습니다.
  */
 const TIER_CONFIG = {"MIN_SAMPLE": 20, "TIER1_RATIO": 0.3, "TIER2_RATIO": 0.1, "FALLBACK_MODE": true};
 
@@ -7237,8 +7082,8 @@ const MIN_SAMPLE = 100;          /* 필기·실기 각각 이 응시자 수 미�
 const SHORT_TERM_MAX_WEEKS = 4;  /* 준비 기간 최대 주가 이 값 이하면 '단기' */
 
 /* ---------------------------------------------------------------
- * 1) 순위 근거 검증 (빌드 검증과 같은 규칙을 브라우저에서 한 번 더)
- *    문제가 있으면 그 항목은 순위에 쓰지 않고 콘솔에만 경고를 남깁니다.
+ * 1) 추천 근거 검증 (빌드 검증과 같은 규칙을 브라우저에서 한 번 더)
+ *    문제가 있으면 그 항목은 추천 단계에 쓰지 않고 콘솔에만 경고를 남깁니다.
  * ------------------------------------------------------------- */
 function validateEvidence(entries, jobs, certs) {
   const errors = [];
@@ -7268,7 +7113,7 @@ const RANKING_EVIDENCE_ERRORS = (function () {
   MAJORS.forEach(function (m) { jobs[m.id] = 1; });
   const errs = validateEvidence(RANKING_EVIDENCE, jobs, CERTS);
   if (errs.length && typeof console !== 'undefined' && console.warn) {
-    console.warn('[cert] 순위 근거 데이터 검증 경고', errs);
+    console.warn('[cert] 추천 근거 데이터 검증 경고', errs);
   }
   return errs;
 })();
@@ -7322,11 +7167,11 @@ function computeTier(evidence, options) {
   const sum = Math.max(0, (Number(evidence.mentionRequired) || 0) + (Number(evidence.mentionPreferred) || 0));
   const ratio = sampleSize > 0 ? Math.round((sum / sampleSize) * 1000) / 1000 : null;
 
-  /* 법령상 선임·배치 요건은 표본 수와 무관하게 1순위 근거로 둡니다. */
+  /* 법령상 선임·배치 요건은 표본 수와 무관하게 '핵심 추천' 근거로 둡니다. */
   if (evidence.legalRequirement === true) {
-    return { tier: 1, reason: '법령상 선임 요건 · ' + (evidence.legalNote || '법령 조항 확인'), ratio: ratio };
+    return { tier: 1, reason: '법령상 요건 · ' + (evidence.legalNote || '법령 조항 확인'), ratio: ratio };
   }
-  /* 표본이 최소선보다 적으면 비율을 문구에 쓰지 않고 '근거 부족'으로 내립니다. */
+  /* 표본이 최소선보다 적으면 비율을 문구에 쓰지 않고 '가산점·참고'로 둡니다(카드에 근거 문구는 달지 않음). */
   if (sampleSize < cfg.MIN_SAMPLE) {
     return { tier: 'insufficient', reason: '표본 ' + sampleSize + '건 · 참고용', ratio: ratio };
   }
@@ -7341,7 +7186,7 @@ function computeTier(evidence, options) {
 }
 
 /* ---------------------------------------------------------------
- * 4) 순위 계산
+ * 4) 추천 순서 계산
  * 같은 티어 안 정렬 기준(고정)
  *   ① 언급 비율 내림차순(ratio, 근거 없는 항목은 뒤)
  *   ② 연관성 높은 순(high > mid > low)
@@ -7349,7 +7194,7 @@ function computeTier(evidence, options) {
  *   ④ 그래도 같으면 원래 편집 순서
  * 목표가 '단기·기초 스펙'(quick)이면 티어는 그대로 두고
  *   같은 티어 안에서 준비 기간 짧은 순 → 응시자격이 열려 있는 순으로 먼저 정렬합니다.
- * 폴백 모드(FALLBACK_MODE=true)에서 근거가 없는 항목은 기존 prio 순서를 그대로 지킵니다.
+ * 폴백 모드(FALLBACK_MODE=true)에서 근거 데이터가 없는 항목은 10초컷 편집 기준(prio) 순서를 그대로 지킵니다.
  * ------------------------------------------------------------- */
 function rankItems(items, jobId, goal, edu, jobName) {
   const ranked = items.map(function (it, idx) {
@@ -7361,7 +7206,6 @@ function rankItems(items, jobId, goal, edu, jobName) {
     return {
       cert: it.cert,
       note: it.note,
-      rankReason: it.rankReason,
       prio: it.prio,
       idx: idx,
       evidence: ev,
@@ -7383,7 +7227,7 @@ function rankItems(items, jobId, goal, edu, jobName) {
       if (a.eligible !== b.eligible) return a.eligible - b.eligible;
     }
     if (a.hasEvidence !== b.hasEvidence) return a.hasEvidence ? -1 : 1;
-    if (!a.hasEvidence) return a.idx - b.idx;          /* 폴백: 기존 순서 유지 */
+    if (!a.hasEvidence) return a.idx - b.idx;          /* 폴백: 편집 순서 유지 */
     const ar = a.ratio === null ? -1 : a.ratio;
     const br = b.ratio === null ? -1 : b.ratio;
     if (ar !== br) return br - ar;
@@ -7417,36 +7261,25 @@ function renderGoalNotice(ranked, goal) {
   el.hidden = !text;
 }
 
-/* 카드 순위 배지
-   - 근거로 계산한 항목: 1·2·3순위
-   - 근거 부족: '3순위 · 참고'로 내려 표시
-   - 폴백(근거 없음): 근거로 매긴 순위가 아니므로 '기존 N순위'로 표시 */
+/* 카드 추천 단계 배지 (10초컷 편집 기준)
+   - 1단계 '핵심 추천', 2단계 '직무 스펙 추천', 3단계 '가산점·참고'
+   - 근거 데이터가 없거나 부족한 항목도 같은 이름으로 표시하고, 별도의 '집계 중·부족' 표시는 하지 않습니다. */
+const TIER_LABELS = { 1: '핵심 추천', 2: '직무 스펙 추천', 3: '가산점·참고' };
 function tierBadge(item) {
-  if (item.fallback) return { cls: 'badge-prio-' + item.tierNum, label: '기존 ' + item.tierNum + '순위' };
-  if (item.tier === 'insufficient') return { cls: 'badge-prio-3', label: '3순위 · 참고' };
-  if (item.tierNum === 1) return { cls: 'badge-prio-1', label: '1순위 핵심' };
-  if (item.tierNum === 2) return { cls: 'badge-prio-2', label: '2순위 직무 스펙' };
-  return { cls: 'badge-prio-3', label: '3순위 가산점·참고' };
+  /* tierNum 은 이미 계산돼 있습니다(근거 있음 → 규칙 결과, 근거 없음 → 편집 기준 prio, 표본 부족 → 3). */
+  const n = (item.tierNum === 1 || item.tierNum === 2) ? item.tierNum : 3;
+  return { cls: 'badge-prio-' + n, label: TIER_LABELS[n] };
 }
 
-/* 순위 배지 바로 아래 한 줄: 근거(또는 근거 부족·집계 중)를 글자와 아이콘으로 함께 표시 */
+/* 배지 바로 아래 한 줄: 법령상 선임·배치 요건이 확인된 항목에만 '법령 요건' 표시와 조항을 적습니다.
+   그 밖의 항목은 근거 문구를 달지 않습니다(없는 근거를 만들어 쓰지 않기 위해). */
 function evidenceLineHtml(item) {
-  let chip;
-  let text;
-  if (item.fallback) {
-    chip = '<span class="cert-ev-chip is-pending"><span aria-hidden="true">⋯</span> 근거 집계 중</span>';
-    text = '기존 추천 순서 유지';
-  } else if (item.tier === 'insufficient') {
-    chip = '<span class="cert-ev-chip is-insufficient"><span aria-hidden="true">ⓘ</span> 근거 부족</span>';
-    text = item.reason;
-  } else if (item.evidence && item.evidence.legalRequirement === true) {
-    chip = '<span class="cert-ev-chip is-legal"><span aria-hidden="true">§</span> 법령 요건</span>';
-    text = item.reason;
-  } else {
-    chip = '';
-    text = item.reason;
+  if (item.fallback || item.tier === 'insufficient') return '';
+  if (item.evidence && item.evidence.legalRequirement === true) {
+    return '<p class="cert-evidence-line"><span class="cert-ev-chip is-legal"><span aria-hidden="true">§</span> 법령 요건</span>' +
+      '<span class="cert-ev-text">' + item.reason + '</span></p>';
   }
-  return '<p class="cert-evidence-line">' + chip + '<span class="cert-ev-text">' + text + '</span></p>';
+  return item.reason ? '<p class="cert-evidence-line"><span class="cert-ev-text">' + item.reason + '</span></p>' : '';
 }
 
 /* 준비 기간 문자열('2~3개월', '2~4주', '1.5개월')을 주 단위 최소·최대로 바꾸는 순수 함수.
@@ -7497,7 +7330,7 @@ function prepBadge(certName) {
 }
 
 /* 합격률: 필기·실기 각각 응시자 수가 MIN_SAMPLE 이상일 때만 수치를 노출합니다.
-   합격률은 순위 계산에 쓰지 않고 카드 하단 '난이도 참고' 영역에만 표시합니다.
+   합격률은 추천 단계에 쓰지 않고 카드 하단 '난이도 참고' 영역에만 표시합니다.
    qnet_2025 항목은 두 단계(two)와 단일 시험(single)을 모두 담습니다.
    tag·src·year 는 종목별 출처 표기입니다(없으면 2025 큐넷 통계연보). */
 const SAMPLE_HIDDEN_TEXT = '응시자 적어 통계 참고 어려움';
@@ -7563,7 +7396,7 @@ function nationalUsageFor(certName) {
   return null;
 }
 
-/* 카드 하단 '난이도 참고' 영역: 합격률(참고)과 난이도를 순위와 분리해 보여줍니다. */
+/* 카드 하단 '난이도 참고' 영역: 합격률(참고)과 난이도를 추천 단계와 분리해 보여줍니다. */
 function certDifficultyHtml(certName) {
   const c = CERTS[certName];
   if (!c) return '';
@@ -7664,10 +7497,10 @@ function verdictHtml(c, edu) {
 
 /* ---------------------------------------------------------------
  * 추천 학습 순서 (2~4단계)
- * 대상: 1순위(tier 1) 자격을 먼저 보고, 1순위가 2개 미만이면 2·3순위까지 포함합니다.
+ * 대상: '핵심 추천'(tier 1) 자격을 먼저 보고, 2개 미만이면 2·3단계까지 포함합니다.
  * 정렬 규칙: ① 준비 기간이 짧은 것(최대 주 오름차순, 해석 실패는 맨 뒤)
  *            ② 응시자격이 열려 있는 것(내 조건 기준 가능 → 확인 필요)
- *            ③ 순위(tier)가 높은 것
+ *            ③ 추천 단계(tier)가 높은 것
  * 대안 자격(오픽·토익스피킹)은 앞에 나온 하나만 경로에 넣습니다.
  * '꼭', '필수' 같은 단정 표현 없이 순서만 제안합니다.
  * ------------------------------------------------------------- */
@@ -7749,17 +7582,6 @@ function certKindTag(item, c) {
   return '국가공인 민간';
 }
 
-/* 편집 때 적은 '왜 N순위' 문장은 그 순위가 근거로 바뀌면 숫자가 어긋납니다.
-   순위가 바뀐 항목은 문장 안의 'N순위'를 '추천'으로 바꿔 근거와 모순되지 않게 합니다. */
-function neutralizeRankText(text) {
-  return String(text || '').replace(/([123])순위/g, '추천');
-}
-
-function rankReasonLabel(item) {
-  if (item.fallback || (item.tier !== 'insufficient' && item.tierNum === item.prio)) return '왜 ' + item.tierNum + '순위';
-  return '참고';
-}
-
 function renderCertResults() {
   const head = $('#certResultHead');
   if (!certState.searched || !certState.majorId) {
@@ -7810,9 +7632,9 @@ function renderCertResults() {
 
   const leadEl = $('#certSummaryLead');
   if (leadEl) {
-    leadEl.textContent = ranked.some(x => x.fallback)
-      ? '공고 근거가 있는 자격증은 근거로, 아직 근거가 없는 자격증은 기존 추천 순서로 정리했어요'
-      : '공고·법령 근거로 계산한 순위 순서로 정리했어요';
+    leadEl.textContent = ranked.some(x => x.evidence && x.evidence.legalRequirement === true)
+      ? '10초컷 편집 기준 추천 순서예요. 법령상 요건이 확인된 자격증에는 ‘법령 요건’ 표시를 달았어요'
+      : '10초컷 편집 기준 추천 순서로 정리했어요';
   }
 
   renderGoalNotice(ranked, certState.goal);
@@ -7822,21 +7644,17 @@ function renderCertResults() {
   listEl.innerHTML = '';
 
   if (!finalList.length) {
-    listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 순위 필터를 전체로 넓혀 보세요!</div>';
+    listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 추천 단계 필터를 전체로 넓혀 보세요!</div>';
   } else {
     finalList.forEach(item => {
       const c = CERTS[item.cert];
       if (!c) return;
       const badge = tierBadge(item);
-      const rankText = item.rankReason
-        ? (item.tierNum === item.prio ? item.rankReason : neutralizeRankText(item.rankReason))
-        : '';
-      const reasonLabel = rankReasonLabel(item);
 
       const card = document.createElement('article');
       card.className = 'card policy';
       card.setAttribute('data-tier', String(item.tierNum));
-      card.setAttribute('data-evidence', item.fallback ? 'pending' : (item.tier === 'insufficient' ? 'insufficient' : 'ranked'));
+      card.setAttribute('data-evidence', (item.evidence && item.evidence.legalRequirement === true) ? 'legal' : 'editorial');
       card.innerHTML =
         '<div class="policy-top">' +
           '<span class="org">' + c.issuer + '</span>' +
@@ -7845,7 +7663,6 @@ function renderCertResults() {
         evidenceLineHtml(item) +
         '<h3>' + item.cert + '</h3>' +
         '<p class="benefit">' + item.note + '</p>' +
-        (rankText ? '<p class="cert-rank-reason"><b>' + reasonLabel + '</b> · ' + rankText + '</p>' : '') +
         '<div class="ptags">' +
           '<span class="tag">' + certKindTag(item, c) + '</span>' +
           (/전기기사|전기산업기사|전기공사기사|소방설비기사|산업안전기사|산업안전산업기사|건설안전기사|건축기사|토목기사|대기환경기사|수질환경기사|위험물산업기사|위험물기능사|간호사|임상병리사|방사선사|물리치료사|영양사|위생사/.test(item.cert) ? '<span class="tag" style="background:#EEF2FF;color:#3730A3;font-weight:700">법정·선임</span>' : '') +

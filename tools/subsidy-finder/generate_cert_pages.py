@@ -2,7 +2,7 @@
 
 - /cert/{major_id}.html : 직무별 추천 자격증 페이지 (30개)
     H1 "{직무} 취업 자격증 추천 (2026)", 자격증 목록 표(구분·합격률·준비 기간·응시자격·응시료),
-    순위별 추천 이유 해설(직무당 800자 이상, major_copy_*.py 의 직접 작성 원고),
+    추천 단계별 이유 해설(직무당 800자 이상, major_copy_*.py 의 직접 작성 원고),
     학년·시기별 학습 경로, 출처 표기(SOURCE_NOTE 상수), /subsidy·/guide 내부 링크,
     고유 title/meta description/canonical/OG, FAQPage·BreadcrumbList·ItemList JSON-LD
 - /cert/{cert_slug}.html : 자격증 상세 페이지
@@ -89,7 +89,7 @@ GUIDE_LINKS = {
 }
 DEFAULT_GUIDES = [("guide", "핵심 가이드 전체"), ("guide-engineer-eligibility", "기사 응시자격 총정리")]
 
-PRIO_LABEL = {1: "1순위 핵심", 2: "2순위 직무 스펙", 3: "3순위 가산점·참고"}
+PRIO_LABEL = {1: "핵심 추천", 2: "직무 스펙 추천", 3: "가산점·참고"}
 
 
 def esc(s):
@@ -420,7 +420,7 @@ def cert_page(name, c):
             for mid in major_ids if mid in MAJOR_BY_ID
         )
         majors_section = f"""<h2>이 자격증이 유리한 직무</h2>
-      <p>아래 직무를 준비하는 분들이 이 자격증을 우선순위로 많이 선택합니다. 직무별 추천 목록에서 함께 준비하면 좋은 자격증을 확인해 보세요.</p>
+      <p>아래 직무의 추천 목록에 이 자격증이 들어 있습니다. 직무별 추천 목록에서 함께 준비하면 좋은 자격증을 확인해 보세요.</p>
       <div class="rel-list">
 {majors_html}
       </div>"""
@@ -532,7 +532,7 @@ def major_faq(m):
     first = top or [items[0]["cert"]]
     q1 = f"{m['name']} 준비에는 어떤 자격증을 먼저 보면 되나요?"
     a1 = (f"10초컷 편집 기준으로는 {', '.join(first)} 등을 먼저 봅니다. "
-          "채용공고에서 우대·가산으로 자주 언급되는 자격증과 전공 연관성을 함께 고려했고, 공식 통계나 기업 설문에 근거한 순위는 아닙니다. "
+          "직무와의 연관성과 일반적인 취득 순서를 참고한 편집 기준이며, 채용공고 통계나 기업 설문으로 계산한 순위는 아닙니다. "
           "준비 기간이 짧고 응시자격이 열려 있는 자격부터 시작하면 학습 순서를 잡기 쉽습니다.")
     q2 = "대학생인데 지금 바로 응시할 수 있나요?"
     a2 = ("기사 등급은 관련학과 4년제 재학(졸업예정)부터, 산업기사는 관련학과 2년제 졸업(예정)이나 4년제 2학년 수료부터 응시할 수 있는 경우가 많습니다. "
@@ -572,10 +572,10 @@ def major_page(m):
     title = f"{m['name']} 취업 자격증 추천 (2026) | 10초컷"
     desc = (f"{m['name']} 취업을 준비할 때 먼저 보는 자격증 {len(names)}개를 정리했습니다. "
             f"2025 큐넷 공식 합격률(응시자 {R.MIN_SAMPLE}명 이상만)·준비 기간·응시자격·응시료와 "
-            f"순위별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.")
+            f"단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.")
 
     reasons_html = "\n".join(
-        f"""      <h3>{it['prio']}순위 · {esc(it['cert'])}</h3>
+        f"""      <h3>{PRIO_LABEL.get(it['prio'], '')} · {esc(it['cert'])}</h3>
       <p>{esc(copy['reasons'][it['cert']])}</p>"""
         for it in items if it["cert"] in copy["reasons"]
     )
@@ -636,7 +636,7 @@ def major_page(m):
     <div class="badge-row">
       <span class="tag">직무별 자격증</span>
       <span class="tag gray">추천 {len(names)}개</span>
-      <span class="tag gray">1순위 {prior1}개</span>
+      <span class="tag gray">핵심 추천 {prior1}개</span>
     </div>
     <h1>{esc(m['name'])} 취업 자격증 추천 (2026)</h1>
     <p class="lead">{esc(copy['intro'])}</p>
@@ -646,7 +646,7 @@ def major_page(m):
       <div class="summary-box-title">30초 요약</div>
       <dl>
         <dt>먼저 볼 자격증</dt><dd>{esc(summary)}</dd>
-        <dt>추천 개수</dt><dd>{len(names)}개 (1순위 {prior1}개)</dd>
+        <dt>추천 개수</dt><dd>{len(names)}개 (핵심 추천 {prior1}개)</dd>
         <dt>단기(4주 이내)</dt><dd>{sum(1 for n in names if R.is_short_term(n))}개</dd>
         <dt>합격률 출처</dt><dd>{esc(QNET_TITLE)} · 응시자 {R.MIN_SAMPLE}명 이상만 표시</dd>
         <dt>응시자격</dt><dd><a href="/guide-engineer-eligibility" style="color:var(--deep);text-decoration:underline">기사·산업기사 응시자격 총정리</a></dd>
@@ -665,10 +665,10 @@ def major_page(m):
 {major_table_rows(items)}
       </tbody>
     </table></div>
-    <p class="src-list">순위와 준비 기간은 10초컷 편집 기준입니다(채용공고 우대 표현, 전공 연관성, 취득 순서 참고 — 공식 통계 아님). 합격률은 응시자 수가 {R.MIN_SAMPLE}명 이상인 구분만 표시합니다.</p>
+    <p class="src-list">추천 단계와 준비 기간은 10초컷 편집 기준입니다(직무 연관성과 취득 순서 참고 — 채용공고 통계·공식 통계 아님). 합격률은 응시자 수가 {R.MIN_SAMPLE}명 이상인 구분만 표시합니다. 기준은 <a href="/method">자격증 추천 기준</a>에서 확인할 수 있습니다.</p>
 
-    <h2>{esc(m['name'])} 순위별 추천 이유</h2>
-    <p>아래 설명은 위 표의 순위를 왜 그렇게 두었는지, 각 종목이 이 직무에서 어떤 장면에 쓰이는지를 정리한 것입니다. 순위는 편집 기준이고, 지원하는 회사·직무의 공고를 함께 보면서 본인 상황에 맞게 조정하세요.</p>
+    <h2>{esc(m['name'])} 추천 단계별 이유</h2>
+    <p>아래 설명은 위 표의 추천 단계를 왜 그렇게 두었는지, 각 종목이 이 직무에서 어떤 장면에 쓰이는지를 정리한 것입니다. 추천 단계는 편집 기준이고, 지원하는 회사·직무의 공고를 함께 보면서 본인 상황에 맞게 조정하세요.</p>
 {reasons_html}
 
     <h2>학년·시기별 학습 경로</h2>
@@ -677,7 +677,7 @@ def major_page(m):
     <ul class="route">
 {route_items}
     </ul>
-    <p>준비 기간이 짧은 것 → 응시자격이 열려 있는 것 → 추천 순위가 높은 것 순으로 정렬한 제안입니다. 응시자격은 학과·이수 학점에 따라 달라지므로 접수 전 자가진단으로 확인하세요.</p>
+    <p>준비 기간이 짧은 것 → 응시자격이 열려 있는 것 → 추천 단계가 높은 것 순으로 정렬한 제안입니다. 응시자격은 학과·이수 학점에 따라 달라지므로 접수 전 자가진단으로 확인하세요.</p>
 
     <h2>응시자격은 어떻게 되나요?</h2>
     <p>기사 등급은 관련학과 4년제 재학·졸업(예정)자가 기본이고, 산업기사는 2년제 이상 전문대 졸업(예정) 또는 4년제 2학년 수료, 기능사는 응시 제한이 없는 경우가 많습니다. 종목마다 관련학과 범위와 경력 인정 기준이 다르므로 접수 전에 응시자격 자가진단을 해보세요.</p>
@@ -695,7 +695,7 @@ def major_page(m):
 
     <div class="cta-box">
       <strong>{esc(m['name'])} 자격증을 조건으로 바로 조회하기</strong>
-      <p>전공·목표·학년을 고르면 1순위부터 다시 정리해 드려요.</p>
+      <p>전공·목표·학년을 고르면 추천 단계별로 다시 정리해 드려요.</p>
       <a class="cta-btn" href="/cert">직무별 자격증 조회하기</a>
     </div>
 

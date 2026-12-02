@@ -23,7 +23,7 @@ tools/
 | `work-cert-v3/build_evidence.py` | 채용공고 근거 CSV → 근거 JSON 변환 + 검증 | `ranking-evidence-template.csv`, `../subsidy-finder/cert_data.json`(검증용) | `../subsidy-finder/ranking_evidence.json` ⚠ (`--check`는 읽기만) |
 | `work-cert-v3/build_national_usage.py` | 고용노동부 「국가기술자격 활용도」 표 → 근거 JSON의 `nationalUsage` 절 | `national-usage.csv`, `cert_data.json` | `ranking_evidence.json` ⚠ (`--check`는 읽기만) |
 | `work-cert-v3/build_cert_v3.py` | (v3) `engine_v3.js`에 근거·설정·데이터를 채워 두 HTML의 자격증 엔진 블록·문구·CSS 교체 | `ranking_evidence.json`, `engine_v3.js`, `cert_data.json` | **`cert.html`, `index.html`** ⚠ (멱등) |
-| `work-cert-v3/build_method_page.py` | `/method`(순위 산정 방법) 페이지 전체 생성 | `ranking_evidence.json`, `cert_data.json`, `build_cert_v3.TIER_CONFIG` | **`method.html`** ⚠ (파일 전체 새로 씀) |
+| `work-cert-v3/build_method_page.py` | `/method`(자격증 추천 기준) 페이지 전체 생성 | `ranking_evidence.json`, `cert_data.json`, `build_cert_v3.TIER_CONFIG` | **`method.html`** ⚠ (파일 전체 새로 씀) |
 | `work-cert-v3/apply_official_stats.py` | **1회성** 보강 패치(응시료 16종·합격률 13종·semi 추천 1건) | `cert_data.json`, `../work-cert-v2/overlay_meta.py`(FEE) | **`cert_data.json`** ⚠ + `work-cert-v3/backup-before/cert_data.2026-12-02.json` (멱등) |
 
 ## ⚠ 어떤 스크립트가 어떤 파일을 덮어쓰나

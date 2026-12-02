@@ -3,14 +3,15 @@
  * cert.html 과 index.html 의 자격증 모듈은 이 블록 하나에서 나옵니다.
  * ------------------------------------------------------------- */
 
-/* ---- 순위 근거 데이터 (subsidy-finder/ranking_evidence.json 을 빌드 때 인라인) ----
+/* ---- 추천 근거 데이터 (subsidy-finder/ranking_evidence.json 을 빌드 때 인라인) ----
+ * 현재 담긴 근거는 법령상 선임·배치 요건(조항 확인된 것)뿐이며, 채용공고 표본은 없습니다(sampleSize 0).
  * 필드: jobId, certId(slug), sampleSize, mentionRequired, mentionPreferred, relevance,
  *       legalRequirement, legalNote, targetGroup, collectedAt, source, note
  */
 const RANKING_EVIDENCE = __RANKING_EVIDENCE__;
 
 /* 전국 채용공고 활용 통계(고용노동부·한국산업인력공단, 2023년 고용24 공고 분석).
- * 직무별 표본과 모수가 달라 티어 계산에는 쓰지 않고, 카드와 /method 에 참고로만 표시합니다. */
+ * 직무별 표본과 모수가 달라 추천 단계 계산에는 쓰지 않고, 카드와 /method 에 참고로만 표시합니다. */
 const NATIONAL_USAGE = __NATIONAL_USAGE__;
 
 /* 근거 데이터의 certId(slug) → 자격증명. 카드와 조인할 때 씁니다. */
@@ -18,12 +19,12 @@ const CERT_SLUG_TO_NAME = __CERT_SLUG_MAP__;
 
 /* ---- 티어 규칙 설정: 이 객체 한 곳에서만 관리합니다 ----
  * 근거
- *  - MIN_SAMPLE 20: 표본이 20건 미만이면 비율(30%/10%)이 한두 건 차이로 뒤집혀 순위로 쓰기 어렵습니다.
+ *  - MIN_SAMPLE 20: 표본이 20건 미만이면 비율(30%/10%)이 한두 건 차이로 뒤집혀 단계 기준으로 쓰기 어렵습니다.
  *    20건은 '비율을 문구에 써도 되는 최소선'으로 잡은 초기값입니다.
- *  - TIER1_RATIO 0.30: 공고 10건 중 3건 이상이 언급하면 1순위 후보로 보는 기준(초기값).
- *  - TIER2_RATIO 0.10: 공고 10건 중 1건 이상이면 2순위 후보로 보는 기준(초기값).
- *  - FALLBACK_MODE true: 근거가 아직 없는 조합은 기존 추천 순서를 유지하고 카드에 '근거 집계 중'을 표시.
- * 세 값 모두 편집 기준의 초기값이며, 근거가 쌓이면 실측 분포를 보고 조정해야 합니다.
+ *  - TIER1_RATIO 0.30: 공고 10건 중 3건 이상이 언급하면 '핵심 추천' 후보로 보는 기준(초기값).
+ *  - TIER2_RATIO 0.10: 공고 10건 중 1건 이상이면 '직무 스펙 추천' 후보로 보는 기준(초기값).
+ *  - FALLBACK_MODE true: 근거 데이터가 없는 조합은 10초컷 편집 기준(prio)을 그대로 쓰고, 카드에는 근거 표시를 달지 않습니다.
+ * 세 값 모두 공고 표본이 20건 이상 쌓인 뒤에만 쓰이는 초기값이며, 지금은 이 경로로 정해지는 항목이 없습니다.
  */
 const TIER_CONFIG = __TIER_CONFIG__;
 
@@ -35,8 +36,8 @@ const MIN_SAMPLE = __MIN_SAMPLE__;          /* 필기·실기 각각 이 응시�
 const SHORT_TERM_MAX_WEEKS = __SHORT_WEEKS__;  /* 준비 기간 최대 주가 이 값 이하면 '단기' */
 
 /* ---------------------------------------------------------------
- * 1) 순위 근거 검증 (빌드 검증과 같은 규칙을 브라우저에서 한 번 더)
- *    문제가 있으면 그 항목은 순위에 쓰지 않고 콘솔에만 경고를 남깁니다.
+ * 1) 추천 근거 검증 (빌드 검증과 같은 규칙을 브라우저에서 한 번 더)
+ *    문제가 있으면 그 항목은 추천 단계에 쓰지 않고 콘솔에만 경고를 남깁니다.
  * ------------------------------------------------------------- */
 function validateEvidence(entries, jobs, certs) {
   const errors = [];
@@ -66,7 +67,7 @@ const RANKING_EVIDENCE_ERRORS = (function () {
   MAJORS.forEach(function (m) { jobs[m.id] = 1; });
   const errs = validateEvidence(RANKING_EVIDENCE, jobs, CERTS);
   if (errs.length && typeof console !== 'undefined' && console.warn) {
-    console.warn('[cert] 순위 근거 데이터 검증 경고', errs);
+    console.warn('[cert] 추천 근거 데이터 검증 경고', errs);
   }
   return errs;
 })();
@@ -120,11 +121,11 @@ function computeTier(evidence, options) {
   const sum = Math.max(0, (Number(evidence.mentionRequired) || 0) + (Number(evidence.mentionPreferred) || 0));
   const ratio = sampleSize > 0 ? Math.round((sum / sampleSize) * 1000) / 1000 : null;
 
-  /* 법령상 선임·배치 요건은 표본 수와 무관하게 1순위 근거로 둡니다. */
+  /* 법령상 선임·배치 요건은 표본 수와 무관하게 '핵심 추천' 근거로 둡니다. */
   if (evidence.legalRequirement === true) {
-    return { tier: 1, reason: '법령상 선임 요건 · ' + (evidence.legalNote || '법령 조항 확인'), ratio: ratio };
+    return { tier: 1, reason: '법령상 요건 · ' + (evidence.legalNote || '법령 조항 확인'), ratio: ratio };
   }
-  /* 표본이 최소선보다 적으면 비율을 문구에 쓰지 않고 '근거 부족'으로 내립니다. */
+  /* 표본이 최소선보다 적으면 비율을 문구에 쓰지 않고 '가산점·참고'로 둡니다(카드에 근거 문구는 달지 않음). */
   if (sampleSize < cfg.MIN_SAMPLE) {
     return { tier: 'insufficient', reason: '표본 ' + sampleSize + '건 · 참고용', ratio: ratio };
   }
@@ -139,7 +140,7 @@ function computeTier(evidence, options) {
 }
 
 /* ---------------------------------------------------------------
- * 4) 순위 계산
+ * 4) 추천 순서 계산
  * 같은 티어 안 정렬 기준(고정)
  *   ① 언급 비율 내림차순(ratio, 근거 없는 항목은 뒤)
  *   ② 연관성 높은 순(high > mid > low)
@@ -147,7 +148,7 @@ function computeTier(evidence, options) {
  *   ④ 그래도 같으면 원래 편집 순서
  * 목표가 '단기·기초 스펙'(quick)이면 티어는 그대로 두고
  *   같은 티어 안에서 준비 기간 짧은 순 → 응시자격이 열려 있는 순으로 먼저 정렬합니다.
- * 폴백 모드(FALLBACK_MODE=true)에서 근거가 없는 항목은 기존 prio 순서를 그대로 지킵니다.
+ * 폴백 모드(FALLBACK_MODE=true)에서 근거 데이터가 없는 항목은 10초컷 편집 기준(prio) 순서를 그대로 지킵니다.
  * ------------------------------------------------------------- */
 function rankItems(items, jobId, goal, edu, jobName) {
   const ranked = items.map(function (it, idx) {
@@ -159,7 +160,6 @@ function rankItems(items, jobId, goal, edu, jobName) {
     return {
       cert: it.cert,
       note: it.note,
-      rankReason: it.rankReason,
       prio: it.prio,
       idx: idx,
       evidence: ev,
@@ -181,7 +181,7 @@ function rankItems(items, jobId, goal, edu, jobName) {
       if (a.eligible !== b.eligible) return a.eligible - b.eligible;
     }
     if (a.hasEvidence !== b.hasEvidence) return a.hasEvidence ? -1 : 1;
-    if (!a.hasEvidence) return a.idx - b.idx;          /* 폴백: 기존 순서 유지 */
+    if (!a.hasEvidence) return a.idx - b.idx;          /* 폴백: 편집 순서 유지 */
     const ar = a.ratio === null ? -1 : a.ratio;
     const br = b.ratio === null ? -1 : b.ratio;
     if (ar !== br) return br - ar;
@@ -215,36 +215,25 @@ function renderGoalNotice(ranked, goal) {
   el.hidden = !text;
 }
 
-/* 카드 순위 배지
-   - 근거로 계산한 항목: 1·2·3순위
-   - 근거 부족: '3순위 · 참고'로 내려 표시
-   - 폴백(근거 없음): 근거로 매긴 순위가 아니므로 '기존 N순위'로 표시 */
+/* 카드 추천 단계 배지 (10초컷 편집 기준)
+   - 1단계 '핵심 추천', 2단계 '직무 스펙 추천', 3단계 '가산점·참고'
+   - 근거 데이터가 없거나 부족한 항목도 같은 이름으로 표시하고, 별도의 '집계 중·부족' 표시는 하지 않습니다. */
+const TIER_LABELS = { 1: '핵심 추천', 2: '직무 스펙 추천', 3: '가산점·참고' };
 function tierBadge(item) {
-  if (item.fallback) return { cls: 'badge-prio-' + item.tierNum, label: '기존 ' + item.tierNum + '순위' };
-  if (item.tier === 'insufficient') return { cls: 'badge-prio-3', label: '3순위 · 참고' };
-  if (item.tierNum === 1) return { cls: 'badge-prio-1', label: '1순위 핵심' };
-  if (item.tierNum === 2) return { cls: 'badge-prio-2', label: '2순위 직무 스펙' };
-  return { cls: 'badge-prio-3', label: '3순위 가산점·참고' };
+  /* tierNum 은 이미 계산돼 있습니다(근거 있음 → 규칙 결과, 근거 없음 → 편집 기준 prio, 표본 부족 → 3). */
+  const n = (item.tierNum === 1 || item.tierNum === 2) ? item.tierNum : 3;
+  return { cls: 'badge-prio-' + n, label: TIER_LABELS[n] };
 }
 
-/* 순위 배지 바로 아래 한 줄: 근거(또는 근거 부족·집계 중)를 글자와 아이콘으로 함께 표시 */
+/* 배지 바로 아래 한 줄: 법령상 선임·배치 요건이 확인된 항목에만 '법령 요건' 표시와 조항을 적습니다.
+   그 밖의 항목은 근거 문구를 달지 않습니다(없는 근거를 만들어 쓰지 않기 위해). */
 function evidenceLineHtml(item) {
-  let chip;
-  let text;
-  if (item.fallback) {
-    chip = '<span class="cert-ev-chip is-pending"><span aria-hidden="true">⋯</span> 근거 집계 중</span>';
-    text = '기존 추천 순서 유지';
-  } else if (item.tier === 'insufficient') {
-    chip = '<span class="cert-ev-chip is-insufficient"><span aria-hidden="true">ⓘ</span> 근거 부족</span>';
-    text = item.reason;
-  } else if (item.evidence && item.evidence.legalRequirement === true) {
-    chip = '<span class="cert-ev-chip is-legal"><span aria-hidden="true">§</span> 법령 요건</span>';
-    text = item.reason;
-  } else {
-    chip = '';
-    text = item.reason;
+  if (item.fallback || item.tier === 'insufficient') return '';
+  if (item.evidence && item.evidence.legalRequirement === true) {
+    return '<p class="cert-evidence-line"><span class="cert-ev-chip is-legal"><span aria-hidden="true">§</span> 법령 요건</span>' +
+      '<span class="cert-ev-text">' + item.reason + '</span></p>';
   }
-  return '<p class="cert-evidence-line">' + chip + '<span class="cert-ev-text">' + text + '</span></p>';
+  return item.reason ? '<p class="cert-evidence-line"><span class="cert-ev-text">' + item.reason + '</span></p>' : '';
 }
 
 /* 준비 기간 문자열('2~3개월', '2~4주', '1.5개월')을 주 단위 최소·최대로 바꾸는 순수 함수.
@@ -295,7 +284,7 @@ function prepBadge(certName) {
 }
 
 /* 합격률: 필기·실기 각각 응시자 수가 MIN_SAMPLE 이상일 때만 수치를 노출합니다.
-   합격률은 순위 계산에 쓰지 않고 카드 하단 '난이도 참고' 영역에만 표시합니다.
+   합격률은 추천 단계에 쓰지 않고 카드 하단 '난이도 참고' 영역에만 표시합니다.
    qnet_2025 항목은 두 단계(two)와 단일 시험(single)을 모두 담습니다.
    tag·src·year 는 종목별 출처 표기입니다(없으면 2025 큐넷 통계연보). */
 const SAMPLE_HIDDEN_TEXT = '응시자 적어 통계 참고 어려움';
@@ -361,7 +350,7 @@ function nationalUsageFor(certName) {
   return null;
 }
 
-/* 카드 하단 '난이도 참고' 영역: 합격률(참고)과 난이도를 순위와 분리해 보여줍니다. */
+/* 카드 하단 '난이도 참고' 영역: 합격률(참고)과 난이도를 추천 단계와 분리해 보여줍니다. */
 function certDifficultyHtml(certName) {
   const c = CERTS[certName];
   if (!c) return '';
@@ -462,10 +451,10 @@ function verdictHtml(c, edu) {
 
 /* ---------------------------------------------------------------
  * 추천 학습 순서 (2~4단계)
- * 대상: 1순위(tier 1) 자격을 먼저 보고, 1순위가 2개 미만이면 2·3순위까지 포함합니다.
+ * 대상: '핵심 추천'(tier 1) 자격을 먼저 보고, 2개 미만이면 2·3단계까지 포함합니다.
  * 정렬 규칙: ① 준비 기간이 짧은 것(최대 주 오름차순, 해석 실패는 맨 뒤)
  *            ② 응시자격이 열려 있는 것(내 조건 기준 가능 → 확인 필요)
- *            ③ 순위(tier)가 높은 것
+ *            ③ 추천 단계(tier)가 높은 것
  * 대안 자격(오픽·토익스피킹)은 앞에 나온 하나만 경로에 넣습니다.
  * '꼭', '필수' 같은 단정 표현 없이 순서만 제안합니다.
  * ------------------------------------------------------------- */
@@ -547,17 +536,6 @@ function certKindTag(item, c) {
   return '국가공인 민간';
 }
 
-/* 편집 때 적은 '왜 N순위' 문장은 그 순위가 근거로 바뀌면 숫자가 어긋납니다.
-   순위가 바뀐 항목은 문장 안의 'N순위'를 '추천'으로 바꿔 근거와 모순되지 않게 합니다. */
-function neutralizeRankText(text) {
-  return String(text || '').replace(/([123])순위/g, '추천');
-}
-
-function rankReasonLabel(item) {
-  if (item.fallback || (item.tier !== 'insufficient' && item.tierNum === item.prio)) return '왜 ' + item.tierNum + '순위';
-  return '참고';
-}
-
 function renderCertResults() {
   const head = $('#certResultHead');
   if (!certState.searched || !certState.majorId) {
@@ -608,9 +586,9 @@ function renderCertResults() {
 
   const leadEl = $('#certSummaryLead');
   if (leadEl) {
-    leadEl.textContent = ranked.some(x => x.fallback)
-      ? '공고 근거가 있는 자격증은 근거로, 아직 근거가 없는 자격증은 기존 추천 순서로 정리했어요'
-      : '공고·법령 근거로 계산한 순위 순서로 정리했어요';
+    leadEl.textContent = ranked.some(x => x.evidence && x.evidence.legalRequirement === true)
+      ? '10초컷 편집 기준 추천 순서예요. 법령상 요건이 확인된 자격증에는 ‘법령 요건’ 표시를 달았어요'
+      : '10초컷 편집 기준 추천 순서로 정리했어요';
   }
 
   renderGoalNotice(ranked, certState.goal);
@@ -620,21 +598,17 @@ function renderCertResults() {
   listEl.innerHTML = '';
 
   if (!finalList.length) {
-    listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 순위 필터를 전체로 넓혀 보세요!</div>';
+    listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 추천 단계 필터를 전체로 넓혀 보세요!</div>';
   } else {
     finalList.forEach(item => {
       const c = CERTS[item.cert];
       if (!c) return;
       const badge = tierBadge(item);
-      const rankText = item.rankReason
-        ? (item.tierNum === item.prio ? item.rankReason : neutralizeRankText(item.rankReason))
-        : '';
-      const reasonLabel = rankReasonLabel(item);
 
       const card = document.createElement('article');
       card.className = 'card policy';
       card.setAttribute('data-tier', String(item.tierNum));
-      card.setAttribute('data-evidence', item.fallback ? 'pending' : (item.tier === 'insufficient' ? 'insufficient' : 'ranked'));
+      card.setAttribute('data-evidence', (item.evidence && item.evidence.legalRequirement === true) ? 'legal' : 'editorial');
       card.innerHTML =
         '<div class="policy-top">' +
           '<span class="org">' + c.issuer + '</span>' +
@@ -643,7 +617,6 @@ function renderCertResults() {
         evidenceLineHtml(item) +
         '<h3>' + item.cert + '</h3>' +
         '<p class="benefit">' + item.note + '</p>' +
-        (rankText ? '<p class="cert-rank-reason"><b>' + reasonLabel + '</b> · ' + rankText + '</p>' : '') +
         '<div class="ptags">' +
           '<span class="tag">' + certKindTag(item, c) + '</span>' +
           (/전기기사|전기산업기사|전기공사기사|소방설비기사|산업안전기사|산업안전산업기사|건설안전기사|건축기사|토목기사|대기환경기사|수질환경기사|위험물산업기사|위험물기능사|간호사|임상병리사|방사선사|물리치료사|영양사|위생사/.test(item.cert) ? '<span class="tag" style="background:#EEF2FF;color:#3730A3;font-weight:700">법정·선임</span>' : '') +

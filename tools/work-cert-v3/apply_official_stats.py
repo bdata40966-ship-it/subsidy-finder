@@ -113,7 +113,6 @@ SEMI_ADD = {
     "prio": 3,
     "goals": ["major_corp", "mid_corp"],
     "note": "팹 안전관리자 선임·설비 셋업 안전 업무로 넓힐 때",
-    "rankReason": "팹은 안전관리자 선임 대상 사업장이라 공정·설비 안전(EHS)으로 넓힐 때 가산이 돼요.",
 }
 
 

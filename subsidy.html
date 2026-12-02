@@ -1067,17 +1067,17 @@
           <p class="lead" id="certSummaryLead">취업에 유리한 추천 순서대로 정리했어요</p>
         </div>
         <div class="stats">
-          <span class="stat-pill urgent"><b id="certStatPrio1">0</b> 1순위 핵심</span>
+          <span class="stat-pill urgent"><b id="certStatPrio1">0</b> 핵심 추천</span>
           <span class="stat-pill always"><b id="certStatQuick">0</b> 단기(1개월 이내)</span>
         </div>
       </div>
 
       <div class="card toolbar">
-        <div class="chips" id="certPrioChips" role="group" aria-label="추천 순위 필터">
+        <div class="chips" id="certPrioChips" role="group" aria-label="추천 단계 필터">
           <button class="type-chip" type="button" data-prio="all" aria-pressed="true">전체</button>
-          <button class="type-chip" type="button" data-prio="1" aria-pressed="false">1순위 핵심</button>
-          <button class="type-chip" type="button" data-prio="2" aria-pressed="false">2순위 직무 스펙</button>
-          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">3순위 가산점·참고</button>
+          <button class="type-chip" type="button" data-prio="1" aria-pressed="false">핵심 추천</button>
+          <button class="type-chip" type="button" data-prio="2" aria-pressed="false">직무 스펙 추천</button>
+          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">가산점·참고</button>
         </div>
       </div>
 
@@ -1166,11 +1166,11 @@
     <div class="faq-list" id="certFaqList">
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="true" aria-controls="cfaq-a-1" id="cfaq-q-1">
-          <span>추천 순위(1·2·3순위)는 어떤 기준으로 정해지나요?</span>
+          <span>추천 단계(핵심·직무 스펙·가산점)는 어떤 기준으로 정해지나요?</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="faq-a" id="cfaq-a-1" role="region" aria-labelledby="cfaq-q-1">
-          전공별 실제 채용공고 우대 빈도, 전공 연관성, 그리고 취준생들이 가장 많이 먼저 취득하는 흐름을 바탕으로 정리했어요. <b>1순위 핵심</b>부터 먼저 잡고, <b>2순위 직무 스펙</b>과 <b>3순위 가산점</b>으로 넓혀 가는 걸 추천해요.
+          10초컷 편집 기준으로 직무와의 연관성과 일반적인 취득 순서를 참고해 정리했어요. 채용공고 통계로 계산한 순위는 아니에요. <b>핵심 추천</b>부터 먼저 잡고, <b>직무 스펙 추천</b>과 <b>가산점·참고</b>로 넓혀 가는 걸 권해요.
         </div>
       </div>
 
@@ -4250,7 +4250,7 @@ const MAJOR_RECS = {
     { cert: '오픽(OPIc) / 토익스피킹', prio: 3, goals: ['major_corp', 'quick'], note: '대기업 보안팀 서류 기본 요건' }
   ],
   qa_prod: [
-    { cert: '품질경영기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '제조업 QA/QC·생산관리 1순위 핵심 자격' },
+    { cert: '품질경영기사', prio: 1, goals: ['major_corp', 'mid_corp'], note: '제조업 QA/QC·생산관리 직무와 관련이 깊은 자격' },
     { cert: '산업안전기사', prio: 2, goals: ['mid_corp', 'major_corp', 'public'], note: '생산현장 안전·선임 겸직 가능해 중견기업 최우대' },
     { cert: 'SQLD (SQL개발자)', prio: 2, goals: ['major_corp', 'mid_corp', 'quick'], note: '품질/생산 데이터 분석 역량 어필' },
     { cert: '오픽(OPIc) / 토익스피킹', prio: 2, goals: ['major_corp', 'quick'], note: '대기업 생산관리 서류 기본 요건' }
@@ -4701,7 +4701,7 @@ function openCertModal(certName, recNote, prio) {
   const body = $('#sheetBody');
   head.innerHTML = '';
 
-  const prioLabel = prio === 1 ? '1순위 핵심' : prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·참고';
+  const prioLabel = prio === 1 ? '핵심 추천' : prio === 2 ? '직무 스펙 추천' : '가산점·참고';
   const prioCls = prio === 1 ? 'badge-prio-1' : prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
 
   const topRow = document.createElement('div');
@@ -4804,7 +4804,7 @@ function renderCertResults() {
   listEl.innerHTML = '';
 
   if (!finalList.length) {
-    listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 순위 필터를 전체로 넓혀 보세요!</div>';
+    listEl.innerHTML = '<div class="card" style="padding:28px 16px;text-align:center;color:var(--sub);font-size:14px">선택한 조건에 맞는 추천 자격증이 없어요. 목표나 추천 단계 필터를 전체로 넓혀 보세요!</div>';
   } else {
     const getCertKind = (name, issuer) => {
       if (/오픽|OPIc|토익스피킹|TOEIC/i.test(name)) return '어학';
@@ -4833,7 +4833,7 @@ function renderCertResults() {
     finalList.forEach(item => {
       const c = CERTS[item.cert];
       if (!c) return;
-      const prioLabel = item.prio === 1 ? '1순위 핵심' : item.prio === 2 ? '2순위 직무 스펙' : '3순위 가산점·참고';
+      const prioLabel = item.prio === 1 ? '핵심 추천' : item.prio === 2 ? '직무 스펙 추천' : '가산점·참고';
       const prioCls = item.prio === 1 ? 'badge-prio-1' : item.prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
       const certKind = getCertKind(item.cert, c.issuer);
       const regBadge = getRegBadgeText(item.cert, c);
