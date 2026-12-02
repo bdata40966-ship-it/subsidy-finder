@@ -1663,6 +1663,12 @@ function finishBenefit(text) {
   return s;
 }
 
+/** 혜택 줄이 너무 짧게 잡히면(예: '50명') 공고 설명문에서 다시 추립니다. */
+function benefitFallbackDesc(item) {
+  const d = cleanRawText(apiValue(item, 'desc')).replace(/\s+/g, ' ').trim();
+  return d ? tidyBenefit(d) : '';
+}
+
 /** 완결된 한 구절로 다듬습니다 — 끝에 '…'을 붙이지 않고 낱말·서술어 경계에서 끝냅니다. */
 function tidyBenefit(text) {
   let t = String(text || '').replace(/\s+/g, ' ').trim();
@@ -1717,7 +1723,8 @@ function pickBenefit(item) {
   const top = scored[0];
   if (top.s <= 0) {
     const plain = parts.filter(function (p) { return !BENEFIT_LABEL_RE.test(p) && p.length >= 6; })[0];
-    return tidyBenefit(plain || parts[0]);
+    const pick = tidyBenefit(plain || parts[0]);
+    return pick.length >= 8 ? pick : (benefitFallbackDesc(item) || pick);
   }
   let text = tidyBenefit(top.p);
   if (AMOUNT_RE.test(top.p)) {
@@ -1732,6 +1739,7 @@ function pickBenefit(item) {
       text += ' · ' + piece;
     }
   }
+  if (text.length < 8) text = benefitFallbackDesc(item) || text;
   return text;
 }
 
