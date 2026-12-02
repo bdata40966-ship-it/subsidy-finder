@@ -638,6 +638,17 @@
   .guide-cat{background:var(--blue-weak);color:var(--blue-strong);padding:3px 8px;border-radius:6px;font-weight:700}
   .guide-h{font-size:16px;font-weight:800;color:var(--ink);line-height:1.4;margin-bottom:6px;letter-spacing:-.02em}
   .guide-p{font-size:13.5px;color:var(--sub);line-height:1.5}
+  /* 직무별 자격증 정적 페이지 링크 */
+  .cert-links{margin-top:18px}
+  .cert-links-h{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .cert-links-sub{font-size:13px;color:var(--sub);line-height:1.55;margin-top:5px}
+  .cert-links-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .cert-links-grid a{
+    display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink-2);
+    background:#F7F8FA;border:1px solid var(--line);border-radius:9px;padding:8px 11px;line-height:1.25;
+    transition:border-color .15s ease,color .15s ease,background .15s ease;
+  }
+  .cert-links-grid a:hover{border-color:#B8D4FE;color:var(--blue-strong);background:#F1F7FF}
   .guide-article p{font-size:14.5px;color:var(--ink-2);line-height:1.72;margin-bottom:12px}
   .guide-article h4{font-size:15.5px;font-weight:800;color:var(--ink);margin:16px 0 6px}
 
@@ -1005,6 +1016,44 @@
       <div id="sqfInfoBox" class="card" hidden style="margin-bottom:12px;padding:16px 18px;border:1px solid var(--border);background:var(--card)"></div>
       <div class="list" id="certList" aria-live="polite"></div>
     </section>
+    <!-- ===================== 직무별 자격증 정적 페이지 ===================== -->
+    <section class="card cert-links" id="certMajorLinks" aria-labelledby="certMajorLinksTitle">
+      <h2 class="cert-links-h" id="certMajorLinksTitle">직무별 자격증 총정리</h2>
+      <p class="cert-links-sub">관심 직무를 고르면 필수·우대 자격증과 응시자격, 2025 큐넷 합격률, 시험 일정을 한 페이지에서 볼 수 있어요.</p>
+      <div class="cert-links-grid">
+        <a href="/cert/osat">반도체 후공정(OSAT) 엔지니어</a>
+        <a href="/cert/semi">반도체 공정·설계·하드웨어</a>
+        <a href="/cert/semi_equip">반도체 장비·유지보수(CS/PM)</a>
+        <a href="/cert/cs">백엔드·프론트엔드·SW개발</a>
+        <a href="/cert/data_ai">데이터 분석가·AI 엔지니어</a>
+        <a href="/cert/sec">정보보안·클라우드·인프라</a>
+        <a href="/cert/game_dev">게임 클라이언트·서버·기획</a>
+        <a href="/cert/qa_prod">품질보증(QA/QC)·생산관리</a>
+        <a href="/cert/mech">기계설계·설비·자동차</a>
+        <a href="/cert/chem">화학·배터리(이차전지)·소재</a>
+        <a href="/cert/elec">전기·전력·플랜트 설비</a>
+        <a href="/cert/arch">건축·토목·시공·감리</a>
+        <a href="/cert/safety">안전·환경(EHS)·소방방재</a>
+        <a href="/cert/biz">경영지원·재무·회계·세무</a>
+        <a href="/cert/trade">해외영업·무역·물류·SCM</a>
+        <a href="/cert/hr">인사·노무(HR)·총무</a>
+        <a href="/cert/mkt">퍼포먼스·콘텐츠 마케팅·기획</a>
+        <a href="/cert/sales_b2b">국내영업·B2B 기술영업</a>
+        <a href="/cert/fin">은행·금융·보험·증권</a>
+        <a href="/cert/public">공기업·공공기관 행정사무</a>
+        <a href="/cert/law_ip">법무·특허·지식재산권</a>
+        <a href="/cert/design">UI/UX·시각디자인·영상</a>
+        <a href="/cert/med">간호·보건·병원 원무</a>
+        <a href="/cert/bio">식품·제약·바이오 QC/R&amp;D</a>
+        <a href="/cert/aero">항공정비·운항·드론</a>
+        <a href="/cert/realty">부동산·자산운용·감정</a>
+        <a href="/cert/hotel">호텔·관광·항공서비스</a>
+        <a href="/cert/edu_welfare">사회복지·보육·평생교육</a>
+        <a href="/cert/agri_vet">농업·축산·조경·산림</a>
+        <a href="/cert/energy_nuclear">원자력·신재생·탄소중립</a>
+      </div>
+    </section>
+
   </div><!-- /#certView -->
 
   <!-- ===================== FAQ ===================== -->
@@ -4756,55 +4805,64 @@ function closeNavDrawer() {
   document.body.style.overflow = '';
 }
 
+/* 인기순 — 정적 HTML만으로는 GA4 실시간 조회수를 받아올 수 없어,
+ * 10초컷 편집 기준으로 검색 유입·체류가 많았던 순서를 popularRank에 고정했습니다. */
 const GUIDES = [
   {
     id: 'severance',
     cat: '지원금·노동 가이드',
     title: '2026 퇴직금 계산 방법·지급기한 총정리 (상여금·연차수당·세금)',
     summary: '고용노동부 평균임금 산식, 상여금·연차수당 3/12 합산법, 2026 퇴직소득세 공제까지 정리했어요.',
-    href: '/guide-severance'
+    href: '/guide-severance',
+    popularRank: 1
   },
   {
     id: 'unemployment',
     cat: '지원금 가이드',
     title: '2026 실업급여 조건·금액 총정리 — 180일 계산법과 자진퇴사 예외',
     summary: '2026년 1일 상한 68,100원·하한 66,048원 기준과 주 5일 약 7개월 계산법, 자진퇴사 예외 4가지를 정리했어요.',
-    href: '/guide-unemployment'
+    href: '/guide-unemployment',
+    popularRank: 2
   },
   {
     id: 'rent-tax-deduction',
     cat: '지원금 가이드',
     title: '연말정산 월세 세액공제 vs 청년월세지원 — 중복 가능할까?',
     summary: '지원금을 받으면서 세액공제도 가능한지, 실제 본인 부담분 계산 예시와 총급여 8,000만 원 기준을 정리했어요.',
-    href: '/guide-rent-tax-deduction'
+    href: '/guide-rent-tax-deduction',
+    popularRank: 3
   },
   {
     id: 'naeilbaeum-univ',
     cat: '지원금 가이드',
     title: '대학생 국민내일배움카드 발급 조건 총정리 (3학년·휴학생·막학기)',
     summary: '4년제·전문대 학년별 발급 기준부터 휴학생 신청 가능 여부, 고용24 실업자 선택 팁까지 담았어요.',
-    href: '/guide-naeilbaeum-univ'
+    href: '/guide-naeilbaeum-univ',
+    popularRank: 5
   },
   {
     id: 'toeic-opic-toss',
     cat: '자격증 가이드',
     title: '토익 vs 오픽 vs 토스 점수 환산표 · 대기업·공기업 가산점 비교',
     summary: '내 토익 점수가 오픽·토스로 몇 등급인지, 대기업·공기업 목표별 어떤 시험이 유리한지 비교했어요.',
-    href: '/guide-toeic-opic-toss'
+    href: '/guide-toeic-opic-toss',
+    popularRank: 6
   },
   {
     id: 'youth-rent',
     cat: '지원금 가이드',
     title: '청년 월세 지원 총정리 — 조건·소득기준·제출서류·탈락 사유',
     summary: '월 최대 20만 원 지원 조건부터 부모님 소득을 안 보는 예외 3가지, 탈락하기 쉬운 실수까지 한 번에 정리했어요.',
-    href: '/guide-youth-rent'
+    href: '/guide-youth-rent',
+    popularRank: 4
   },
   {
     id: 'engineer-eligibility',
     cat: '자격증 가이드',
     title: '기사 응시자격 총정리 — 4년제·전문대·비전공자·실무경력 자가진단',
     summary: '4학년 진급 기준, 비전공자 106학점 루트, 2025년 주요 기사 합격률과 자주 하는 실수 4가지까지 한 번에 정리했어요.',
-    href: '/guide-engineer-eligibility'
+    href: '/guide-engineer-eligibility',
+    popularRank: 7
   }
 ];
 

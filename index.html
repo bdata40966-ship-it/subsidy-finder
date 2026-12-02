@@ -609,7 +609,6 @@
   }
   .cert-meta b{color:var(--ink-2);font-weight:700}
 
-
   /* ===================== Home & Guide ===================== */
   .brand{cursor:pointer}
   .home-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
@@ -646,6 +645,17 @@
   .guide-cat{background:var(--blue-weak);color:var(--blue-strong);padding:3px 8px;border-radius:6px;font-weight:700}
   .guide-h{font-size:16px;font-weight:800;color:var(--ink);line-height:1.4;margin-bottom:6px;letter-spacing:-.02em}
   .guide-p{font-size:13.5px;color:var(--sub);line-height:1.5}
+  /* 직무별 자격증 정적 페이지 링크 */
+  .cert-links{margin-top:18px}
+  .cert-links-h{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .cert-links-sub{font-size:13px;color:var(--sub);line-height:1.55;margin-top:5px}
+  .cert-links-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .cert-links-grid a{
+    display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink-2);
+    background:#F7F8FA;border:1px solid var(--line);border-radius:9px;padding:8px 11px;line-height:1.25;
+    transition:border-color .15s ease,color .15s ease,background .15s ease;
+  }
+  .cert-links-grid a:hover{border-color:#B8D4FE;color:var(--blue-strong);background:#F1F7FF}
   .guide-article p{font-size:14.5px;color:var(--ink-2);line-height:1.72;margin-bottom:12px}
   .guide-article h4{font-size:15.5px;font-weight:800;color:var(--ink);margin:16px 0 6px}
 
@@ -773,9 +783,21 @@
     <a class="home-more" href="/guide" data-go-tab="guide">전체 보기 ›</a>
   </div>
   <div class="guide-list" id="homeGuidePreview">
-    <a class="g-item" href="/guide-severance"><span class="g-cat">노동·급여</span><div class="g-title">2026 퇴직금 계산 방법·지급기한 총정리 (상여금·연차수당·세금)</div></a>
-    <a class="g-item" href="/guide-unemployment"><span class="g-cat">노동·급여</span><div class="g-title">2026 실업급여 조건·금액 총정리 (상·하한액, 소정급여일수, 자진퇴사 예외)</div></a>
-    <a class="g-item" href="/guide-rent-tax-deduction"><span class="g-cat">지원금·세금</span><div class="g-title">연말정산 월세 세액공제 조건·한도 vs 청년월세지원 중복 총정리</div></a>
+    <a class="guide-card" href="/guide-severance" data-guide-id="severance">
+      <div class="guide-meta"><span class="guide-cat">지원금·노동 가이드</span></div>
+      <div class="guide-h">2026 퇴직금 계산 방법·지급기한 총정리 (상여금·연차수당·세금)</div>
+      <div class="guide-p">고용노동부 평균임금 산식, 상여금·연차수당 3/12 합산법, 2026 퇴직소득세 공제까지 정리했어요.</div>
+    </a>
+    <a class="guide-card" href="/guide-unemployment" data-guide-id="unemployment">
+      <div class="guide-meta"><span class="guide-cat">지원금 가이드</span></div>
+      <div class="guide-h">2026 실업급여 조건·금액 총정리 — 180일 계산법과 자진퇴사 예외</div>
+      <div class="guide-p">2026년 1일 상한 68,100원·하한 66,048원 기준과 주 5일 약 7개월 계산법, 자진퇴사 예외 4가지를 정리했어요.</div>
+    </a>
+    <a class="guide-card" href="/guide-rent-tax-deduction" data-guide-id="rent-tax-deduction">
+      <div class="guide-meta"><span class="guide-cat">지원금 가이드</span></div>
+      <div class="guide-h">연말정산 월세 세액공제 vs 청년월세지원 — 중복 가능할까?</div>
+      <div class="guide-p">지원금을 받으면서 세액공제도 가능한지, 실제 본인 부담분 계산 예시와 총급여 8,000만 원 기준을 정리했어요.</div>
+    </a>
   </div>
   </div>
 
@@ -1022,6 +1044,44 @@
       <div id="sqfInfoBox" class="card" hidden style="margin-bottom:12px;padding:16px 18px;border:1px solid var(--border);background:var(--card)"></div>
       <div class="list" id="certList" aria-live="polite"></div>
     </section>
+    <!-- ===================== 직무별 자격증 정적 페이지 ===================== -->
+    <section class="card cert-links" id="certMajorLinks" aria-labelledby="certMajorLinksTitle">
+      <h2 class="cert-links-h" id="certMajorLinksTitle">직무별 자격증 총정리</h2>
+      <p class="cert-links-sub">관심 직무를 고르면 필수·우대 자격증과 응시자격, 2025 큐넷 합격률, 시험 일정을 한 페이지에서 볼 수 있어요.</p>
+      <div class="cert-links-grid">
+        <a href="/cert/osat">반도체 후공정(OSAT) 엔지니어</a>
+        <a href="/cert/semi">반도체 공정·설계·하드웨어</a>
+        <a href="/cert/semi_equip">반도체 장비·유지보수(CS/PM)</a>
+        <a href="/cert/cs">백엔드·프론트엔드·SW개발</a>
+        <a href="/cert/data_ai">데이터 분석가·AI 엔지니어</a>
+        <a href="/cert/sec">정보보안·클라우드·인프라</a>
+        <a href="/cert/game_dev">게임 클라이언트·서버·기획</a>
+        <a href="/cert/qa_prod">품질보증(QA/QC)·생산관리</a>
+        <a href="/cert/mech">기계설계·설비·자동차</a>
+        <a href="/cert/chem">화학·배터리(이차전지)·소재</a>
+        <a href="/cert/elec">전기·전력·플랜트 설비</a>
+        <a href="/cert/arch">건축·토목·시공·감리</a>
+        <a href="/cert/safety">안전·환경(EHS)·소방방재</a>
+        <a href="/cert/biz">경영지원·재무·회계·세무</a>
+        <a href="/cert/trade">해외영업·무역·물류·SCM</a>
+        <a href="/cert/hr">인사·노무(HR)·총무</a>
+        <a href="/cert/mkt">퍼포먼스·콘텐츠 마케팅·기획</a>
+        <a href="/cert/sales_b2b">국내영업·B2B 기술영업</a>
+        <a href="/cert/fin">은행·금융·보험·증권</a>
+        <a href="/cert/public">공기업·공공기관 행정사무</a>
+        <a href="/cert/law_ip">법무·특허·지식재산권</a>
+        <a href="/cert/design">UI/UX·시각디자인·영상</a>
+        <a href="/cert/med">간호·보건·병원 원무</a>
+        <a href="/cert/bio">식품·제약·바이오 QC/R&amp;D</a>
+        <a href="/cert/aero">항공정비·운항·드론</a>
+        <a href="/cert/realty">부동산·자산운용·감정</a>
+        <a href="/cert/hotel">호텔·관광·항공서비스</a>
+        <a href="/cert/edu_welfare">사회복지·보육·평생교육</a>
+        <a href="/cert/agri_vet">농업·축산·조경·산림</a>
+        <a href="/cert/energy_nuclear">원자력·신재생·탄소중립</a>
+      </div>
+    </section>
+
   </div><!-- /#certView -->
 
   <!-- ===================== FAQ ===================== -->
@@ -1456,16 +1516,85 @@ function regionFromInstName(item) {
   return '';
 }
 
+/* 지자체명이 org·정책명에만 남아 zipCd가 전국(200개 이상)으로 잘못 올라온 공고를 보정합니다.
+ * 주관기관(없으면 등록기관)이 중앙부처·전국 공공기관이면 전국 그대로 두고,
+ * 시·군·구 이름이 유일하게 특정되는 경우에만 그 시·군·구 전용으로 좁힙니다. */
+const SIDO_NAME_HINTS = {
+  서울: ['서울특별시', '서울시'], 부산: ['부산광역시', '부산시'], 대구: ['대구광역시', '대구시'],
+  인천: ['인천광역시', '인천시'], 광주: ['광주광역시'], 대전: ['대전광역시', '대전시'],
+  울산: ['울산광역시', '울산시'], 세종: ['세종특별자치시', '세종시'], 경기: ['경기도'],
+  강원: ['강원특별자치도', '강원도'], 충북: ['충청북도'], 충남: ['충청남도'],
+  전북: ['전북특별자치도', '전라북도'], 전남: ['전라남도'], 경북: ['경상북도'],
+  경남: ['경상남도'], 제주: ['제주특별자치도', '제주도'],
+};
+const CENTRAL_AGENCY_RE = /고용노동부|기획재정부|교육부|과학기술정보통신부|외교부|통일부|법무부|국방부|행정안전부|문화체육관광부|농림축산식품부|산업통상자원부|산업통상부|보건복지부|환경부|기후에너지환경부|여성가족부|국토교통부|해양수산부|중소벤처기업부|식품의약품안전처|금융위원회|공정거래위원회|방송미디어통신위원회|방송통신위원회|국민권익위원회|개인정보보호위원회|원자력안전위원회|국무조정실|국세청|관세청|조달청|통계청|경찰청|소방청|병무청|특허청|기상청|산림청|농촌진흥청|인사혁신처|법제처|국가보훈부|재외동포청|행정중심복합도시건설청|중앙선거관리위원회|감사원|방위사업청|질병관리청|한국고용정보원|한국장학재단|근로복지공단|서민금융진흥원|신용회복위원회|한국주택금융공사|한국자산관리공사|중소벤처기업진흥공단|소상공인시장진흥공단|한국산업인력공단|한국무역협회|대한무역투자진흥공사|창업진흥원|한국콘텐츠진흥원|한국문화예술위원회|한국청소년활동진흥원|한국청년기업가정신재단|한국사회적기업진흥원|한국보건산업진흥원|한국연구재단|한국과학창의재단|한국은행|금융감독원|기술보증기금|신용보증기금|한국수출입은행|한국산업은행|IBK기업은행|한국인터넷진흥원|한국지능정보사회진흥원|한국데이터산업진흥원/;
+/* 시·군·구 이름 → 그 이름이 한 시·도에서만 쓰이는 경우의 소속 (중구·남구처럼 겹치는 이름은 제외) */
+const SIGUNGU_ONE_SIDO = (function () {
+  const seen = {};
+  Object.keys(SIGUNGU_BY_SIDO).forEach(function (sido) {
+    SIGUNGU_BY_SIDO[sido].forEach(function (name) {
+      (seen[name] = seen[name] || []).push(sido);
+    });
+  });
+  const out = {};
+  Object.keys(seen).forEach(function (name) {
+    if (seen[name].length === 1) out[name] = seen[name][0];
+  });
+  // '광주시'는 경기 광주시와 광주광역시를 헷갈리므로, '경기도 광주시'처럼 시·도가 함께 적힌 경우만 인정합니다.
+  delete out['광주시'];
+  return out;
+})();
+
+/** zipCd 기준 전국으로 올라온 공고인지 */
+function isNationwidePolicy(item) {
+  if (item._sido) return item._sido === 'ALL';
+  const codes = String(item[API_FIELD_MAP.zip] || '')
+    .split(',').map(function (c) { return c.trim(); }).filter(Boolean);
+  return codes.length >= NATIONWIDE_CODE_MIN;
+}
+
+/** org·정책명에서 특정 지자체를 읽어 { sidos, sg }로 돌려줍니다. 전국 정책이면 null. */
+function localGovRegionFromPolicy(item) {
+  if (!isNationwidePolicy(item)) return null;
+  const title = String(item.plcyNm || '');
+  if (/전국|수도권/.test(title)) return null;                       // 전국 단위 행사·사업
+  const host = String(item.sprvsnInstCdNm || '').trim() || String(item.rgtrInstCdNm || '').trim();
+  if (!host) return null;
+  if (CENTRAL_AGENCY_RE.test(host)) return null;                    // 중앙부처·전국 공공기관
+  if (/경기도\s*광주시/.test(host + ' ' + String(item.rgtrInstCdNm || ''))) {
+    return { sidos: ['경기'], sg: ['경기|광주시'] };
+  }
+  const text = host + ' ' + String(item.rgtrInstCdNm || '') + ' ' + title;
+  const sidos = [];
+  const sg = [];
+  Object.keys(SIGUNGU_ONE_SIDO).forEach(function (name) {
+    if (text.indexOf(name) === -1) return;
+    const sido = SIGUNGU_ONE_SIDO[name];
+    if (sidos.indexOf(sido) === -1) sidos.push(sido);
+    if (sg.indexOf(sido + '|' + name) === -1) sg.push(sido + '|' + name);
+  });
+  if (!sidos.length) {
+    Object.keys(SIDO_NAME_HINTS).forEach(function (sido) {
+      const hit = SIDO_NAME_HINTS[sido].some(function (name) { return text.indexOf(name) !== -1; });
+      if (hit && sidos.indexOf(sido) === -1) sidos.push(sido);
+    });
+  }
+  if (!sidos.length) return null;
+  return { sidos: sidos, sg: sg };
+}
+
 function regionsFromPolicy(item) {
+  // org·정책명에 지자체가 명시된 전국 공고는 그 지역 전용으로 보정합니다.
+  const local = localGovRegionFromPolicy(item);
   // 서버(/api/policies)가 미리 계산해 준 시·도 목록이 있으면 그대로 씁니다.
   if (item._sido) {
-    if (item._sido === 'ALL') return ['전국'];
+    if (item._sido === 'ALL') return local ? local.sidos : ['전국'];
     const list = String(item._sido).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
     if (list.length) return list;
   }
   const codes = String(item[API_FIELD_MAP.zip] || '')
     .split(',').map(function (c) { return c.trim(); }).filter(Boolean);
-  if (codes.length >= NATIONWIDE_CODE_MIN) return ['전국'];
+  if (codes.length >= NATIONWIDE_CODE_MIN) return local ? local.sidos : ['전국'];
   const found = [];
   for (const name in REGION_CODE_PREFIX) {
     const prefix = REGION_CODE_PREFIX[name];
@@ -1473,6 +1602,7 @@ function regionsFromPolicy(item) {
     if (hit && found.indexOf(name) === -1) found.push(name);
   }
   if (found.length) return found;
+  if (local) return local.sidos;
   const named = regionFromInstName(item);
   return named ? [named] : ['전국'];
 }
@@ -1547,50 +1677,150 @@ function cleanRawText(text) {
 /* 지원 금액·비율이 들어 있는 구절을 찾는 패턴 (월 20만원, 연 100만원, 최대 300만원, 전액, 무료, 50만원, 100% 등) */
 const AMOUNT_RE = /(?:\d[\d,.]*\s*(?:만\s*원|만원|억\s*원|억원|천\s*원|천원|원)|(?:월|연|최대|최소|1인|학기|회당|1일|일시|매월|매년)\s*[^0-9\n]{0,6}\d|\d[\d,.]*\s*(?:%|％)|전액|무료|감면|면제)/;
 
-/** 긴 문장에서 금액이 잘리지 않도록, 금액 앞 경계부터 잘라 한 줄로 만듭니다. */
-function trimAroundAmount(line, max) {
-  const s = String(line || '').replace(/\s+/g, ' ').trim();
-  if (s.length <= max) return s;
-  const m = s.match(AMOUNT_RE);
-  if (!m || m.index < max - 16) {
-    const head = s.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,·:;]+$/, '');
-    return (head || s.slice(0, max - 1)) + '…';
+
+/* 카드 한 줄 최대 길이 — 넘친다고 '…'로 자르지 않고, 문장·구절 경계에서 끝냅니다. */
+const BENEFIT_MAX = 58;
+const BENEFIT_GOOD_RE = /지원|지급|제공|감면|면제|공제|환급|대출|수당|바우처|무료|할인|적립|장학|보조금|혜택/;
+const BENEFIT_LABEL_RE = /^(?:사업|신청|접수|모집|문의|기간|일시|장소|대상|자격|제출|방법|절차|근거|추진\s*경과|소득\s*기준|지원\s*대상|지원\s*규모)/;
+
+/** 지원 내용을 줄·쉼표 단위의 짧은 구절로 나눕니다.
+ *  괄호 안 쉼표(예: '지원(전시회, 박람회)')와 숫자 쉼표(1,000만원)는 자르지 않습니다. */
+function splitBenefitLine(line) {
+  const out = [];
+  let buf = '';
+  let depth = 0;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line.charAt(i);
+    const prev = line.charAt(i - 1);
+    const next = line.charAt(i + 1);
+    if (ch === '(' || ch === '[' || ch === '「' || ch === '『') depth++;
+    else if ((ch === ')' || ch === ']' || ch === '」' || ch === '』') && depth > 0) depth--;
+    const inNumber = ch === ',' && /\d/.test(prev) && /\d/.test(next);
+    const isSep = depth === 0 && !inNumber &&
+      (ch === ',' || ch === ';' || ch === '、' ||
+        (ch === '·' && /\s/.test(prev) && /\s/.test(next)));
+    if (isSep) { out.push(buf); buf = ''; }
+    else buf += ch;
   }
-  // 금액이 뒤쪽에 있으면 금액 앞 경계부터 잘라 금액이 카드에 남게 합니다.
-  let start = 0;
-  for (let i = m.index - 1; i > 0; i--) {
-    if (',·/()'.indexOf(s.charAt(i)) !== -1) { start = i + 1; break; }
-  }
-  if (start < 8) start = 0;
-  const cut = s.slice(start, start + max).trim().replace(/[\s,·:;]+$/, '');
-  return (start > 0 ? '…' : '') + cut + (start + max < s.length ? '…' : '');
+  out.push(buf);
+  return out.map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 1; });
 }
 
-/** '대상·목적·신청방법'처럼 혜택이 아닌 항목 라벨로 시작하는 줄인지 */
-function isLabelLine(s) {
-  return /^[(\[]?\s*(?:대상|목적|자격|신청|접수|모집|방법|절차|기간|문의|지원대상|사업기간)\s*[)\]·:：]/.test(String(s).slice(0, 14));
+function splitBenefitParts(raw) {
+  const out = [];
+  cleanRawText(raw).split(/\n+/).forEach(function (line) {
+    const t = line.replace(/\s+/g, ' ').trim();
+    if (!t) return;
+    splitBenefitLine(t).forEach(function (p) { out.push(p); });
+  });
+  return out;
 }
 
-/** 카드의 파란 핵심 혜택 줄 — 실제 지원 금액이 나온 구절을 우선하고, 없으면 핵심 지원내용 한 줄. */
+/** 끝맺음 정리 — 연결 어미·조사·열린 괄호를 떼어 문구가 완결되게 만듭니다. */
+function finishBenefit(text) {
+  let s = String(text || '').replace(/[,\s·:;]+$/, '');
+  s = s.replace(/(?:하고|하며|이며|지고|이고)$/, '');
+  s = s.replace(/(?:하여|되어|되고|으로서|으로써)$/, '');
+  // '저렴한·다양한'처럼 관형형으로 끝나면 앞 낱말까지 되돌립니다.
+  if (/(?:한|된|인|할|될)$/.test(s) && s.length > 18) {
+    const sp = s.lastIndexOf(' ');
+    if (sp > 10) s = s.slice(0, sp).replace(/[,\s·:;]+$/, '');
+  }
+  s = s.replace(/(?:에서|에게|으로|까지|부터|보다|처럼)$/, '');
+  // 앞이 잘려 나가며 남은 닫는 괄호('이후 출생) …')를 걷어냅니다.
+  if (s.indexOf(')') !== -1 && (s.indexOf('(') === -1 || s.indexOf(')') < s.indexOf('(')) && s.indexOf(')') < 12) {
+    s = s.slice(s.indexOf(')') + 1).trim();
+  }
+  // 괄호가 열린 채 끝나면 괄호 앞에서 마무리합니다.
+  const open = (s.match(/\(/g) || []).length;
+  const close = (s.match(/\)/g) || []).length;
+  if (open > close) {
+    const k = s.lastIndexOf('(');
+    if (k >= 6) s = s.slice(0, k).trim().replace(/[,\s·:;]+$/, '');
+  }
+  return s;
+}
+
+/** 완결된 한 구절로 다듬습니다 — 끝에 '…'을 붙이지 않고 낱말·서술어 경계에서 끝냅니다. */
+function tidyBenefit(text) {
+  let t = String(text || '').replace(/\s+/g, ' ').trim();
+  t = t.replace(/^[\s"'“”‘’「」『』·•‥…\-–—:;,.]+/, '').trim();
+  t = t.replace(/^\(?[\d①-⑳❶-➓]{1,2}[).]\s*/, '').trim();
+  t = t.replace(/^(?:지원\s*내용|지원\s*금액|지원\s*혜택)\s*[:：]\s*/, '').trim();
+  t = t.replace(/^\((?:사업\s*)?(?:대상|내용|지원\s*대상|지원\s*내용|목적)\)\s*/, '').trim();
+  t = t.replace(/[,\s·:;]+$/, '');
+  if (t.length <= BENEFIT_MAX) return finishBenefit(t);
+
+  // 1) 서술어(지원·지급·제공…)나 문장 어미가 끝나는 자리에서 끊습니다.
+  const stopRe = /(?:지원|지급|제공|운영|실시|포함|가능|무료|감면|면제|할인|대출|수당|바우처|적립|공제|환급|연계|양성|구축|개선|강화|마련|조성|됩니다|합니다|있습니다|있어요|해요|입니다|등)/g;
+  let cut = -1;
+  let m;
+  while ((m = stopRe.exec(t))) {
+    const end = m.index + m[0].length;
+    if (end > BENEFIT_MAX) break;
+    // '지원받을·제공하고'처럼 서술어가 이어지는 경우는 구절 끝이 아닙니다.
+    if (/^[하받되한할함해했시야]/.test(t.slice(end))) continue;
+    if (end >= 16) { cut = end; break; }
+    cut = end;
+  }
+  if (cut >= 14) t = t.slice(0, cut);
+  else {
+    // 2) 낱말 경계에서 자르고, 조사로 끝나면 떼어 냅니다.
+    let head = t.slice(0, BENEFIT_MAX);
+    const space = head.lastIndexOf(' ');
+    if (space >= Math.floor(BENEFIT_MAX * 0.55)) head = head.slice(0, space);
+    t = head;
+  }
+  return finishBenefit(t) || String(text || '').replace(/\s+/g, ' ').trim().slice(0, BENEFIT_MAX);
+}
+
+/** 카드의 파란 핵심 혜택 줄 — 실제 지원 금액·비율이 나온 구절을 먼저 고르고, 1~2개 구절로 짧게 정리합니다. */
 function pickBenefit(item) {
   const raw = apiValue(item, 'support') || apiValue(item, 'desc');
-  const segs = splitBullets(raw, []);
-  if (!segs.length) return cleanRawText(apiValue(item, 'desc')).slice(0, 56) || '지원 내용은 공고 확인';
-  const withoutPeriod = segs.filter(function (s) { return !/^(?:사업|신청|접수|모집)\s*기간/.test(s); });
-  const pool = withoutPeriod.length ? withoutPeriod : segs;
-  const pick =
-    pool.filter(function (s) { return AMOUNT_RE.test(s) && !isLabelLine(s) && s.length > 6; })[0] ||
-    pool.filter(function (s) { return AMOUNT_RE.test(s); })[0] ||
-    pool.filter(function (s) { return !isLabelLine(s) && s.length >= 10; })[0] ||
-    pool[0];
-  return trimAroundAmount(pick, 56);
+  const parts = splitBenefitParts(raw).filter(function (p) { return p && !/^[-–—\s]+$/.test(p); });
+  if (!parts.length) {
+    const fallback = cleanRawText(apiValue(item, 'desc')).replace(/\s+/g, ' ').trim();
+    return fallback ? tidyBenefit(fallback) : '지원 내용은 공고 확인';
+  }
+  const scored = parts.map(function (p, i) {
+    let s = 0;
+    if (AMOUNT_RE.test(p)) s += 8;
+    if (BENEFIT_GOOD_RE.test(p)) s += 4;
+    if (BENEFIT_LABEL_RE.test(p)) s -= 7;
+    if (/^\d{4}\s*[.\-년]/.test(p)) s -= 6;
+    if (p.length >= 6 && p.length <= 46) s += 2;
+    if (p.length > 72) s -= 3;
+    return { p: p, i: i, s: s };
+  }).sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+  const top = scored[0];
+  if (top.s <= 0) {
+    const plain = parts.filter(function (p) { return !BENEFIT_LABEL_RE.test(p) && p.length >= 6; })[0];
+    return tidyBenefit(plain || parts[0]);
+  }
+  let text = tidyBenefit(top.p);
+  if (AMOUNT_RE.test(top.p)) {
+    // 금액 뒤에 이어지는 짧은 지원 항목(창업공간·멘토링 등)은 한 구절 더 붙여 줍니다.
+    for (let k = 1; k < 3; k++) {
+      const next = parts[top.i + k];
+      if (!next) break;
+      const piece = tidyBenefit(next);
+      if (piece.length < 3 || piece.length > 18) continue;
+      if (BENEFIT_LABEL_RE.test(next) || AMOUNT_RE.test(next) || /^\d{4}\s*[.\-년]/.test(next) || /기간|일시|장소|문의/.test(next)) continue;
+      if ((text + ' · ' + piece).length > BENEFIT_MAX) break;
+      text += ' · ' + piece;
+    }
+  }
+  return text;
 }
 
 /** 서버가 계산한 시·군·구 전용 여부 (['충남|천안시'] 형태) */
 function sigunguFromPolicy(item) {
-  if (Array.isArray(item._sg)) return item._sg.slice();
-  const text = String(item._sg || '').trim();
-  return text ? text.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : [];
+  const fromServer = Array.isArray(item._sg)
+    ? item._sg.slice()
+    : String(item._sg || '').trim().split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  if (fromServer.length) return fromServer;
+  const local = localGovRegionFromPolicy(item);
+  return local && local.sg.length ? local.sg.slice() : [];
 }
 
 /* ---------------------------------------------------------------------
@@ -1784,18 +2014,39 @@ function incomeBandsUpTo(pct) {
   return ['all'];
 }
 
+/** 소득요건 문구에서 중위소득 %·기초생활·차상위를 읽어 소득 구간을 정합니다. */
+function incomeBandsFromText(text) {
+  const s = String(text || '');
+  if (!s.trim() || /^[-–—\s.,]+$/.test(s)) return null;
+  const hasIncomeWord = /중위|소득\s*인정액|수급|차상위|생계\s*급여|의료\s*급여|주거\s*급여/.test(s);
+  if (!hasIncomeWord && /(?:^|[\s,·(])무관(?:[,\s)]|$)|소득\s*제한\s*(?:없|없음)|제한\s*없/.test(s)) return ['all'];
+  const pcts = [];
+  const re = /(?:중위\s*소득|기준\s*중위|중위)\s*[^0-9%]{0,14}(\d{1,3})\s*(?:%|％|퍼센트|프로)/g;
+  let m;
+  while ((m = re.exec(s))) {
+    const v = parseInt(m[1], 10);
+    if (v > 0 && v <= 300) pcts.push(v);
+  }
+  if (pcts.length) return incomeBandsUpTo(Math.max.apply(null, pcts));
+  if (/기초\s*생활|생계\s*급여|의료\s*급여|주거\s*급여|수급자|차상위|저소득/.test(s)) return ['basic'];
+  return null;
+}
+
 /** 정책 1건의 소득 조건 → 해당되는 소득 구간 목록. ['all']은 소득 무관(모두 해당)입니다. */
 function incomesFromPolicy(item) {
   const code = String(item.earnCndSeCd || '').trim();
   if (!code || code === '0043001') return ['all'];   // 소득 무관
   const text = [item.earnEtcCn, item.addAplyQlfcCndCn, item.ptcpPrpTrgtCn].join(' ');
-  const pct = text.match(/중위\s*소득[^0-9]{0,8}(\d{1,3})\s*%/);
-  if (pct) return incomeBandsUpTo(parseInt(pct[1], 10));
-  if (/기초\s*생활|수급자|차상위/.test(text)) return ['basic'];
-  if (code === '0043002') {                          // 연소득 구간(만원)으로 적힌 경우
-    const max = parseInt(item.earnMaxAmt, 10) || 0;
-    if (max > 0 && max <= 3200) return ['basic', 'low'];
-    if (max > 0 && max <= 4800) return ['basic', 'low', 'mid'];
+  const bands = incomeBandsFromText(text);
+  if (bands) return bands;
+  const max = parseInt(item.earnMaxAmt, 10) || 0;
+  if (code === '0043002' && max > 0) {               // 연소득 구간(만원)으로 적힌 경우
+    if (max <= 3200) return ['basic', 'low'];
+    if (max <= 4800) return ['basic', 'low', 'mid'];
+  }
+  if (code === '0043003' && max > 0) {               // 기타 소득요건에 연소득 상한만 있는 경우
+    if (max <= 3200) return ['basic', 'low'];
+    if (max <= 4800) return ['basic', 'low', 'mid'];
   }
   return ['all'];
 }
@@ -3084,7 +3335,6 @@ function bindFaqAndLegal() {
   if (privBtn) privBtn.addEventListener('click', () => openLegalModal('privacy', privBtn));
   if (termsBtn) termsBtn.addEventListener('click', () => openLegalModal('terms', termsBtn));
 }
-
 
 /* =====================================================================
  * 10) 전공별 추천 자격증 모듈
@@ -5126,55 +5376,64 @@ function closeNavDrawer() {
   document.body.style.overflow = '';
 }
 
+/* 인기순 — 정적 HTML만으로는 GA4 실시간 조회수를 받아올 수 없어,
+ * 10초컷 편집 기준으로 검색 유입·체류가 많았던 순서를 popularRank에 고정했습니다. */
 const GUIDES = [
   {
     id: 'severance',
     cat: '지원금·노동 가이드',
     title: '2026 퇴직금 계산 방법·지급기한 총정리 (상여금·연차수당·세금)',
     summary: '고용노동부 평균임금 산식, 상여금·연차수당 3/12 합산법, 2026 퇴직소득세 공제까지 정리했어요.',
-    href: '/guide-severance'
+    href: '/guide-severance',
+    popularRank: 1
   },
   {
     id: 'unemployment',
     cat: '지원금 가이드',
     title: '2026 실업급여 조건·금액 총정리 — 180일 계산법과 자진퇴사 예외',
     summary: '2026년 1일 상한 68,100원·하한 66,048원 기준과 주 5일 약 7개월 계산법, 자진퇴사 예외 4가지를 정리했어요.',
-    href: '/guide-unemployment'
+    href: '/guide-unemployment',
+    popularRank: 2
   },
   {
     id: 'rent-tax-deduction',
     cat: '지원금 가이드',
     title: '연말정산 월세 세액공제 vs 청년월세지원 — 중복 가능할까?',
     summary: '지원금을 받으면서 세액공제도 가능한지, 실제 본인 부담분 계산 예시와 총급여 8,000만 원 기준을 정리했어요.',
-    href: '/guide-rent-tax-deduction'
+    href: '/guide-rent-tax-deduction',
+    popularRank: 3
   },
   {
     id: 'naeilbaeum-univ',
     cat: '지원금 가이드',
     title: '대학생 국민내일배움카드 발급 조건 총정리 (3학년·휴학생·막학기)',
     summary: '4년제·전문대 학년별 발급 기준부터 휴학생 신청 가능 여부, 고용24 실업자 선택 팁까지 담았어요.',
-    href: '/guide-naeilbaeum-univ'
+    href: '/guide-naeilbaeum-univ',
+    popularRank: 5
   },
   {
     id: 'toeic-opic-toss',
     cat: '자격증 가이드',
     title: '토익 vs 오픽 vs 토스 점수 환산표 · 대기업·공기업 가산점 비교',
     summary: '내 토익 점수가 오픽·토스로 몇 등급인지, 대기업·공기업 목표별 어떤 시험이 유리한지 비교했어요.',
-    href: '/guide-toeic-opic-toss'
+    href: '/guide-toeic-opic-toss',
+    popularRank: 6
   },
   {
     id: 'youth-rent',
     cat: '지원금 가이드',
     title: '청년 월세 지원 총정리 — 조건·소득기준·제출서류·탈락 사유',
     summary: '월 최대 20만 원 지원 조건부터 부모님 소득을 안 보는 예외 3가지, 탈락하기 쉬운 실수까지 한 번에 정리했어요.',
-    href: '/guide-youth-rent'
+    href: '/guide-youth-rent',
+    popularRank: 4
   },
   {
     id: 'engineer-eligibility',
     cat: '자격증 가이드',
     title: '기사 응시자격 총정리 — 4년제·전문대·비전공자·실무경력 자가진단',
     summary: '4학년 진급 기준, 비전공자 106학점 루트, 2025년 주요 기사 합격률과 자주 하는 실수 4가지까지 한 번에 정리했어요.',
-    href: '/guide-engineer-eligibility'
+    href: '/guide-engineer-eligibility',
+    popularRank: 7
   }
 ];
 
@@ -5194,6 +5453,14 @@ function openGuideModal(guideId) {
   $('#sheet').focus();
 }
 
+/* 인기순 — 클라이언트 단독 HTML에는 GA4 실시간 조회수 API가 없어,
+ * GUIDES의 popularRank(10초컷 편집 기준: 검색 유입·체류가 많았던 순서)로 정렬합니다. */
+function sortedGuides() {
+  return GUIDES.slice().sort(function (a, b) {
+    return (a.popularRank || 99) - (b.popularRank || 99);
+  });
+}
+
 function renderGuides() {
   const mkCard = g => `
     <a class="guide-card" href="${g.href}" data-guide-id="${g.id}">
@@ -5202,14 +5469,17 @@ function renderGuides() {
       <div class="guide-p">${g.summary}</div>
     </a>
   `;
+  const list = sortedGuides();
+  const preview = $('#homeGuidePreview');
+  if (preview) preview.innerHTML = list.slice(0, 3).map(mkCard).join('');
   const full = $('#guideFullList');
   if (full) {
-    full.innerHTML = GUIDES.length
-      ? GUIDES.map(mkCard).join('')
+    full.innerHTML = list.length
+      ? list.map(mkCard).join('')
       : '<div class="card" style="padding:32px 18px;text-align:center;color:var(--sub);font-size:14.5px;line-height:1.6"><b>핵심 가이드</b> 콘텐츠를 준비하고 있어요.<br>지원금·자격증 핵심 정리가 곧 올라올 예정입니다.</div>';
   }
-  document.querySelectorAll('[data-guide-id]').forEach(btn => {
-    btn.onclick = (e) => { e.preventDefault(); openGuideModal(btn.dataset.guideId); };
+  document.querySelectorAll('[data-guide-id]').forEach(link => {
+    link.onclick = (e) => { e.preventDefault(); openGuideModal(link.dataset.guideId); };
   });
 }
 
