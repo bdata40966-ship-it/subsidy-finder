@@ -980,7 +980,7 @@
       <div class="active-line" id="activeLine" hidden></div>
       <p class="now-line" id="nowLine" hidden></p>
       <p class="unknown-note" id="unknownNote" hidden>소득 조건이 있는 지원금은 <b>소득 조건 확인</b> 배지로 함께 보여드려요. 신청 전 공고에서 조건을 확인해 주세요.</p>
-      <p class="unknown-note" id="nonIndNote" hidden>위원 모집·센터 운영처럼 <b>개인에게 돌아가는 혜택이 아닌 공고</b>예요. 기본 목록에서는 뺐고, 참고용으로만 모아 두었어요.</p>
+      <p class="unknown-note" id="nonIndNote" hidden>위원 모집·센터 운영·행사처럼 <b>개인에게 돌아가는 혜택이 아닌 공고</b>로 보이는 것들이에요. 기본 목록에서는 뺐어요. 센터 이용·상담 같은 서비스가 섞여 있을 수 있으니 관심 있는 공고는 열어 확인해 보세요.</p>
       <div class="stats">
         <span class="stat-pill always"><b id="statAlways">0</b> 상시 신청</span>
         <span class="stat-pill urgent"><b id="statUrgent">0</b> <span id="urgentLabel">마감 임박(14일 이내)</span></span>
@@ -1680,14 +1680,15 @@ function pickType(item) {
   if (/학자금|장학|등록금|학비|교육비/.test(hay) || /장학금|장학|학자금|등록금|수업료/.test(titleKey)) return '학자금·장학';
   if (/주거|주택|임대|월세|전세|보증금|교통|보금자리|기숙사/.test(hay)) return '주거·교통';
   // 갚아야 하는 돈(대출·융자·채무조정)은 '받는 돈'인 현금·수당과 나눕니다.
-  if (LOAN_TYPE_RE.test(title + ' ' + hay)) return '대출·융자';
+  // 키워드(#대출)만 붙은 창업·농지 사업이 대출 칩에 섞이던 것을 막기 위해 제목·대분류·중분류만 봅니다.
+  if (LOAN_TYPE_RE.test(title + ' ' + [item.lclsfNm, item.mclsfNm].join(' '))) return '대출·융자';
   if (/취업|일자리|구직|인턴|자격증|훈련|채용|창업|직무|면접/.test(hay)) return '취업·자격증';
   // 돈·카드·할인처럼 개인에게 돌아가는 금전 혜택 낱말이 제목·분류·키워드에 있을 때만 '현금·수당'으로 둡니다.
   // 위원 모집·센터 운영·상담·커뮤니티처럼 낱말이 없는 정책까지 '현금·수당'에 섞이던 것을 '상담·참여'로 나눕니다.
   if (CASH_TYPE_RE.test(title + ' ' + hay)) return '현금·수당';
   return '상담·참여';
 }
-const LOAN_TYPE_RE = /대출|융자|햇살론|채무조정|이차보전|신용회복|특례보증/;
+const LOAN_TYPE_RE = /대출|융자|대부(?!분)|햇살론|채무조정|이차보전|신용회복|특례보증/;
 const CASH_TYPE_RE = /수당|장려금|지원금|바우처|보조금|급여|지급|환급|할인|감면|면제|포인트|적립|패스|카드|연금|보험료|저축|적금|통장|이자|생활비|용돈|상금|양육|현금/;
 
 /** 지원 내용·제출 서류처럼 줄바꿈·불릿으로 이어진 긴 문장을 목록 항목으로 나눕니다. */
@@ -1768,7 +1769,7 @@ const STRICT_NON_INDIVIDUAL = ['위원·위촉·단체 모집', '센터·기관 
 /* 개인 수혜가 아닌 사업 규칙 — 제목에서 걸리면 '제목 신호', 본문에서만 걸리면 '본문 신호'로 봅니다.
  * (예: '2027 하계 세계대학경기대회 개최', '대학로 청년문화예술 활성화 지원') */
 const NON_INDIVIDUAL_RULES = [
-  { re: /(?:위원(?:회)?|심사위원|운영위원|자문단|서포터즈|기자단|리더단|참여단|추진단|협의체)\s*(?:모집|위촉|공모|구성|지정|선발)|위촉|지정\s*관리/, label: '위원·위촉·단체 모집' },
+  { re: /(?:위원(?:회)?|심사위원|운영위원|자문단|서포터즈|기자단|리더단|참여단|참여기구|추진단|협의체)\s*(?:모집|위촉|공모|구성|지정|선발)|위촉|지정\s*관리/, label: '위원·위촉·단체 모집' },
   { re: /(?:예술청|청년청|정보통|포털|허브|센터|플랫폼|거점|네트워크)\s*(?:조성|구축|운영|지원)(?:\s*및\s*(?:조성|구축|운영))?\s*(?:사업)?\s*$/, label: '센터·기관 운영' },
   { re: /(?:개최|주최|개막|폐막|축제|축전|박람회|엑스포|포럼|컨퍼런스|세미나|심포지엄|워크숍|경기대회|체육대회)/, bodyRe: /(?:축제|박람회|엑스포|경기대회|체육대회|심포지엄|컨퍼런스)/, label: '행사·대회 개최' },
   { re: /(?:(?:공모전|대회|행사)\s*(?:운영|개최|주관)|운영지원)/, bodyRe: /(?:(?:공모전|대회|행사)\s*(?:운영|주관))/, label: '행사·프로그램 운영' },
@@ -1777,6 +1778,17 @@ const NON_INDIVIDUAL_RULES = [
   // '활성화' 규칙은 제목에만 적용합니다. 본문에는 '지역경제 활성화 도모' 같은 배경 문구가 흔해 개인 지원까지 걸러집니다.
   { re: /(?:(?:활성화|정주여건|지역경제)\s*(?:지원|사업|도모))/, label: '지역·프로그램 활성화' },
 ];
+
+/* 제목에 이런 말이 있으면 기업·사업주가 받는 지원이라 본문에 '지급·지원금'이 있어도 개인 혜택으로 보지 않습니다.
+ * (실데이터 확인 예: '2026 서울형 강소기업 육성 지원', '산업단지 일생활 균형 제도 확대(산단 행복일터 프로젝트)',
+ *  '유연근무제 장려금(사업주 지원)', '유연근무 확대 등 일가정 양립 기업 환경 조성') */
+const HARD_EMPLOYER_RE = /(?:강소기업|유망기업|우수기업)\s*(?:육성|선정|인증)|\(\s*사업주[^)]*\)|사업주\s*(?:지원|대상)|(?:일생활|일가정|일·가정)\s*(?:균형|양립)[^\n]{0,16}(?:기업|제도\s*확대|환경\s*조성)|산단\s*행복일터/;
+/* 제목이 참여자가 듣고 참여하는 프로그램이면, 본문의 '시설 운영' 같은 낱말만으로 빼지 않습니다. (예: '첨단산업 인재양성 부트캠프') */
+const PROGRAM_TITLE_RE = /(?:부트캠프|아카데미|캠프|교육과정|직무교육|훈련|인턴십|인턴|멘토링|실습|연수)/;
+/* 센터·시설 운영 공고라도 지원내용에 수당·지원금과 금액이 함께 적혀 있으면 이용자에게 돌아가는 혜택으로 살립니다.
+ * (예: '충남일자리종합센터 운영' — 면접수당 1회당 5만 원) */
+const AMOUNT_IN_TEXT_RE = /\d[\d,.]*\s*(?:억\s*원|억원|만\s*원|만원|천\s*원|천원|원)/;
+const RESCUABLE_OPERATION = ['센터·기관 운영', '시설·인프라 운영'];
 
 /* 개인에게 실제로 돌아가는 혜택을 뜻하는 신호 — 이 신호가 있으면 행사·단체 규칙보다 우선합니다. */
 const INDIVIDUAL_BENEFIT_RE = /(?:수당|장려금|바우처|지원금|장학금|학자금|대출|이자\s*지원|이자차액|월세|전세|보증금|교통비|응시료|수강료|교육비|의료비|생활비|구직촉진|적립|포인트|환급|감면|면제|무료|지원비|저축|적금|통장|지급|공제|비용\s*지원|지원\s*비용|본인\s*부담)/;
@@ -1813,12 +1825,19 @@ function isIndividualBenefit(item) {
   const strong = INDIVIDUAL_BENEFIT_RE.test(title + ' ' + body);
   const weak = INDIVIDUAL_WEAK_RE.test(title);
   // 위원 모집·센터 운영처럼 운영 쪽 제목은 본문에 '수당·지급'이 있어도 제목에 혜택 낱말이 없으면 혜택으로 보지 않습니다.
-  const strongForHit = STRICT_NON_INDIVIDUAL.indexOf(titleHit) !== -1 ? INDIVIDUAL_BENEFIT_RE.test(title) : strong;
+  let strongForHit = STRICT_NON_INDIVIDUAL.indexOf(titleHit) !== -1 ? INDIVIDUAL_BENEFIT_RE.test(title) : strong;
+  // 센터·시설 운영 공고는 지원내용에 혜택 낱말과 금액이 함께 있으면 살립니다(위원 모집은 활동수당이 있어도 제외 유지).
+  const sprt = String(item.plcySprtCn || '');
+  if (!strongForHit && RESCUABLE_OPERATION.indexOf(titleHit) !== -1 && INDIVIDUAL_BENEFIT_RE.test(sprt) && AMOUNT_IN_TEXT_RE.test(sprt)) {
+    strongForHit = true;
+  }
+  // 기업·사업주 대상이 분명한 제목은 먼저 걸러냅니다.
+  if (HARD_EMPLOYER_RE.test(title)) return { ok: false, reason: titleHit || '기업·사업주 대상', ambiguous: false };
 
   // 축제·박람회·개최처럼 명백한 행사 낱말이 제목에 있으면 혜택 문구가 있어도 행사 자체 지원으로 봅니다.
   const hardEvent = /(?:축제|축전|페스티벌|박람회|엑스포|개최|경기대회|체육대회)/.test(title);
   if (titleHit && (!strongForHit || hardEvent)) return { ok: false, reason: titleHit, ambiguous: weak || Boolean(bodyHit) };
-  if (!titleHit && bodyHit && !strong) return { ok: false, reason: bodyHit, ambiguous: true };
+  if (!titleHit && bodyHit && !strong && !PROGRAM_TITLE_RE.test(title)) return { ok: false, reason: bodyHit, ambiguous: true };
   if (titleHit && strongForHit) return { ok: true, reason: '개인 혜택 신호 우선(' + titleHit + ')', ambiguous: false };
   return { ok: true, reason: strong ? '개인 혜택 신호' : '개인 대상 신호', ambiguous: false };
 }
@@ -1993,11 +2012,11 @@ function fitStatus(p) {
 /** 카드 신청기간 문구 — 날짜가 있으면 '~MM.DD 마감', 없으면 '상시' 또는 '공고 확인' */
 function deadlineTextOf(p) {
   if (p.deadline && p.startDate && daysLeft(p.startDate) > 0) {
-    return mmdd(p.startDate) + ' ~ ' + mmdd(p.deadline) + ' (신청 예정)';
+    return ymdShort(p.startDate) + ' ~ ' + ymdShort(p.deadline) + ' (신청 예정)';
   }
   if (p.deadline) {
-    const parts = String(p.deadline).split('-');
-    if (parts.length === 3) return '~' + parts[1] + '.' + parts[2] + ' 마감';
+    const label = ymdShort(p.deadline);
+    if (label) return '~' + label + ' 마감';
   }
   const raw = String(p.periodRaw || '');
   if (/(상시|연중|수시|상시\s*모집|기간\s*없|예산\s*소진)/.test(raw)) return '상시';
@@ -2738,13 +2757,24 @@ function mmdd(ymd) {
   return parts.length === 3 ? parts[1] + '.' + parts[2] : '';
 }
 
+/* 올해 날짜는 MM.DD, 다른 해는 YYYY.MM.DD — 연도 없이 '~02.29 마감 (D-454)'처럼 보이던 혼란을 막습니다. */
+function ymdShort(ymd) {
+  const parts = String(ymd || '').split('-');
+  if (parts.length !== 3) return '';
+  return (Number(parts[0]) === TODAY.getFullYear() ? '' : parts[0] + '.') + parts[1] + '.' + parts[2];
+}
+
+/* 마감일이 이 일수보다 더 남아 있으면 신청 마감이라기보다 사업 운영 기간이므로 '상시·신청기간 미기재' 쪽으로 다룹니다. */
+const FAR_DEADLINE_DAYS = 365;
+
 /* 신청기간 상태 — open 지금 신청 가능(마감일 있음) | upcoming 아직 시작 전 | always 상시·기간 미기재 | closed 마감 */
 function periodState(p) {
   const d = daysLeft(p.deadline);
   if (d == null) return 'always';
   if (d < 0) return 'closed';
   const st = p.startDate ? daysLeft(p.startDate) : null;
-  return st != null && st > 0 ? 'upcoming' : 'open';
+  if (st != null && st > 0) return 'upcoming';
+  return d > FAR_DEADLINE_DAYS ? 'always' : 'open';
 }
 
 /* D-배지 — URGENT_DAYS(14일) 이내만 빨간색(.badge-urgent),
@@ -2755,6 +2785,7 @@ function badgeHtml(p) {
   if (d == null) return '<span class="badge badge-always">상시</span>';
   if (d < 0) return '<span class="badge badge-closed">마감</span>';
   if (d === 0) return '<span class="badge badge-urgent">D-DAY</span>';
+  if (d > FAR_DEADLINE_DAYS) return '<span class="badge badge-always" title="마감일이 1년 넘게 남아 있어요">~' + esc(String(p.deadline).replace(/-/g, '.')) + '</span>';
   if (d <= URGENT_DAYS) return '<span class="badge badge-urgent">D-' + d + '</span>';
   return '<span class="badge badge-soon">D-' + d + '</span>';
 }
@@ -2993,6 +3024,7 @@ function renderSoonSummary(soonView, n) {
   if (n.upcoming) rest.push('곧 열림 ' + n.upcoming.toLocaleString('ko-KR') + '건');
   if (n.check) rest.push('공고 확인 필요 ' + n.check.toLocaleString('ko-KR') + '건');
   if (rest.length) html += '<span class="now-rest">그다음: ' + rest.join(' · ') + '</span>';
+  if (!state.region) html += '<span class="now-rest">지역을 아직 고르지 않아 전국 모든 지역 공고가 섞여 있어요. 지역을 고르면 내 지역·전국 공고만 남아요.</span>';
   el.innerHTML = html;
   el.hidden = false;
 }

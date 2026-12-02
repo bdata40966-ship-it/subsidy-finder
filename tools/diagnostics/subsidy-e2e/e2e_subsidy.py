@@ -55,6 +55,12 @@ with sync_playwright() as pw:
     check(page.locator('#loadErrorNotice').is_hidden(), '오류 안내 숨김')
     check('예시 데이터' not in page.inner_text('body'), '"예시 데이터" 문구 없음')
 
+    # --- 실데이터 사례 반영(R4-0·R5)
+    check('제6기 경기도 청년참여기구 모집' not in txt_all, '청년참여기구 모집은 기본 목록에서 제외')
+    check('강소기업 육성' not in txt_all, '강소기업 육성 지원(기업 대상)은 기본 목록에서 제외')
+    check('산단 행복일터' not in txt_all, '일생활 균형 제도 확대(기업 대상)는 기본 목록에서 제외')
+    check('지역을 아직 고르지 않아' not in now, '지역을 고른 뒤에는 지역 안내 문구 없음')
+
     # 더 보기
     page.click('[data-more="1"]'); page.wait_for_timeout(200)
     check(page.locator('#policyList .card.policy').count() == 20, '더 보기 → 20건')
@@ -81,6 +87,18 @@ with sync_playwright() as pw:
     up = page.locator('#policyList .card.policy', has_text='2027년 청년 인턴 1차 모집').first
     print('UPCOMING', up.inner_text().replace('\n', ' | ')[:300])
     check('시작' in up.inner_text() and '신청 예정' in up.inner_text(), '곧 열림: 시작 배지·신청 예정 문구')
+    check('충남일자리종합센터 운영' in alltitles, '센터 운영이라도 면접수당·금액이 있으면 기본 목록에 남음')
+    check('부산 청년두드림센터 운영' not in alltitles, '금액 없는 센터 운영은 운영·모집 공고 쪽')
+    far = page.locator('#policyList .card.policy', has_text='청년도약 인재양성 부트캠프').first
+    ft = far.inner_text().replace('\n', ' | ')
+    print('FAR454', ft[:260])
+    check('~2028.' in ft, '1년 넘게 남은 마감: 연도 포함 표기')
+    check('D-454' not in ft and 'D-760' not in page.inner_text('#policyList'), '1년 넘게 남은 마감에 D-일수 배지 없음')
+    nxt = page.locator('#policyList .card.policy', has_text='내년 마감 청년 교육 지원').first
+    nt2 = nxt.inner_text().replace('\n', ' | ')
+    print('NEXTYEAR', nt2[:260])
+    check('D-100' in nt2 and '~2027.' in nt2, '내년 마감(1년 이내): 연도 포함 + D-일수')
+    check(alltitles.index('청년도약 인재양성 부트캠프') > alltitles.index('2026 청년 월세 지원'), '장기 마감은 마감 임박 공고보다 뒤')
     page.screenshot(path=f'{SHOTS}/d2_all.png', full_page=True)
 
     # ---------- 2) 필요한 것 칩
@@ -88,7 +106,7 @@ with sync_playwright() as pw:
     page.click('[data-need="대출·융자"]'); page.wait_for_timeout(200)
     lt = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
     print('LOAN', lt)
-    check(set(lt) == {'청년 햇살론유스 운영', '청년 특례 채무조정', '청년 미래이음 대출'} or len(lt) >= 3, '대출·융자만 표시')
+    check(set(lt) == {'청년 햇살론유스 운영', '청년 특례 채무조정', '청년 미래이음 대출'}, '대출·융자만 표시(키워드에만 #대출인 창업 사업 제외)')
     check(page.locator('[data-need="대출·융자"]').get_attribute('aria-pressed') == 'true', '필요한 것 칩 눌림 표시')
     page.click('[data-need="대출·융자"]')  # 해제
     page.click('[data-need="주거·교통"]'); page.wait_for_timeout(200)
@@ -96,12 +114,21 @@ with sync_playwright() as pw:
     print('HOUSING', ht)
     page.click('[data-need="주거·교통"]')
 
+    # ---------- 2b) 지역 미선택 안내
+    pr = ctx.new_page(); pr.route('**/api/policies*', handle)
+    pr.goto(BASE + '/subsidy'); pr.wait_for_timeout(300)
+    pr.click('#searchBtn'); pr.wait_for_selector('#policyList .card.policy', timeout=8000)
+    check('지역을 아직 고르지 않아' in pr.inner_text('#nowLine'), '지역 미선택: 안내 문구 표시')
+    pr.close()
+
     # ---------- 3) 운영·모집 공고 탭
     page.click('#nonIndividualTab'); page.wait_for_timeout(200)
     nt = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
     print('NONIND', nt)
     check(any('위원 모집' in t for t in nt) and any('청년예술청 운영' in t for t in nt), '운영·모집 탭에 제외된 공고가 모임')
     check(page.locator('#nonIndNote').is_visible(), '운영·모집 안내 문구')
+    check(any('청년참여기구 모집' in t for t in nt) and any('강소기업' in t for t in nt) and any('청년두드림센터' in t for t in nt), '실데이터 사례가 운영·모집 탭에 모임')
+    check(not any('충남일자리종합센터' in t for t in nt), '면접수당 센터는 운영·모집 탭에 없음')
     check(page.locator('#policyList .group-head').count() == 0, '운영·모집 탭엔 구간 소제목 없음')
     page.click('#typeChips [data-type="전체"]')
 
