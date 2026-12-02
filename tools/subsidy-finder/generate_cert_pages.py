@@ -199,7 +199,9 @@ def head(title, desc, canonical, extra_ld, og_type="article", image="/og-cert.pn
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE_URL}{image}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>{CSS}</style>
 {ld}
@@ -233,7 +235,7 @@ FOOTER = """<footer data-shared-footer class="site-footer">
       <span class="footer-sep" aria-hidden="true">·</span>
       <a class="footer-link" href="/contact">문의하기</a>
     </nav>
-    <p class="footnote">10초컷 · 입력하신 조건은 서버로 전송·저장되지 않아요 (방문 통계 GA4·광고 AdSense 별도)</p>
+    <p class="footnote">10초컷 · 입력 조건은 브라우저 안에서 계산·필터링돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함 · 방문 통계 GA4·광고 AdSense 별도)</p>
   </footer>
   <script src="/footer.js" defer></script>
 </body>

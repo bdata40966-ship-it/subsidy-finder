@@ -10,6 +10,7 @@ import datetime
 import html as htmllib
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -144,7 +145,9 @@ def main():
 <meta name="twitter:title" content="자격증 추천 순위 산정 방법 — 10초컷">
 <meta name="twitter:description" content="공고 언급 비율·연관성·법령 요건으로 순위를 계산하는 규칙과 표본 기준, 한계를 공개합니다.">
 <meta name="twitter:image" content="https://www.check10.kr/og-cert.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <style>
   :root{{
     --bg:#F4F6F9; --card:#FFFFFF; --ink:#191F28; --ink-2:#333D4B;
@@ -220,6 +223,7 @@ def main():
     <a class="drawer-item active" href="/cert"><span>🎓 직무별 자격증</span><span>›</span></a>
     <a class="drawer-item" href="/unemployment"><span>💸 실업급여 계산기</span><span>›</span></a>
     <a class="drawer-item" href="/severance"><span>💼 퇴직금 계산기</span><span>›</span></a>
+    <a class="drawer-item" href="/rent-tax"><span>🧾 월세 세액공제 계산기</span><span>›</span></a>
     <a class="drawer-item" href="/guide"><span>📘 핵심 가이드</span><span>›</span></a>
     <a class="drawer-item" href="/about"><span>ℹ️ 소개</span><span>›</span></a>
     <a class="drawer-item" href="/contact"><span>✉️ 문의하기</span><span>›</span></a>
@@ -337,7 +341,7 @@ def main():
       <span>·</span>
       <a href="/contact">문의하기</a>
     </nav>
-    <p class="footer-copy">10초컷 · 입력하신 조건은 서버로 전송·저장되지 않아요 (방문 통계 GA4·광고 AdSense 별도)</p>
+    <p class="footer-copy">10초컷 · 입력 조건은 브라우저 안에서 계산·필터링돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함 · 방문 통계 GA4·광고 AdSense 별도)</p>
   </footer>
 </main>
 <script>
@@ -352,6 +356,31 @@ def main():
 </body>
 </html>
 """
+
+    # 구조화 데이터(JSON-LD): Article + BreadcrumbList.
+    # SEO 작업(저장소 커밋 4477e8b)에서 method.html 에 넣은 블록을, 이 스크립트로 다시 생성해도 사라지지 않게 같은 내용으로 만듭니다.
+    # 제목·설명은 위 HTML 의 <title>·meta description 에서 그대로 읽어 항상 일치시킵니다.
+    ld_title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+    ld_desc = htmllib.unescape(re.search(r'<meta name="description" content="(.*?)"', html, re.S).group(1))
+    ld_base = "https://www.check10.kr"
+    ld_objs = [
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": re.sub(r"\s*\|\s*10초컷\s*$", "", ld_title), "description": ld_desc,
+         "image": ld_base + "/og-cert.png",
+         "author": {"@type": "Organization", "name": "10초컷 편집팀", "url": ld_base + "/about"},
+         "publisher": {"@type": "Organization", "name": "10초컷", "url": ld_base + "/"},
+         "datePublished": "2026-12-02", "dateModified": datetime.date.today().isoformat(),
+         "mainEntityOfPage": ld_base + "/method"},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": ld_base + "/"},
+            {"@type": "ListItem", "position": 2, "name": "직무별 자격증", "item": ld_base + "/cert"},
+            {"@type": "ListItem", "position": 3, "name": "자격증 추천 순위 산정 방법", "item": ld_base + "/method"}]},
+    ]
+    ld_blocks = "\n".join(
+        '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>" for o in ld_objs)
+    assert html.count("</head>") == 1
+    html = html.replace("</head>", ld_blocks + "\n</head>", 1)
+
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)
     print("저장 %s — 직무 %d개 · 근거 조합 %d/%d · 표본 %d건"

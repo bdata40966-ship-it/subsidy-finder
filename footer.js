@@ -1,5 +1,5 @@
 (function () {
-  var BASE_TEXT = '10초컷 · 입력하신 조건은 서버로 전송·저장되지 않아요 (방문 통계 GA4·광고 AdSense 별도)';
+  var BASE_TEXT = '10초컷 · 입력 조건은 브라우저 안에서 계산·필터링돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함 · 방문 통계 GA4·광고 AdSense 별도)';
   var footers = document.querySelectorAll('footer[data-shared-footer]');
   for (var i = 0; i < footers.length; i++) {
     var footer = footers[i];
