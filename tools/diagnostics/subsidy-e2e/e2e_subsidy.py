@@ -127,7 +127,7 @@ with sync_playwright() as pw:
     page.click('[data-need="대출·융자"]'); page.wait_for_timeout(200)
     lt = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
     print('LOAN', lt)
-    check(set(lt) == {'청년 햇살론유스 운영', '청년 특례 채무조정', '청년 미래이음 대출'}, '대출·융자만 표시(키워드에만 #대출인 창업 사업 제외)')
+    check(set(lt) == {'청년 햇살론유스 운영', '청년 특례 채무조정', '청년 미래이음 대출', '청년전용 버팀목 전세자금 대출'}, '대출·융자만 표시(키워드에만 #대출인 창업 사업 제외, 분류가 주거여도 제목이 …대출이면 포함)')
     check(page.locator('[data-need="대출·융자"]').get_attribute('aria-pressed') == 'true', '필요한 것 칩 눌림 표시')
     page.click('[data-need="대출·융자"]')  # 해제
     # R8-3 원문 사례: 현금·수당에는 실제 지급 공고만, 키워드 #바우처만 있는 프로그램·시설 공고는 상담·참여로
@@ -145,6 +145,7 @@ with sync_playwright() as pw:
     page.click('[data-need="주거·교통"]'); page.wait_for_timeout(200)
     ht = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
     print('HOUSING', ht)
+    check('청년전용 버팀목 전세자금 대출' not in ht and '청년 전세자금 이자 지원' in ht, '주거·교통: 제목이 …대출인 상품은 대출·융자로 빠지고, 전세자금 이자 지원은 주거·교통에 남음')
     page.click('[data-need="주거·교통"]')
 
     # ---------- 2a) 나이 구간별 걸러내기(R9-5)
