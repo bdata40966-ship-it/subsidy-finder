@@ -1330,9 +1330,8 @@ const DATA_SOURCE_CONFIG = {
   // 브라우저 CORS 대응: 서버리스 중계 주소로 호출합니다. ('' 이면 endpoint 직접 호출)
   proxyUrl: '/api/policies',
 
-  // 한 번에 모아올 페이지 수 (pageSize 100 × n). 온통청년 API가 지역 필터를 지원하지 않아
-  // 최신 공고를 여러 페이지 모아 화면에서 나이·지역 조건을 맞춥니다.
-  maxPages: 3,
+  // 서버(/api/policies)가 온통청년 전체 정책(1,000건 × 4페이지)을 모아 내려줍니다.
+  // 나이·지역·상태·소득·마감 조건은 화면에서 계산합니다.
 
   // API 호출이 실패하면 예시 데이터로 되돌릴지 여부
   fallbackToSample: true,
@@ -1396,6 +1395,12 @@ function regionFromInstName(item) {
 }
 
 function regionsFromPolicy(item) {
+  // 서버(/api/policies)가 미리 계산해 준 시·도 목록이 있으면 그대로 씁니다.
+  if (item._sido) {
+    if (item._sido === 'ALL') return ['전국'];
+    const list = String(item._sido).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (list.length) return list;
+  }
   const codes = String(item[API_FIELD_MAP.zip] || '')
     .split(',').map(function (c) { return c.trim(); }).filter(Boolean);
   if (codes.length >= NATIONWIDE_CODE_MIN) return ['전국'];
@@ -1470,6 +1475,7 @@ async function fetchYouthPoliciesFromApi(apiKey, filters = {}) {
   if (filters.keyword) params.set('plcyKywdNm', filters.keyword); // 정책 키워드 검색
   if (filters.mclsfNm) params.set('mclsfNm', filters.mclsfNm);    // 정책 중분류
   if (filters.zipCd) params.set('zipCd', filters.zipCd);          // 법정동 코드
+  if (filters.region) params.set('region', filters.region);       // 시·도 (서버가 전국 + 해당 지역만 골라 줍니다)
 
   const base = cfg.proxyUrl || cfg.endpoint;
   const url = base + (base.includes('?') ? '&' : '?') + params.toString();
@@ -1550,14 +1556,14 @@ function normalizeApiPolicy(item) {
     tags: (keywords.length ? keywords : [apiValue(item, 'lclsf'), apiValue(item, 'mclsf')])
       .filter(Boolean).slice(0, 3)
       .map(function (k) { return '#' + k.replace(/^#/, ''); }),
-    deadline: parseApiPeriod(apiValue(item, 'period')),
+    deadline: (item._dl !== undefined ? (item._dl || null) : parseApiPeriod(apiValue(item, 'period'))),
     period: formatApiPeriod(periodText),
     region: regions[0],
     regions: regions,
     ageMin: ageMin,
     ageMax: ageMax,
-    statuses: ['student', 'graduate', 'jobseeker', 'worker'],
-    incomes: ['all'],
+    statuses: statusesFromPolicy(item),
+    incomes: incomesFromPolicy(item),
     target: splitBullets(targetText, ['지원 대상은 공고문에서 확인해 주세요.']),
     support: splitBullets(supportText, ['지원 내용은 공고문에서 확인해 주세요.']),
     docs: splitBullets(apiValue(item, 'docs'), ['공고문에서 제출 서류를 확인해 주세요.']),
@@ -1567,7 +1573,87 @@ function normalizeApiPolicy(item) {
   };
 }
 
-/** "20261201 ~ 20261231" 형태 → 'YYYY-MM-DD' (상시/파싱 불가는 null) */
+/* 온통청년 코드표 매핑 — 온통청년 정책검색 화면이 실제로 쓰는 코드값(학력 G0049 / 취업상태) 기준입니다.
+ * 제한없음 코드(schoolCd 0049010 / jobCd 0013010 / earnCndSeCd 0043001)는 모든 조건에 열려 있습니다.
+ * 정책은 학력·취업상태를 각각 여러 개 나열하므로, 둘 다 만족하는 상태만 남깁니다.
+ */
+const SCHOOL_STATUS = {
+  '0049001': ['student', 'jobseeker', 'worker'],                 // 고졸 미만
+  '0049002': ['student'],                                        // 고교 재학
+  '0049003': ['student'],                                        // 고졸 예정
+  '0049004': ['jobseeker', 'worker'],                            // 고교 졸업
+  '0049005': ['student'],                                        // 대학 재학
+  '0049006': ['graduate', 'jobseeker'],                          // 대졸 예정
+  '0049007': ['graduate', 'jobseeker', 'worker'],                // 대학 졸업
+  '0049008': ['student', 'graduate', 'jobseeker', 'worker'],     // 석·박사
+  '0049009': ['student', 'graduate', 'jobseeker', 'worker'],     // 기타
+  '0049010': ['student', 'graduate', 'jobseeker', 'worker'],     // 제한없음
+};
+const JOB_STATUS = {
+  '0013001': ['worker'],                                         // 재직자
+  '0013002': ['worker'],                                         // 자영업자
+  '0013003': ['student', 'graduate', 'jobseeker'],               // 미취업자
+  '0013004': ['worker'],                                         // 프리랜서
+  '0013005': ['worker'],                                         // 일용근로자
+  '0013006': ['student', 'graduate', 'jobseeker', 'worker'],     // (예비)창업자
+  '0013007': ['student', 'worker'],                              // 단기근로자
+  '0013008': ['worker'],                                         // 영농종사자
+  '0013009': ['student', 'graduate', 'jobseeker', 'worker'],     // 기타
+  '0013010': ['student', 'graduate', 'jobseeker', 'worker'],     // 제한없음
+};
+const ALL_STATUSES = ['student', 'graduate', 'jobseeker', 'worker'];
+const INCOME_RANK = { basic: 1, low: 2, mid: 3, all: 4 };
+
+/** 정책 1건이 열려 있는 현재 상태 목록 */
+function statusesFromPolicy(item) {
+  const pick = function (field, table) {
+    const codes = String(item[field] || '').split(',')
+      .map(function (c) { return c.trim(); }).filter(Boolean);
+    if (!codes.length) return ALL_STATUSES.slice();
+    const out = [];
+    codes.forEach(function (code) {
+      (table[code] || ALL_STATUSES).forEach(function (s) {
+        if (out.indexOf(s) === -1) out.push(s);
+      });
+    });
+    return out;
+  };
+  const school = pick('schoolCd', SCHOOL_STATUS);
+  const job = pick('jobCd', JOB_STATUS);
+  const both = school.filter(function (s) { return job.indexOf(s) !== -1; });
+  if (both.length) return both;
+  // 학력과 취업상태가 서로 어긋나는 공고(예: 대학 재학 + 재직자)는 둘 중 하나만 맞아도 보여 줍니다.
+  const merged = school.slice();
+  job.forEach(function (s) { if (merged.indexOf(s) === -1) merged.push(s); });
+  return merged.length ? merged : ALL_STATUSES.slice();
+}
+
+/** 중위소득 % → 해당되는 소득 구간(상한까지) */
+function incomeBandsUpTo(pct) {
+  if (pct <= 50) return ['basic'];
+  if (pct <= 100) return ['basic', 'low'];
+  if (pct <= 150) return ['basic', 'low', 'mid'];
+  return ['all'];
+}
+
+/** 정책 1건의 소득 조건 → 해당되는 소득 구간 목록. ['all']은 소득 무관(모두 해당)입니다. */
+function incomesFromPolicy(item) {
+  const code = String(item.earnCndSeCd || '').trim();
+  if (!code || code === '0043001') return ['all'];   // 소득 무관
+  const text = [item.earnEtcCn, item.addAplyQlfcCndCn, item.ptcpPrpTrgtCn].join(' ');
+  const pct = text.match(/중위\s*소득[^0-9]{0,8}(\d{1,3})\s*%/);
+  if (pct) return incomeBandsUpTo(parseInt(pct[1], 10));
+  if (/기초\s*생활|수급자|차상위/.test(text)) return ['basic'];
+  if (code === '0043002') {                          // 연소득 구간(만원)으로 적힌 경우
+    const max = parseInt(item.earnMaxAmt, 10) || 0;
+    if (max > 0 && max <= 3200) return ['basic', 'low'];
+    if (max > 0 && max <= 4800) return ['basic', 'low', 'mid'];
+  }
+  return ['all'];
+}
+
+/**
+ * "20261201 ~ 20261231" 형태 → 'YYYY-MM-DD' (상시/파싱 불가는 null) */
 function parseApiPeriod(period) {
   const m = String(period || '').match(/(\d{4})[-.]?(\d{2})[-.]?(\d{2})\s*[~\-]\s*(\d{4})[-.]?(\d{2})[-.]?(\d{2})/);
   if (!m) return null;
@@ -1823,7 +1909,7 @@ const SAMPLE_POLICIES = [
 /* ---------------------------------------------------------------------
  * 4) 상태 & 매칭
  * ------------------------------------------------------------------- */
-const REGION_OPTIONS = ['서울', '경기', '인천', '충남', '충북', '대전', '부산', '대구', '광주'];
+const REGION_OPTIONS = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
 const STATUS_LABELS = { student: '대학생 재학', graduate: '졸업예정자', jobseeker: '취업준비생', unemployed: '무직', worker: '직장인·자영업자' };
 const INCOME_LABELS = { basic: '기초생활수급·차상위', low: '중위소득 100% 이하', mid: '중위소득 150% 이하', all: '중위소득 150% 초과', unknown: '소득 잘 모르겠어요' };
 const TYPES = ['현금·수당', '주거·교통', '취업·자격증', '학자금·장학'];
@@ -1908,13 +1994,23 @@ function matchesIncome(p) {
 /** 선택한 소득 구간이 정책의 지원 범위에 들어가는지 (unknown = 전체 표시) */
 function incomeRankSatisfied(selected, incomes) {
   if (selected === 'unknown') return true;          // '잘 모르겠어요'는 빠짐없이 모두 보여주고 카드에 배지로 구분
+  if (!incomes || !incomes.length) return true;
   if (incomes.indexOf('all') !== -1) return true;   // 정책이 소득 무관이면 항상 표시
-  return incomes.indexOf(selected) !== -1;
+  // 정책의 소득 상한까지는 모두 해당됩니다. (예: '중위소득 150% 이하' 정책은 기초·차상위, 100% 이하, 150% 이하 선택 모두에 나옴)
+  let ceiling = 0;
+  incomes.forEach(function (k) { ceiling = Math.max(ceiling, INCOME_RANK[k] || 0); });
+  return (INCOME_RANK[selected] || 0) <= ceiling;
+}
+
+/** 신청기간이 이미 지난 공고는 기본 목록에서 뺍니다. (상시·기간 미상 공고는 그대로 노출) */
+function isOpenPolicy(p) {
+  const d = daysLeft(p.deadline);
+  return d == null || d >= 0;
 }
 
 function filteredPolicies() {
   return ALL_POLICIES.filter(function (p) {
-    return matchesAge(p) && matchesRegion(p) && matchesStatus(p) && matchesIncome(p);
+    return isOpenPolicy(p) && matchesAge(p) && matchesRegion(p) && matchesStatus(p) && matchesIncome(p);
   });
 }
 
@@ -2099,6 +2195,25 @@ function resetAll() {
   toast('조건을 초기화했어요');
 }
 
+let loadingPolicies = false;
+
+/** 첫 조회 때 정책 데이터를 받아온 뒤 결과를 그립니다. 이미 받아 두었으면 곧바로 그립니다. */
+async function prepareSearch(shouldScroll) {
+  if (loadingPolicies) return;
+  const btn = $('#searchBtn');
+  loadingPolicies = true;
+  if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+  try {
+    await ensurePoliciesLoaded();
+  } catch (err) {
+    console.warn('[내 지원금] 데이터 준비 실패:', err);
+  } finally {
+    loadingPolicies = false;
+    if (btn) btn.disabled = !SUBSIDY_ENABLED;
+  }
+  runSearch(shouldScroll);
+}
+
 function runSearch(shouldScroll) {
   state.hasSearched = true;
   state.needsRefresh = false;
@@ -2183,7 +2298,7 @@ function bindEvents() {
   $('#searchBtn').addEventListener('click', function () {
     if (!SUBSIDY_ENABLED) return;
     if (!state.hasSearched || state.needsRefresh) {
-      runSearch(true);
+      prepareSearch(true);
     } else {
       copyResultLink();
     }
@@ -2583,29 +2698,19 @@ function toast(msg) {
 /* ---------------------------------------------------------------------
  * 9) 데이터 로드 (API → 실패 시 예시 데이터)
  * ------------------------------------------------------------------- */
-async function loadPolicies() {
+let policiesPromise = null;
+let policiesPromiseRegion = null;
+const POLICY_CACHE = {};
+
+async function loadPolicies(region) {
   const cfg = DATA_SOURCE_CONFIG;
   if (!cfg.useLiveApi || (!cfg.apiKey && !cfg.proxyUrl)) {
     ALL_POLICIES = SAMPLE_POLICIES.slice();
     return { mode: 'sample' };
   }
   try {
-    // 온통청년 API는 지역 필터를 지원하지 않아 최신 공고를 여러 페이지 모아 화면에서 조건을 맞춥니다.
-    const pageCount = Math.max(1, cfg.maxPages || 1);
-    const requests = [];
-    for (let i = 1; i <= pageCount; i++) {
-      requests.push(fetchYouthPoliciesFromApi(cfg.apiKey, { pageNum: i, pageSize: cfg.pageSize }));
-    }
-    const chunks = await Promise.all(requests);
-    const seen = {};
-    const items = [];
-    chunks.forEach(function (list) {
-      list.forEach(function (p) {
-        if (!p || seen[p.id]) return;
-        seen[p.id] = true;
-        items.push(p);
-      });
-    });
+    // 서버(/api/policies)가 전국 + 선택한 시·도 정책을 모아 내려줍니다. (서버가 3,000건 넘는 전체를 캐시)
+    const items = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '' });
     if (!items.length) throw new Error('API 응답에 정책이 없습니다.');
     ALL_POLICIES = items;
     return { mode: 'live', count: items.length };
@@ -2614,6 +2719,51 @@ async function loadPolicies() {
     if (!cfg.fallbackToSample) throw err;
     ALL_POLICIES = SAMPLE_POLICIES.slice();
     return { mode: 'sample', error: err.message };
+  }
+}
+
+/** 선택한 시·도 기준으로 정책 데이터를 받아 두고, 같은 지역은 다시 받지 않습니다. */
+function ensurePoliciesLoaded() {
+  const region = state.region || '';
+  if (POLICY_CACHE[region]) {
+    ALL_POLICIES = POLICY_CACHE[region];
+    return Promise.resolve({ mode: 'live' });
+  }
+  if (policiesPromise && policiesPromiseRegion === region) return policiesPromise;
+  policiesPromiseRegion = region;
+  policiesPromise = loadPolicies(region).then(function (result) {
+    if (result.mode === 'live') {
+      POLICY_CACHE[region] = ALL_POLICIES.slice();
+      if (policiesPromiseRegion === region) ALL_POLICIES = POLICY_CACHE[region];
+    }
+    applySourceState(result);
+    if (state.hasSearched && policiesPromiseRegion === region) render();
+    return result;
+  });
+  return policiesPromise;
+}
+
+/** 데이터 출처 표시(실시간 연동 / 예시 데이터)를 갱신합니다. */
+function applySourceState(result) {
+  const note = $('#sourceNote');
+  const notice = $('#sampleNotice');
+  const badge = $('#sampleDataBadge');
+  if (result.mode === 'live') {
+    if (note) note.textContent = '온통청년 실시간';
+    if (notice) notice.hidden = true;
+    if (badge) {
+      badge.textContent = '실시간 연동';
+      badge.style.background = '#dcfce7';
+      badge.style.color = '#166534';
+    }
+  } else {
+    if (note) note.textContent = result.error ? 'API 연결 실패 · 예시' : '예시 데이터';
+    if (notice) notice.hidden = false;
+    if (badge) {
+      badge.textContent = '예시 데이터';
+      badge.style.background = '#fef3c7';
+      badge.style.color = '#92400e';
+    }
   }
 }
 
@@ -3893,24 +4043,8 @@ function bindCertView() {
 async function init() {
   readUrl();
   syncChips();
-  const result = await loadPolicies();
-
-  const note = $('#sourceNote');
-  const notice = $('#sampleNotice');
-  const badge = $('#sampleDataBadge');
-  if (result.mode === 'live') {
-    if (note) note.textContent = '온통청년 실시간';
-    if (notice) notice.hidden = true;
-    if (badge) {
-      badge.textContent = '실시간 연동';
-      badge.style.background = '#dcfce7';
-      badge.style.color = '#166534';
-    }
-  } else {
-    if (note) note.textContent = result.error ? 'API 연결 실패 · 예시' : '예시 데이터';
-    if (notice) notice.hidden = false;
-    if (badge) badge.textContent = '예시 데이터';
-  }
+  applySourceState({ mode: 'live' });   // 기본 표시. 데이터는 첫 조회 전에 미리 받아 둡니다.
+  ensurePoliciesLoaded();
   render();
   bindEvents();
   bindCalc();
