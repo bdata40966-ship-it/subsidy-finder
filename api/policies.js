@@ -328,6 +328,64 @@ const SIDO_BY_PREFIX = {
 };
 const WIDE_RATIO = 0.6;
 
+/* 지자체명이 org·정책명에만 남아 zipCd가 전국(200개 이상)으로 잘못 올라온 공고를 보정합니다.
+ * 주관기관(없으면 등록기관)이 중앙부처·전국 공공기관이면 전국 그대로 두고,
+ * 시·군·구 이름이 한 시·도에서만 쓰이는 경우에만 그 시·군·구 전용으로 좁힙니다.
+ */
+const SIDO_NAME_HINTS = {
+  서울: ['서울특별시', '서울시'], 부산: ['부산광역시', '부산시'], 대구: ['대구광역시', '대구시'],
+  인천: ['인천광역시', '인천시'], 광주: ['광주광역시'], 대전: ['대전광역시', '대전시'],
+  울산: ['울산광역시', '울산시'], 세종: ['세종특별자치시', '세종시'], 경기: ['경기도'],
+  강원: ['강원특별자치도', '강원도'], 충북: ['충청북도'], 충남: ['충청남도'],
+  전북: ['전북특별자치도', '전라북도'], 전남: ['전라남도'], 경북: ['경상북도'],
+  경남: ['경상남도'], 제주: ['제주특별자치도', '제주도'],
+};
+const CENTRAL_AGENCY_RE = /고용노동부|기획재정부|교육부|과학기술정보통신부|외교부|통일부|법무부|국방부|행정안전부|문화체육관광부|농림축산식품부|산업통상자원부|산업통상부|보건복지부|환경부|기후에너지환경부|여성가족부|국토교통부|해양수산부|중소벤처기업부|식품의약품안전처|금융위원회|공정거래위원회|방송미디어통신위원회|방송통신위원회|국민권익위원회|개인정보보호위원회|원자력안전위원회|국무조정실|국세청|관세청|조달청|통계청|경찰청|소방청|병무청|특허청|기상청|산림청|농촌진흥청|인사혁신처|법제처|국가보훈부|재외동포청|행정중심복합도시건설청|중앙선거관리위원회|감사원|방위사업청|질병관리청|한국고용정보원|한국장학재단|근로복지공단|서민금융진흥원|신용회복위원회|한국주택금융공사|한국자산관리공사|중소벤처기업진흥공단|소상공인시장진흥공단|한국산업인력공단|한국무역협회|대한무역투자진흥공사|창업진흥원|한국콘텐츠진흥원|한국문화예술위원회|한국청소년활동진흥원|한국청년기업가정신재단|한국사회적기업진흥원|한국보건산업진흥원|한국연구재단|한국과학창의재단|한국은행|금융감독원|기술보증기금|신용보증기금|한국수출입은행|한국산업은행|IBK기업은행|한국인터넷진흥원|한국지능정보사회진흥원|한국데이터산업진흥원/;
+const SIGUNGU_ONE_SIDO = (function () {
+  const seen = {};
+  const add = function (label) {
+    const parts = label.split('|');
+    (seen[parts[1]] = seen[parts[1]] || {})[parts[0]] = true;
+  };
+  Object.keys(SIGUNGU_CODE).forEach(function (key) { add(SIGUNGU_CODE[key]); });
+  Object.keys(SIGUNGU_CODE_EXTRA).forEach(function (key) { SIGUNGU_CODE_EXTRA[key].forEach(add); });
+  const out = {};
+  Object.keys(seen).forEach(function (name) {
+    const sidos = Object.keys(seen[name]);
+    if (sidos.length === 1) out[name] = sidos[0];
+  });
+  delete out['광주시'];
+  return out;
+})();
+
+function localGovRegion(item) {
+  const title = String(item.plcyNm || '');
+  if (/전국|수도권/.test(title)) return null;
+  const host = String(item.sprvsnInstCdNm || '').trim() || String(item.rgtrInstCdNm || '').trim();
+  if (!host || CENTRAL_AGENCY_RE.test(host)) return null;
+  if (/경기도\s*광주시/.test(host + ' ' + String(item.rgtrInstCdNm || ''))) {
+    return { sido: '경기', sg: ['경기|광주시'] };
+  }
+  const text = host + ' ' + String(item.rgtrInstCdNm || '') + ' ' + title;
+  const sidos = [];
+  const sg = [];
+  Object.keys(SIGUNGU_ONE_SIDO).forEach(function (name) {
+    if (text.indexOf(name) === -1) return;
+    const sido = SIGUNGU_ONE_SIDO[name];
+    if (sidos.indexOf(sido) === -1) sidos.push(sido);
+    if (sg.indexOf(sido + '|' + name) === -1) sg.push(sido + '|' + name);
+  });
+  if (!sidos.length) {
+    Object.keys(SIDO_NAME_HINTS).forEach(function (sido) {
+      if (SIDO_NAME_HINTS[sido].some(function (n) { return text.indexOf(n) !== -1; }) && sidos.indexOf(sido) === -1) sidos.push(sido);
+    });
+  }
+  if (!sidos.length) return null;
+  return { sido: sidos.join(','), sg: sg };
+}
+
+
+
 const memory = { at: 0, rows: null };
 
 function firstValue(value) {
@@ -341,7 +399,10 @@ function firstValue(value) {
 function regionInfo(item) {
   const codes = String(item.zipCd || '')
     .split(',').map(function (c) { return c.trim(); }).filter(Boolean);
-  if (codes.length >= NATIONWIDE_CODE_MIN) return { sido: 'ALL', sg: [] };
+  if (codes.length >= NATIONWIDE_CODE_MIN) {
+    // zipCd가 전국이어도 주관기관·정책명에 지자체가 명시돼 있으면 그 지역 전용으로 보정합니다.
+    return localGovRegion(item) || { sido: 'ALL', sg: [] };
+  }
 
   const names = {};      // 시·도 → { 시·군·구: true }
   const looseSido = {};  // 표에 없는 코드에서 추정한 시·도
@@ -373,7 +434,7 @@ function regionInfo(item) {
   Object.keys(looseSido).forEach(function (sido) {
     if (sidos.indexOf(sido) === -1) sidos.push(sido);
   });
-  if (!sidos.length) return { sido: 'ALL', sg: [] };
+  if (!sidos.length) return localGovRegion(item) || { sido: 'ALL', sg: [] };
   return { sido: sidos.join(','), sg: sg };
 }
 
