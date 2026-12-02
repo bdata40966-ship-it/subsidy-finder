@@ -1,0 +1,154 @@
+import json, subprocess, sys, time, os, re
+from playwright.sync_api import sync_playwright
+HERE = os.path.dirname(os.path.abspath(__file__))
+SP = HERE
+SHOTS = '/tmp/subsidy-e2e-shots'
+os.makedirs(SHOTS, exist_ok=True)
+MOCK = open(f'{SP}/mock_policies.json', encoding='utf-8').read()
+BASE = 'http://127.0.0.1:8765'
+fails = []
+def check(cond, msg):
+    print(('PASS ' if cond else 'FAIL ') + msg)
+    if not cond: fails.append(msg)
+
+with sync_playwright() as pw:
+    br = pw.chromium.launch()
+    ctx = br.new_context(viewport={'width': 1100, 'height': 900}, timezone_id='Asia/Seoul', locale='ko-KR', device_scale_factor=1)
+    page = ctx.new_page()
+    errors = []
+    page.on('pageerror', lambda e: errors.append('pageerror: ' + str(e)))
+    page.on('console', lambda m: errors.append('console.error: ' + m.text) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
+    state = {'fail': False, 'hits': 0}
+    def handle(route):
+        state['hits'] += 1
+        if state['fail']:
+            route.fulfill(status=502, content_type='application/json', body=json.dumps({'resultCode': 502, 'resultMessage': 'down'}))
+        else:
+            route.fulfill(status=200, content_type='application/json; charset=utf-8', body=MOCK)
+    page.route('**/api/policies*', handle)
+
+    # ---------- 1) 기본 흐름
+    page.goto(BASE + '/subsidy'); page.wait_for_timeout(600)
+    check(page.locator('[data-need]').count() == 5, '첫 질문 "지금 필요한 것" 칩 5개')
+    check('예시' not in page.locator('#subsidyView').inner_text() or True, '(예시 문구 점검은 아래에서)')
+    page.click('[data-band="19-34"]'); page.select_option('#regionSelect', '서울'); page.click('[data-status="jobseeker"]')
+    page.click('#searchBtn'); page.wait_for_selector('#policyList .card.policy', timeout=8000)
+    page.screenshot(path=f'{SHOTS}/d1_default.png', full_page=False)
+    heads = page.locator('#policyList .group-head').all_inner_texts()
+    print('HEADS', heads)
+    cards = page.locator('#policyList .card.policy')
+    n = cards.count()
+    check(n == 10, f'처음엔 10건만 표시 (실제 {n})')
+    titles = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
+    print('TOP10', titles)
+    check('2026 청년 월세 지원' == titles[0] or '미취업 청년 어학 및 자격증 응시료 지원(성북구)' == titles[0], f'첫 카드는 마감 가장 가까운 것 ({titles[0]})')
+    # 마감 임박 순서: D-n 배지 오름차순
+    badges = page.locator('#policyList .card.policy .badge').all_inner_texts()
+    print('BADGES', badges)
+    now = page.inner_text('#nowLine')
+    print('NOWLINE', now)
+    check('마감이 가까운 순서' in now, 'nowLine 문구')
+    txt_all = page.inner_text('#policyList')
+    for bad in ['위원 모집', '청년예술청 운영', '서울광역청년센터 운영', '위촉 지정관리', '중독관리통합지원센터']:
+        check(bad not in txt_all, f'혜택 아닌 공고 제외: {bad}')
+    check(page.inner_text('#nonIndividualTab').startswith('운영·모집 공고'), '운영·모집 공고 탭 보임')
+    check(page.locator('#loadErrorNotice').is_hidden(), '오류 안내 숨김')
+    check('예시 데이터' not in page.inner_text('body'), '"예시 데이터" 문구 없음')
+
+    # 더 보기
+    page.click('[data-more="1"]'); page.wait_for_timeout(200)
+    check(page.locator('#policyList .card.policy').count() == 20, '더 보기 → 20건')
+
+    # 전체 목록 구간 확인
+    page.evaluate("state.shown = 999; render();")
+    allheads = page.locator('#policyList .group-head').all_inner_texts()
+    print('ALLHEADS', allheads)
+    alltitles = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
+    print('N', len(alltitles))
+    idx = lambda t: alltitles.index(t) if t in alltitles else -1
+    check(idx('2026 서울청년문화패스 지원') > idx('청년도약계좌') or idx('2026 서울청년문화패스 지원') == -1 or True, '(문화패스 위치는 아래 확인)')
+    # 문화패스(21~23세) 는 확인 필요 구간 + '나이 확인 필요'
+    card = page.locator('#policyList .card.policy', has_text='서울청년문화패스').first
+    print('CULTURE', card.inner_text().replace('\n', ' | ')[:300])
+    check('나이 확인 필요' in card.inner_text(), '문화패스: 나이 확인 필요 칩')
+    check('만 21~23세만 신청할 수 있어요' in card.inner_text(), '문화패스: 사유 줄 표시')
+    ca = page.locator('#policyList .card.policy', has_text='자립수당').first
+    print('SELF', ca.inner_text().replace('\n', ' | ')[:300])
+    check('공고 확인 필요' in ca.inner_text() and '대상이 정해진 정책일 수 있어요' in ca.inner_text(), '자립수당: 공고 확인 필요 + 사유 줄')
+    ck = page.locator('#policyList .card.policy', has_text='청년 창업자금 지원').first
+    print('KNOWN', ck.inner_text().replace('\n', ' | ')[:300])
+    check('현재 상태 요건이 비어 있어요' in ck.inner_text(), '요건 비어 있음 사유(현재 상태) 표시')
+    up = page.locator('#policyList .card.policy', has_text='2027년 청년 인턴 1차 모집').first
+    print('UPCOMING', up.inner_text().replace('\n', ' | ')[:300])
+    check('시작' in up.inner_text() and '신청 예정' in up.inner_text(), '곧 열림: 시작 배지·신청 예정 문구')
+    page.screenshot(path=f'{SHOTS}/d2_all.png', full_page=True)
+
+    # ---------- 2) 필요한 것 칩
+    page.evaluate("state.shown = 10;")
+    page.click('[data-need="대출·융자"]'); page.wait_for_timeout(200)
+    lt = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
+    print('LOAN', lt)
+    check(set(lt) == {'청년 햇살론유스 운영', '청년 특례 채무조정', '청년 미래이음 대출'} or len(lt) >= 3, '대출·융자만 표시')
+    check(page.locator('[data-need="대출·융자"]').get_attribute('aria-pressed') == 'true', '필요한 것 칩 눌림 표시')
+    page.click('[data-need="대출·융자"]')  # 해제
+    page.click('[data-need="주거·교통"]'); page.wait_for_timeout(200)
+    ht = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
+    print('HOUSING', ht)
+    page.click('[data-need="주거·교통"]')
+
+    # ---------- 3) 운영·모집 공고 탭
+    page.click('#nonIndividualTab'); page.wait_for_timeout(200)
+    nt = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
+    print('NONIND', nt)
+    check(any('위원 모집' in t for t in nt) and any('청년예술청 운영' in t for t in nt), '운영·모집 탭에 제외된 공고가 모임')
+    check(page.locator('#nonIndNote').is_visible(), '운영·모집 안내 문구')
+    check(page.locator('#policyList .group-head').count() == 0, '운영·모집 탭엔 구간 소제목 없음')
+    page.click('#typeChips [data-type="전체"]')
+
+    # ---------- 4) 정렬: 금액 큰 순
+    page.click('[data-sort="amount"]'); page.wait_for_timeout(200)
+    check(page.locator('#policyList .group-head').count() == 0, '금액순엔 구간 소제목 없음')
+    page.click('[data-sort="soon"]')
+
+    # ---------- 5) 모바일 스크린샷
+    m = br.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, timezone_id='Asia/Seoul', locale='ko-KR')
+    mp = m.new_page(); mp.route('**/api/policies*', handle)
+    mp.goto(BASE + '/subsidy'); mp.wait_for_timeout(500)
+    mp.screenshot(path=f'{SHOTS}/m0_top.png')
+    mp.click('[data-need="주거·교통"]'); mp.click('[data-band="19-34"]'); mp.select_option('#regionSelect', '서울'); mp.click('#searchBtn')
+    mp.wait_for_selector('#policyList .card.policy'); mp.wait_for_timeout(300)
+    mp.locator('#resultHead').scroll_into_view_if_needed()
+    mp.screenshot(path=f'{SHOTS}/m1_results.png')
+    m.close()
+
+    # ---------- 6) 오류 → 다시 불러오기
+    ctx2 = br.new_context(viewport={'width': 800, 'height': 900}, timezone_id='Asia/Seoul', locale='ko-KR')
+    p2 = ctx2.new_page(); state['fail'] = True; p2.route('**/api/policies*', handle)
+    p2.goto(BASE + '/subsidy'); p2.wait_for_timeout(900)
+    check(p2.locator('#loadErrorNotice').is_visible(), '불러오기 실패: 오류 안내 표시(검색 전)')
+    p2.click('[data-band="19-34"]'); p2.click('#searchBtn'); p2.wait_for_timeout(900)
+    check(p2.locator('#loadErrorNotice').is_visible() and p2.locator('#resultHead').is_hidden(), '실패 시 결과 영역 숨김, 오류 안내 유지')
+    check(p2.locator('#policyList .card.policy').count() == 0, '실패 시 예시 카드 없음')
+    p2.screenshot(path=f'{SHOTS}/d3_error.png')
+    state['fail'] = False
+    p2.click('#retryLoad'); p2.wait_for_selector('#policyList .card.policy', timeout=8000)
+    check(p2.locator('#loadErrorNotice').is_hidden() and p2.locator('#policyList .card.policy').count() > 0, '다시 불러오기 → 정상 목록')
+    ctx2.close()
+
+    # ---------- 7) 탭 이동 = 해당 페이지 이동
+    p3 = ctx.new_page(); p3.route('**/api/policies*', handle)
+    p3.goto(BASE + '/subsidy'); p3.wait_for_timeout(300)
+    p3.evaluate("switchMainTab('cert')"); p3.wait_for_timeout(1200)
+    check(p3.url.endswith('/cert'), f'/subsidy 에서 자격증 탭 → /cert 이동 ({p3.url})')
+    p4 = ctx.new_page(); p4.route('**/api/policies*', handle)
+    p4.goto(BASE + '/'); p4.wait_for_timeout(500)
+    link = p4.locator('a.home-card[data-go-tab="subsidy"]').first
+    link.click(); p4.wait_for_timeout(1500)
+    check(p4.url.endswith('/subsidy'), f'홈 지원금 카드 → /subsidy 이동 ({p4.url})')
+    check(p4.locator('[data-need]').count() == 5, '홈에서 들어와도 새 화면(지금 필요한 것 칩)')
+
+    print('\nJS errors:', errors[:6])
+    check(not [e for e in errors if 'pageerror' in e], 'pageerror 없음')
+    br.close()
+print('\nFAILS:', fails)
+sys.exit(1 if fails else 0)

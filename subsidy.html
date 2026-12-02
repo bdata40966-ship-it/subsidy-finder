@@ -310,6 +310,19 @@
   .fit-match{background:#E7F6EC;color:#137A3B;border-color:#CBEBD6}
   .fit-income{background:#FFF4E0;color:#9A5B00;border-color:#F6E1BC}
   .fit-unknown{background:#F2F4F6;color:#6B7684;border-color:#E3E7EC}
+  .fit-reason{margin-top:7px;font-size:11.5px;line-height:1.5;color:#6B7684}
+  .badge-upcoming{background:#EEF2FF;color:#3730A3}
+  .group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:16px 2px 0;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .group-head:first-child{margin-top:2px}
+  .group-head .gn{font-size:11.5px;font-weight:600;color:var(--sub-2);letter-spacing:-.01em}
+  .now-line{margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--ink-2);font-weight:600}
+  .now-line b{font-weight:800;color:var(--blue-strong)}
+  .now-line .now-rest{display:block;font-weight:500;color:var(--sub)}
+  .now-line[hidden]{display:none}
+  .src-badge{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;vertical-align:middle}
+  .src-badge[hidden]{display:none}
+  .notice.error{background:#FFF1F0;border-color:#FFD0CC;color:#8A1F17}
+  .notice.error button{margin-top:8px;padding:7px 14px;border-radius:9px;background:#8A1F17;color:#fff;font-size:12.5px;font-weight:800}
   .meta3{
     display:flex;flex-direction:column;gap:3px;
     margin-top:8px;padding:8px 10px;background:#F7F8FA;border-radius:10px;
@@ -853,10 +866,24 @@
   <section class="card filter" aria-labelledby="filterTitle">
     <h2 id="filterTitle" class="sr-only">조건 선택</h2>
 
-    <!-- 1. 나이 -->
+    <!-- 1. 지금 필요한 것 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">1</span><h2>나이</h2>
+        <span class="fnum">1</span><h2>지금 필요한 것</h2><span class="hint">고르면 그 분야만 보여요 · 선택</span>
+      </div>
+      <div class="chips" role="group" aria-label="지금 필요한 것">
+        <button class="chip" type="button" data-need="주거·교통" aria-pressed="false">월세·주거·교통</button>
+        <button class="chip" type="button" data-need="취업·자격증" aria-pressed="false">취업·자격증</button>
+        <button class="chip" type="button" data-need="학자금·장학" aria-pressed="false">학자금·장학</button>
+        <button class="chip" type="button" data-need="현금·수당" aria-pressed="false">생활비·수당·할인</button>
+        <button class="chip" type="button" data-need="대출·융자" aria-pressed="false">대출·융자</button>
+      </div>
+    </div>
+
+    <!-- 2. 나이 -->
+    <div class="fsec">
+      <div class="fsec-head">
+        <span class="fnum">2</span><h2>나이</h2>
       </div>
       <div class="age-row" role="group" aria-label="나이 구간">
         <button class="chip" type="button" data-band="19-34" aria-pressed="false">만 19~34세</button>
@@ -868,7 +895,7 @@
     <!-- 2. 지역 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">2</span><h2>거주 지역</h2>
+        <span class="fnum">3</span><h2>거주 지역</h2>
       </div>
       <div class="select-wrap">
         <select id="regionSelect" aria-label="거주 지역">
@@ -903,7 +930,7 @@
     <!-- 3. 현재 상태 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">3</span><h2>현재 상태</h2>
+        <span class="fnum">4</span><h2>현재 상태</h2>
       </div>
       <div class="chips" role="group" aria-label="현재 상태">
         <button class="chip" type="button" data-status="student" aria-pressed="false">대학생 재학</button>
@@ -917,7 +944,7 @@
     <!-- 4. 소득 구간 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">4</span><h2>소득 구간</h2>
+        <span class="fnum">5</span><h2>소득 구간</h2>
         <button class="calc-link" type="button" id="openIncomeCalc" aria-haspopup="dialog">10초 계산기 <span aria-hidden="true">›</span></button>
       </div>
       <div class="chips" role="group" aria-label="소득 구간">
@@ -934,9 +961,9 @@
     <button class="btn btn-ghost" type="button" id="resetBtn">조건 초기화</button>
     <button class="btn btn-primary" type="button" id="searchBtn">내 지원금 조회하기</button>
   </div>
-  <div class="notice" id="sampleNotice" hidden>
+  <div class="notice error" id="loadErrorNotice" role="alert" hidden>
     <span class="ico">ⓘ</span>
-    <div><b>지금은 예시 데이터로 보여드리고 있어요.</b><br>온통청년 공공데이터 연결이 잠시 지연되고 있습니다. 잠시 후 다시 조회해 주세요.</div>
+    <div><b>지원금 데이터를 불러오지 못했어요.</b><br>온통청년 공공데이터 연결이 잠시 지연되고 있어요. 예시로 대신 보여 드리지 않고, 연결되면 실제 공고만 보여 드려요.<br><button type="button" id="retryLoad">다시 불러오기</button></div>
   </div>
   <div class="notice" id="partialNotice" hidden>
     <span class="ico">ⓘ</span>
@@ -946,12 +973,14 @@
   <!-- ===================== Results ===================== -->
   <section class="result-head" id="resultHead" hidden>
     <div class="card summary">
-      <h2><span id="countLabel">내 조건에 맞는 지원금</span> <strong id="countNum">0</strong>건 <span id="countExtra" class="count-extra" hidden></span> <span id="sampleDataBadge" style="display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;vertical-align:middle">예시 데이터</span><span id="dataDate" class="data-date" hidden></span></h2>
+      <h2><span id="countLabel">내 조건에 맞는 지원금</span> <strong id="countNum">0</strong>건 <span id="countExtra" class="count-extra" hidden></span> <span id="sampleDataBadge" class="src-badge" hidden></span><span id="dataDate" class="data-date" hidden></span></h2>
       <div class="lead-row">
-        <p class="lead">받을 수 있는 혜택 한눈에 보기</p>
+        <p class="lead">지금 신청할 수 있는 것부터, 마감이 가까운 순서로 보여드려요</p>
       </div>
       <div class="active-line" id="activeLine" hidden></div>
+      <p class="now-line" id="nowLine" hidden></p>
       <p class="unknown-note" id="unknownNote" hidden>소득 조건이 있는 지원금은 <b>소득 조건 확인</b> 배지로 함께 보여드려요. 신청 전 공고에서 조건을 확인해 주세요.</p>
+      <p class="unknown-note" id="nonIndNote" hidden>위원 모집·센터 운영처럼 <b>개인에게 돌아가는 혜택이 아닌 공고</b>예요. 기본 목록에서는 뺐고, 참고용으로만 모아 두었어요.</p>
       <div class="stats">
         <span class="stat-pill always"><b id="statAlways">0</b> 상시 신청</span>
         <span class="stat-pill urgent"><b id="statUrgent">0</b> <span id="urgentLabel">마감 임박(14일 이내)</span></span>
@@ -966,13 +995,13 @@
         <button class="type-chip" type="button" data-type="주거·교통" aria-pressed="false">주거·교통<span class="n" data-count="주거·교통"></span></button>
         <button class="type-chip" type="button" data-type="취업·자격증" aria-pressed="false">취업·자격증<span class="n" data-count="취업·자격증"></span></button>
         <button class="type-chip" type="button" data-type="학자금·장학" aria-pressed="false">학자금·장학<span class="n" data-count="학자금·장학"></span></button>
+        <button class="type-chip" type="button" data-type="대출·융자" aria-pressed="false">대출·융자<span class="n" data-count="대출·융자"></span></button>
         <button class="type-chip" type="button" data-type="상담·참여" aria-pressed="false">상담·참여<span class="n" data-count="상담·참여"></span></button>
-        <button class="type-chip" type="button" data-type="행사·단체 지원" id="nonIndividualTab" aria-pressed="false" hidden>행사·단체 지원<span class="n" data-count="행사·단체 지원"></span></button>
+        <button class="type-chip" type="button" data-type="운영·모집 공고" id="nonIndividualTab" aria-pressed="false" hidden>운영·모집 공고<span class="n" data-count="운영·모집 공고"></span></button>
       </div>
       <div class="sort-row">
         <span class="sort-label">정렬</span>
-        <button class="sort-chip" type="button" data-sort="fit" aria-pressed="true">조건 일치순</button>
-        <button class="sort-chip" type="button" data-sort="deadline" aria-pressed="false">마감임박순</button>
+        <button class="sort-chip" type="button" data-sort="soon" aria-pressed="true">신청 중 · 마감 임박순</button>
         <button class="sort-chip" type="button" data-sort="amount" aria-pressed="false">금액 큰 순</button>
       </div>
       <div class="view-count" id="listCount"></div>
@@ -1425,8 +1454,8 @@ const DATA_SOURCE_CONFIG = {
   // 서버(/api/policies)가 온통청년 전체 정책(1,000건 × 4페이지)을 모아 내려줍니다.
   // 나이·지역·상태·소득·마감 조건은 화면에서 계산합니다.
 
-  // API 호출이 실패하면 예시 데이터로 되돌릴지 여부
-  fallbackToSample: true,
+  // 예시 데이터는 쓰지 않습니다. API 호출이 실패하면 오류 안내와 '다시 불러오기'를 보여 줍니다.
+  fallbackToSample: false,
 };
 
 /* 온통청년 API 응답 필드 → 화면 모델 매핑
@@ -1498,7 +1527,7 @@ const SIGUNGU_BY_SIDO = {
   전북: ['전주시', '군산시', '익산시', '정읍시', '남원시', '김제시', '완주군', '진안군', '무주군', '장수군', '임실군', '순창군', '고창군', '부안군'],
 };
 
-const PAGE_SIZE = 20;      // 한 번에 보여줄 카드 수
+const PAGE_SIZE = 10;      // 처음에 보여줄 카드 수 — 10건만 먼저 보여 주고 '더 보기'로 10건씩 이어 붙입니다.
 
 function regionFromInstName(item) {
   const text = ['rgtrInstCdNm', 'sprvsnInstCdNm', 'rgtrHghrkInstCdNm', 'operInstCdNm', 'sprvInstNm', 'plcyNm']
@@ -1650,12 +1679,15 @@ function pickType(item) {
   const titleKey = title.replace(/학습/g, ' ');
   if (/학자금|장학|등록금|학비|교육비/.test(hay) || /장학금|장학|학자금|등록금|수업료/.test(titleKey)) return '학자금·장학';
   if (/주거|주택|임대|월세|전세|보증금|교통|보금자리|기숙사/.test(hay)) return '주거·교통';
+  // 갚아야 하는 돈(대출·융자·채무조정)은 '받는 돈'인 현금·수당과 나눕니다.
+  if (LOAN_TYPE_RE.test(title + ' ' + hay)) return '대출·융자';
   if (/취업|일자리|구직|인턴|자격증|훈련|채용|창업|직무|면접/.test(hay)) return '취업·자격증';
   // 돈·카드·할인처럼 개인에게 돌아가는 금전 혜택 낱말이 제목·분류·키워드에 있을 때만 '현금·수당'으로 둡니다.
   // 위원 모집·센터 운영·상담·커뮤니티처럼 낱말이 없는 정책까지 '현금·수당'에 섞이던 것을 '상담·참여'로 나눕니다.
   if (CASH_TYPE_RE.test(title + ' ' + hay)) return '현금·수당';
   return '상담·참여';
 }
+const LOAN_TYPE_RE = /대출|융자|햇살론|채무조정|이차보전|신용회복|특례보증/;
 const CASH_TYPE_RE = /수당|장려금|지원금|바우처|보조금|급여|지급|환급|할인|감면|면제|포인트|적립|패스|카드|연금|보험료|저축|적금|통장|이자|생활비|용돈|상금|양육|현금/;
 
 /** 지원 내용·제출 서류처럼 줄바꿈·불릿으로 이어진 긴 문장을 목록 항목으로 나눕니다. */
@@ -1726,14 +1758,18 @@ const AMOUNT_RE = /(?:\d[\d,.]*\s*(?:만\s*원|만원|억\s*원|억원|천\s*원
 /* 마감 임박 기준(일). 카드 D-배지 색, 요약 칩, '마감임박순' 정렬이 모두 이 값 하나를 따릅니다. */
 const URGENT_DAYS = 14;
 
-/* 개인 수혜가 아닌 항목(행사·단체·시설 운영)을 숨기지 않고 '행사·단체 지원' 탭으로 보여줄지.
- * 기본 false — 목록에서 제외합니다. true 로 바꾸면 유형 탭 맨 뒤에 그 탭이 나타납니다. */
-const SHOW_NON_INDIVIDUAL_TAB = false;
-const NON_INDIVIDUAL_TYPE = '행사·단체 지원';
+/* 개인에게 돌아가는 혜택이 아닌 공고(행사·단체·시설 운영·위원 모집)는 기본 목록에서 빼고,
+ * 숨기지 않고 유형 탭 맨 뒤 '운영·모집 공고'에 건수와 함께 모아 둡니다. */
+const SHOW_NON_INDIVIDUAL_TAB = true;
+const NON_INDIVIDUAL_TYPE = '운영·모집 공고';
+/* 제목에 이 규칙이 걸리면 '제목'에 혜택 낱말이 있을 때만 개인 혜택으로 살립니다(본문의 '수당·지급' 낱말로는 살리지 않음). */
+const STRICT_NON_INDIVIDUAL = ['위원·위촉·단체 모집', '센터·기관 운영', '시설·인프라 운영'];
 
 /* 개인 수혜가 아닌 사업 규칙 — 제목에서 걸리면 '제목 신호', 본문에서만 걸리면 '본문 신호'로 봅니다.
  * (예: '2027 하계 세계대학경기대회 개최', '대학로 청년문화예술 활성화 지원') */
 const NON_INDIVIDUAL_RULES = [
+  { re: /(?:위원(?:회)?|심사위원|운영위원|자문단|서포터즈|기자단|리더단|참여단|추진단|협의체)\s*(?:모집|위촉|공모|구성|지정|선발)|위촉|지정\s*관리/, label: '위원·위촉·단체 모집' },
+  { re: /(?:예술청|청년청|정보통|포털|허브|센터|플랫폼|거점|네트워크)\s*(?:조성|구축|운영|지원)(?:\s*및\s*(?:조성|구축|운영))?\s*(?:사업)?\s*$/, label: '센터·기관 운영' },
   { re: /(?:개최|주최|개막|폐막|축제|축전|박람회|엑스포|포럼|컨퍼런스|세미나|심포지엄|워크숍|경기대회|체육대회)/, bodyRe: /(?:축제|박람회|엑스포|경기대회|체육대회|심포지엄|컨퍼런스)/, label: '행사·대회 개최' },
   { re: /(?:(?:공모전|대회|행사)\s*(?:운영|개최|주관)|운영지원)/, bodyRe: /(?:(?:공모전|대회|행사)\s*(?:운영|주관))/, label: '행사·프로그램 운영' },
   { re: /(?:(?:시설|공간|센터|플랫폼|인프라|아지트|놀이터|거점|펀드)(?:[가-힣A-Za-z0-9·\s]{0,6})?(?:운영|조성|구축|확충)|위탁\s*운영)/, bodyRe: /(?:(?:시설|센터|플랫폼)\s*(?:운영|조성|구축)|위탁\s*운영)/, label: '시설·인프라 운영' },
@@ -1776,12 +1812,14 @@ function isIndividualBenefit(item) {
   const bodyHit = matchNonIndividual(body, false);
   const strong = INDIVIDUAL_BENEFIT_RE.test(title + ' ' + body);
   const weak = INDIVIDUAL_WEAK_RE.test(title);
+  // 위원 모집·센터 운영처럼 운영 쪽 제목은 본문에 '수당·지급'이 있어도 제목에 혜택 낱말이 없으면 혜택으로 보지 않습니다.
+  const strongForHit = STRICT_NON_INDIVIDUAL.indexOf(titleHit) !== -1 ? INDIVIDUAL_BENEFIT_RE.test(title) : strong;
 
   // 축제·박람회·개최처럼 명백한 행사 낱말이 제목에 있으면 혜택 문구가 있어도 행사 자체 지원으로 봅니다.
   const hardEvent = /(?:축제|축전|페스티벌|박람회|엑스포|개최|경기대회|체육대회)/.test(title);
-  if (titleHit && (!strong || hardEvent)) return { ok: false, reason: titleHit, ambiguous: weak || Boolean(bodyHit) };
+  if (titleHit && (!strongForHit || hardEvent)) return { ok: false, reason: titleHit, ambiguous: weak || Boolean(bodyHit) };
   if (!titleHit && bodyHit && !strong) return { ok: false, reason: bodyHit, ambiguous: true };
-  if (titleHit && strong) return { ok: true, reason: '개인 혜택 신호 우선(' + titleHit + ')', ambiguous: false };
+  if (titleHit && strongForHit) return { ok: true, reason: '개인 혜택 신호 우선(' + titleHit + ')', ambiguous: false };
   return { ok: true, reason: strong ? '개인 혜택 신호' : '개인 대상 신호', ambiguous: false };
 }
 
@@ -1895,37 +1933,68 @@ function specificTargetOf(title, targetText) {
   const m = SPECIFIC_TARGET_RE.exec(String(title || '') + ' ' + String(targetText || ''));
   return m ? m[0].replace(/\s+/g, '') : '';
 }
+/** 조건을 하나라도 골랐는지 */
+function anyConditionChosen() {
+  return state.ageExact != null || Boolean(state.ageBand) || Boolean(state.region) ||
+    Boolean(state.status) || Boolean(state.income);
+}
+
+/* 나이를 '구간'으로만 골랐을 때, 정책이 구간 안의 일부 나이에만 열려 있으면(예: 만 21~23세) 그 사실을 알려 줍니다.
+ * 구간의 절반 미만만 해당하면 '조건 일치'라고 말하지 않습니다. 나이를 직접 입력하면 정확히 걸러지므로 안내하지 않습니다. */
+function partialAgeNote(p) {
+  if (state.ageExact != null || !state.ageBand || state.ageBand === '50-') return '';
+  const r = bandRange(state.ageBand);
+  if (!r || (p.ageMin == null && p.ageMax == null)) return '';
+  const lo = Math.max(r[0], p.ageMin != null ? p.ageMin : r[0]);
+  const hi = Math.min(r[1], p.ageMax != null ? p.ageMax : r[1]);
+  const covered = Math.max(0, hi - lo + 1);
+  if (covered / (r[1] - r[0] + 1) >= 0.5) return '';
+  const lim = p.ageMin != null && p.ageMax != null ? '만 ' + p.ageMin + '~' + p.ageMax + '세'
+    : (p.ageMin != null ? '만 ' + p.ageMin + '세 이상' : '만 ' + p.ageMax + '세 이하');
+  return lim + '만 신청할 수 있어요. 나이 칸에 내 나이를 입력하면 정확히 가려내요.';
+}
+
 function fitStatus(p) {
   let checked = 0;
-  let missing = false;
-  let reason = '';
-  if (p.specificTarget) { missing = true; reason = '대상이 정해진 정책일 수 있어요(' + p.specificTarget + '). 공고에서 대상 요건을 확인하세요.'; }
+  const gaps = [];          // 온통청년 데이터가 비어 확인하지 못한 조건
+  const notes = [];         // 카드에 그대로 보여 줄 사유
+  let ageNote = '';
+  if (p.specificTarget) notes.push('대상이 정해진 정책일 수 있어요(' + p.specificTarget + '). 공고에서 대상 요건을 확인하세요.');
   if (state.ageExact != null || state.ageBand) {
     checked++;
-    if (p.ageKnown === false) missing = true;
+    if (p.ageKnown === false) gaps.push('나이');
+    else ageNote = partialAgeNote(p);
   }
   if (state.region) {
     checked++;
-    if (!p.region) missing = true;
+    if (!p.region) gaps.push('지역');
   }
   if (state.status) {
     checked++;
-    if (p.statusKnown === false) missing = true;
+    if (p.statusKnown === false) gaps.push('현재 상태');
   }
   if (state.income) {
     checked++;
-    if (p.incomeKnown === false) missing = true;
+    if (p.incomeKnown === false) gaps.push('소득');
   }
   // 조건을 아무것도 넣지 않았으면 비교할 기준이 없으니 칩을 달지 않습니다.
   if (!checked) return { key: '', label: '' };
-  // 요건 데이터 자체가 비어 있으면 소득 여부와 상관없이 '공고 확인 필요'가 먼저입니다.
-  if (missing) return { key: 'unknown', label: FIT_LABEL.unknown, reason: reason };
+  if (gaps.length) notes.push('온통청년 데이터에 ' + gaps.join('·') + ' 요건이 비어 있어요. 공고에서 확인하세요.');
+  if (ageNote) notes.push(ageNote);
+  // 요건 데이터가 비어 있거나 일부 나이대만 해당하면 '조건 일치'라고 말하지 않고 '확인 필요'로 둡니다.
+  if (notes.length) {
+    const onlyAge = ageNote && notes.length === 1;
+    return { key: 'unknown', label: onlyAge ? '나이 확인 필요' : FIT_LABEL.unknown, reason: notes.join(' ') };
+  }
   if (state.income === 'unknown') return { key: 'income', label: FIT_LABEL.income };
   return { key: 'match', label: FIT_LABEL.match };
 }
 
 /** 카드 신청기간 문구 — 날짜가 있으면 '~MM.DD 마감', 없으면 '상시' 또는 '공고 확인' */
 function deadlineTextOf(p) {
+  if (p.deadline && p.startDate && daysLeft(p.startDate) > 0) {
+    return mmdd(p.startDate) + ' ~ ' + mmdd(p.deadline) + ' (신청 예정)';
+  }
   if (p.deadline) {
     const parts = String(p.deadline).split('-');
     if (parts.length === 3) return '~' + parts[1] + '.' + parts[2] + ' 마감';
@@ -2241,6 +2310,7 @@ function normalizeApiPolicy(item) {
       .filter(Boolean).slice(0, 3)
       .map(function (k) { return '#' + k.replace(/^#/, ''); }),
     deadline: (item._dl !== undefined ? (item._dl || null) : parseApiPeriod(apiValue(item, 'period'))),
+    startDate: parseApiPeriodStart(apiValue(item, 'period')),
     periodRaw: periodText,
     period: formatApiPeriod(periodText),
     region: regions[0],
@@ -2385,6 +2455,13 @@ function parseApiPeriod(period) {
   return m[4] + '-' + m[5] + '-' + m[6];
 }
 
+/** "20261201 ~ 20261231" 형태 → 시작일 'YYYY-MM-DD' (상시/파싱 불가는 null) */
+function parseApiPeriodStart(period) {
+  const m = String(period || '').match(/(\d{4})[-.]?(\d{2})[-.]?(\d{2})\s*[~\-]\s*(\d{4})[-.]?(\d{2})[-.]?(\d{2})/);
+  if (!m) return null;
+  return m[1] + '-' + m[2] + '-' + m[3];
+}
+
 /** 표시용 기간 문자열 정리 */
 function formatApiPeriod(period) {
   const raw = String(period || '').trim();
@@ -2399,237 +2476,11 @@ function stripHtml(html) {
 }
 
 /* ---------------------------------------------------------------------
- * 3) 예시 데이터 (2026년 12월 기준 실제 제도 15건)
- *    type: 현금·수당 | 주거·교통 | 취업·자격증 | 학자금·장학
- *    income: basic | low(중위 100% 이하) | mid(중위 150% 이하) | all(소득 무관)
+ * 3) 예시 데이터 — 쓰지 않습니다.
+ *    출처 없는 신청기간·내용이 실제 공고처럼 보일 수 있어 제거했습니다(2026-12-02).
+ *    온통청년 연결이 실패하면 오류 안내와 '다시 불러오기'를 보여 줍니다.
  * ------------------------------------------------------------------- */
-const SAMPLE_POLICIES = [
-  {
-    id: 'keis-kua-1', source: 'sample',
-    org: '고용노동부', title: '국민취업지원제도 1유형',
-    benefit: '구직촉진수당 월 50만원 × 최대 6개월',
-    desc: '취업 상담과 함께 구직활동비를 지원하는 취업 안전망',
-    type: '현금·수당',
-    tags: ['#취업준비생', '#소득요건', '#구직촉진수당'],
-    deadline: null, period: '상시 모집 (예산 소진 시 마감)',
-    region: '전국', ageMin: 15, ageMax: 69,
-    statuses: ['jobseeker', 'student', 'graduate'], incomes: ['basic', 'low'],
-    target: ['만 15~69세 미취업자', '가구 소득이 기준 중위소득 60% 이하', '재산 4억원 이하', '최근 2년 내 100일 또는 800시간 이상 취업 경험 없음'],
-    support: ['구직촉진수당 월 50만원 × 최대 6개월 (부양가족 있으면 추가)', '1:1 취업 상담과 취업활동계획 수립', '직업훈련·일경험·일자리 연계'],
-    docs: ['신분증', '구직신청서', '소득·재산 확인서류 (건강보험 납부확인서 등)'],
-    link: 'https://www.work24.go.kr', linkLabel: '고용24에서 신청하기',
-  },
-  {
-    id: 'keis-kua-2', source: 'sample',
-    org: '고용노동부', title: '국민취업지원제도 2유형',
-    benefit: '취업활동비용 최대 195만원 + 직업훈련 연계',
-    desc: '소득 요건과 상관없이 맞춤형 취업지원서비스를 받아요',
-    type: '현금·수당',
-    tags: ['#소득무관', '#취업준비생', '#취업활동비용'],
-    deadline: null, period: '상시 모집',
-    region: '전국', ageMin: 15, ageMax: 69,
-    statuses: ['jobseeker', 'graduate', 'student'], incomes: ['all'],
-    target: ['만 15~69세 미취업자', '1유형 소득·재산 요건에 해당하지 않아도 신청 가능', '취업 의지가 있는 사람'],
-    support: ['취업활동비용 최대 195만원', '취업 상담·직업훈련·일경험 연계', '취업 성공 시 취업성공수당 별도'],
-    docs: ['신분증', '구직신청서'],
-    link: 'https://www.work24.go.kr', linkLabel: '고용24에서 신청하기',
-  },
-  {
-    id: 'keis-card', source: 'sample',
-    org: '고용노동부', title: '국민내일배움카드',
-    benefit: '훈련비 최대 300만원 (5년간)',
-    desc: '자격증·실무 교육을 거의 무료로 들을 수 있는 훈련비 카드',
-    type: '취업·자격증',
-    tags: ['#자격증', '#훈련비', '#소득무관'],
-    deadline: null, period: '상시 발급',
-    region: '전국', ageMin: 15, ageMax: 69,
-    statuses: ['jobseeker', 'student', 'graduate', 'worker'], incomes: ['all'],
-    target: ['만 15~69세 국민 누구나 (재직자 포함)', '공무원·사립학교 교직원 등 제외 대상 아님', '1인당 5년간 1회 발급'],
-    support: ['훈련비 최대 300만원 (직종·취업률 따라 최대 500만원)', 'K-디지털 트레이닝 등 과정 선택', '훈련장려금 별도 지급 가능'],
-    docs: ['신분증', '고용24 회원가입(본인 인증)'],
-    link: 'https://www.work24.go.kr', linkLabel: '고용24에서 신청하기',
-  },
-  {
-    id: 'kosaf-nat1', source: 'sample',
-    org: '한국장학재단', title: '국가장학금 1유형',
-    benefit: '학기당 최대 약 350만원',
-    desc: '소득 1~8구간 대학생의 등록금을 직접 지원해요',
-    type: '학자금·장학',
-    tags: ['#대학생', '#등록금', '#소득구간'],
-    deadline: '2026-12-18', period: '2026.11.20 ~ 2026.12.18 (2027학년도 1학기 1차)',
-    region: '전국', ageMin: null, ageMax: null,
-    statuses: ['student', 'graduate'], incomes: ['basic', 'low', 'mid'],
-    target: ['국내 대학 학부 재학생 (신입·편입·재입학 포함)', '학자금 지원구간 8구간 이하', '재학 중 이수학점·성적 기준 충족'],
-    support: ['학자금 지원구간별 차등 지급 (학기당 최대 약 350만원)', '다자녀·지역인재 가산 지원', '등록금 초과분은 생활비로 사용 가능'],
-    docs: ['가족관계증명서', '소득·재산 확인서류 (서류 제출 대상자)', '본인 명의 계좌'],
-    link: 'https://www.kosaf.go.kr', linkLabel: '한국장학재단에서 신청하기',
-  },
-  {
-    id: 'kosaf-icl', source: 'sample',
-    org: '한국장학재단', title: '취업 후 상환 학자금대출 (ICL)',
-    benefit: '등록금 전액 + 생활비 대출',
-    desc: '졸업 후 소득이 생기면 갚는 저금리 학자금대출',
-    type: '학자금·장학',
-    tags: ['#대학생', '#학자금대출', '#소득연계'],
-    deadline: '2026-12-24', period: '2026.12.01 ~ 2026.12.24 (2027학년도 1학기)',
-    region: '전국', ageMin: null, ageMax: null,
-    statuses: ['student'], incomes: ['basic', 'low', 'mid'],
-    target: ['국내 대학 재학생', '학자금 지원구간 8구간 이하 (등록금대출 기준)', '직전 학기 성적 기준 충족'],
-    support: ['등록금 전액 (소득구간별 한도)', '생활비 대출 연 최대 200만원', '취업 후 소득이 일정 수준을 넘으면 상환 시작'],
-    docs: ['가족관계증명서', '본인 명의 계좌', '성적 증명(재학생)'],
-    link: 'https://www.kosaf.go.kr', linkLabel: '한국장학재단에서 신청하기',
-  },
-  {
-    id: 'mohw-savings', source: 'sample',
-    org: '보건복지부', title: '청년내일저축계좌',
-    benefit: '월 10~30만원 정부지원금 매칭',
-    desc: '저소득 근로 청년의 3년 자산형성을 돕는 매칭 통장',
-    type: '현금·수당',
-    tags: ['#저소득', '#자산형성', '#근로청년'],
-    deadline: '2026-12-12', period: '2026.11.25 ~ 2026.12.12',
-    region: '전국', ageMin: 19, ageMax: 34,
-    statuses: ['worker', 'jobseeker', 'graduate'], incomes: ['basic', 'low'],
-    target: ['만 19~34세 (신청 시점 기준)', '현재 근로 중인 사람', '가구 소득이 기준 중위소득 100% 이하', '가구 재산 일정 기준 이하'],
-    support: ['본인 저축 10만원 + 정부지원 10만원 (차상위·기초수급은 최대 30만원)', '3년 만기 시 최대 1,440만원', '장려금·유지 조건 충족 시 추가 지원'],
-    docs: ['신분증', '재직·근로 증명서', '소득·재산 확인서류', '본인 명의 통장'],
-    link: 'https://www.bokjiro.go.kr', linkLabel: '복지로에서 확인하기',
-  },
-  {
-    id: 'fsc-leap', source: 'sample',
-    org: '금융위원회', title: '청년도약계좌',
-    benefit: '월 최대 70만원 납입 · 5년 만기 최대 5,000만원',
-    desc: '정부 기여금과 비과세로 목돈을 만드는 청년 자산형성 상품',
-    type: '현금·수당',
-    tags: ['#소득무관', '#자산형성', '#비과세'],
-    deadline: null, period: '상시 가입 (은행 앱에서 신청)',
-    region: '전국', ageMin: 19, ageMax: 34,
-    statuses: ['worker', 'jobseeker', 'student', 'graduate'], incomes: ['all'],
-    target: ['만 19~34세', '개인소득 기준 (직전 과세기간 소득)', '가구소득 기준 충족 시 정부 기여금 확대'],
-    support: ['월 최대 70만원 자유 납입', '정부 기여금 월 최대 2.4만원 매칭', '이자소득 비과세 → 5년 만기 최대 약 5,000만원'],
-    docs: ['신분증', '휴대폰 본인 인증', '소득 확인 동의'],
-    link: 'https://www.fsc.go.kr', linkLabel: '청년도약계좌 안내 보기',
-  },
-  {
-    id: 'molit-monthly', source: 'sample',
-    org: '국토교통부', title: '청년월세 한시 특별지원',
-    benefit: '월 최대 20만원 × 최대 24개월',
-    desc: '독립 거주 무주택 청년의 월세 부담을 덜어주는 지원',
-    type: '주거·교통',
-    tags: ['#월세', '#무주택', '#소득요건'],
-    deadline: '2026-12-31', period: '2026.12.02 ~ 2026.12.31 (2차 모집)',
-    region: '전국', ageMin: 19, ageMax: 34,
-    statuses: ['student', 'graduate', 'jobseeker', 'worker'], incomes: ['basic', 'low'],
-    target: ['만 19~34세 무주택 청년', '부모와 따로 사는 독립 거주자', '가구 소득이 기준 중위소득 60% 이하', '보증금·월세 기준 이하 주택 거주'],
-    support: ['월 최대 20만원 × 최대 24개월 (생애 1회)', '실제 월세액 범위 내에서 지급', '지자체 자체 사업과 중복 시 조정'],
-    docs: ['임대차계약서', '주민등록등본', '소득·재산 확인서류', '본인 명의 통장'],
-    link: 'https://www.bokjiro.go.kr', linkLabel: '복지로에서 신청하기',
-  },
-  {
-    id: 'molit-kpass', source: 'sample',
-    org: '국토교통부', title: 'K-패스 (교통비 환급)',
-    benefit: '월 대중교통비 20~53% 환급',
-    desc: '대중교통을 월 15회 이상 이용하면 이용요금을 돌려받아요',
-    type: '주거·교통',
-    tags: ['#교통비', '#소득무관', '#대학생'],
-    deadline: null, period: '상시 (카드 발급 후 자동 적립)',
-    region: '전국', ageMin: null, ageMax: null,
-    statuses: ['student', 'graduate', 'jobseeker', 'worker'], incomes: ['all'],
-    target: ['만 19세 이상 (청년·일반 구분)', '월 15회 이상 대중교통 이용', 'K-패스 참여 카드 발급'],
-    support: ['일반 20% · 청년 30% · 다자녀 2자녀 30% / 3자녀 이상 53% 환급', '월 최대 60회까지 적립', '버스·지하철·광역버스 포함'],
-    docs: ['신분증', 'K-패스 카드 신청(카드사 앱)'],
-    link: 'https://www.kpass.go.kr', linkLabel: 'K-패스에서 확인하기',
-  },
-  {
-    id: 'hug-jeonse', source: 'sample',
-    org: '주택도시기금', title: '중소기업취업청년 전월세보증금 대출',
-    benefit: '보증금 최대 1억원 · 연 1.2%대',
-    desc: '중소·중견기업에 다니는 청년의 이사 보증금을 낮은 금리로',
-    type: '주거·교통',
-    tags: ['#전세자금', '#청년', '#저금리'],
-    deadline: null, period: '상시 (은행 창구·앱 신청)',
-    region: '전국', ageMin: 19, ageMax: 34,
-    statuses: ['worker'], incomes: ['all'],
-    target: ['만 19~34세 무주택 세대주', '중소·중견기업 재직자 (재직 1년 이상 등)', '부부합산 연소득 기준 이하', '임차보증금 기준 이하 주택'],
-    support: ['임차보증금의 최대 1억원', '연 1.2~1.5% 저금리 (소득·보증금별 차등)', '2년 단위 재연장 가능'],
-    docs: ['재직증명서', '임대차계약서', '소득 확인서류', '주민등록등본'],
-    link: 'https://nhuf.molit.go.kr', linkLabel: '주택도시기금에서 확인하기',
-  },
-  {
-    id: 'gg-interview', source: 'sample',
-    org: '경기도', title: '경기도 청년 면접수당',
-    benefit: '면접 1회당 5만원 · 연 최대 30만원',
-    desc: '구직 중 면접을 볼 때마다 지급되는 경기도 지역화폐',
-    type: '취업·자격증',
-    tags: ['#경기', '#면접비', '#취업준비생'],
-    deadline: '2026-12-21', period: '2026.12.01 ~ 2026.12.21',
-    region: '경기', ageMin: 19, ageMax: 39,
-    statuses: ['jobseeker', 'graduate', 'student'], incomes: ['all'],
-    target: ['경기도 거주 만 19~39세 미취업 청년', '면접 참여 이력 확인 가능', '연 1회 신청 (연 최대 6회분)'],
-    support: ['면접 1회당 5만원, 연 최대 30만원', '경기 지역화폐로 지급', '온라인·대면 면접 모두 인정'],
-    docs: ['면접 확인서(회사 발급)', '주민등록등본', '본인 명의 지역화폐 카드'],
-    link: 'https://www.gg.go.kr', linkLabel: '경기도 청년 면접수당 신청',
-  },
-  {
-    id: 'cn-cert', source: 'sample',
-    org: '충청남도', title: '충남 청년 자격증 응시료 지원',
-    benefit: '응시료 최대 연 20만원 지원',
-    desc: '취업 준비 청년의 자격증 시험 응시료 부담을 줄여줘요',
-    type: '취업·자격증',
-    tags: ['#충남', '#자격증', '#응시료'],
-    deadline: '2026-12-31', period: '2026.12.01 ~ 2026.12.31 (예산 소진 시 조기 마감)',
-    region: '충남', ageMin: 19, ageMax: 39,
-    statuses: ['student', 'graduate', 'jobseeker'], incomes: ['all'],
-    target: ['충청남도 거주 만 19~39세 청년', '국가기술자격·어학시험 응시 이력 보유', '연 1회, 최대 3개 시험까지 신청'],
-    support: ['응시료 실비 지원 (연 최대 20만원)', '국가기술자격·국가공인 민간자격·어학시험 포함', '본인 명의 계좌로 환급'],
-    docs: ['응시료 결제 영수증', '주민등록등본', '자격시험 응시 확인서'],
-    link: 'https://www.chungnam.go.kr', linkLabel: '충남 청년정책에서 신청',
-  },
-  {
-    id: 'seoul-allowance', source: 'sample',
-    org: '서울특별시', title: '서울시 청년수당',
-    benefit: '월 50만원 × 최대 6개월',
-    desc: '미취업 청년의 구직활동을 위한 서울시 활동지원금',
-    type: '현금·수당',
-    tags: ['#서울', '#구직활동', '#미취업'],
-    deadline: '2027-01-16', period: '2027.01.05 ~ 2027.01.16 (2027년 1차 모집 예정)',
-    region: '서울', ageMin: 19, ageMax: 34,
-    statuses: ['jobseeker', 'graduate'], incomes: ['all'],
-    target: ['서울 거주 만 19~34세 미취업 청년', '졸업 후 미취업 상태이거나 최근 졸업자', '기준 중위소득 150% 이하'],
-    support: ['월 50만원 × 최대 6개월 (총 300만원)', '활동지원금 자유 사용', '진로 상담·프로그램 연계'],
-    docs: ['주민등록등본', '졸업증명서(해당자)', '소득 확인서류'],
-    link: 'https://youth.seoul.go.kr', linkLabel: '서울 청년몽땅정보통에서 신청',
-  },
-  {
-    id: 'cn-suit', source: 'sample',
-    org: '충남청년센터', title: '청년 면접정장 무료대여',
-    benefit: '정장·구두 등 연 3회 무료 대여',
-    desc: '면접 때마다 정장을 무료로 빌려 입을 수 있어요',
-    type: '취업·자격증',
-    tags: ['#충남', '#면접정장', '#소득무관'],
-    deadline: null, period: '상시 (센터 예약 후 방문)',
-    region: '충남', ageMin: 19, ageMax: 39,
-    statuses: ['jobseeker', 'graduate', 'student'], incomes: ['all'],
-    target: ['충청남도 거주 만 19~39세 청년', '면접 예정자 (공기업·사기업 모두)', '본인 사이즈 예약 가능'],
-    support: ['정장 한 벌 + 구두·셔츠·벨트 무료 대여', '연 3회까지 (회당 3일)', '면접용 헤어·메이크업 서비스 별도 운영'],
-    docs: ['신분증', '면접 확인서(문자·메일 캡처 가능)'],
-    link: 'https://www.cnyd.or.kr', linkLabel: '충남청년센터 예약',
-  },
-  {
-    id: 'gg-basic', source: 'sample',
-    org: '경기도', title: '경기도 청년기본소득',
-    benefit: '연 100만원 (분기 25만원) 지역화폐 지급',
-    desc: '만 24세 경기도 청년에게 지급하는 기본소득',
-    type: '현금·수당',
-    tags: ['#경기', '#만24세', '#지역화폐'],
-    deadline: '2026-12-15', period: '2026.12.01 ~ 2026.12.15 (4분기 신청)',
-    region: '경기', ageMin: 24, ageMax: 24,
-    statuses: ['student', 'graduate', 'jobseeker', 'worker'], incomes: ['all'],
-    target: ['경기도 거주 만 24세 청년', '신청일 기준 경기도에 주민등록', '과거 수령 이력 없음 (생애 1회)'],
-    support: ['연 100만원을 분기 25만원씩 지역화폐로 지급', '경기 지역화폐 가맹점에서 사용', '온라인 신청 후 카드 수령'],
-    docs: ['주민등록등본', '본인 명의 휴대폰 인증'],
-    link: 'https://www.gg.go.kr', linkLabel: '경기도 청년기본소득 신청',
-  },
-];
+const SAMPLE_POLICIES = [];
 
 /* ---------------------------------------------------------------------
  * 4) 상태 & 매칭
@@ -2637,7 +2488,7 @@ const SAMPLE_POLICIES = [
 const REGION_OPTIONS = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
 const STATUS_LABELS = { student: '대학생 재학', graduate: '졸업예정자', jobseeker: '취업준비생', unemployed: '무직', worker: '직장인·자영업자' };
 const INCOME_LABELS = { basic: '기초생활수급·차상위', low: '중위소득 100% 이하', mid: '중위소득 150% 이하', all: '중위소득 150% 초과', unknown: '소득 잘 모르겠어요' };
-const TYPES = ['현금·수당', '주거·교통', '취업·자격증', '학자금·장학', '상담·참여'];
+const TYPES = ['현금·수당', '주거·교통', '취업·자격증', '학자금·장학', '대출·융자', '상담·참여'];
 
 const TODAY = (function () {
   const d = new Date();
@@ -2654,9 +2505,10 @@ const state = {
   status: '',
   income: '',
   type: '전체',
-  sort: 'fit',      // 'fit' 조건 일치순 | 'deadline' 마감임박순 | 'amount' 금액 큰 순
+  sort: 'soon',     // 'soon' 신청 중·마감 임박순(기본) | 'fit' 조건 일치순 | 'deadline' 마감임박순 | 'amount' 금액 큰 순
   hasSearched: false,
   needsRefresh: false,
+  loadError: false,   // 지원금 데이터를 받지 못했을 때 true — 목록 대신 오류 안내를 보여 줍니다.
 };
 
 let ALL_POLICIES = SAMPLE_POLICIES.slice();
@@ -2791,9 +2643,50 @@ function isLoanPolicy(p) {
 const FIT_RANK = { match: 0, income: 1, unknown: 2 };
 function fitRank(p) { return FIT_RANK[fitStatus(p).key] || 0; }
 
+/* '신청 중 · 마감 임박순' 구간 — 위에서 아래로 이 순서로 놓고, 구간 안에서는 아래 기준으로 정렬합니다.
+ *  open     지금 신청할 수 있고(조건 일치) 마감일이 있는 것 → 마감이 가까운 순
+ *  always   조건이 맞지만 상시·신청기간이 적혀 있지 않은 것 → 내 지역 전용·링크 있는 순
+ *  upcoming 조건이 맞고 아직 신청이 열리지 않은 것 → 시작이 가까운 순
+ *  check    요건 데이터가 비었거나 일부 나이대만 해당해 공고 확인이 필요한 것 */
+const GROUPS = {
+  open:     { rank: 0, sub: '마감이 가까운 순서' },
+  always:   { rank: 1, sub: '신청 시기는 공고에서 확인하세요' },
+  upcoming: { rank: 2, sub: '시작이 가까운 순서' },
+  check:    { rank: 3, sub: '나이·상태·소득 요건이 비었거나 일부 나이대만 해당돼요' },
+};
+function groupTitle(g) {
+  const any = anyConditionChosen();
+  if (g === 'open') return any ? '지금 신청할 수 있고 조건이 맞는 것' : '지금 신청할 수 있는 것';
+  if (g === 'always') return any ? '상시·신청기간 미기재 (조건 일치)' : '상시·신청기간 미기재';
+  if (g === 'upcoming') return any ? '곧 신청이 열리는 것 (조건 일치)' : '곧 신청이 열리는 것';
+  return '대상·조건을 공고에서 확인해야 하는 것';
+}
+function groupOf(p) {
+  if (fitStatus(p).key === 'unknown') return 'check';
+  const ps = periodState(p);
+  return ps === 'open' ? 'open' : (ps === 'upcoming' ? 'upcoming' : 'always');
+}
+function soonCompare(a, b) {
+  const ga = a._g, gb = b._g;
+  if (ga !== gb) return GROUPS[ga].rank - GROUPS[gb].rank;
+  const byScore = function () { return score(b) - score(a); };
+  if (ga === 'open') return daysLeft(a.deadline) - daysLeft(b.deadline) || byScore();
+  if (ga === 'upcoming') return daysLeft(a.startDate) - daysLeft(b.startDate) || byScore();
+  if (ga === 'check') {
+    const order = { open: 0, always: 1, upcoming: 2 };
+    const pa = order[periodState(a)], pb = order[periodState(b)];
+    if (pa !== pb) return pa - pb;
+    if (periodState(a) === 'open') return daysLeft(a.deadline) - daysLeft(b.deadline) || byScore();
+  }
+  return byScore();
+}
+
 function sortedPolicies(list) {
   const arr = list.slice();
-  if (state.sort === 'deadline') {
+  if (state.sort === 'soon') {
+    arr.forEach(function (p) { p._g = groupOf(p); });
+    arr.sort(soonCompare);
+  } else if (state.sort === 'deadline') {
     arr.sort(function (a, b) {
       const da = daysLeft(a.deadline);
       const db = daysLeft(b.deadline);
@@ -2840,9 +2733,24 @@ function score(p) {
 const $ = function (sel) { return document.querySelector(sel); };
 const $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
+function mmdd(ymd) {
+  const parts = String(ymd || '').split('-');
+  return parts.length === 3 ? parts[1] + '.' + parts[2] : '';
+}
+
+/* 신청기간 상태 — open 지금 신청 가능(마감일 있음) | upcoming 아직 시작 전 | always 상시·기간 미기재 | closed 마감 */
+function periodState(p) {
+  const d = daysLeft(p.deadline);
+  if (d == null) return 'always';
+  if (d < 0) return 'closed';
+  const st = p.startDate ? daysLeft(p.startDate) : null;
+  return st != null && st > 0 ? 'upcoming' : 'open';
+}
+
 /* D-배지 — URGENT_DAYS(14일) 이내만 빨간색(.badge-urgent),
  * 그보다 먼 마감일은 회색(.badge-soon)으로 구분합니다. (예: D-29 는 빨강 아님) */
 function badgeHtml(p) {
+  if (periodState(p) === 'upcoming') return '<span class="badge badge-upcoming">' + mmdd(p.startDate) + ' 시작</span>';
   const d = daysLeft(p.deadline);
   if (d == null) return '<span class="badge badge-always">상시</span>';
   if (d < 0) return '<span class="badge badge-closed">마감</span>';
@@ -2890,6 +2798,7 @@ function policyCardHtml(p) {
       '<h3>' + esc(p.title) + '</h3>' +
       '<p class="benefit">' + esc(p.benefit) + '</p>' +
       meta +
+      (fit.reason ? '<p class="fit-reason">' + esc(fit.reason) + '</p>' : '') +
       '<p class="pdesc">' + esc(p.desc) + '</p>' +
       '<div class="ptags">' + tags + '</div>' +
       '<div class="policy-foot">' +
@@ -2932,6 +2841,10 @@ function render() {
   const head = $('#resultHead');
   if (head) head.hidden = !state.hasSearched;
   updateActionBtn();
+  // 데이터를 못 받았으면 목록 대신 오류 안내(+다시 불러오기)만 보여 줍니다. 예시 데이터로 채우지 않습니다.
+  const errBox = $('#loadErrorNotice');
+  if (errBox) errBox.hidden = !state.loadError;
+  if (state.loadError) { if (head) head.hidden = true; return; }
   if (!state.hasSearched) return;
 
   // 요약 제목의 모수 — 유형 탭·'내 지역만'과 무관하게 조건에 맞는 전체 건수
@@ -2966,6 +2879,9 @@ function render() {
   });
   const nonTab = $('#nonIndividualTab');
   if (nonTab) nonTab.hidden = !SHOW_NON_INDIVIDUAL_TAB;
+  $$('.chip[data-need]').forEach(function (b) { b.setAttribute('aria-pressed', String(state.type === b.dataset.need)); });
+  const nonIndNote = $('#nonIndNote');
+  if (nonIndNote) nonIndNote.hidden = !isNonIndividualView();
 
   const list = sortedPolicies(state.type === '전체' || state.type === NON_INDIVIDUAL_TYPE
     ? base
@@ -3037,11 +2953,48 @@ function render() {
   const shown = Math.min(state.shown || PAGE_SIZE, list.length);
   state.shown = shown;
   const remaining = list.length - shown;
-  wrap.innerHTML = list.slice(0, shown).map(policyCardHtml).join('') +
+  // '신청 중 · 마감 임박순'이면 구간마다 소제목을 달아, 무엇을 기준으로 놓았는지 화면에서 바로 읽히게 합니다.
+  const soonView = state.sort === 'soon' && !isNonIndividualView();
+  const gcount = { open: 0, always: 0, upcoming: 0, check: 0 };
+  if (soonView) list.forEach(function (p) { gcount[p._g || groupOf(p)]++; });
+  renderSoonSummary(soonView, gcount);
+  let cardsHtml = '';
+  let lastGroup = '';
+  list.slice(0, shown).forEach(function (p) {
+    if (soonView && p._g !== lastGroup) {
+      lastGroup = p._g;
+      cardsHtml += '<div class="group-head"><span>' + esc(groupTitle(p._g)) + '</span><span class="gn">' +
+        gcount[p._g].toLocaleString('ko-KR') + '건 · ' + esc(GROUPS[p._g].sub) + '</span></div>';
+    }
+    cardsHtml += policyCardHtml(p);
+  });
+  wrap.innerHTML = cardsHtml +
     (remaining > 0
       ? '<div class="more-wrap"><button class="more-btn" type="button" data-more="1">더 보기 (남은 ' +
         remaining.toLocaleString('ko-KR') + '건)</button></div>'
       : '');
+}
+
+/** 결과 위 한 줄 — 지금 신청할 수 있는 것이 몇 건이고 그다음에 무엇이 오는지 알려 줍니다. */
+function renderSoonSummary(soonView, n) {
+  const el = $('#nowLine');
+  if (!el) return;
+  if (!soonView) { el.hidden = true; return; }
+  const any = anyConditionChosen();
+  let html;
+  if (n.open) {
+    html = (any ? '지금 신청할 수 있고 조건이 맞는 것 ' : '지금 신청할 수 있는 것 ') + '<b>' + n.open.toLocaleString('ko-KR') +
+      '건</b>을 마감이 가까운 순서로 먼저 모았어요.';
+  } else {
+    html = '지금 바로 신청할 수 있는 공고는 없어요. 아래 상시·예정 공고를 확인해 보세요.';
+  }
+  const rest = [];
+  if (n.always) rest.push('상시·기간 미기재 ' + n.always.toLocaleString('ko-KR') + '건');
+  if (n.upcoming) rest.push('곧 열림 ' + n.upcoming.toLocaleString('ko-KR') + '건');
+  if (n.check) rest.push('공고 확인 필요 ' + n.check.toLocaleString('ko-KR') + '건');
+  if (rest.length) html += '<span class="now-rest">그다음: ' + rest.join(' · ') + '</span>';
+  el.innerHTML = html;
+  el.hidden = false;
 }
 
 /** 시·도를 고르면 그 시·도의 시·군·구 선택지를 채웁니다. */
@@ -3093,6 +3046,9 @@ function syncChips() {
   $$('#typeChips .type-chip').forEach(function (b) {
     b.setAttribute('aria-pressed', String(state.type === b.dataset.type));
   });
+  $$('.chip[data-need]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(state.type === b.dataset.need));
+  });
   const nonTab = $('#nonIndividualTab');
   if (nonTab) nonTab.hidden = !SHOW_NON_INDIVIDUAL_TAB;
 }
@@ -3100,7 +3056,7 @@ function syncChips() {
 function resetAll() {
   state.ageBand = null; state.ageExact = null; state.region = ''; state.sigungu = '';
   state.shown = PAGE_SIZE;
-  state.status = ''; state.income = ''; state.type = '전체'; state.sort = 'fit';
+  state.status = ''; state.income = ''; state.type = '전체'; state.sort = 'soon';
   state.localOnly = false;
   state.hasSearched = false; state.needsRefresh = false;
   syncChips(); render(); updateUrl();
@@ -3116,13 +3072,23 @@ async function prepareSearch(shouldScroll) {
   const btn = $('#searchBtn');
   loadingPolicies = true;
   if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+  let result = null;
   try {
-    await ensurePoliciesLoaded();
+    result = await ensurePoliciesLoaded();
   } catch (err) {
     console.warn('[내 지원금] 데이터 준비 실패:', err);
   } finally {
     loadingPolicies = false;
     if (btn) btn.disabled = !SUBSIDY_ENABLED;
+  }
+  if (!result || result.mode === 'error') {
+    // 목록을 못 받았으면 결과를 열지 않고 오류 안내만 보여 줍니다.
+    state.retrySearch = true;
+    updateActionBtn();
+    render();
+    const box = $('#loadErrorNotice');
+    if (box && shouldScroll) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
   }
   runSearch(shouldScroll);
 }
@@ -3198,6 +3164,27 @@ function bindEvents() {
       state.shown = PAGE_SIZE;
       syncChips(); render(); updateUrl();
     });
+  });
+
+  // 지금 필요한 것 (조회 전에도 고를 수 있고, 결과가 열려 있으면 바로 그 분야만 보여 줍니다)
+  $$('.chip[data-need]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.type = state.type === btn.dataset.need ? '전체' : btn.dataset.need;
+      state.shown = PAGE_SIZE;
+      syncChips();
+      if (state.hasSearched) { render(); updateUrl(); }
+    });
+  });
+
+  // 데이터를 못 받았을 때 다시 불러오기
+  const retryBtn = $('#retryLoad');
+  if (retryBtn) retryBtn.addEventListener('click', function () {
+    state.loadError = false;
+    policiesPromise = null;
+    render();
+    // 조회를 누르고 실패한 경우엔 다시 불러온 뒤 곧바로 결과까지 보여 줍니다.
+    if (state.hasSearched || state.retrySearch) { state.retrySearch = false; prepareSearch(true); }
+    else ensurePoliciesLoaded();
   });
 
   // 내 지역만 (거주 지역 칸 · 시·도 선택 시에만 보임)
@@ -3680,10 +3667,7 @@ function dedupePolicies(list) {
 
 async function loadPolicies(region) {
   const cfg = DATA_SOURCE_CONFIG;
-  if (!cfg.useLiveApi || (!cfg.apiKey && !cfg.proxyUrl)) {
-    ALL_POLICIES = dedupePolicies(SAMPLE_POLICIES);
-    return { mode: 'sample' };
-  }
+  if (!cfg.useLiveApi || (!cfg.apiKey && !cfg.proxyUrl)) throw new Error('데이터 연결 설정이 없습니다.');
   try {
     // 서버(/api/policies)가 전국 + 선택한 시·도 정책을 모아 내려줍니다. (서버가 3,000건 넘는 전체를 캐시)
     let items = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '' });
@@ -3705,9 +3689,7 @@ async function loadPolicies(region) {
     return { mode: 'live', count: items.length, partial: Boolean(items.partial) };
   } catch (err) {
     console.warn('[내 지원금] 온통청년 API 호출 실패:', err);
-    if (!cfg.fallbackToSample) throw err;
-    ALL_POLICIES = dedupePolicies(SAMPLE_POLICIES);
-    return { mode: 'sample', error: err.message };
+    throw err;
   }
 }
 
@@ -3716,6 +3698,7 @@ function ensurePoliciesLoaded() {
   const region = state.region || '';
   if (POLICY_CACHE[region]) {
     ALL_POLICIES = POLICY_CACHE[region];
+    state.loadError = false;
     const partialNote = $('#partialNotice');
     if (partialNote) partialNote.hidden = true;   // 저장해 둔 목록은 모두 받은 것만 들어 있습니다
     return Promise.resolve({ mode: 'live' });
@@ -3723,6 +3706,7 @@ function ensurePoliciesLoaded() {
   if (policiesPromise && policiesPromiseRegion === region) return policiesPromise;
   policiesPromiseRegion = region;
   policiesPromise = loadPolicies(region).then(function (result) {
+    state.loadError = false;
     if (result.mode === 'live' && !result.partial) {
       POLICY_CACHE[region] = ALL_POLICIES.slice();
       if (policiesPromiseRegion === region) ALL_POLICIES = POLICY_CACHE[region];
@@ -3732,22 +3716,29 @@ function ensurePoliciesLoaded() {
     applySourceState(result);
     if (state.hasSearched && policiesPromiseRegion === region) render();
     return result;
+  }, function (err) {
+    // 실패하면 저장하지 않고(다시 시도할 수 있게), 오류 안내를 보여 줍니다. 예시 데이터로 채우지 않습니다.
+    if (policiesPromiseRegion === region) policiesPromise = null;
+    state.loadError = true;
+    const result = { mode: 'error', error: err && err.message };
+    applySourceState(result);
+    render();
+    return result;
   });
   return policiesPromise;
 }
 
-/** 데이터 출처 표시(실시간 연동 / 예시 데이터)를 갱신합니다. */
+/** 데이터 출처 표시(실시간 연동 / 불러오기 실패)를 갱신합니다. */
 function applySourceState(result) {
   const note = $('#sourceNote');
-  const notice = $('#sampleNotice');
   const badge = $('#sampleDataBadge');
   const dataDate = $('#dataDate');
   const partialNotice = $('#partialNotice');
   if (partialNotice) partialNotice.hidden = !(result.mode === 'live' && result.partial);
   if (result.mode === 'live') {
     if (note) note.textContent = '온통청년 실시간';
-    if (notice) notice.hidden = true;
     if (badge) {
+      badge.hidden = false;
       badge.textContent = result.partial ? '일부만 불러옴' : '실시간 연동';
       badge.style.background = result.partial ? '#fef3c7' : '#dcfce7';
       badge.style.color = result.partial ? '#92400e' : '#166534';
@@ -3761,13 +3752,8 @@ function applySourceState(result) {
     }
     reportExclusions();
   } else {
-    if (note) note.textContent = result.error ? 'API 연결 실패 · 예시' : '예시 데이터';
-    if (notice) notice.hidden = false;
-    if (badge) {
-      badge.textContent = '예시 데이터';
-      badge.style.background = '#fef3c7';
-      badge.style.color = '#92400e';
-    }
+    if (note) note.textContent = '온통청년 연결 실패';
+    if (badge) badge.hidden = true;
     if (dataDate) dataDate.hidden = true;
   }
 }
@@ -4611,6 +4597,13 @@ function renderGuides() {
 
 function switchMainTab(tab, opts) {
   if (!['home', 'subsidy', 'cert', 'guide'].includes(tab)) tab = 'home';
+  // 이 페이지(/subsidy)는 지원금 화면 전용입니다. 다른 탭은 그 탭의 페이지를 새로 열어 항상 최신 화면·데이터를 씁니다.
+  // (세 페이지가 같은 지원금 코드를 따로 들고 있어 어긋나던 문제를 막습니다.)
+  if (tab !== 'subsidy') {
+    const dest = { home: '/', cert: '/cert', guide: '/guide' }[tab];
+    if (opts && opts.pushState === false) location.replace(dest); else location.assign(dest);
+    return;
+  }
   certState.mainTab = tab;
   $('#homeView').hidden = tab !== 'home';
   $('#subsidyView').hidden = tab !== 'subsidy';

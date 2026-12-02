@@ -117,3 +117,8 @@ tools/
   - `build_cert.py`, `build_cert_data.py` → 위 사유로 실패(쓰기 전 중단, 파일 손상 없음).
 - **민감정보 스캔**: 20개 파일 × 14개 규칙(AWS·Google·GitHub·Slack 키, JWT, 개인키, 비밀번호/시크릿 할당, 이메일, 전화번호, 주민번호, 계좌번호 형태) → **0건**.
   검출되지 않은 공개 식별자만 2종 있습니다 — GA4 측정 ID `G-RMCE30HKHN`(`generate_cert_pages.py`, `build_method_page.py`가 만드는 HTML에 들어감), 네이버 사이트 소유확인 값 `4a668fde…`(`build_method_page.py`). 둘 다 라이브 HTML에 이미 공개된 값이며 자격증명이 아닙니다.
+
+## 지원금 화면(`/subsidy`) 관련 메모 (2026-12-02)
+
+- 지원금 목록 엔진은 **`subsidy.html`이 기준본**입니다. `index.html`(홈)과 `cert.html`(자격증)에도 같은 SPA 사본이 들어 있지만 이전 버전으로 굳어 있어, 이 두 파일은 지원금·가이드 탭을 누르면 `/subsidy`·`/guide`로 **페이지를 이동**하게 했습니다(`switchMainTab` 맨 위). 두 파일의 지원금 엔진 코드는 이제 쓰이지 않는 사본이며, 지원금 로직을 고칠 때는 `subsidy.html`만 고치면 됩니다.
+- 브라우저 점검 도구: `tools/diagnostics/subsidy-e2e/` (모의 온통청년 응답으로 정렬·구간·오류 안내를 눌러 확인. 사용법은 그 폴더의 README).
