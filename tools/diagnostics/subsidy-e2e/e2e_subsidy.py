@@ -89,6 +89,10 @@ with sync_playwright() as pw:
     check('시작' in up.inner_text() and '신청 예정' in up.inner_text(), '곧 열림: 시작 배지·신청 예정 문구')
     check('충남일자리종합센터 운영' in alltitles, '센터 운영이라도 면접수당·금액이 있으면 기본 목록에 남음')
     check('부산 청년두드림센터 운영' not in alltitles, '금액 없는 센터 운영은 운영·모집 공고 쪽')
+    check('도민리포터 운영(청년 분야)' not in alltitles and '도민리포터 운영(청년 리포터)' not in alltitles, '#보조금만 붙은 도민리포터 운영은 기본 목록에서 제외')
+    check('게임사 프로젝트 현장교육 프로그램' not in alltitles, '기업 인건비 지원(게임사 현장교육)은 기본 목록에서 제외')
+    check('청년 신체건강관리 지원(지역사회서비스 청년사업단)' not in alltitles, '제공기관(청년사업단) 선정 공고는 기본 목록에서 제외')
+    check('사회복지시설 돌봄보조 인력 지원' in alltitles and '고교 취업연계 장려금 지원' in alltitles, '청년인턴 월급·고교 취업장려금은 개인 혜택이라 기본 목록 유지')
     far = page.locator('#policyList .card.policy', has_text='청년도약 인재양성 부트캠프').first
     ft = far.inner_text().replace('\n', ' | ')
     print('FAR454', ft[:260])
@@ -123,12 +127,15 @@ with sync_playwright() as pw:
 
     # ---------- 3) 운영·모집 공고 탭
     page.click('#nonIndividualTab'); page.wait_for_timeout(200)
+    while page.locator('[data-more="1"]').count():
+        page.click('[data-more="1"]'); page.wait_for_timeout(150)
     nt = [t.strip() for t in page.locator('#policyList .card.policy h3').all_inner_texts()]
     print('NONIND', nt)
     check(any('위원 모집' in t for t in nt) and any('청년예술청 운영' in t for t in nt), '운영·모집 탭에 제외된 공고가 모임')
     check(page.locator('#nonIndNote').is_visible(), '운영·모집 안내 문구')
     check(any('청년참여기구 모집' in t for t in nt) and any('강소기업' in t for t in nt) and any('청년두드림센터' in t for t in nt), '실데이터 사례가 운영·모집 탭에 모임')
     check(not any('충남일자리종합센터' in t for t in nt), '면접수당 센터는 운영·모집 탭에 없음')
+    check(any('도민리포터' in t for t in nt) and any('게임사 프로젝트' in t for t in nt) and any('청년사업단' in t for t in nt), '리포터·기업 인건비·제공기관 공고가 운영·모집 탭에 모임')
     check(page.locator('#policyList .group-head').count() == 0, '운영·모집 탭엔 구간 소제목 없음')
     page.click('#typeChips [data-type="전체"]')
 
