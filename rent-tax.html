@@ -208,7 +208,7 @@
 
   <button type="button" class="calc-btn" id="calcBtn">예상 환급액 10초 계산하기</button>
 
-  <div class="result-card" id="resultBox">
+  <div class="result-card" id="resultBox" hidden>
     <span class="res-badge" id="resBadge">공제 가능 · 연말정산 환급 예상</span>
     <div class="res-big" id="resBig">연 816,000원 환급 예상</div>
     <p class="res-sub" id="resSub">실제 결정세액 범위 안에서 전액 공제됩니다.</p>
@@ -312,11 +312,19 @@ document.querySelectorAll('#salaryChips .chip').forEach(btn => {
     document.querySelectorAll('#salaryChips .chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     selectedRate = parseFloat(btn.dataset.rate);
-    calculate();
+    resetResult();
   });
 });
 
 let lastShareText = '';
+let hasCalculated = false;
+
+// 입력을 바꾸면 이전 결과를 숨기고, '계산하기'를 눌러야 다시 보여 줍니다(실업급여·퇴직금 계산기와 같은 방식).
+function resetResult() {
+  if (!hasCalculated) return;
+  document.getElementById('resultBox').hidden = true;
+  hasCalculated = false;
+}
 function fmt(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
 
 function calculate() {
@@ -374,11 +382,14 @@ function calculate() {
   bdEl.innerHTML = bdRows.map(([k, v, isTotal]) =>
     `<div class="bd-row${isTotal ? ' total' : ''}"><span>${k}</span><b>${v}</b></div>`
   ).join('');
+  box.hidden = false;
+  hasCalculated = true;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 ['monthlyRent', 'subsidyAmt', 'months', 'chkHomeless', 'chkMoveIn', 'chkHouse'].forEach(id => {
-  document.getElementById(id).addEventListener('input', calculate);
-  document.getElementById(id).addEventListener('change', calculate);
+  document.getElementById(id).addEventListener('input', resetResult);
+  document.getElementById(id).addEventListener('change', resetResult);
 });
 document.getElementById('calcBtn').addEventListener('click', calculate);
 
@@ -399,7 +410,6 @@ document.getElementById('shareCalcBtn').addEventListener('click', async () => {
   catch (e) { toast('복사에 실패했어요. 주소창 주소를 복사해 주세요'); }
 });
 
-calculate();
 </script>
   <script src="/footer.js" defer></script>
 </body>
