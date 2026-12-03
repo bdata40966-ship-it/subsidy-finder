@@ -27,7 +27,6 @@
       /* 맨 아래 '소개 · 문의하기': 작은 두 칸으로 따로 둡니다. */
       '.nav-sub,.drawer-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
       '.nav-sub{margin-top:auto;padding-top:14px}' +
-      '.nav-sub+.nav-foot{margin-top:10px}' +
       '.nav-sub .nav-item{justify-content:center;text-align:center;padding:11px 8px;font-size:14px;font-weight:700;color:#6B7684;background:var(--bg,#F2F4F6)}' +
       '.nav-sub .nav-item:hover{background:#E5E8EB}' +
       '.drawer-sub{margin-top:6px;padding-top:14px;border-top:1px solid #F2F4F6}' +
