@@ -143,7 +143,7 @@ GUIDE_LINKS = {
 }
 DEFAULT_GUIDES = [("guide", "핵심 가이드 전체"), ("guide-engineer-eligibility", "기사 응시자격 총정리")]
 
-PRIO_LABEL = {1: "핵심 추천", 2: "직무 스펙 추천", 3: "가산점·참고"}
+PRIO_LABEL = {1: "핵심 추천", 2: "직무 스펙 추천", 3: "보조 추천"}
 
 
 def esc(s):
@@ -297,7 +297,7 @@ FOOTER = """<footer data-shared-footer class="site-footer">
       <span class="footer-sep" aria-hidden="true">·</span>
       <a class="footer-link" href="/contact">문의하기</a>
     </nav>
-    <p class="footnote">10초컷 · 입력 조건은 브라우저 안에서 계산·필터링돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함 · 방문 통계 GA4·광고 AdSense 별도)</p>
+    <p class="footnote">10초컷 · 입력한 조건은 브라우저 안에서 처리돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함). 방문 통계(GA4)와 광고는 별도로 쓰일 수 있어요.</p>
   </footer>
   <script src="/footer.js" defer></script>
 </body>

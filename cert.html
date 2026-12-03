@@ -1072,7 +1072,7 @@
 
     <div class="notice">
       <span class="ico">ⓘ</span>
-      <div><b>10초컷 편집 기준</b>으로 정리한 추천 순서예요. 법령상 선임·배치 요건이 확인된 자격증에는 ‘법령 요건’ 표시를 달았고, 합격률은 난이도 참고로만 보여드려요. 기준은 <a href="/method" style="color:var(--primary);text-decoration:underline">자격증 추천 기준</a>에서, 세부 응시자격은 Q-Net 등 기관 안내에서 확인해 주세요.</div>
+      <div><b>10초컷 편집 기준</b>으로 정리한 추천 순서예요. 표시된 근거와 세부 기준은 <a href="/method" style="color:var(--primary);text-decoration:underline">자격증 추천 기준</a>에서, 응시자격은 각 기관 안내에서 확인해 주세요.</div>
     </div>
 
     <!-- ===================== Cert Results ===================== -->
@@ -1103,7 +1103,7 @@
           <button class="type-chip" type="button" data-prio="all" aria-pressed="true">전체</button>
           <button class="type-chip" type="button" data-prio="1" aria-pressed="false">핵심 추천</button>
           <button class="type-chip" type="button" data-prio="2" aria-pressed="false">직무 스펙 추천</button>
-          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">가산점·참고</button>
+          <button class="type-chip" type="button" data-prio="3" aria-pressed="false">보조 추천</button>
         </div>
       </div>
 
@@ -1188,11 +1188,11 @@
     </div>
     <div class="faq-list" id="faqList">
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a-1" id="faq-q-1">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-1" id="faq-q-1">
           <span>로그인이나 개인정보 입력 없이 어떻게 지원금을 찾나요?</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
-        <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+        <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" hidden>
           선택하신 나이·지역·현재 상태·소득 구간 조건만으로 브라우저 안에서 즉시 정책을 걸러 보여드려요. <b>회원가입이 없고 이름·연락처·소득 정보는 수집하지 않으며, 나이·현재 상태·소득 구간은 서버로 보내지 않습니다.</b> 지역은 해당 시·도 정책을 불러오기 위해 조회 요청에 포함되며 저장하지 않습니다.
         </div>
       </div>
@@ -1248,12 +1248,12 @@
     </div>
     <div class="faq-list" id="certFaqList">
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="true" aria-controls="cfaq-a-1" id="cfaq-q-1">
-          <span>추천 단계(핵심·직무 스펙·가산점)는 어떤 기준으로 정해지나요?</span>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="cfaq-a-1" id="cfaq-q-1">
+          <span>추천 단계(핵심·직무 스펙·보조)는 어떤 기준으로 정해지나요?</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
-        <div class="faq-a" id="cfaq-a-1" role="region" aria-labelledby="cfaq-q-1">
-          추천 단계는 <b>10초컷 편집 기준</b>이에요. 직무와의 연관성과 일반적인 취득 순서를 참고해 <b>핵심 추천</b>, <b>직무 스펙 추천</b>, <b>가산점·참고</b>로 나눴고, <b>채용공고 통계나 기업 설문으로 계산한 순위는 아니에요.</b> 법령상 선임·배치 요건이 확인된 자격증에는 카드에 <b>법령 요건</b> 표시와 조항을 적었어요. 합격률은 난이도를 가늠하는 참고값으로만 보여드리고 추천 단계에는 반영하지 않아요. 지원하는 회사·직무의 공고를 함께 보시고 <b>핵심 추천</b>부터 잡은 뒤 넓혀 가는 걸 권해요. 자세한 기준은 <a href="/method" style="color:var(--primary);text-decoration:underline">자격증 추천 기준</a>에서 확인해 주세요.
+        <div class="faq-a" id="cfaq-a-1" role="region" aria-labelledby="cfaq-q-1" hidden>
+          추천 단계는 <b>10초컷 편집 기준</b>이에요. 직무와의 연관성과 일반적인 취득 순서를 참고해 <b>핵심 추천</b>, <b>직무 스펙 추천</b>, <b>보조 추천</b>으로 나눴고, <b>채용공고 통계나 기업 설문으로 계산한 순위는 아니에요.</b> 법령상 선임·배치 요건이 확인된 자격증에는 카드에 <b>법령 요건</b> 표시와 조항을 적었어요. 합격률은 난이도를 가늠하는 참고값으로만 보여드리고 추천 단계에는 반영하지 않아요. 지원하는 회사·직무의 공고를 함께 보시고 <b>핵심 추천</b>부터 잡은 뒤 넓혀 가는 걸 권해요. 자세한 기준은 <a href="/method" style="color:var(--primary);text-decoration:underline">자격증 추천 기준</a>에서 확인해 주세요.
         </div>
       </div>
 
@@ -1309,7 +1309,7 @@
       <a class="footer-link" href="/contact">문의하기</a>
     </nav>
     <p class="footnote" id="footnote">
-      10초컷 · 입력 조건은 브라우저 안에서 계산·필터링돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함 · 방문 통계 GA4·광고 AdSense 별도)
+      10초컷 · 입력한 조건은 브라우저 안에서 처리돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함). 방문 통계(GA4)와 광고는 별도로 쓰일 수 있어요.
     </p>
   </footer>
 </main>
@@ -1331,43 +1331,34 @@
       <button class="nav-close" type="button" id="closeMenuBtn" aria-label="메뉴 닫기">✕</button>
     </div>
     <button class="nav-item" type="button" data-main-tab="home" aria-current="page" id="mainTabHome">
-      <span class="nico" aria-hidden="true">🏠</span>
       <span>10초컷 홈<span class="ndesc">모든 10초 조회 도구 한눈에 보기</span></span>
     </button>
     <button class="nav-item" type="button" data-main-tab="subsidy" id="mainTabSubsidy">
-      <span class="nico" aria-hidden="true">💰</span>
       <span>내 지원금 찾기<span class="ndesc">나이·지역·상태로 10초 조회</span></span>
     </button>
     <button class="nav-item" type="button" data-main-tab="cert" id="mainTabCert">
-      <span class="nico" aria-hidden="true">🎓</span>
-      <span>직무별 자격증<span class="ndesc">취업 분야별 핵심 · 스펙 · 참고</span></span>
+      <span>직무별 자격증<span class="ndesc">취업 분야별 추천 자격증</span></span>
     </button>
     <a class="nav-item" href="/unemployment">
-      <span class="nico" aria-hidden="true">💸</span>
       <span>실업급여 계산기<span class="ndesc">2026 실업급여 수령액 10초 계산</span></span>
     </a>
     <a class="nav-item" href="/severance">
-      <span class="nico" aria-hidden="true">💼</span>
       <span>퇴직금 계산기<span class="ndesc">상여금·연차·퇴직소득세 10초 계산</span></span>
     </a>
     <a class="nav-item" href="/rent-tax">
-      <span class="nico" aria-hidden="true">🧾</span>
       <span>월세 세액공제 계산기<span class="ndesc">월세 세액공제 환급액 10초 계산</span></span>
     </a>
     <button class="nav-item" type="button" data-main-tab="guide" id="mainTabGuide">
-      <span class="nico" aria-hidden="true">📖</span>
       <span>핵심 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
     </button>
     <a class="nav-item" href="/about">
-      <span class="nico" aria-hidden="true">ℹ️</span>
       <span>소개<span class="ndesc">10초컷 서비스 소개 및 편집 기준</span></span>
     </a>
     <a class="nav-item" href="/contact">
-      <span class="nico" aria-hidden="true">✉️</span>
       <span>문의하기<span class="ndesc">오류 제보 · 개선 제안</span></span>
     </a>
     <div class="nav-foot">
-      나이·상태·소득 구간은 서버로 보내지 않고, 선택한 시·도만 정책 조회 요청에 포함돼요(저장하지 않아요).<br>단, 방문 통계(GA4)와 광고(AdSense)는 별도로 쓰일 수 있어요.
+      나이·상태·소득 구간은 서버로 보내지 않고, 선택한 시·도만 정책 조회 요청에 포함돼요(저장하지 않아요).<br>단, 방문 통계(GA4)와 광고는 별도로 쓰일 수 있어요.
     </div>
   </nav>
 </div>
@@ -5533,13 +5524,13 @@ function switchMainTab(tab, opts) {
   const fn = $('#footnote');
   if (fn) {
     if (tab === 'cert') {
-      fn.innerHTML = '<b>직무별 자격증</b>은 큐넷 등 공식 통계와 채용 기준을 정리한 무료 탐색 도구입니다. 입력하신 조건은 브라우저 안에서만 쓰이고 서버로 보내지 않아요(방문 통계 GA4·광고 AdSense는 별도). 세부 응시자격은 각 주관 기관에서 확인해 주세요.';
+      fn.innerHTML = '<b>직무별 자격증</b>은 큐넷 등 공식 자료를 바탕으로 편집 기준에 따라 정리한 무료 탐색 도구입니다. 입력한 조건은 브라우저 안에서만 쓰이고 서버로 보내지 않아요(방문 통계(GA4)와 광고는 별도). 세부 응시자격은 각 주관 기관에서 확인해 주세요.';
     } else if (tab === 'guide') {
       fn.innerHTML = '<b>핵심 가이드</b>는 정부·큐넷 공식 기준을 바탕으로 알기 쉽게 정리한 정보 콘텐츠입니다.';
     } else if (tab === 'home') {
       fn.innerHTML = '<b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털';
     } else {
-      fn.innerHTML = '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 나이·상태·소득 구간은 서버로 보내지 않고, 선택한 시·도만 정책 조회 요청에 포함돼요(방문 통계 GA4·광고 AdSense는 별도). 최종 자격 심사는 각 기관이 진행합니다.';
+      fn.innerHTML = '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 나이·상태·소득 구간은 서버로 보내지 않고, 선택한 시·도만 정책 조회 요청에 포함돼요(방문 통계(GA4)와 광고는 별도). 최종 자격 심사는 각 기관이 진행합니다.';
     }
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5631,7 +5622,7 @@ function openCertModal(certName, recNote, prio) {
   const body = $('#sheetBody');
   head.innerHTML = '';
 
-  const prioLabel = prio === 1 ? '핵심 추천' : prio === 2 ? '직무 스펙 추천' : '가산점·참고';
+  const prioLabel = prio === 1 ? '핵심 추천' : prio === 2 ? '직무 스펙 추천' : '보조 추천';
   const prioCls = prio === 1 ? 'badge-prio-1' : prio === 2 ? 'badge-prio-2' : 'badge-prio-3';
 
   const topRow = document.createElement('div');
@@ -5816,7 +5807,7 @@ function computeTier(evidence, options) {
   if (evidence.legalRequirement === true) {
     return { tier: 1, reason: '법령상 요건 · ' + (evidence.legalNote || '법령 조항 확인'), ratio: ratio };
   }
-  /* 표본이 최소선보다 적으면 비율을 문구에 쓰지 않고 '가산점·참고'로 둡니다(카드에 근거 문구는 달지 않음). */
+  /* 표본이 최소선보다 적으면 비율을 문구에 쓰지 않고 '보조 추천'으로 둡니다(카드에 근거 문구는 달지 않음). */
   if (sampleSize < cfg.MIN_SAMPLE) {
     return { tier: 'insufficient', reason: '표본 ' + sampleSize + '건 · 참고용', ratio: ratio };
   }
@@ -5907,9 +5898,9 @@ function renderGoalNotice(ranked, goal) {
 }
 
 /* 카드 추천 단계 배지 (10초컷 편집 기준)
-   - 1단계 '핵심 추천', 2단계 '직무 스펙 추천', 3단계 '가산점·참고'
+   - 1단계 '핵심 추천', 2단계 '직무 스펙 추천', 3단계 '보조 추천'
    - 근거 데이터가 없거나 부족한 항목도 같은 이름으로 표시하고, 별도의 '집계 중·부족' 표시는 하지 않습니다. */
-const TIER_LABELS = { 1: '핵심 추천', 2: '직무 스펙 추천', 3: '가산점·참고' };
+const TIER_LABELS = { 1: '핵심 추천', 2: '직무 스펙 추천', 3: '보조 추천' };
 function tierBadge(item) {
   /* tierNum 은 이미 계산돼 있습니다(근거 있음 → 규칙 결과, 근거 없음 → 편집 기준 prio, 표본 부족 → 3). */
   const n = (item.tierNum === 1 || item.tierNum === 2) ? item.tierNum : 3;

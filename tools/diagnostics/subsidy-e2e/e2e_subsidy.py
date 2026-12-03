@@ -47,7 +47,11 @@ with sync_playwright() as pw:
     print('BADGES', badges)
     now = page.inner_text('#nowLine')
     print('NOWLINE', now)
-    check('마감이 가까운 순서' in now, 'nowLine 문구')
+    check('이어서' in now and '마감이 가까운 순서' not in now, 'nowLine은 이어서 나올 것만 안내(순서 설명은 목록 소제목에)')
+    check('마감이 가까운 순서' in page.locator('#policyList .group-head').first.inner_text(), '첫 구간 소제목에 정렬 기준 표시')
+    pd = page.locator('#policyList .card.policy').evaluate_all("els => els.map(e => [(e.querySelector('h3')||{}).textContent||'', (e.querySelector('.pdesc')||{}).textContent||''])")
+    check(all((d == '' or d.replace(' ','') != t.replace(' ','')) for t, d in pd), '설명 줄이 제목을 그대로 되풀이하지 않음')
+    check(page.locator('.summary .lead').count() == 0 or not page.locator('.summary .lead').first.is_visible(), '결과 상단에 중복 안내 줄 없음')
     txt_all = page.inner_text('#policyList')
     for bad in ['위원 모집', '청년예술청 운영', '서울광역청년센터 운영', '위촉 지정관리', '중독관리통합지원센터']:
         check(bad not in txt_all, f'혜택 아닌 공고 제외: {bad}')

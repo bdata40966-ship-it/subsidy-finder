@@ -125,7 +125,7 @@ function computeTier(evidence, options) {
   if (evidence.legalRequirement === true) {
     return { tier: 1, reason: '법령상 요건 · ' + (evidence.legalNote || '법령 조항 확인'), ratio: ratio };
   }
-  /* 표본이 최소선보다 적으면 비율을 문구에 쓰지 않고 '가산점·참고'로 둡니다(카드에 근거 문구는 달지 않음). */
+  /* 표본이 최소선보다 적으면 비율을 문구에 쓰지 않고 '보조 추천'으로 둡니다(카드에 근거 문구는 달지 않음). */
   if (sampleSize < cfg.MIN_SAMPLE) {
     return { tier: 'insufficient', reason: '표본 ' + sampleSize + '건 · 참고용', ratio: ratio };
   }
@@ -216,9 +216,9 @@ function renderGoalNotice(ranked, goal) {
 }
 
 /* 카드 추천 단계 배지 (10초컷 편집 기준)
-   - 1단계 '핵심 추천', 2단계 '직무 스펙 추천', 3단계 '가산점·참고'
+   - 1단계 '핵심 추천', 2단계 '직무 스펙 추천', 3단계 '보조 추천'
    - 근거 데이터가 없거나 부족한 항목도 같은 이름으로 표시하고, 별도의 '집계 중·부족' 표시는 하지 않습니다. */
-const TIER_LABELS = { 1: '핵심 추천', 2: '직무 스펙 추천', 3: '가산점·참고' };
+const TIER_LABELS = { 1: '핵심 추천', 2: '직무 스펙 추천', 3: '보조 추천' };
 function tierBadge(item) {
   /* tierNum 은 이미 계산돼 있습니다(근거 있음 → 규칙 결과, 근거 없음 → 편집 기준 prio, 표본 부족 → 3). */
   const n = (item.tierNum === 1 || item.tierNum === 2) ? item.tierNum : 3;

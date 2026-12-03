@@ -1,12 +1,19 @@
 (function () {
-  var BASE_TEXT = '10초컷 · 입력 조건은 브라우저 안에서 계산·필터링돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함 · 방문 통계 GA4·광고 AdSense 별도)';
+  var BASE_TEXT = '10초컷 · 입력한 조건은 브라우저 안에서 처리돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함). 방문 통계(GA4)와 광고는 별도로 쓰일 수 있어요.';
+  /* 링크 사이 점(·)은 줄이 바뀔 때 혼자 남아 어색해서 숨기고 간격으로 구분합니다. */
+  if (!document.getElementById('footer-shared-style')) {
+    var st = document.createElement('style');
+    st.id = 'footer-shared-style';
+    st.textContent = '.footer-sep{display:none!important}.footer-links{gap:8px 18px!important}';
+    document.head.appendChild(st);
+  }
   var footers = document.querySelectorAll('footer[data-shared-footer]');
   for (var i = 0; i < footers.length; i++) {
     var footer = footers[i];
     var note = footer.getAttribute('data-note');
     var copy = footer.querySelector('.footer-copy, .footnote, [data-footer-copy]');
     if (copy) {
-      copy.textContent = note ? BASE_TEXT + ' · ' + note : BASE_TEXT;
+      copy.textContent = note ? BASE_TEXT + ' ' + note + '.' : BASE_TEXT;
     }
     /* 자격증 추천 기준(/method) 링크: 푸터 링크 묶음 끝에 한 번만 붙입니다.
        모든 페이지가 /footer.js 를 불러오므로 페이지마다 HTML 을 고칠 필요가 없습니다. */
