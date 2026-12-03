@@ -2711,7 +2711,7 @@ const CERTS = {
     grade: "국가전문자격",
     eduRule: "open",
     scheduleUrl: "https://www.q-net.or.kr/man001.do?gId=61&gSite=L&id=",
-    difficulty: "전공 무관 · 암기 비중 높음",
+    difficulty: "전공 무관",
     scheduleSite: "Q-Net",
     fee: {
       total: 20000,
@@ -2766,7 +2766,7 @@ const CERTS = {
     grade: "기사",
     eduRule: "engineer-no-major",
     scheduleUrl: "https://www.cq.or.kr",
-    difficulty: "전공 기초 필요 · 실기 난이도 높음",
+    difficulty: "전공 기초 필요",
     scheduleSite: "KCA",
     fee: {
       total: 42000,
@@ -2884,7 +2884,7 @@ const CERTS = {
       code: "1150",
       asOf: "2026-12-02"
     },
-    difficulty: "전공 기초 필요 · 계산 비중 큼",
+    difficulty: "전공 기초 필요",
     scheduleSite: "Q-Net"
   },
   "전자기사": {
@@ -2943,7 +2943,7 @@ const CERTS = {
       code: "1320",
       asOf: "2026-12-02"
     },
-    difficulty: "비전공자 도전 많음 · 출제 범위 넓음",
+    difficulty: "비전공자 가능",
     scheduleSite: "Q-Net"
   },
   "SQLD (SQL개발자)": {
@@ -3096,7 +3096,7 @@ const CERTS = {
       code: "2121",
       asOf: "2026-12-02"
     },
-    difficulty: "비전공자 가능 · 암기 중심",
+    difficulty: "전공 기초 필요",
     scheduleSite: "Q-Net"
   },
   "산업안전기사": {
@@ -3126,7 +3126,7 @@ const CERTS = {
       code: "1431",
       asOf: "2026-12-02"
     },
-    difficulty: "비전공자 도전 많음 · 암기+계산",
+    difficulty: "전공 기초 필요",
     scheduleSite: "Q-Net"
   },
   "품질경영기사": {
@@ -3215,7 +3215,7 @@ const CERTS = {
       code: "",
       asOf: "2026-12-02"
     },
-    difficulty: "전공 기초 필요 · 계산 많음",
+    difficulty: "전공 기초 필요",
     scheduleSite: "Q-Net"
   },
   "컴퓨터활용능력 1급": {
@@ -3268,7 +3268,7 @@ const CERTS = {
     grade: "국가공인",
     eduRule: "open",
     scheduleUrl: "https://www.historyexam.go.kr",
-    difficulty: "비전공자 가능 · 암기 중심",
+    difficulty: "비전공자 가능",
     scheduleSite: "국사편찬위원회",
     fee: {
       total: 27000,
@@ -3435,7 +3435,7 @@ const CERTS = {
     eduRule: "custom",
     scheduleUrl: "https://www.kuksiwon.or.kr",
     examNote: "BLS는 이수형(합격 개념 없음) · 국시 합격률은 국시원 공지 확인",
-    difficulty: "전공 지식 필요 · 국시 대비",
+    difficulty: "전공 지식 필요",
     scheduleSite: "국시원",
     fee: {
       total: 110000,
@@ -3638,7 +3638,7 @@ const CERTS = {
       code: "6033",
       asOf: "2026-12-03"
     },
-    difficulty: "비전공자 도전 가능 · 실기 작업형",
+    difficulty: "비전공자 가능 · 실기 작업형",
     scheduleSite: "Q-Net"
   },
   "전기공사기사": {
@@ -3668,7 +3668,7 @@ const CERTS = {
       code: "1160",
       asOf: "2026-12-02"
     },
-    difficulty: "전공 기초 필요 · 계산 많음",
+    difficulty: "전공 기초 필요",
     scheduleSite: "Q-Net"
   },
   "오픽(OPIc)": {
@@ -6064,7 +6064,7 @@ function certDifficultyHtml(certName) {
     '<div class="cert-diff-body">' +
       '<span class="cert-diff-k">합격률(참고)</span>' +
       (rate || '<span class="cert-diff-none">통계 미확인</span>') +
-      (c.difficulty ? '<span class="cert-diff-k">난이도</span><span class="cert-diff-v">' + c.difficulty + '</span>' : '') +
+      (c.difficulty ? '<span class="cert-diff-k">난이도(편집 기준)</span><span class="cert-diff-v">' + c.difficulty + '</span>' : '') +
     '</div>' +
   '</div>';
 }

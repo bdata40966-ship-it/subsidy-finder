@@ -360,7 +360,7 @@ function certDifficultyHtml(certName) {
     '<div class="cert-diff-body">' +
       '<span class="cert-diff-k">합격률(참고)</span>' +
       (rate || '<span class="cert-diff-none">통계 미확인</span>') +
-      (c.difficulty ? '<span class="cert-diff-k">난이도</span><span class="cert-diff-v">' + c.difficulty + '</span>' : '') +
+      (c.difficulty ? '<span class="cert-diff-k">난이도(편집 기준)</span><span class="cert-diff-v">' + c.difficulty + '</span>' : '') +
     '</div>' +
   '</div>';
 }

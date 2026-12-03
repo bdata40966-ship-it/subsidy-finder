@@ -37,8 +37,9 @@ TODAY = "2026-12-02"
 
 # ---- 출처·업데이트 표기: 이 두 상수만 고치면 모든 정적 페이지에 반영됩니다 ----
 SOURCE_NOTE = (
-    "합격률과 응시자 수는 한국산업인력공단 국가기술자격 통계(2025년 시행 회차, 공공데이터포털)를, "
-    "응시자격·시험 일정·응시료는 각 주관기관(큐넷·KCA·KDATA·한국TOEIC위원회 등) 공식 안내를 2026년 12월 2일에 확인해 정리했습니다. "
+    "합격률과 응시자 수는 자격증마다 해당 통계의 출처가 달라서(한국산업인력공단 국가기술자격 통계, 주관기관이 공개한 통계, 민간자격정보서비스 자격취득현황 등) "
+    "각 자격증 페이지의 합격률 항목에 출처를 적었습니다. "
+    "응시자격·시험 일정·응시료는 각 주관기관(큐넷·KCA·KDATA·한국TOEIC위원회 등) 공식 안내를 2026년 12월에 확인해 정리했고, 항목별 확인일은 자격증 페이지에 적었습니다. "
     "공공데이터는 공공누리 제1유형(출처표시) 조건에 따라 출처를 밝혀 이용하며, 수치는 회차·지역·응시 인원에 따라 달라질 수 있으니 응시 전 주관기관 공지에서 다시 확인해 주세요."
 )
 UPDATED_LABEL = "최종 업데이트: 2026.12"
@@ -76,6 +77,32 @@ CERTS = DATA["certs"]
 RECS = DATA["major_recs"]
 QNET = DATA["qnet_2025"]
 QNET_TITLE = DATA["qnet_stats_title"]
+
+
+def stat_label(name):
+    """합격률 통계의 출처 라벨. 통계가 없으면 None. 큐넷 연보 값이면 연보 제목, 그 밖에는 '2025 KCA 통계'처럼 태그."""
+    r = R.rate_parts(name)
+    if not r:
+        return None
+    return QNET_TITLE if not r["src"] else f"{r['tag']} 통계"
+
+
+def cert_source_note(name, c):
+    """자격증 페이지 하단 출처 문구: 이 자격증의 합격률 출처만 적는다(다른 기관 통계를 한국산업인력공단 통계로 적지 않음)."""
+    r = R.rate_parts(name)
+    if not r:
+        stat = "이 자격증은 합격률 수치를 표기하지 않았습니다(사유는 합격률 항목 참고). "
+        pd_note = ""
+    elif not r["src"]:
+        stat = "합격률과 응시자 수는 한국산업인력공단 국가기술자격 통계(2025년 시행 회차, 공공데이터포털)를 기준으로 했습니다. "
+        pd_note = "공공데이터는 공공누리 제1유형(출처표시) 조건에 따라 출처를 밝혀 이용하며, "
+    else:
+        stat = f"합격률과 응시자 수는 {r['src']}를 기준으로 했습니다. "
+        pd_note = ""
+    return (stat
+            + f"응시자격·시험 일정·응시료는 {c['issuer']} 등 주관기관 공식 안내를 2026년 12월에 확인해 정리했고, 항목별 확인일은 본문에 적었습니다. "
+            + pd_note + ("수치는 회차·지역·응시 인원에 따라 달라질 수 있으니 응시 전 주관기관 공지에서 다시 확인해 주세요." if r
+                         else "내용은 회차에 따라 달라질 수 있으니 응시 전 주관기관 공지에서 다시 확인해 주세요."))
 
 
 def _rate_label(name):
@@ -155,9 +182,9 @@ CSS = """
   .meta{font-size:12.5px;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line2);margin-bottom:20px}
   .summary-box{background:#F8FAFC;border:1px solid #DBEAFE;border-radius:16px;padding:16px 18px;margin:0 0 22px}
   .summary-box-title{font-size:13px;font-weight:900;color:var(--deep);margin-bottom:8px}
-  .summary-box dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:6px 12px;font-size:14px}
+  .summary-box dl{margin:0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 12px;font-size:14px}
   .summary-box dt{color:var(--sub);font-weight:700}
-  .summary-box dd{margin:0;color:var(--ink)}
+  .summary-box dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
   h2{margin:28px 0 10px;font-size:18px;font-weight:800;letter-spacing:-.02em}
   h3{margin:18px 0 6px;font-size:15.5px;font-weight:800;color:var(--ink2)}
   p{margin:0 0 12px;font-size:14.5px;color:var(--ink2)}
@@ -331,9 +358,9 @@ def related_block(items, title="관련 링크"):
     </div>"""
 
 
-def source_block():
+def source_block(note=None):
     return f"""<div class="source-note">
-      <b>자료 출처·이용 조건</b><br>{esc(SOURCE_NOTE)}
+      <b>자료 출처·이용 조건</b><br>{esc(note or SOURCE_NOTE)}
       <p class="updated">{esc(UPDATED_LABEL)} · 10초컷 편집팀</p>
     </div>"""
 
@@ -399,8 +426,8 @@ def cert_faq(name, c):
               else f"{c['issuer']}가 합격률을 공식 통계로 공개하지 않아 수치를 표기하지 않습니다. 회차별 공지에서 확인해 주세요.")
     q3 = f"{name} 시험 일정과 응시료는 어디서 확인하나요?"
     fee = R.fee_detail(c)
-    a3 = (f"운영 방식은 '{c['schedule']}'이고, " + (f"응시료는 {fee}입니다. " if fee else "응시료는 확인하지 못해 표기하지 않았습니다. ")
-          + f"정확한 접수 기간과 시험일은 {c['issuer']} 공식 일정에서 확인해야 하며, 접수 인원·지역에 따라 조기 마감될 수 있습니다.")
+    a3 = (f"시행 일정은 '{c['schedule']}'이고, " + (f"응시료는 {fee}입니다. " if fee else "응시료는 확인하지 못해 표기하지 않았습니다. ")
+          + f"정확한 접수 기간과 시험일은 {c['issuer']} 공식 일정에서 확인해야 합니다.")
     faqs = [(q1, a1), (q2, a2), (q3, a3)]
     slug = c["slug"]
     legal = LEGAL_BY_CERT.get(slug)
@@ -465,7 +492,7 @@ def rate_table_html(name):
         warn = (f"""
       <div class="callout warn"><b>표본이 적은 구분이 있습니다.</b> {'·'.join(hidden)} 응시자 수가 {R.MIN_SAMPLE}명 미만이라
       합격률 수치를 표시하지 않습니다. 응시 인원이 적으면 한두 명 차이로 합격률이 크게 흔들리기 때문입니다.</div>""")
-    return f"""<p><b>{QNET_TITLE} 기준</b>입니다. 회차·지역별 난이도 차이가 있어 절대적인 수치로 보기는 어렵습니다.</p>
+    return f"""<p><b>{esc(stat_label(name))} 기준</b>입니다. 합격률은 회차와 응시 인원에 따라 달라지므로 절대적인 수치로 보기는 어렵습니다.</p>
       <div class="table-wrap"><table>
         <caption class="sr-only">{esc(name)} 합격률</caption>
         <thead><tr><th scope="col">구분</th><th scope="col">응시자 수</th><th scope="col">합격률</th></tr></thead>
@@ -530,7 +557,7 @@ def cert_page(name, c):
     desc = (f"{name}({c.get('grade', '')}) 응시자격과 "
             + (f"{_rate_label(name)} 공식 합격률" if QNET.get(name) else "시험 정보")
             + f", 예상 준비 기간({c['prep']}, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 "
-            + f"주관기관 공식 안내와 {QNET_TITLE} 기준으로 정리했습니다.")
+            + (f"주관기관 공식 안내와 {stat_label(name)} 기준으로 정리했습니다." if stat_label(name) else "주관기관 공식 안내 기준으로 정리했습니다."))
 
     rate_html = rate_table_html(name)
 
@@ -566,6 +593,8 @@ def cert_page(name, c):
 
     note = f'<div class="callout">※ {esc(c["note"])}</div>' if c.get("note") else ""
     fee_row = R.fee_detail(c) or "공식 금액 미확인"
+    difficulty_row = (f'<dt>난이도</dt><dd>{esc(c["difficulty"])} <span class="tag gray" style="margin-left:4px">편집 기준</span></dd>'
+                      if c.get("difficulty") else "")
     if c.get("eduRule") == "craft":
         # 기능사는 응시자격 제한이 없다(큐넷 응시자격서류안내). 학점·경력 인정 설명은 기사·산업기사용이라 넣지 않는다.
         elig_extra = ('<div class="callout"><b>확인 링크:</b> 기능사 응시자격은 <a href="https://www.q-net.or.kr/inf/inf04_0120_p.htm" '
@@ -610,7 +639,7 @@ def cert_page(name, c):
     </div>
     <h1>{esc(name)} 응시자격·합격률·시험일정</h1>
     <p class="lead">{esc(c['why'])}</p>
-    <p class="meta">10초컷 편집팀 · {esc(UPDATED_LABEL)} · 자료: {esc(c['issuer'])} 공식 안내, {QNET_TITLE}</p>
+    <p class="meta">10초컷 편집팀 · {esc(UPDATED_LABEL)} · 자료: {esc(c['issuer'])} 공식 안내{esc(', ' + stat_label(name)) if stat_label(name) else ''}</p>
 
     <div class="summary-box">
       <div class="summary-box-title">30초 요약</div>
@@ -619,7 +648,7 @@ def cert_page(name, c):
         <dt>합격률</dt><dd>{esc(R.rate_summary(name))}</dd>
         <dt>준비 기간</dt><dd>{esc(c['prep'])} <span class="tag gray" style="margin-left:4px">편집 기준</span></dd>
         <dt>응시료</dt><dd>{esc(fee_row)}</dd>
-        <dt>난이도</dt><dd>{esc(c.get('difficulty', '-'))}</dd>
+        {difficulty_row}
         <dt>시험 일정</dt><dd>{esc(c['schedule'])} · <a href="{esc(c.get('scheduleUrl') or c['url'])}" target="_blank" rel="noopener noreferrer" style="color:var(--deep);text-decoration:underline">{esc(c.get('scheduleSite', 'Q-Net'))}에서 확인</a></dd>
       </dl>
     </div>
@@ -637,7 +666,7 @@ def cert_page(name, c):
 
     <h2>응시료와 시험 일정</h2>
     <p><b>응시료:</b> {esc(fee_row)}{f' · 출처: {esc(c["fee"]["src"])}' if c.get('fee') else ''}</p>
-    <p><b>운영 방식:</b> {esc(c['schedule'])}. 정확한 접수 기간·시험일은 해마다 공고되므로 공식 일정에서 확인하는 게 가장 정확합니다. 접수 첫날 오전에 몰리니 회원가입과 결제 수단을 미리 준비해 두세요.</p>
+    <p><b>시행 일정:</b> {esc(c['schedule'])}. 정확한 접수 기간과 시험일은 {esc(c['issuer'])} 공식 일정에서 확인하세요.</p>
     <p><a class="cta-btn" href="{esc(c.get('scheduleUrl') or c['url'])}" target="_blank" rel="noopener noreferrer">{esc(c.get('scheduleSite', 'Q-Net'))}에서 일정 확인 ↗</a></p>
     {note}{body_block(c)}{evidence_block(name, c)}
 
@@ -648,7 +677,7 @@ def cert_page(name, c):
 
     {related_block(related_items, '함께 보면 좋은 페이지')}
     {internal_link_block(major_ids[0] if major_ids else 'public')}
-    {source_block()}
+    {source_block(cert_source_note(name, c))}
   </article>
 </main>
 """ + FOOTER
@@ -669,9 +698,9 @@ def major_faq(m):
           "응시 제한이 없는 SQLD·ADsP·컴퓨터활용능력·한국사·오픽 같은 종목은 1~3학년 때 먼저 준비하기 좋습니다. "
           "관련학과 범위와 경력 인정 기준은 종목마다 달라 접수 전 자가진단을 권합니다.")
     q3 = "합격률과 응시료는 어디서 확인한 값인가요?"
-    a3 = (f"합격률은 {QNET_TITLE}에 수치가 있는 종목만 표시하고, 필기·실기 각각 응시자 {R.MIN_SAMPLE}명 이상일 때만 수치를 보여 드립니다. "
+    a3 = (f"합격률은 공식 통계에 수치가 있는 종목만 표시하며(통계 출처는 자격증마다 달라 각 자격증 페이지에 적었습니다), 필기·실기 각각 응시자 {R.MIN_SAMPLE}명 이상일 때만 수치를 보여 드립니다. "
           "표본이 작으면 '응시자 적어 통계 참고 어려움'으로만 표시합니다. "
-          "응시료는 2026년 12월 2일 기준 주관기관 공식 안내에서 확인한 필기+실기 합계이며, 확인하지 못한 종목은 비워 두었습니다.")
+          "응시료는 주관기관 공식 안내에서 확인한 필기+실기 합계이며(확인일은 각 자격증 페이지에 적었습니다), 확인하지 못한 종목은 비워 두었습니다.")
     return [(q1, a1), (q2, a2), (q3, a3)]
 
 
@@ -770,7 +799,7 @@ def major_page(m):
     </div>
     <h1>{esc(m['name'])} 취업 자격증 추천 (2026)</h1>
     <p class="lead">{esc(copy['intro'])}</p>
-    <p class="meta">10초컷 편집팀 · {esc(UPDATED_LABEL)} · 자료: 각 주관기관 공식 안내, {QNET_TITLE}</p>
+    <p class="meta">10초컷 편집팀 · {esc(UPDATED_LABEL)} · 자료: 각 주관기관 공식 안내와 자격증별 공식 통계</p>
 
     <div class="summary-box">
       <div class="summary-box-title">30초 요약</div>
@@ -778,7 +807,7 @@ def major_page(m):
         <dt>먼저 볼 자격증</dt><dd>{esc(summary)}</dd>
         <dt>추천 개수</dt><dd>{len(names)}개 (핵심 추천 {prior1}개)</dd>
         <dt>단기(4주 이내)</dt><dd>{sum(1 for n in names if R.is_short_term(n))}개</dd>
-        <dt>합격률 출처</dt><dd>{esc(QNET_TITLE)} · 응시자 {R.MIN_SAMPLE}명 이상만 표시</dd>
+        <dt>합격률 출처</dt><dd>자격증마다 다름(각 자격증 페이지에 출처 표기) · 응시자 {R.MIN_SAMPLE}명 이상만 표시</dd>
         <dt>응시자격</dt><dd><a href="/guide-engineer-eligibility" style="color:var(--deep);text-decoration:underline">기사·산업기사 응시자격 총정리</a></dd>
       </dl>
     </div>
