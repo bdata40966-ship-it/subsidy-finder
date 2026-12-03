@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.check10.kr/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.check10.kr/cert</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.check10.kr/guide</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.check10.kr/severance</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.check10.kr/unemployment</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.check10.kr/guide-annual-leave</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.check10.kr/guide-engineer-eligibility</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.check10.kr/guide-minimum-wage</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.check10.kr/guide-naeilbaeum-univ</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.check10.kr/guide-rent-tax-deduction</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.check10.kr/guide-severance</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.check10.kr/guide-toeic-opic-toss</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.check10.kr/guide-unemployment</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.check10.kr/guide-youth-rent</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/cert</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.check10.kr/guide</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.check10.kr/severance</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.check10.kr/unemployment</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.check10.kr/guide-annual-leave</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/guide-engineer-eligibility</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/guide-minimum-wage</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/guide-naeilbaeum-univ</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/guide-rent-tax-deduction</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/guide-severance</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/guide-toeic-opic-toss</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/guide-unemployment</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.check10.kr/guide-youth-rent</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.check10.kr/cert/aero</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.check10.kr/cert/agri_vet</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.check10.kr/cert/arch</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -44,7 +44,7 @@
   <url><loc>https://www.check10.kr/cert/semi</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.check10.kr/cert/semi_equip</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.check10.kr/cert/trade</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.check10.kr/rent-tax</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.check10.kr/rent-tax</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.check10.kr/cert/adsp</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/air-environment-engineer</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/architectural-engineer</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
@@ -78,10 +78,10 @@
   <url><loc>https://www.check10.kr/cert/toeic-speaking</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/water-quality-engineer</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://www.check10.kr/cert/web-design-development-craftsman</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.check10.kr/subsidy</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.check10.kr/about</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.check10.kr/contact</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.check10.kr/method</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.check10.kr/subsidy</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.check10.kr/about</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.check10.kr/contact</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.check10.kr/method</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.check10.kr/privacy</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.check10.kr/terms</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
