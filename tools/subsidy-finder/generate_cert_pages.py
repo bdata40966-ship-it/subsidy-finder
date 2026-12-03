@@ -307,10 +307,20 @@ def crumb_html(name, url):
     </nav>"""
 
 
+def _unique_by_href(items):
+    """같은 주소가 한 상자 안에 두 번 나오지 않게 첫 항목만 남깁니다."""
+    seen, out = set(), []
+    for href, label in items:
+        if href not in seen:
+            seen.add(href)
+            out.append((href, label))
+    return out
+
+
 def related_block(items, title="관련 링크"):
     lis = "\n".join(
         f'      <a class="rel-link" href="{href}"><span>{esc(label)}</span><small>바로가기</small></a>'
-        for href, label in items
+        for href, label in _unique_by_href(items)
     )
     return f"""<div class="cta-box">
       <strong>{esc(title)}</strong>
@@ -338,7 +348,7 @@ def internal_link_block(mid):
     ] + [(f"/{g}", label) for g, label in guides]
     body = "\n".join(
         f'      <a class="rel-link" href="{href}"><span>{esc(label)}</span><small>바로가기</small></a>'
-        for href, label in lis
+        for href, label in _unique_by_href(lis)
     )
     return f"""<div class="cta-box">
       <strong>함께 보면 좋은 페이지</strong>
@@ -461,11 +471,18 @@ def body_block(c):
     b = CERT_BODY.get(c["slug"])
     if not b:
         return ""
-    parts = [f"<h2>{esc(h)}</h2>\n    <p>{esc(t)}</p>" for h, t in b["sections"]]
+    parts = []
+    for sec in b["sections"]:
+        h, t = sec[0], sec[1]
+        block = f"<h2>{esc(h)}</h2>\n    <p>{esc(t)}</p>"
+        if len(sec) > 2 and sec[2]:  # 선택: 원문 항목 목록(번호 목록)
+            lis = "\n".join(f"      <li>{esc(x)}</li>" for x in sec[2])
+            block += f"\n    <ol>\n{lis}\n    </ol>"
+        parts.append(block)
     links = " · ".join(
         f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>' for label, u in b["sources"]
     )
-    parts.append(f'<div class="callout"><b>본문 출처(확인일 {TODAY}):</b> {links}</div>')
+    parts.append(f'<div class="callout"><b>본문 출처(확인일 {b.get("asOf", TODAY)}):</b> {links}</div>')
     return "\n\n    " + "\n    ".join(parts)
 
 
@@ -523,8 +540,8 @@ def cert_page(name, c):
     sibling = []
     for mid in major_ids:
         for it in RECS.get(mid, []):
-            if it["cert"] != name and it["cert"] in CERTS and it["cert"] not in [s[0] for s in sibling]:
-                sibling.append((it["cert"], f"/cert/{CERTS[it['cert']]['slug']}"))
+            if it["cert"] != name and it["cert"] in CERTS and it["cert"] not in [s[1] for s in sibling]:
+                sibling.append((f"/cert/{CERTS[it['cert']]['slug']}", it["cert"]))
     related_items = [("/cert", "직무별 자격증 전체 보기")] + sibling[:4]
     for g, label in GUIDE_LINKS.get(major_ids[0], DEFAULT_GUIDES) if major_ids else DEFAULT_GUIDES:
         related_items.append((f"/{g}", label))
