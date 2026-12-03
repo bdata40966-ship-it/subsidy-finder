@@ -365,11 +365,21 @@
   <div class="drawer-head"><span class="drawer-title">10초컷 메뉴</span><button class="drawer-close" type="button" id="closeMenu" aria-label="메뉴 닫기">✕</button></div>
   <nav class="drawer-list">
     <a class="drawer-item" href="/"><span>홈</span><span>›</span></a>
-    <a class="drawer-item" href="/subsidy"><span>내 지원금 찾기</span><span>›</span></a>
-    <a class="drawer-item" href="/cert"><span>직무별 자격증</span><span>›</span></a>
-    <a class="drawer-item" href="/unemployment"><span>실업급여 계산기</span><span>›</span></a>
-    <a class="drawer-item" href="/severance"><span>퇴직금 계산기</span><span>›</span></a>
-    <a class="drawer-item" href="/rent-tax"><span>월세 세액공제 계산기</span><span>›</span></a>
+    <details class="drawer-group" data-group="money">
+      <summary>받을 수 있는 돈</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/subsidy"><span>내 지원금 찾기</span><span>›</span></a>
+        <a class="drawer-item" href="/unemployment"><span>실업급여 계산기</span><span>›</span></a>
+        <a class="drawer-item" href="/severance"><span>퇴직금 계산기</span><span>›</span></a>
+        <a class="drawer-item" href="/rent-tax"><span>월세 세액공제 계산기</span><span>›</span></a>
+      </div>
+    </details>
+    <details class="drawer-group" data-group="job">
+      <summary>취업 준비</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/cert"><span>직무별 자격증</span><span>›</span></a>
+      </div>
+    </details>
     <a class="drawer-item active" href="/guide"><span>핵심 가이드</span><span>›</span></a>
     <a class="drawer-item" href="/about"><span>소개</span><span>›</span></a>
     <a class="drawer-item" href="/contact"><span>문의하기</span><span>›</span></a>

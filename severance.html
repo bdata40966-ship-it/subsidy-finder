@@ -57,14 +57,16 @@
   .card{background:var(--card);border:0;border-radius:var(--radius-lg);padding:18px 16px;box-shadow:var(--shadow);margin-bottom:12px}
   .sec-title{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
   .sec-hint{font-size:12px;font-weight:600;color:var(--muted)}
-  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+  .grid-2 .field{margin-bottom:0}
+  .grid-2+.field{margin-top:14px}
   @media(max-width:480px){.grid-2{grid-template-columns:1fr}}
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
   .field:last-child{margin-bottom:0}
   .field label{font-size:13px;font-weight:700;color:var(--ink-2)}
   .input-row{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;transition:border-color .15s}
   .input-row:focus-within{border-color:var(--blue)}
-  .input-row input{flex:1;min-width:0;border:none;outline:none;padding:12px 0;font-size:15.5px;font-weight:800;color:var(--ink);background:transparent}
+  .input-row input{flex:1;min-width:0;border:none;outline:none;padding:12px 0;font-family:inherit;letter-spacing:inherit;font-size:15.5px;font-weight:800;color:var(--ink);background:transparent}
   .input-row .unit{font-size:13.5px;font-weight:700;color:var(--sub);margin-left:6px}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -128,6 +130,15 @@
   .article-section li{margin-bottom:3px}
   .article-section a{color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px}
   .article-section .art-links{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:12.5px;line-height:1.7;color:var(--sub)}
+  .art-fold{padding:0}
+  .art-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;cursor:pointer;border-radius:inherit;-webkit-tap-highlight-color:transparent}
+  .art-fold>summary::-webkit-details-marker{display:none}
+  .art-fold>summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  .art-sum-t{display:block;font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.4;color:var(--ink)}
+  .art-sum-m{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--sub-2)}
+  .art-fold .chev{flex:none;width:20px;height:20px;display:grid;place-items:center;color:var(--sub-2);font-size:12px;transition:transform .18s ease}
+  .art-fold[open] .chev{transform:rotate(180deg);color:var(--blue)}
+  .art-body{padding:14px 16px 18px;border-top:1px solid var(--line-2)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금은 언제까지 지급받아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직일로부터 14일 이내에 지급하는 것이 원칙이며, 당사자 합의 시 기일을 연장할 수 있습니다."}},{"@type":"Question","name":"아르바이트나 계약직도 퇴직금을 받나요?","acceptedAnswer":{"@type":"Answer","text":"고용 형태와 무관하게 같은 사업장에서 1년 이상 근무하고 주 15시간 이상 일했다면 퇴직금 지급 대상입니다."}},{"@type":"Question","name":"IRP 계좌로 받아야만 하나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로 개인형 퇴직연금(IRP) 계좌로 이전해야 하며(만 55세 이상·300만 원 이하 등 예외), IRP 수령 시 퇴직소득세가 과세이연됩니다."}}]}
@@ -223,7 +234,12 @@
   </div>
 
   
-  <section class="article-section" aria-labelledby="artTitle">
+  <details class="article-section art-fold">
+  <summary>
+    <span><span class="art-sum-t">계산 근거와 법령 보기</span><span class="art-sum-m">법령 조문 · 자주 하는 실수 · 계산 예시 · 공식 확인처</span></span>
+    <span class="chev" aria-hidden="true">▾</span>
+  </summary>
+  <div class="art-body">
   <p class="art-meta" id="artTitle">법령 기준 설명 · 확인일 2026-12-02 · 계산 결과는 참고용입니다</p>
 
   <h2 class="art-first">퇴직금을 정하는 조문</h2>
@@ -247,7 +263,8 @@
   <h2>공식 확인처</h2>
   <p><a href="https://www.moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener">고용노동부 퇴직금 계산기</a>, 국가법령정보센터의 <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261202&amp;joNo=000800&amp;lsNm=%EA%B7%BC%EB%A1%9C%EC%9E%90%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%20%EB%B3%B4%EC%9E%A5%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">근로자퇴직급여 보장법</a>·<a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261202&amp;joNo=000200&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">근로기준법</a>·<a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261202&amp;joNo=004800&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">소득세법</a>, <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7880" target="_blank" rel="noopener">국세청 퇴직소득세 계산방법</a>에서 확인할 수 있습니다.</p>
   <p class="art-links">계산 공식과 IRP 수령 방법은 <a href="/guide-severance">퇴직금 계산 방법·지급기한 총정리</a>에서, 퇴사 후 받을 수 있는 급여는 <a href="/guide-unemployment">실업급여 조건·금액 총정리</a>에서 이어서 볼 수 있어요.</p>
-</section>
+  </div>
+</details>
 
 <section class="faq-section" aria-labelledby="faqTitle">
     <div class="faq-head">
@@ -313,11 +330,21 @@
   <div class="drawer-head"><span class="drawer-title">10초컷 메뉴</span><button class="drawer-close" type="button" id="closeMenu" aria-label="메뉴 닫기">✕</button></div>
   <nav class="drawer-list">
     <a class="drawer-item" href="/"><span>홈</span><span>›</span></a>
-    <a class="drawer-item" href="/subsidy"><span>내 지원금 찾기</span><span>›</span></a>
-    <a class="drawer-item" href="/cert"><span>직무별 자격증</span><span>›</span></a>
-    <a class="drawer-item" href="/unemployment"><span>실업급여 계산기</span><span>›</span></a>
-    <a class="drawer-item active" href="/severance"><span>퇴직금 계산기</span><span>›</span></a>
-    <a class="drawer-item" href="/rent-tax"><span>월세 세액공제 계산기</span><span>›</span></a>
+    <details class="drawer-group" open data-group="money">
+      <summary>받을 수 있는 돈</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/subsidy"><span>내 지원금 찾기</span><span>›</span></a>
+        <a class="drawer-item" href="/unemployment"><span>실업급여 계산기</span><span>›</span></a>
+        <a class="drawer-item active" href="/severance"><span>퇴직금 계산기</span><span>›</span></a>
+        <a class="drawer-item" href="/rent-tax"><span>월세 세액공제 계산기</span><span>›</span></a>
+      </div>
+    </details>
+    <details class="drawer-group" data-group="job">
+      <summary>취업 준비</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/cert"><span>직무별 자격증</span><span>›</span></a>
+      </div>
+    </details>
     <a class="drawer-item" href="/guide"><span>핵심 가이드</span><span>›</span></a>
     <a class="drawer-item" href="/about"><span>소개</span><span>›</span></a>
     <a class="drawer-item" href="/contact"><span>문의하기</span><span>›</span></a>

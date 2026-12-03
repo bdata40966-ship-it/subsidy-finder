@@ -1410,21 +1410,31 @@
     <a class="nav-item" href="/" data-main-tab="home" aria-current="page" id="mainTabHome">
       <span>10초컷 홈<span class="ndesc">모든 10초 조회 도구 한눈에 보기</span></span>
     </a>
-    <a class="nav-item" href="/subsidy" data-main-tab="subsidy" id="mainTabSubsidy">
-      <span>내 지원금 찾기<span class="ndesc">나이·지역·상태로 10초 조회</span></span>
-    </a>
-    <a class="nav-item" href="/cert" data-main-tab="cert" id="mainTabCert">
-      <span>직무별 자격증<span class="ndesc">취업 분야별 추천 자격증</span></span>
-    </a>
-    <a class="nav-item" href="/unemployment">
-      <span>실업급여 계산기<span class="ndesc">2026 실업급여 수령액 10초 계산</span></span>
-    </a>
-    <a class="nav-item" href="/severance">
-      <span>퇴직금 계산기<span class="ndesc">상여금·연차·퇴직소득세 10초 계산</span></span>
-    </a>
-    <a class="nav-item" href="/rent-tax">
-      <span>월세 세액공제 계산기<span class="ndesc">월세 세액공제 환급액 10초 계산</span></span>
-    </a>
+    <details class="nav-group" data-group="money">
+      <summary>받을 수 있는 돈</summary>
+      <div class="nav-group-body">
+        <a class="nav-item" href="/subsidy" data-main-tab="subsidy" id="mainTabSubsidy">
+          <span>내 지원금 찾기<span class="ndesc">나이·지역·상태로 10초 조회</span></span>
+        </a>
+        <a class="nav-item" href="/unemployment">
+          <span>실업급여 계산기<span class="ndesc">2026 실업급여 수령액 10초 계산</span></span>
+        </a>
+        <a class="nav-item" href="/severance">
+          <span>퇴직금 계산기<span class="ndesc">상여금·연차·퇴직소득세 10초 계산</span></span>
+        </a>
+        <a class="nav-item" href="/rent-tax">
+          <span>월세 세액공제 계산기<span class="ndesc">월세 세액공제 환급액 10초 계산</span></span>
+        </a>
+      </div>
+    </details>
+    <details class="nav-group" data-group="job">
+      <summary>취업 준비</summary>
+      <div class="nav-group-body">
+        <a class="nav-item" href="/cert" data-main-tab="cert" id="mainTabCert">
+          <span>직무별 자격증<span class="ndesc">취업 분야별 추천 자격증</span></span>
+        </a>
+      </div>
+    </details>
     <a class="nav-item" href="/guide" data-main-tab="guide" id="mainTabGuide">
       <span>핵심 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
     </a>
