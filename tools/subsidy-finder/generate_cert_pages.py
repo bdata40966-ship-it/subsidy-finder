@@ -366,7 +366,9 @@ TECH_EDU = ("engineer", "engineer-no-major", "industrial", "craft")
 # ---------------------------------------------------------------- 자격증 페이지
 def cert_faq(name, c):
     q1 = f"{name} 응시자격은 어떻게 되나요?"
-    if c.get("eduRule") in TECH_EDU:
+    if c.get("eduRule") == "craft":
+        a1 = f"{c['eligibility']}. 접수 전에 큐넷 응시자격서류안내에서 다시 확인하세요."
+    elif c.get("eduRule") in TECH_EDU:
         a1 = f"{c['eligibility']} 세부 기준(학점 이수·경력 인정 범위)은 주관기관 공지에서 확인해야 합니다."
     else:
         a1 = f"{c['eligibility']}. 접수 전에 {c.get('scheduleSite') or '주관기관'} 공식 안내에서 다시 확인하세요."
@@ -564,7 +566,11 @@ def cert_page(name, c):
 
     note = f'<div class="callout">※ {esc(c["note"])}</div>' if c.get("note") else ""
     fee_row = R.fee_detail(c) or "공식 금액 미확인"
-    if c.get("eduRule") in TECH_EDU:
+    if c.get("eduRule") == "craft":
+        # 기능사는 응시자격 제한이 없다(큐넷 응시자격서류안내). 학점·경력 인정 설명은 기사·산업기사용이라 넣지 않는다.
+        elig_extra = ('<div class="callout"><b>확인 링크:</b> 기능사 응시자격은 <a href="https://www.q-net.or.kr/inf/inf04_0120_p.htm" '
+                      'target="_blank" rel="noopener noreferrer">큐넷 응시자격서류안내</a>에서 확인하세요.</div>')
+    elif c.get("eduRule") in TECH_EDU:
         elig_extra = (""" <p>국가기술자격은 등급(기사·산업기사·기능사)마다 학력·경력 인정 기준이 다르고, 같은 등급이라도 종목별로 관련학과 범위가 다릅니다. 학점은행제 학점으로 응시자격을 만드는 경우에는 별도 요건(새로 취득한 18학점 이상 등)이 붙으니 접수 전에 주관기관의 응시자격 자가진단을 이용해 확인하세요.</p>
     <div class="callout"><b>확인 링크:</b> <a href="https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q" target="_blank" rel="noopener noreferrer">큐넷 국가자격 종목별 상세정보</a> · <a href="/guide-engineer-eligibility">기사 응시자격 총정리</a></div>""").strip()
     else:
