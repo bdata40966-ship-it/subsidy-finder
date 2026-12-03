@@ -289,8 +289,8 @@ def main():
         {"cert": "전자기사", "prio": 1, "goals": ["major_corp", "mid_corp"], "note": "테스트 장비·하드웨어 제어 이해도를 증명하는 현행 기사"},
         {"cert": "품질경영기사", "prio": 1, "goals": ["mid_corp", "major_corp"], "note": "후공정 수율·신뢰성·QA 직무에서 가장 선호"},
         {"cert": "오픽(OPIc) / 토익스피킹", "prio": 1, "goals": ["major_corp", "mid_corp", "quick"], "note": "앰코·스태츠칩팩 등 외국계/대기업 서류 필수"},
-        {"cert": "반도체커스텀레이아웃산업기사", "prio": 2, "goals": ["major_corp", "mid_corp"], "note": "패키지·테스트 보드 설계와 레이아웃 이해도 보강"},
-        {"cert": "반도체설비보전기능사", "prio": 2, "goals": ["mid_corp", "quick"], "note": "테스트·본딩 장비 유지보수(PM) 직무에 바로 연결"},
+        {"cert": "반도체커스텀레이아웃산업기사", "prio": 2, "goals": ["major_corp", "mid_corp"], "note": "집적회로 레이아웃 설계·검증과 맞닿는 자격으로 설계 직무 이해도 보강"},
+        {"cert": "반도체설비보전기능사", "prio": 2, "goals": ["mid_corp", "quick"], "note": "반도체 장비 점검·보전 실무를 다루는 기능사 자격"},
         {"cert": "SQLD (SQL개발자)", "prio": 2, "goals": ["mid_corp", "major_corp", "quick"], "note": "공정/테스트 데이터 추출·수율 분석 실무 어필"},
         {"cert": "ADsP (데이터분석 준전문가)", "prio": 3, "goals": ["mid_corp", "quick"], "note": "3~4주 단기 · 공정 데이터 분석 역량 보강"},
     ]
