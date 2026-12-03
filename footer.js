@@ -20,6 +20,19 @@
       '.nav-group>summary:hover,.drawer-group>summary:hover{background:#F2F4F6}' +
       '.nav-group>summary:focus-visible,.drawer-group>summary:focus-visible{outline:2px solid #3182F6;outline-offset:-2px}' +
       '.nav-group-body,.drawer-group-body{display:flex;flex-direction:column;gap:8px;padding:2px 0 6px}' +
+      /* 맨 위 '홈' 줄: 다른 줄과 같은 모양으로 한 줄만 두고, 파란 강조는 쓰지 않습니다. */
+      '.nav-item.nav-home{padding-top:12px;padding-bottom:12px}' +
+      '.nav-item.nav-home[aria-current="page"]{background:none;color:var(--ink-2,#333D4B)}' +
+      '.nav-item.nav-home[aria-current="page"]:hover{background:var(--bg,#F2F4F6)}' +
+      /* 맨 아래 '소개 · 문의하기': 작은 두 칸으로 따로 둡니다. */
+      '.nav-sub,.drawer-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
+      '.nav-sub{margin-top:auto;padding-top:14px}' +
+      '.nav-sub+.nav-foot{margin-top:10px}' +
+      '.nav-sub .nav-item{justify-content:center;text-align:center;padding:11px 8px;font-size:14px;font-weight:700;color:#6B7684;background:var(--bg,#F2F4F6)}' +
+      '.nav-sub .nav-item:hover{background:#E5E8EB}' +
+      '.drawer-sub{margin-top:6px;padding-top:14px;border-top:1px solid #F2F4F6}' +
+      '.drawer-sub .drawer-item{justify-content:center;padding:11px 8px;font-size:14px;font-weight:700}' +
+      '.drawer-sub .drawer-item span:last-child{display:none}' +
       /* 묶음을 모두 펼치면 낮은 화면에서 메뉴가 잘릴 수 있어 스크롤되게 합니다. */
       '.nav-drawer,.drawer{overflow-y:auto;overscroll-behavior:contain}';
     document.head.appendChild(gs);

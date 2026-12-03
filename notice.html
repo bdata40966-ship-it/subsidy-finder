@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RMCE30HKHN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RMCE30HKHN');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>공지사항 — 10초컷</title>
+<meta name="description" content="10초컷의 서비스 변경, 방침 개정, 내용 정정 소식을 날짜순으로 알려 드립니다.">
+<meta name="robots" content="noindex,follow">
+<meta name="naver-site-verification" content="4a668fde5800d53f3c9af4f6eaf57ca4bc2584d5">
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<style>
+  :root{
+    --bg:#F4F6F9; --card:#FFFFFF; --ink:#191F28; --ink-2:#333D4B;
+    --sub:#6B7684; --muted:#8B95A1; --line:#E5E8EB; --line-2:#F2F4F6;
+    --blue:#3182F6; --blue-deep:#1B64DA; --blue-bg:#E8F3FF;
+    --radius:20px; --shadow:0 2px 14px rgba(17,24,39,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:-.02em}
+  .brand-mark{width:28px;height:28px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff}
+  .menu-btn{width:40px;height:40px;border:none;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0}
+  .menu-btn:hover{background:var(--line-2)}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(17,24,39,.42);z-index:90;opacity:0;transition:opacity .2s ease}
+  .drawer-backdrop.show{opacity:1}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);background:#fff;z-index:91;padding:18px 16px 24px;box-shadow:-12px 0 36px rgba(15,23,42,.12);transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+  .drawer.show{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line-2);margin-bottom:12px}
+  .drawer-title{font-size:15px;font-weight:800;color:var(--ink)}
+  .drawer-close{width:34px;height:34px;border-radius:10px;border:none;background:var(--line-2);color:var(--ink);font-size:16px;cursor:pointer}
+  .drawer-list{display:flex;flex-direction:column;gap:8px}
+  .drawer-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:14px;background:var(--line-2);color:var(--ink);font-size:14.5px;font-weight:800}
+  .drawer-item:hover,.drawer-item.active{background:var(--blue-bg);color:var(--blue-deep)}
+
+  .wrap{max-width:720px;width:100%;margin:0 auto;padding:20px 16px 32px;flex:1;display:flex;flex-direction:column}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow)}
+  h1{margin:0 0 10px;font-size:24px;line-height:1.3;letter-spacing:-.03em;font-weight:900}
+  .lead{margin:0 0 18px;font-size:15px;color:var(--sub)}
+  h2{margin:22px 0 10px;font-size:17px;font-weight:800;color:var(--ink)}
+  p{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}
+  .notice-list{margin:6px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .notice-item{padding:18px 2px;border-bottom:1px solid var(--line-2)}
+  .notice-item:last-child{border-bottom:0;padding-bottom:4px}
+  .notice-meta{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .notice-tag{font-size:11.5px;font-weight:800;color:var(--blue-deep);background:var(--blue-bg);border-radius:999px;padding:3px 9px;line-height:1.3}
+  .notice-date{font-size:12px;font-weight:600;color:var(--muted)}
+  .notice-item h2{margin:0 0 6px;font-size:16px;line-height:1.45;letter-spacing:-.02em}
+  .notice-item p{margin:0;font-size:14px;line-height:1.7}
+  .notice-item p+p{margin-top:6px}
+  .notice-item h2,.notice-item p,.notice-end,.lead{word-break:keep-all;overflow-wrap:break-word}
+  .notice-item a{color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px}
+  .notice-end{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--sub)}
+  .notice-end a{color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px}
+  .site-footer{margin:auto 2px 10px;padding:24px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:12.5px;color:var(--sub)}
+  .footer-links a:hover{color:var(--ink);text-decoration:underline}
+  .footer-copy{margin:0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#fff"/></svg></span>
+      <span>10초컷</span>
+    </a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="전체 메뉴 열기">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="전체 메뉴">
+  <div class="drawer-head">
+    <span class="drawer-title">10초컷 메뉴</span>
+    <button class="drawer-close" type="button" id="drawerClose" aria-label="닫기">✕</button>
+  </div>
+  <nav class="drawer-list">
+    <a class="drawer-item" href="/"><span>홈</span><span>›</span></a>
+    <details class="drawer-group" data-group="money">
+      <summary>받을 수 있는 돈</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/subsidy"><span>내 지원금 찾기</span><span>›</span></a>
+        <a class="drawer-item" href="/unemployment"><span>실업급여 계산기</span><span>›</span></a>
+        <a class="drawer-item" href="/severance"><span>퇴직금 계산기</span><span>›</span></a>
+        <a class="drawer-item" href="/rent-tax"><span>월세 세액공제 계산기</span><span>›</span></a>
+      </div>
+    </details>
+    <details class="drawer-group" data-group="job">
+      <summary>취업 준비</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/cert"><span>직무별 자격증</span><span>›</span></a>
+      </div>
+    </details>
+    <details class="drawer-group" open data-group="board">
+      <summary>게시판</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/guide"><span>핵심 가이드</span><span>›</span></a>
+        <a class="drawer-item active" href="/notice"><span>공지사항</span><span>›</span></a>
+      </div>
+    </details>
+    <div class="drawer-sub">
+      <a class="drawer-item" href="/about"><span>소개</span><span>›</span></a>
+      <a class="drawer-item" href="/contact"><span>문의하기</span><span>›</span></a>
+    </div>
+  </nav>
+</aside>
+
+<main class="wrap">
+  <article class="card">
+    <h1>공지사항</h1>
+    <p class="lead">서비스 변경, 방침 개정, 내용 정정 소식을 날짜순으로 알려 드립니다.</p>
+    <ul class="notice-list">
+      <li class="notice-item">
+        <div class="notice-meta"><span class="notice-tag">개선</span><time class="notice-date" datetime="2026-12-04">2026.12.04</time></div>
+        <h2>메뉴와 홈 화면을 정리했습니다</h2>
+        <p>메뉴를 '받을 수 있는 돈'(내 지원금 찾기, 실업급여·퇴직금·월세 세액공제 계산기), '취업 준비'(직무별 자격증), '게시판'(핵심 가이드, 공지사항)으로 나누고 접고 펼 수 있게 했습니다. 홈 화면도 같은 기준으로 정리했습니다.</p>
+        <p>실업급여·퇴직금·월세 세액공제 계산기의 '계산 근거와 법령' 설명은 기본으로 접어 두었습니다. 눌러서 펼치면 기존 내용을 그대로 볼 수 있습니다.</p>
+        <p>이 공지사항 페이지를 새로 열었습니다.</p>
+      </li>
+      <li class="notice-item">
+        <div class="notice-meta"><span class="notice-tag">개정</span><time class="notice-date" datetime="2026-12-03">2026.12.03</time></div>
+        <h2>개인정보처리방침을 개정했습니다</h2>
+        <p>방문 통계(Google Analytics 4)로 수집되는 항목과 광고 관련 거부 방법 안내를 보강했습니다. 자세한 내용은 <a href="/privacy">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
+      </li>
+      <li class="notice-item">
+        <div class="notice-meta"><span class="notice-tag">추가</span><time class="notice-date" datetime="2026-12-03">2026.12.03</time></div>
+        <h2>핵심 가이드 2편을 추가했습니다</h2>
+        <p><a href="/guide-annual-leave">연차 발생 기준 총정리</a>와 <a href="/guide-minimum-wage">2027 최저임금 총정리</a>를 추가했습니다. 전체 목록은 <a href="/guide">핵심 가이드</a>에서 볼 수 있습니다.</p>
+      </li>
+      <li class="notice-item">
+        <div class="notice-meta"><span class="notice-tag">추가</span><time class="notice-date" datetime="2026-12-02">2026.12.02</time></div>
+        <h2>직무별 자격증 상세 페이지와 추천 기준을 열었습니다</h2>
+        <p>자격증 상세 페이지 63개를 공개하고, 추천 단계의 근거와 편집 기준을 설명한 <a href="/method">자격증 추천 기준</a> 페이지를 함께 열었습니다.</p>
+      </li>
+      <li class="notice-item">
+        <div class="notice-meta"><span class="notice-tag">추가</span><time class="notice-date" datetime="2026-12-02">2026.12.02</time></div>
+        <h2>내 지원금 찾기를 온통청년 공공데이터와 연결했습니다</h2>
+        <p>나이·지역·상태를 고르면 온통청년(youthcenter.go.kr)의 청년 지원 공공데이터를 실시간으로 불러와 보여 줍니다. 신청 자격과 기간은 반드시 공고 원문에서 다시 확인해 주세요.</p>
+      </li>
+      <li class="notice-item">
+        <div class="notice-meta"><span class="notice-tag">갱신</span><time class="notice-date" datetime="2026-12-02">2026.12.02</time></div>
+        <h2>핵심 가이드 5편을 2026년 공식 자료 기준으로 갱신했습니다</h2>
+        <p><a href="/guide-engineer-eligibility">기사 응시자격</a>, <a href="/guide-youth-rent">청년월세 지원</a>, <a href="/guide-toeic-opic-toss">토익·오픽·토스 등급표</a>, <a href="/guide-naeilbaeum-univ">국민내일배움카드</a>, <a href="/guide-rent-tax-deduction">월세 세액공제</a> 가이드를 각 분야의 공식 자료와 2026년 기준으로 다시 맞췄습니다.</p>
+      </li>
+      <li class="notice-item">
+        <div class="notice-meta"><span class="notice-tag">시작</span><time class="notice-date" datetime="2026-12-01">2026.12.01</time></div>
+        <h2>10초컷을 시작했습니다</h2>
+        <p>실업급여·퇴직금·월세 세액공제 계산기, 직무별 자격증 추천, 핵심 가이드로 문을 열었습니다.</p>
+      </li>
+    </ul>
+    <p class="notice-end">계산기나 가이드의 내용을 바로잡은 경우에는 이곳에 날짜와 함께 남기겠습니다. 틀린 내용을 발견하셨다면 <a href="/contact">문의하기</a>로 알려 주세요.</p>
+  </article>
+
+  <footer data-shared-footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 정보">
+      <a href="/about">소개</a>
+      <span>·</span>
+      <a href="/privacy">개인정보처리방침</a>
+      <span>·</span>
+      <a href="/terms">이용약관</a>
+      <span>·</span>
+      <a href="/contact">문의하기</a>
+    </nav>
+    <p class="footer-copy">10초컷 · 입력한 조건은 브라우저 안에서 처리돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함). 방문 통계(GA4)와 광고는 별도로 쓰일 수 있어요.</p>
+  </footer>
+</main>
+<script>
+(function(){
+  const btn=document.getElementById('menuBtn'),bg=document.getElementById('drawerBackdrop'),dr=document.getElementById('drawer'),cl=document.getElementById('drawerClose');
+  function openD(){bg.hidden=false;dr.hidden=false;requestAnimationFrame(()=>{bg.classList.add('show');dr.classList.add('show');});}
+  function closeD(){bg.classList.remove('show');dr.classList.remove('show');setTimeout(()=>{bg.hidden=true;dr.hidden=true;},220);}
+  btn.addEventListener('click',openD);bg.addEventListener('click',closeD);cl.addEventListener('click',closeD);
+})();
+</script>
+  <script src="/footer.js" defer></script>
+</body>
+</html>

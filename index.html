@@ -1407,8 +1407,8 @@
       <h2 id="navDrawerTitle">메뉴</h2>
       <button class="nav-close" type="button" id="closeMenuBtn" aria-label="메뉴 닫기">✕</button>
     </div>
-    <a class="nav-item" href="/" data-main-tab="home" aria-current="page" id="mainTabHome">
-      <span>10초컷 홈<span class="ndesc">모든 10초 조회 도구 한눈에 보기</span></span>
+    <a class="nav-item nav-home" href="/" data-main-tab="home" aria-current="page" id="mainTabHome">
+      <span>홈</span>
     </a>
     <details class="nav-group" data-group="money">
       <summary>받을 수 있는 돈</summary>
@@ -1435,15 +1435,21 @@
         </a>
       </div>
     </details>
-    <a class="nav-item" href="/guide" data-main-tab="guide" id="mainTabGuide">
-      <span>핵심 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
-    </a>
-    <a class="nav-item" href="/about">
-      <span>소개<span class="ndesc">10초컷 서비스 소개 및 편집 기준</span></span>
-    </a>
-    <a class="nav-item" href="/contact">
-      <span>문의하기<span class="ndesc">오류 제보 · 개선 제안</span></span>
-    </a>
+    <details class="nav-group" data-group="board">
+      <summary>게시판</summary>
+      <div class="nav-group-body">
+        <a class="nav-item" href="/guide" data-main-tab="guide" id="mainTabGuide">
+          <span>핵심 가이드<span class="ndesc">중위소득 · 응시자격 · 지원금 비교</span></span>
+        </a>
+        <a class="nav-item" href="/notice">
+          <span>공지사항<span class="ndesc">업데이트 · 개정 · 정정 안내</span></span>
+        </a>
+      </div>
+    </details>
+    <div class="nav-sub">
+      <a class="nav-item" href="/about"><span>소개</span></a>
+      <a class="nav-item" href="/contact"><span>문의하기</span></a>
+    </div>
     <div class="nav-foot">
       나이·상태·소득 구간은 서버로 보내지 않고, 선택한 시·도만 정책 조회 요청에 포함돼요(저장하지 않아요).<br>단, 방문 통계(GA4)와 광고는 별도로 쓰일 수 있어요.
     </div>
