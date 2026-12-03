@@ -164,6 +164,10 @@
   .age-input input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .age-input input::placeholder{color:var(--sub-2);font-weight:600}
   .age-input .unit{font-size:12.5px;font-weight:600;color:var(--sub)}
+  .age-input input{width:40px}
+  .field-hint{margin:6px 2px 0;font-size:12.5px;font-weight:600;color:var(--sub)}
+  .field-error{margin:6px 2px 0;font-size:12.5px;font-weight:700;color:var(--urgent)}
+  select.invalid{border-color:var(--urgent);box-shadow:0 0 0 3px rgba(240,68,82,.12)}
 
   .select-wrap{position:relative}
   .select-wrap::after{
@@ -889,17 +893,19 @@
         <button class="chip" type="button" data-band="19-34" aria-pressed="false">만 19~34세</button>
         <button class="chip" type="button" data-band="35-49" aria-pressed="false">만 35~49세</button>
         <button class="chip" type="button" data-band="50-" aria-pressed="false">만 50세 이상</button>
+        <label class="age-input" id="ageInputWrap"><span class="pre">직접 입력 만</span><input id="ageInput" type="number" inputmode="numeric" min="15" max="99" placeholder="27" aria-label="만 나이 직접 입력"><span class="unit">세</span></label>
       </div>
+      <p class="field-hint" id="ageHint" hidden>만 15~99세 사이 숫자로 입력해 주세요.</p>
     </div>
 
     <!-- 2. 지역 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">3</span><h2>거주 지역</h2>
+        <span class="fnum">3</span><h2>거주 지역</h2><span class="hint">꼭 골라 주세요</span>
       </div>
       <div class="select-wrap">
-        <select id="regionSelect" aria-label="거주 지역">
-          <option value="">전체</option>
+        <select id="regionSelect" aria-label="거주 지역" aria-describedby="regionError">
+          <option value="">지역을 선택하세요</option>
           <option value="서울">서울</option>
           <option value="경기">경기</option>
           <option value="인천">인천</option>
@@ -919,6 +925,7 @@
           <option value="제주">제주</option>
         </select>
       </div>
+      <p class="field-error" id="regionError" role="alert" hidden>지역을 먼저 골라 주세요. 지역에 따라 신청할 수 있는 지원금이 달라요.</p>
       <div class="select-wrap" id="sigunguWrap" hidden>
         <select id="sigunguSelect" aria-label="시·군·구"></select>
       </div>
@@ -1800,6 +1807,10 @@ const NON_INDIVIDUAL_RULES = [
  *  '유연근무제 장려금(사업주 지원)', '유연근무 확대 등 일가정 양립 기업 환경 조성') */
 const HARD_EMPLOYER_RE = /(?:강소기업|유망기업|우수기업)\s*(?:육성|선정|인증)|\(\s*사업주[^)]*\)|사업주\s*(?:지원|대상)|(?:일생활|일가정|일·가정)\s*(?:균형|양립)[^\n]{0,16}(?:기업|제도\s*확대|환경\s*조성)|산단\s*행복일터/;
 /* 제목이 참여자가 듣고 참여하는 프로그램이면, 본문의 '시설 운영' 같은 낱말만으로 빼지 않습니다. (예: '첨단산업 인재양성 부트캠프') */
+/* 창업기업 모집 공고라도 지원내용에 '사업화 자금 … N억원 … 지원'이 적혀 있으면 창업자가 받는 지원금으로 봅니다.
+ * (실데이터 원문 확인 2026-12-03, R9-4: '2026년도 초기창업패키지(일반형) 창업기업 모집'(평균 0.5억원·최대 1억원),
+ *  '2026년 창업도약패키지(일반형) 창업기업 모집'(평균 1.2억원 내외·최대 2억원) — 제목의 '기업 모집'이 기업·단체 지원 규칙에 걸리던 것) */
+const STARTUP_FUND_RE = /사업화\s*자금[^\n]{0,40}\d[\d,.]*\s*(?:억|천만|만)\s*원[^\n]{0,30}지원/;
 const PROGRAM_TITLE_RE = /(?:부트캠프|아카데미|캠프|교육과정|직무교육|훈련|인턴십|인턴|멘토링|실습|연수)/;
 /* 본문에 '직업상담·취업알선·직업교육훈련 서비스를 제공/이용할 수 있다'고 적혀 있으면 구직자가 직접 이용하는 서비스입니다.
  * 본문에 '기업 인건비 지원'이나 '상담센터 운영' 같은 낱말이 함께 있어도 이 문구가 있으면 운영·모집으로 빼지 않습니다.
@@ -1858,6 +1869,7 @@ function isIndividualBenefit(item) {
   if (!strongForHit && RESCUABLE_OPERATION.indexOf(titleHit) !== -1 && INDIVIDUAL_BENEFIT_RE.test(sprt) && AMOUNT_IN_TEXT_RE.test(sprt)) {
     strongForHit = true;
   }
+  if (!strongForHit && titleHit === '기업·단체 지원' && /창업/.test(title) && STARTUP_FUND_RE.test(sprt)) strongForHit = true;
   // 기업·사업주 대상이 분명한 제목은 먼저 걸러냅니다.
   if (HARD_EMPLOYER_RE.test(title)) return { ok: false, reason: titleHit || '기업·사업주 대상', ambiguous: false };
   // 지원내용이 기업 인건비 지원·제공기관 선정이면 청년이 직접 받는 혜택이 아니라 운영·모집 쪽으로 보냅니다.
@@ -3101,6 +3113,13 @@ function syncChips() {
     b.setAttribute('aria-pressed', String(state.income === b.dataset.income));
   });
   $('#regionSelect').value = state.region;
+  const ageInp = $('#ageInput');
+  if (ageInp) {
+    // 입력 중에는 값을 덮어쓰지 않습니다(두 자리를 치는 도중 한 자리가 지워지는 것을 막음).
+    if (document.activeElement !== ageInp) ageInp.value = state.ageExact != null ? String(state.ageExact) : '';
+    const ageWrap = $('#ageInputWrap');
+    if (ageWrap) ageWrap.classList.toggle('on', state.ageExact != null);
+  }
   renderSigunguOptions();
   $$('.sort-chip').forEach(function (b) {
     b.setAttribute('aria-pressed', String(state.sort === b.dataset.sort));
@@ -3174,6 +3193,24 @@ function runSearch(shouldScroll) {
   }
 }
 
+function requireRegion() {
+  const sel = $('#regionSelect');
+  const err = $('#regionError');
+  if (err) err.hidden = false;
+  if (sel) {
+    sel.classList.add('invalid');
+    sel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    sel.focus({ preventScroll: true });
+  }
+}
+
+function clearRegionError() {
+  const sel = $('#regionSelect');
+  const err = $('#regionError');
+  if (err) err.hidden = true;
+  if (sel) sel.classList.remove('invalid');
+}
+
 function onConditionChange() {
   state.shown = PAGE_SIZE;
   if (state.hasSearched) state.needsRefresh = true;
@@ -3189,13 +3226,34 @@ function bindEvents() {
       const on = state.ageBand === band;
       state.ageBand = on ? null : band;
       state.ageExact = null;
+      const ageInpEl = $('#ageInput'); if (ageInpEl) ageInpEl.value = '';
+      const ageHintEl = $('#ageHint'); if (ageHintEl) ageHintEl.hidden = true;
       onConditionChange();
     });
+  });
+
+  // 만 나이 직접 입력 (15~99세). 숫자를 넣으면 구간 선택은 풀리고, 정확한 나이로 걸러냅니다.
+  const ageInputEl = $('#ageInput');
+  if (ageInputEl) ageInputEl.addEventListener('input', function () {
+    const raw = ageInputEl.value.trim();
+    const n = parseInt(raw, 10);
+    const valid = raw !== '' && /^\d{1,2}$/.test(raw) && n >= 15 && n <= 99;
+    const hint = $('#ageHint');
+    if (valid) {
+      state.ageExact = n; state.ageBand = null;
+      if (hint) hint.hidden = true;
+    } else {
+      state.ageExact = null;
+      // 한 자리를 치는 중(예: 2)에는 경고하지 않고, 두 자리가 되었는데 범위 밖이거나 숫자가 아닐 때만 알립니다.
+      if (hint) hint.hidden = !(raw !== '' && (raw.length >= 2 || !/^\d$/.test(raw)));
+    }
+    onConditionChange();
   });
 
   // 지역 (시·도를 바꾸면 시·군·구 선택은 초기화)
   $('#regionSelect').addEventListener('change', function (e) {
     state.region = e.target.value;
+    if (state.region) clearRegionError();
     state.sigungu = '';
     if (!state.region) state.localOnly = false;   // 지역을 '전체'로 바꾸면 '내 지역만'도 꺼집니다.
     state.shown = PAGE_SIZE;
@@ -3293,6 +3351,8 @@ function bindEvents() {
   $('#searchBtn').addEventListener('click', function () {
     if (!SUBSIDY_ENABLED) return;
     if (!state.hasSearched || state.needsRefresh) {
+      // 지역을 고르지 않으면 전국 모든 지역 공고가 섞여 나오므로, 지역을 먼저 고르게 합니다.
+      if (!state.region) { requireRegion(); return; }
       prepareSearch(true);
     } else {
       copyResultLink();
