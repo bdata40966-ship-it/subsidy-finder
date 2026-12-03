@@ -359,10 +359,17 @@ def internal_link_block(mid):
     </div>"""
 
 
+# 기사·산업기사·기능사(큐넷 응시자격 규정이 적용되는 종목). 그 밖의 민간·공인·전문자격은 종목 공식 안내를 따른다.
+TECH_EDU = ("engineer", "engineer-no-major", "industrial", "craft")
+
+
 # ---------------------------------------------------------------- 자격증 페이지
 def cert_faq(name, c):
     q1 = f"{name} 응시자격은 어떻게 되나요?"
-    a1 = f"{c['eligibility']} 세부 기준(학점 이수·경력 인정 범위)은 주관기관 공지에서 확인해야 합니다."
+    if c.get("eduRule") in TECH_EDU:
+        a1 = f"{c['eligibility']} 세부 기준(학점 이수·경력 인정 범위)은 주관기관 공지에서 확인해야 합니다."
+    else:
+        a1 = f"{c['eligibility']}. 접수 전에 {c.get('scheduleSite') or '주관기관'} 공식 안내에서 다시 확인하세요."
     r = R.rate_parts(name)
     if r:
         q2 = f"{name} 합격률은 어느 정도인가요?"
@@ -431,7 +438,8 @@ def rate_table_html(name):
         warn = "" if shown else (
             f"\n      <div class=\"callout warn\"><b>표본이 적습니다.</b> 응시자 수가 {R.MIN_SAMPLE}명 미만이라 "
             "합격률 수치를 표시하지 않습니다. 응시 인원이 적으면 한두 명 차이로 합격률이 크게 흔들리기 때문입니다.</div>")
-        return f"""<p><b>{esc(r['tag'])} 기준</b>입니다. 단일 시험으로 합격이 결정되는 종목이라 필기·실기 구분이 없습니다. 회차별 난이도 차이가 있어 절대적인 수치로 보기는 어렵습니다.</p>
+        _lead = (DATA["certs"][name].get("stats") or {}).get("leadNote") or "단일 시험으로 합격이 결정되는 종목이라 필기·실기 구분이 없습니다."
+        return f"""<p><b>{esc(r['tag'])} 기준</b>입니다. {esc(_lead)} 회차별 난이도 차이가 있어 절대적인 수치로 보기는 어렵습니다.</p>
       <div class="table-wrap"><table>
         <caption class="sr-only">{esc(name)} 합격률</caption>
         <thead><tr><th scope="col">구분</th><th scope="col">응시자 수</th><th scope="col">합격률</th></tr></thead>
@@ -556,6 +564,13 @@ def cert_page(name, c):
 
     note = f'<div class="callout">※ {esc(c["note"])}</div>' if c.get("note") else ""
     fee_row = R.fee_detail(c) or "공식 금액 미확인"
+    if c.get("eduRule") in TECH_EDU:
+        elig_extra = (""" <p>국가기술자격은 등급(기사·산업기사·기능사)마다 학력·경력 인정 기준이 다르고, 같은 등급이라도 종목별로 관련학과 범위가 다릅니다. 학점은행제 학점으로 응시자격을 만드는 경우에는 별도 요건(새로 취득한 18학점 이상 등)이 붙으니 접수 전에 주관기관의 응시자격 자가진단을 이용해 확인하세요.</p>
+    <div class="callout"><b>확인 링크:</b> <a href="https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q" target="_blank" rel="noopener noreferrer">큐넷 국가자격 종목별 상세정보</a> · <a href="/guide-engineer-eligibility">기사 응시자격 총정리</a></div>""").strip()
+    else:
+        _site_url = c.get("scheduleUrl") or c["url"]
+        elig_extra = (f'<div class="callout"><b>확인 링크:</b> 응시자격과 접수 방법은 <a href="{esc(_site_url)}" target="_blank" rel="noopener noreferrer">'
+                      f'{esc(c.get("scheduleSite") or "주관기관")} 공식 안내</a>에서 확인하세요.</div>')
     short_prep = R.prep_weeks_text(name) or c["prep"]
 
     return head(title, desc, url, [
@@ -605,8 +620,7 @@ def cert_page(name, c):
 
     <h2>응시자격</h2>
     <p>{esc(c['eligibility'])}</p>
-    <p>국가기술자격은 등급(기사·산업기사·기능사)마다 학력·경력 인정 기준이 다르고, 같은 등급이라도 종목별로 관련학과 범위가 다릅니다. 학점은행제 학점으로 응시자격을 만드는 경우에는 별도 요건(새로 취득한 18학점 이상 등)이 붙으니 접수 전에 주관기관의 응시자격 자가진단을 이용해 확인하세요.</p>
-    <div class="callout"><b>확인 링크:</b> <a href="https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q" target="_blank" rel="noopener noreferrer">큐넷 국가자격 종목별 상세정보</a> · <a href="/guide-engineer-eligibility">기사 응시자격 총정리</a></div>
+    {elig_extra}
 
     <h2>합격률</h2>
     {rate_html}
