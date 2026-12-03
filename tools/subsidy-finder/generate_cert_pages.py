@@ -51,6 +51,25 @@ if os.path.exists(_BODY_PATH):
     with open(_BODY_PATH, encoding="utf-8") as _f:
         CERT_BODY = {k: v for k, v in json.load(_f).items() if not k.startswith("_")}
 
+# 법령 요건·전국 채용공고 통계: /method 에 이미 공개된 근거(ranking_evidence.json)를 해당 자격증 페이지에도 보여 줍니다.
+# legalNote·source·nationalUsage 의 공개된 필드만 씁니다(편집용 note 필드는 쓰지 않음).
+_EVID_PATH = os.path.join(HERE, "ranking_evidence.json")
+LEGAL_BY_CERT = {}      # slug -> [{"note":..., "source":...}]  (같은 출처 조항은 한 번만)
+NATIONAL_META = {}
+NATIONAL_BY_CERT = {}   # slug -> {"rank","count","share"}
+if os.path.exists(_EVID_PATH):
+    with open(_EVID_PATH, encoding="utf-8") as _f:
+        _EVID = json.load(_f)
+    for _e in _EVID.get("entries", []):
+        if not _e.get("legalRequirement") or not _e.get("legalNote") or not _e.get("source"):
+            continue
+        _lst = LEGAL_BY_CERT.setdefault(_e["certId"], [])
+        if _e["source"] not in [x["source"] for x in _lst]:
+            _lst.append({"note": _e["legalNote"], "source": _e["source"]})
+    _NU = _EVID.get("nationalUsage") or {}
+    NATIONAL_META = {k: v for k, v in _NU.items() if k != "certs"}
+    NATIONAL_BY_CERT = {x["certId"]: x for x in _NU.get("certs", [])}
+
 DATA = R.DATA
 MAJORS = DATA["majors"]
 CERTS = DATA["certs"]
@@ -102,6 +121,14 @@ PRIO_LABEL = {1: "핵심 추천", 2: "직무 스펙 추천", 3: "가산점·참�
 
 def esc(s):
     return html.escape(str(s), quote=True)
+
+
+def josa(word, with_final, without_final):
+    """받침 유무에 따라 조사를 고릅니다(한글이 아닌 글자로 끝나면 '은(는)'처럼 둘 다 적습니다)."""
+    ch = str(word).rstrip()[-1:]
+    if "가" <= ch <= "힣":
+        return with_final if (ord(ch) - 0xAC00) % 28 else without_final
+    return f"{with_final}({without_final})"
 
 
 CSS = """
@@ -355,7 +382,26 @@ def cert_faq(name, c):
     fee = R.fee_detail(c)
     a3 = (f"운영 방식은 '{c['schedule']}'이고, " + (f"응시료는 {fee}입니다. " if fee else "응시료는 확인하지 못해 표기하지 않았습니다. ")
           + f"정확한 접수 기간과 시험일은 {c['issuer']} 공식 일정에서 확인해야 하며, 접수 인원·지역에 따라 조기 마감될 수 있습니다.")
-    return [(q1, a1), (q2, a2), (q3, a3)]
+    faqs = [(q1, a1), (q2, a2), (q3, a3)]
+    slug = c["slug"]
+    legal = LEGAL_BY_CERT.get(slug)
+    if legal:
+        faqs.append((
+            f"{name}{josa(name, '은', '는')} 법령에서 요구하는 자리가 있나요?",
+            "법령이 특정 자격자를 두도록 정한 자리 중 이 자격증이 포함된 것을 조항까지 확인했습니다: "
+            + " / ".join(x["note"] for x in legal)
+            + ". 다만 자격증만으로 해당 자리에 바로 배치되는 것은 아니고, 사업장 규모·업종과 실무경력 같은 별도 요건이 붙을 수 있어 "
+            "최신 조문은 국가법령정보센터에서 확인해야 합니다.",
+        ))
+    nat = NATIONAL_BY_CERT.get(slug)
+    if nat and NATIONAL_META:
+        faqs.append((
+            f"{name}{josa(name, '을', '를')} 적은 채용공고는 얼마나 되나요?",
+            f"고용노동부·한국산업인력공단이 {NATIONAL_META['publishedAt']} 발표한 「채용시장에서의 국가기술자격 활용도」에서 "
+            f"{NATIONAL_META['period']}년 고용24 공고 기준 {nat['count']:,}건(자격을 요건·우대로 적은 공고 중 {nat['share'] * 100:.1f}%)으로 "
+            f"발표 자료 TOP20 중 {nat['rank']}위였습니다. 전국·전 업종 합계이고 해당 연도 공고 기준이라 지금 지원하려는 직무의 요구와는 다를 수 있습니다.",
+        ))
+    return faqs
 
 
 def rate_table_html(name):
@@ -421,6 +467,32 @@ def body_block(c):
     )
     parts.append(f'<div class="callout"><b>본문 출처(확인일 {TODAY}):</b> {links}</div>')
     return "\n\n    " + "\n    ".join(parts)
+
+
+def evidence_block(name, c):
+    """법령 요건(조항·출처·확인 시점)과 전국 채용공고 통계. 해당 자료가 있는 종목에만 붙습니다."""
+    slug = c["slug"]
+    out = []
+    legal = LEGAL_BY_CERT.get(slug)
+    if legal:
+        items = "\n".join(
+            f'      <li>{esc(x["note"])}<span class="row-note">출처: {esc(x["source"])}</span></li>' for x in legal
+        )
+        out.append(f"""<h2>법령에서 이 자격증을 요구하는 곳</h2>
+    <p>법령이 특정 자격을 가진 사람을 두도록 정한 자리 가운데 이 자격증이 포함된 것을, 조항까지 확인한 것만 적었습니다.</p>
+    <ul>
+{items}
+    </ul>
+    <div class="callout warn"><b>자격증만으로 바로 배치되는 것은 아닙니다.</b> 사업장 규모·업종, 자격 취득 후 실무경력 같은 별도 요건에 따라 적용이 달라질 수 있어요. 최신 조문은 <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>에서 확인해 주세요. 이 표시를 붙이는 기준은 <a href="/method">추천 기준</a>에 정리해 두었습니다.</div>""")
+    nat = NATIONAL_BY_CERT.get(slug)
+    if nat and NATIONAL_META:
+        m = NATIONAL_META
+        out.append(f"""<h2>전국 채용공고에서의 비중(참고)</h2>
+    <p>고용노동부·한국산업인력공단이 {esc(m['publishedAt'])} 발표한 「채용시장에서의 국가기술자격 활용도」에 따르면, {esc(m['period'])}년 고용24 전체 채용공고 {m['populationPostings']:,}건 가운데 국가기술자격을 채용요건·우대로 적은 공고는 {m['certifiedPostings']:,}건입니다. 이 자격증이 적힌 공고는 <b>{nat['count']:,}건</b>(그 {m['certifiedPostings']:,}건 중 {nat['share'] * 100:.1f}%)으로, 발표 자료 TOP20 안에서 {nat['rank']}위입니다.</p>
+    <div class="callout">전국·전 업종 합계라서 지원하려는 직무에서 이 자격증이 얼마나 필요한지와는 다를 수 있습니다. 지원할 회사의 공고를 함께 확인하세요. 출처: <a href="{esc(m['url'])}" target="_blank" rel="noopener noreferrer">고용노동부·한국산업인력공단 보도자료</a>({esc(m['publishedAt'])})</div>""")
+    if not out:
+        return ""
+    return "\n\n    " + "\n\n    ".join(out)
 
 
 def cert_page(name, c):
@@ -530,7 +602,7 @@ def cert_page(name, c):
     <p><b>응시료:</b> {esc(fee_row)}{f' · 출처: {esc(c["fee"]["src"])}' if c.get('fee') else ''}</p>
     <p><b>운영 방식:</b> {esc(c['schedule'])}. 정확한 접수 기간·시험일은 해마다 공고되므로 공식 일정에서 확인하는 게 가장 정확합니다. 접수 첫날 오전에 몰리니 회원가입과 결제 수단을 미리 준비해 두세요.</p>
     <p><a class="cta-btn" href="{esc(c.get('scheduleUrl') or c['url'])}" target="_blank" rel="noopener noreferrer">{esc(c.get('scheduleSite', 'Q-Net'))}에서 일정 확인 ↗</a></p>
-    {note}{body_block(c)}
+    {note}{body_block(c)}{evidence_block(name, c)}
 
     {majors_section}
 
