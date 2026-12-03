@@ -109,9 +109,10 @@ with sync_playwright() as pw:
     cv2 = page.locator('#policyList .card.policy', has_text='연령 무관 생활안정 쿠폰').first.inner_text()
     check('신청할 수 있어요' not in cv2 and '나이 요건이 비어' not in cv2, '0~99·N: 나이 제한 없음으로 처리')
     cv3 = page.locator('#policyList .card.policy', has_text='지역 생활지원 상품권').first.inner_text()
-    check('나이 요건이 비어 있어요' in cv3, '제한 여부 Y이고 나이 숫자 0/0: 나이 요건 비어 있음 안내')
+    check('온통청년에는 나이 제한 없음으로 등록돼 있어요' in cv3 and '나이 요건이 비어' not in cv3 and '나이 확인 필요' in cv3,
+          '제한 여부 Y이고 0/0(R10-2: 상세 화면 연령 \'제한없음\'): 등록 사실만 알리고 나이 확인 필요로 둠')
     cv4 = page.locator('#policyList .card.policy', has_text='청년 문화생활 지원금').first.inner_text()
-    check('나이 요건이 비어 있어요' in cv4, '제한 여부 N이고 0/0: Y와 똑같이 나이 요건 비어 있음 안내(Y/N 뜻은 공식 명세에 없어 판단에 쓰지 않음)')
+    check('나이 요건이 비어 있어요' in cv4 and '나이 제한 없음으로 등록' not in cv4, '제한 여부 N이고 0/0(상세 화면 \'만 0세~만 0세\'): 나이 요건 비어 있음 안내')
     far = page.locator('#policyList .card.policy', has_text='청년도약 인재양성 부트캠프').first
     ft = far.inner_text().replace('\n', ' | ')
     print('FAR454', ft[:260])
@@ -264,6 +265,62 @@ with sync_playwright() as pw:
     p2.click('#retryLoad'); p2.wait_for_selector('#policyList .card.policy', timeout=8000)
     check(p2.locator('#loadErrorNotice').is_hidden() and p2.locator('#policyList .card.policy').count() > 0, '다시 불러오기 → 정상 목록')
     ctx2.close()
+
+    # ---------- 6b) 느린 응답: 지역을 고르면 미리 받기 · 5초 넘으면 안내 · 끝내 안 오면 오류 안내
+    ctx3 = br.new_context(viewport={'width': 800, 'height': 900}, timezone_id='Asia/Seoul', locale='ko-KR')
+    p5 = ctx3.new_page()
+    held = []
+    reqs = []
+    def hold(route):
+        reqs.append(route.request.url)
+        held.append(route)
+    p5.route('**/api/policies*', hold)
+    p5.goto(BASE + '/subsidy'); p5.wait_for_timeout(500)
+    n0 = len(reqs)
+    p5.select_option('#regionSelect', '제주'); p5.wait_for_timeout(500)
+    check(len(reqs) > n0 and 'region=' in reqs[-1], f'지역을 고르면 그 지역 목록을 미리 받기 시작 ({reqs[-1][-40:] if reqs else "-"})')
+    p5.click('[data-band="19-34"]'); p5.click('#searchBtn'); p5.wait_for_timeout(600)
+    check(p5.locator('#searchBtn').inner_text().startswith('불러오는 중') and p5.locator('#searchBtn').is_disabled(), '받는 중에는 버튼이 \'불러오는 중…\'이고 눌리지 않음')
+    check(len(reqs) == n0 + 1, f'미리 받던 요청을 그대로 기다림(요청이 늘지 않음: {len(reqs) - n0}건)')
+    p5.wait_for_timeout(5200)
+    check('잠시만 기다려' in p5.locator('#searchBtn').inner_text(), '5초가 지나면 버튼 문구가 \'잠시만 기다려 주세요\'로 바뀜')
+    # 응답을 지금 내려 주면 결과가 열리고 버튼 문구가 돌아옴
+    for r in held: r.fulfill(status=200, content_type='application/json; charset=utf-8', body=MOCK)
+    held.clear()
+    p5.wait_for_selector('#policyList .card.policy', timeout=8000)
+    p5.wait_for_timeout(200)
+    check(p5.locator('#searchBtn').inner_text() != '' and '불러오는 중' not in p5.locator('#searchBtn').inner_text() and p5.locator('#searchBtn').is_enabled(),
+          '응답이 오면 결과가 열리고 버튼이 원래대로 돌아옴')
+    # 이미 받은 지역을 다시 고르면 요청이 늘지 않음
+    nreq = len(reqs)
+    p5.select_option('#regionSelect', '서울'); p5.wait_for_timeout(400)
+    check(len(reqs) == nreq + 1, '다른 지역을 고르면 그 지역 요청이 새로 생김')
+    p5.select_option('#regionSelect', '제주'); p5.wait_for_timeout(400)
+    check(len(reqs) == nreq + 1, '이미 받은 지역으로 돌아오면 다시 받지 않음')
+    # 조건을 바꾼 뒤에는 '다시 조회'를 누르기 전까지 결과가 바뀌지 않음
+    for r in held: r.fulfill(status=200, content_type='application/json; charset=utf-8', body=MOCK)
+    held.clear()
+    p5.wait_for_timeout(600)
+    check('다시 조회' in p5.locator('#searchBtn').inner_text(), '다른 지역을 골랐을 땐 \'변경된 조건으로 다시 조회\'가 유지됨')
+    ctx3.close()
+
+    # 끝내 응답이 없으면(가짜 시계로 45초 경과) 오류 안내 + 다시 불러오기
+    ctx4 = br.new_context(viewport={'width': 800, 'height': 900}, timezone_id='Asia/Seoul', locale='ko-KR')
+    p6 = ctx4.new_page()
+    p6.clock.install()
+    stuck = []
+    p6.route('**/api/policies*', lambda route: stuck.append(route))   # 응답을 내려 주지 않고 붙들어 둠
+    p6.goto(BASE + '/subsidy'); p6.clock.run_for(500)
+    p6.select_option('#regionSelect', '경북'); p6.click('[data-band="19-34"]'); p6.click('#searchBtn'); p6.clock.run_for(1000)
+    check('불러오는 중' in p6.locator('#searchBtn').inner_text(), '응답이 없으면 불러오는 중 상태')
+    p6.clock.run_for(50000); p6.wait_for_timeout(300)
+    check(p6.locator('#loadErrorNotice').is_visible(), '45초 안에 응답이 없으면 오류 안내(다시 불러오기)가 열림')
+    check('불러오는 중' not in p6.locator('#searchBtn').inner_text() and p6.locator('#searchBtn').is_enabled(), '오류 안내가 열리면 버튼이 다시 눌림')
+    for r in stuck:
+        try: r.abort()
+        except Exception: pass
+    p6.unroute_all(behavior='ignoreErrors')
+    ctx4.close()
 
     # ---------- 7) 탭 이동 = 해당 페이지 이동
     p3 = ctx.new_page(); p3.route('**/api/policies*', handle)

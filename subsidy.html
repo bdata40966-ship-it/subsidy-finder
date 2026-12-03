@@ -2025,8 +2025,10 @@ function fitStatus(p) {
   if (p.specificTarget) notes.push('대상이 정해진 정책일 수 있어요(' + p.specificTarget + '). 공고에서 대상 요건을 확인하세요.');
   if (state.ageExact != null || state.ageBand) {
     checked++;
-    if (p.ageKnown === false) gaps.push('나이');
-    else ageNote = partialAgeNote(p);
+    if (p.ageKnown === false) {
+      if (p.ageFree) ageNote = '온통청년에는 나이 제한 없음으로 등록돼 있어요. 실제 대상 나이는 공고에서 확인하세요.';
+      else gaps.push('나이');
+    } else ageNote = partialAgeNote(p);
   }
   if (state.region) {
     checked++;
@@ -2270,6 +2272,13 @@ function apiValue(item, key) {
  * @param {object} filters { pageNum, pageSize, keyword, mclsfNm, zipCd } — 검색 조건(선택)
  * @returns {Promise<Array>} 카드 모델 배열
  */
+/** 정책 목록 요청 한 번에 기다리는 최대 시간(서버 함수 제한 60초보다 짧게) */
+const API_TIMEOUT_MS = 45000;
+/** 이 시간이 지나도 응답이 없으면 버튼 문구를 '잠시만 기다려 주세요'로 바꿉니다 */
+const SLOW_NOTICE_MS = 5000;
+/** 일부만 받은 응답을 다시 받아 볼지 정하는 기준: 첫 응답까지 이 시간 안에 왔을 때만 다시 받습니다 */
+const PARTIAL_RETRY_BUDGET_MS = 20000;
+
 async function fetchYouthPoliciesFromApi(apiKey, filters = {}) {
   const cfg = DATA_SOURCE_CONFIG;
   const viaProxy = Boolean(cfg.proxyUrl);
@@ -2289,10 +2298,20 @@ async function fetchYouthPoliciesFromApi(apiKey, filters = {}) {
   const base = cfg.proxyUrl || cfg.endpoint;
   const url = base + (base.includes('?') ? '&' : '?') + params.toString();
 
-  const res = await fetch(url, { headers: { Accept: 'application/json, application/xml' } });
-  if (!res.ok) throw new Error('온통청년 API 응답 오류 (HTTP ' + res.status + ')');
-
-  const raw = await res.text();
+  // 응답이 오래 걸리면 '불러오는 중…'에서 멈춘 것처럼 보이므로, 정해진 시간 안에 못 받으면 실패로 처리해 다시 불러오기를 보여 줍니다.
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, API_TIMEOUT_MS) : null;
+  let raw;
+  try {
+    const res = await fetch(url, { headers: { Accept: 'application/json, application/xml' }, signal: ctrl ? ctrl.signal : undefined });
+    if (!res.ok) throw new Error('온통청년 API 응답 오류 (HTTP ' + res.status + ')');
+    raw = await res.text();
+  } catch (err) {
+    if (err && err.name === 'AbortError') throw new Error('온통청년 API 응답이 ' + Math.round(API_TIMEOUT_MS / 1000) + '초 안에 오지 않았습니다.');
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
   const items = parseYouthPolicyPayload(raw);
   const list = items.map(normalizeApiPolicy).filter(Boolean);
   // 서버가 온통청년 페이지 일부를 못 받았을 때 pagging.partial 이 true 로 옵니다. 완전한 목록으로 착각해 저장하지 않게 표시해 둡니다.
@@ -2334,12 +2353,16 @@ function normalizeApiPolicy(item) {
   // 나이는 지원대상최소·최대연령(sprtTrgtMinAge·MaxAge) 숫자가 0보다 크면 연령 제한 여부 값(sprtTrgtAgeLmtYn)과 관계없이 씁니다.
   // 실데이터(2026-12-03, 2,344건, R9-5): 'N'이면서 나이 숫자가 있는 공고 1,130건·'Y'이면서 숫자가 있는 공고 454건·'Y'이고 0/0인 공고 714건·'N'이고 0/0인 공고 46건.
   // 'N' 공고의 숫자는 위원 모집 만 19~39세, 고교 취업연계 장려금 만 17~21세처럼 실제 제한과 맞아서, 'Y'일 때만 숫자를 쓰면 나이 조건이 무시됩니다.
-  // 공식 명세(data.go.kr 15143273)에는 이 필드의 Y/N 뜻이 적혀 있지 않습니다. 실데이터에서는 Y이면서 0/0인 공고가 714건, N이면서 0/0인 공고가 46건이라
-  // Y가 '제한 없음'을 뜻할 가능성이 있지만 근거 자료가 없어서, 제한 여부 값은 판단에 쓰지 않습니다.
-  // 나이 숫자가 둘 다 0이면 Y·N과 관계없이 '나이 요건이 비어 있음 → 공고 확인 필요'로 둡니다(숫자가 비어 있다는 사실만 사용). 상한 99 이상은 상한 없음으로 봅니다.
+  // 공식 명세(data.go.kr 15143273)에는 이 필드의 Y/N 뜻이 적혀 있지 않습니다.
+  // 온통청년 상세 화면을 직접 대조한 결과(R10-2, 2026-12-03, 11건): 'Y'이면 숫자가 있든(19~30·18~50) 없든(0/0) 연령 칸이 '제한없음',
+  // 'N'이고 0/0이면 '만 0세~만 0세'로 보입니다. 그러나 'Y'이고 19~30인 '청년 주거급여 분리지급'은 보건복지부 안내(bokjiro.go.kr)가 대상을
+  // '만 19세 이상 30세 미만 미혼 청년'으로 적고 있어, 'Y'여도 숫자가 실제 제한인 공고가 있습니다. 그래서 제한 여부 값으로 숫자를 버리지 않습니다.
+  // 나이 숫자가 있으면 Y·N과 관계없이 그 숫자로 거릅니다. 둘 다 0이면 '나이 요건이 비어 있음 → 공고 확인 필요'로 두되,
+  // 'Y'이면(ageFree) 카드 사유 줄에 '온통청년에는 나이 제한 없음으로 등록돼 있다'는 사실만 알립니다(조건 일치로 올리지 않음). 상한 99 이상은 상한 없음으로 봅니다.
   const minAge = parseInt(apiValue(item, 'ageMin'), 10);
   const maxAge = parseInt(apiValue(item, 'ageMax'), 10);
   const hasAgeNumber = minAge > 0 || maxAge > 0;
+  const ageFree = String(apiValue(item, 'ageLmtYn')).trim().toUpperCase() === 'Y' && !hasAgeNumber;
   const ageMin = minAge > 0 ? minAge : null;
   const ageMax = maxAge > 0 && maxAge < 99 ? maxAge : null;
 
@@ -2388,6 +2411,7 @@ function normalizeApiPolicy(item) {
     ageMin: ageMin,
     ageMax: ageMax,
     ageKnown: hasAgeNumber,
+    ageFree: ageFree,
     statusKnown: Boolean(String(item.schoolCd || '').trim() || String(item.jobCd || '').trim()),
     incomeKnown: incomeRequirementKnown(item),
     statuses: statusesFromPolicy(item),
@@ -2908,6 +2932,7 @@ function activeLineText() {
 function updateActionBtn() {
   const btn = $('#searchBtn');
   if (!btn) return;
+  if (loadingPolicies) return;   // 불러오는 동안에는 '불러오는 중…' 문구를 그대로 둡니다
   if (!state.hasSearched) {
     btn.textContent = '내 지원금 조회하기';
   } else if (state.needsRefresh) {
@@ -3160,12 +3185,24 @@ async function prepareSearch(shouldScroll) {
   const btn = $('#searchBtn');
   loadingPolicies = true;
   if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+  // 처음 불러올 때(서버가 깨어나는 중)는 10초 넘게 걸릴 수 있어, 멈춘 것으로 보이지 않게 문구를 바꿉니다.
+  // (조회 버튼은 폭 320px에서도 한 줄이어야 해서 짧게 씁니다)
+  const slowTimer = setTimeout(function () {
+    if (btn && loadingPolicies) btn.textContent = '잠시만 기다려 주세요';
+  }, SLOW_NOTICE_MS);
   let result = null;
   try {
+    let loadedRegion = state.region || '';
     result = await ensurePoliciesLoaded();
+    // 기다리는 동안 지역을 바꿨으면 바뀐 지역의 목록까지 받은 뒤에 결과를 그립니다.
+    while (result && result.mode !== 'error' && (state.region || '') !== loadedRegion) {
+      loadedRegion = state.region || '';
+      result = await ensurePoliciesLoaded();
+    }
   } catch (err) {
     console.warn('[내 지원금] 데이터 준비 실패:', err);
   } finally {
+    clearTimeout(slowTimer);
     loadingPolicies = false;
     if (btn) btn.disabled = !SUBSIDY_ENABLED;
   }
@@ -3259,6 +3296,8 @@ function bindEvents() {
     state.shown = PAGE_SIZE;
     syncChips();
     onConditionChange();
+    // 나이·상태를 고르는 동안 그 지역 목록을 미리 받아 두어, 조회를 눌렀을 때 기다리는 시간을 줄입니다.
+    if (state.region) ensurePoliciesLoaded().catch(function (err) { console.warn('[내 지원금] 미리 받기 실패:', err); });
   });
 
   const sgSel = $('#sigunguSelect');
@@ -3799,9 +3838,11 @@ async function loadPolicies(region) {
   if (!cfg.useLiveApi || (!cfg.apiKey && !cfg.proxyUrl)) throw new Error('데이터 연결 설정이 없습니다.');
   try {
     // 서버(/api/policies)가 전국 + 선택한 시·도 정책을 모아 내려줍니다. (서버가 3,000건 넘는 전체를 캐시)
+    const startedAt = Date.now();
     let items = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '' });
     // 일부 페이지만 받은 응답이면 잠시 뒤 캐시를 건너뛰고 두 번까지 다시 받아, 가장 많이 받은 쪽을 씁니다.
-    for (let retry = 1; items.partial && retry <= 2; retry++) {
+    // 첫 응답이 이미 오래 걸렸으면 더 기다리지 않고 받은 만큼만 보여 줍니다(일부만 불러옴 안내가 붙습니다).
+    for (let retry = 1; items.partial && retry <= 2 && Date.now() - startedAt < PARTIAL_RETRY_BUDGET_MS; retry++) {
       await new Promise(function (resolve) { setTimeout(resolve, retry * 1200); });
       try {
         const again = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '', nocache: true });
@@ -3812,10 +3853,10 @@ async function loadPolicies(region) {
       }
     }
     if (!items.length) throw new Error('API 응답에 정책이 없습니다.');
-    ALL_POLICIES = dedupePolicies(items);
     // 배지 옆 '데이터 기준일'에 쓰는 실제 수신 시각 (하드코딩하지 않습니다)
     DATA_FETCHED_AT = new Date();
-    return { mode: 'live', count: items.length, partial: Boolean(items.partial) };
+    // 목록은 여기서 전역(ALL_POLICIES)에 넣지 않고 호출한 쪽이 돌려받습니다. 지역을 바꾼 뒤 늦게 도착한 응답이 지금 지역의 목록을 덮어쓰지 않게 하려는 것입니다.
+    return { mode: 'live', count: items.length, partial: Boolean(items.partial), list: dedupePolicies(items) };
   } catch (err) {
     console.warn('[내 지원금] 온통청년 API 호출 실패:', err);
     throw err;
@@ -3835,23 +3876,27 @@ function ensurePoliciesLoaded() {
   if (policiesPromise && policiesPromiseRegion === region) return policiesPromise;
   policiesPromiseRegion = region;
   policiesPromise = loadPolicies(region).then(function (result) {
-    state.loadError = false;
-    if (result.mode === 'live' && !result.partial) {
-      POLICY_CACHE[region] = ALL_POLICIES.slice();
-      if (policiesPromiseRegion === region) ALL_POLICIES = POLICY_CACHE[region];
+    const current = policiesPromiseRegion === region;   // 기다리는 동안 지역을 바꿨으면 이 응답은 지금 화면과 상관없습니다
+    // 모두 받은 목록은 지역별로 저장해 두고, 일부만 받은 목록은 저장하지 않아 다음 조회 때 처음부터 다시 받습니다.
+    if (result.mode === 'live' && !result.partial) POLICY_CACHE[region] = result.list;
+    if (current) {
+      state.loadError = false;
+      ALL_POLICIES = result.list;
+      if (result.partial) policiesPromise = null;
+      applySourceState(result);
+      // 조건을 바꿔 '다시 조회'를 눌러야 하는 상태에서는 사용자가 누를 때까지 결과를 바꾸지 않습니다.
+      if (state.hasSearched && !state.needsRefresh) render();
     }
-    // 일부만 받았으면 저장하지 않고, 다음 조회 때 처음부터 다시 받습니다.
-    if (result.partial && policiesPromiseRegion === region) policiesPromise = null;
-    applySourceState(result);
-    if (state.hasSearched && policiesPromiseRegion === region) render();
     return result;
   }, function (err) {
     // 실패하면 저장하지 않고(다시 시도할 수 있게), 오류 안내를 보여 줍니다. 예시 데이터로 채우지 않습니다.
-    if (policiesPromiseRegion === region) policiesPromise = null;
-    state.loadError = true;
     const result = { mode: 'error', error: err && err.message };
-    applySourceState(result);
-    render();
+    if (policiesPromiseRegion === region) {
+      policiesPromise = null;
+      state.loadError = true;
+      applySourceState(result);
+      render();
+    }
     return result;
   });
   return policiesPromise;
