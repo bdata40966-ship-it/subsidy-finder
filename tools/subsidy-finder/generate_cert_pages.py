@@ -369,7 +369,7 @@ def cert_faq(name, c):
     if c.get("eduRule") == "craft":
         a1 = f"{c['eligibility']}. 접수 전에 큐넷 응시자격서류안내에서 다시 확인하세요."
     elif c.get("eduRule") in TECH_EDU:
-        a1 = f"{c['eligibility']} 세부 기준(학점 이수·경력 인정 범위)은 주관기관 공지에서 확인해야 합니다."
+        a1 = f"{c['eligibility'].rstrip().rstrip('.')}. 세부 기준(학점 이수·경력 인정 범위)은 주관기관 공지에서 확인해야 합니다."
     else:
         a1 = f"{c['eligibility']}. 접수 전에 {c.get('scheduleSite') or '주관기관'} 공식 안내에서 다시 확인하세요."
     r = R.rate_parts(name)
