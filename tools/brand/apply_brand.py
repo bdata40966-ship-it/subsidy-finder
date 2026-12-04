@@ -59,7 +59,8 @@ def write_icons(root):
 def patch_html(root):
     mark = logo_inline()
     changed = 0
-    for path in sorted(glob.glob(os.path.join(root, '*.html'))):
+    paths = sorted(glob.glob(os.path.join(root, '*.html'))) + sorted(glob.glob(os.path.join(root, 'cert', '*.html')))
+    for path in paths:
         s = open(path, encoding='utf-8').read()
         o = s
         # 1) 로고 안쪽 그림 교체: <span class="brand-mark" ...> ... </span>
@@ -70,7 +71,7 @@ def patch_html(root):
             # 3) 글씨·간격 통일: 17px / 800 / gap 9px
             s = re.sub(r'(  \.brand\{display:flex;align-items:center;)gap:\d+px;font-weight:\d+;font-size:\d+px;', r'\1gap:9px;font-weight:800;font-size:17px;', s, count=1)
             # 4) 흰 상단바 계열(.topbar-in padding 12px → 높이 52px)로 높이 통일
-            s = s.replace('.topbar-in{max-width:720px;margin:0 auto;padding:12px 16px;', '.topbar-in{max-width:720px;margin:0 auto;height:52px;padding:0 16px;', 1)
+            s = re.sub(r'(\.topbar-in\{\s*max-width:\d+px;margin:0 auto;)padding:12px 16px;', r'\1height:52px;padding:0 16px;', s, count=1)
         # 5) 탭마다 로고 그림을 바꾸던 스크립트 제거
         s = re.sub(r"\n  const bm = \$\('#brandMark'\);\n  if \(bm\) \{.*?\n  \}\n(?=  const fn = \$\('#footnote'\);)", '\n', s, count=1, flags=re.S)
         if s != o:
