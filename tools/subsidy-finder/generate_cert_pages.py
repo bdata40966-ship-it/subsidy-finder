@@ -32,6 +32,10 @@ MAJOR_COPY.update(COPY_B)
 MAJOR_COPY.update(COPY_C)
 
 OUT_DIR = os.path.join(HERE, "cert")
+# 애드센스 게시자 ID: tools/adsense/apply_adsense.py 와 같은 값(광고 코드를 재생성 후에도 유지하기 위함)
+ADSENSE_PUB = "ca-pub-1273808382519924"
+ADS_TAG = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" '
+           'crossorigin="anonymous"></script>\n' % ADSENSE_PUB)
 BASE_URL = "https://www.check10.kr"
 TODAY = "2026-12-02"
 
@@ -267,7 +271,7 @@ def head(title, desc, canonical, extra_ld, og_type="article", image="/og-cert.pn
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>{CSS}</style>
 {ld}
-</head>"""
+{ADS_TAG}</head>"""
 
 
 def topbar():

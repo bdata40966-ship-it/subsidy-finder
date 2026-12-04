@@ -21,6 +21,12 @@ sys.path.insert(0, HERE)
 import build_cert_v3 as B  # noqa: E402  (TIER_CONFIG 단일 출처)
 import build_evidence  # noqa: E402
 
+# 애드센스 게시자 ID: tools/adsense/apply_adsense.py 와 같은 값(광고 코드를 재생성 후에도 유지하기 위함)
+ADSENSE_PUB = "ca-pub-1273808382519924"
+ADS_TAG = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" '
+           'crossorigin="anonymous"></script>\n' % ADSENSE_PUB)
+
+
 OUT = os.path.join(SITE, "method.html")
 
 
@@ -336,7 +342,7 @@ def main():
     ld_blocks = "\n".join(
         '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>" for o in ld_objs)
     assert html.count("</head>") == 1
-    html = html.replace("</head>", ld_blocks + "\n</head>", 1)
+    html = html.replace("</head>", ld_blocks + "\n" + ADS_TAG + "</head>", 1)
 
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)

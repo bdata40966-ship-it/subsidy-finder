@@ -11,6 +11,10 @@
   2) ads.txt 를 만듭니다:  google.com, pub-<숫자>, DIRECT, f08c47fec0942fa0
   3) 게시자 ID 형식(ca-pub- + 숫자 16자리)이 아니면 아무것도 바꾸지 않고 종료합니다.
 
+  4) 광고를 넣지 않는 페이지(EXCLUDE)에는 코드를 넣지 않고, 이미 있으면 지웁니다.
+     404·공지사항(색인 제외)·문의·이용약관·개인정보처리방침은 게시자 콘텐츠가 거의 없는 페이지라
+     광고를 두지 않습니다(구글 게시자 정책: 콘텐츠 없는 페이지에 광고 금지).
+
 주의
   - cert/*.html 은 generate_cert_pages.py 로 다시 만들면 스크립트 줄이 사라집니다.
     자격증 페이지를 재생성한 뒤에는 이 스크립트를 한 번 더 실행하세요.
@@ -23,6 +27,8 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+# 광고 코드를 넣지 않는 루트 페이지(내용이 거의 없거나 색인에서 뺀 페이지)
+EXCLUDE = {'404.html', 'notice.html', 'contact.html', 'terms.html', 'privacy.html'}
 PUB_RE = re.compile(r'^ca-pub-(\d{16})$')
 # 이전에 넣은 줄(어떤 ID든) 을 찾아 지우는 패턴
 TAG_RE = re.compile(
@@ -69,7 +75,8 @@ def main():
     for path in pages():
         with open(path, encoding='utf-8') as f:
             old = f.read()
-        new = transform(old, pub)
+        skip_ads = os.path.dirname(path) == ROOT and os.path.basename(path) in EXCLUDE
+        new = transform(old, None if skip_ads else pub)
         if new is None:
             skipped.append(os.path.relpath(path, ROOT))
             continue
