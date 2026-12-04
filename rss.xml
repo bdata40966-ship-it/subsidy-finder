@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>10초컷</title>
+<link>https://www.check10.kr/</link>
+<description>로그인 없이 10초 만에 확인하는 지원금·계산기·직무별 자격증·핵심 가이드</description>
+<language>ko</language>
+<lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
+<atom:link href="https://www.check10.kr/rss.xml" rel="self" type="application/rss+xml" />
+<item>
+<title>2026 실업급여 모의계산기 — 1일 상한 68,100원·하한 66,048원 10초 계산 | 10초컷</title>
+<link>https://www.check10.kr/unemployment</link>
+<guid isPermaLink="true">https://www.check10.kr/unemployment</guid>
+<description>2026년 1월 1일 이후 이직자 공식 기준(상한 68,100원·하한 66,048원)으로 내 실업급여 1일 지급액과 총 수령액, 소정급여일수(120~270일)를 10초 만에 계산해 보세요.</description>
+<pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>2026 퇴직금 계산기 — 상여금·연차수당·퇴직소득세 10초 자동 계산 | 10초컷</title>
+<link>https://www.check10.kr/severance</link>
+<guid isPermaLink="true">https://www.check10.kr/severance</guid>
+<description>근로자퇴직급여 보장법과 2026년 퇴직소득세 공제 기준으로 내 세전 퇴직금, 1일 평균임금, 세후 실수령액을 10초 만에 계산해 보세요.</description>
+<pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>연말정산 월세 세액공제 환급 계산기 (청년월세 지원사업 차감) | 10초컷</title>
+<link>https://www.check10.kr/rent-tax</link>
+<guid isPermaLink="true">https://www.check10.kr/rent-tax</guid>
+<description>청년월세 지원사업을 받고 있을 때도 연말정산 월세 세액공제 환급액을 10초 만에 정확히 계산해 보세요. 총급여 5,500만·8,000만 원 구간, 연 1,000만 원 한도, 전입신고·세대주 조건까지 자동 판정합니다.</description>
+<pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>연차 발생 기준 총정리 — 1년 미만 최대 11일·가산휴가·소멸 시점 | 10초컷</title>
+<link>https://www.check10.kr/guide-annual-leave</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-annual-leave</guid>
+<description>근로기준법 제60조·제61조 기준으로 연차 발생 일수(1년 미만 최대 11일, 15일, 가산 25일 한도), 소멸과 사용촉진, 미사용수당, 입사일·회계연도 기준, 5명 미만 사업장, 2027년 6월 10일 시행 개정을 조문·고용노동부 해석 원문으로 정리했습니다.</description>
+<pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>2027 최저임금 10,700원 총정리 — 월 환산액·수습 3개월 10% 감액·주휴수당 계산 | 10초컷</title>
+<link>https://www.check10.kr/guide-minimum-wage</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-minimum-wage</guid>
+<description>2027년 최저임금 시간급 10,700원, 월 환산액 2,236,300원(209시간 기준), 수습 3개월 10% 감액(9,630원), 산입 범위, 주휴수당 계산과 위반 시 신고 방법을 고시·법령 원문 기준으로 정리했습니다.</description>
+<pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>2026 대학생 국민내일배움카드 발급 조건 · 지원제외 예외와 한도·훈련장려금 조문 정리 | 10초컷</title>
+<link>https://www.check10.kr/guide-naeilbaeum-univ</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-naeilbaeum-univ</guid>
+<description>국민내일배움카드 운영규정(2026.5.11. 시행) 조문 기준으로 대학생 지원제외 예외(졸업까지 남은 수업연한 2년 이내·원격대학), 계좌 한도 300만 원·추가 200만 원, 훈련비 지원율, 훈련장려금 조건을 조문 번호와 함께 정리했습니다.</description>
+<pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>연말정산 월세 세액공제 vs 청년월세지원 중복 조건·한도(2026~2027) | 10초컷</title>
+<link>https://www.check10.kr/guide-rent-tax-deduction</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-rent-tax-deduction</guid>
+<description>연말정산 월세 세액공제와 청년월세지원 중복 기준부터 연 1,000만 원 한도·공제율, 2027년 귀속 세제개편안까지 공식 자료 기준으로 정리했습니다.</description>
+<pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>토익스피킹(토스) 점수·등급표와 오픽 등급 비교 · 토익과의 차이 (2026) | 10초컷</title>
+<link>https://www.check10.kr/guide-toeic-opic-toss</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-toeic-opic-toss</guid>
+<description>한국TOEIC위원회 공식 화면의 토익스피킹 점수·ACTFL 등급표(Advanced High 200점~Novice Mid/Low 0~50점)와 오픽 9등급, 두 시험의 문항·시간·응시료·성적 유효기간·재응시 규정과 토익(L&amp;R) 시험 구성·성적 발표를 정리했습니다.</description>
+<pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>기사 응시자격 자가진단 — 4년제·전문대·비전공자·실무경력 총정리 | 10초컷</title>
+<link>https://www.check10.kr/guide-engineer-eligibility</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-engineer-eligibility</guid>
+<description>큐넷(Q-Net) 국가기술자격 기사 시험 응시자격을 학력·경력별로 정리했습니다. 4년제 4학년 기준, 비전공자 학점은행제 106학점, 2025년 주요 기사 합격률까지 3초 만에 확인하세요.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>2026 퇴직금 계산 방법·지급기한 총정리 (상여금·연차수당·DB·DC·세금) | 10초컷</title>
+<link>https://www.check10.kr/guide-severance</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-severance</guid>
+<description>퇴직금 평균임금 계산법, 1년 미만·주 15시간 요건, DB·DC형 차이, IRP 과세이연과 현행 퇴직소득세 산식까지 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>실업급여 조건·금액 총정리(2026) — 상·하한액, 180일 계산법, 자진퇴사 예외 | 10초컷</title>
+<link>https://www.check10.kr/guide-unemployment</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-unemployment</guid>
+<description>2026 실업급여 상한 68,100원·하한 66,048원, 180일 계산법, 자진퇴사 예외, 반복수급 기준까지 공식 자료로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>2026 청년월세 지원사업 총정리 — 계속사업 전환·소득기준·제외대상·서류 | 10초컷</title>
+<link>https://www.check10.kr/guide-youth-rent</link>
+<guid isPermaLink="true">https://www.check10.kr/guide-youth-rent</guid>
+<description>2026년 계속사업으로 전환된 국토교통부 청년월세 지원사업(월 최대 20만 원, 최대 24개월)의 신청 조건, 청약통장 폐지 등 달라진 점, 2026년 중위소득 기준표와 제외 대상·서류를 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>ADsP (데이터분석 준전문가) 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/adsp</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/adsp</guid>
+<description>ADsP (데이터분석 준전문가)(국가공인) 응시자격과 2025 민간자격정보 공식 합격률, 예상 준비 기간(3~4주, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 민간자격정보 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>항공정비·운항·드론 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/aero</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/aero</guid>
+<description>항공정비·운항·드론 취업을 준비할 때 먼저 보는 자격증 4개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>농업·축산·조경·산림 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/agri_vet</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/agri_vet</guid>
+<description>농업·축산·조경·산림 취업을 준비할 때 먼저 보는 자격증 4개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>대기환경기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/air-environment-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/air-environment-engineer</guid>
+<description>대기환경기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2~3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>건축·토목·시공·감리 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/arch</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/arch</guid>
+<description>건축·토목·시공·감리 취업을 준비할 때 먼저 보는 자격증 5개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>건축기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/architectural-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/architectural-engineer</guid>
+<description>건축기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>빅데이터분석기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/bigdata-analysis-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/bigdata-analysis-engineer</guid>
+<description>빅데이터분석기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(1.5~2개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>식품·제약·바이오 QC/R&amp;D 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/bio</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/bio</guid>
+<description>식품·제약·바이오 QC/R&amp;D 취업을 준비할 때 먼저 보는 자격증 6개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>경영지원·재무·회계·세무 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/biz</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/biz</guid>
+<description>경영지원·재무·회계·세무 취업을 준비할 때 먼저 보는 자격증 6개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>재경관리사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/business-accounting-manager</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/business-accounting-manager</guid>
+<description>재경관리사(민간) 응시자격과 2025 민간자격정보 공식 합격률, 예상 준비 기간(1.5~2개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 민간자격정보 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>화학·배터리(이차전지)·소재 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/chem</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/chem</guid>
+<description>화학·배터리(이차전지)·소재 취업을 준비할 때 먼저 보는 자격증 6개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>화공기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/chemical-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/chemical-engineer</guid>
+<description>화공기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2~3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>토목기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/civil-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/civil-engineer</guid>
+<description>토목기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>컴퓨터활용능력 1급 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/computer-literacy-1</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/computer-literacy-1</guid>
+<description>컴퓨터활용능력 1급(국가기술자격) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(1~1.5개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>신용분석사 / AFPK 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/credit-analyst-afpk</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/credit-analyst-afpk</guid>
+<description>신용분석사 / AFPK(민간) 응시자격과 시험 정보, 예상 준비 기간(1.5~2개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>백엔드·프론트엔드·SW개발 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/cs</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/cs</guid>
+<description>백엔드·프론트엔드·SW개발 취업을 준비할 때 먼저 보는 자격증 6개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>데이터 분석가·AI 엔지니어 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/data_ai</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/data_ai</guid>
+<description>데이터 분석가·AI 엔지니어 취업을 준비할 때 먼저 보는 자격증 6개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>UI/UX·시각디자인·영상 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/design</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/design</guid>
+<description>UI/UX·시각디자인·영상 취업을 준비할 때 먼저 보는 자격증 4개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>사회복지·보육·평생교육 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/edu_welfare</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/edu_welfare</guid>
+<description>사회복지·보육·평생교육 취업을 준비할 때 먼저 보는 자격증 3개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>전기·전력·플랜트 설비 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/elec</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/elec</guid>
+<description>전기·전력·플랜트 설비 취업을 준비할 때 먼저 보는 자격증 7개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>전기공사기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/electrical-construction-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/electrical-construction-engineer</guid>
+<description>전기공사기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(4~5개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>전기기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/electrical-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/electrical-engineer</guid>
+<description>전기기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(4~6개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>전자기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/electronics-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/electronics-engineer</guid>
+<description>전자기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2~3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>원자력·신재생·탄소중립 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/energy_nuclear</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/energy_nuclear</guid>
+<description>원자력·신재생·탄소중립 취업을 준비할 때 먼저 보는 자격증 4개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>은행·금융·보험·증권 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/fin</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/fin</guid>
+<description>은행·금융·보험·증권 취업을 준비할 때 먼저 보는 자격증 5개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>식품안전기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/food-safety-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/food-safety-engineer</guid>
+<description>식품안전기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2~3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>게임 클라이언트·서버·기획 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/game_dev</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/game_dev</guid>
+<description>게임 클라이언트·서버·기획 취업을 준비할 때 먼저 보는 자격증 3개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>일반기계기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/general-mechanical-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/general-mechanical-engineer</guid>
+<description>일반기계기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>GTQ 1급 (포토샵) 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/gtq-1-photoshop</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/gtq-1-photoshop</guid>
+<description>GTQ 1급 (포토샵)(국가공인) 응시자격과 2025 민간자격정보 공식 합격률, 예상 준비 기간(2~3주, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 민간자격정보 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>위험물산업기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/hazardous-materials-industrial</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/hazardous-materials-industrial</guid>
+<description>위험물산업기사(산업기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(1개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>보건의료정보관리사 / BLS 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/health-medical-info-manager-bls</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/health-medical-info-manager-bls</guid>
+<description>보건의료정보관리사 / BLS(국가전문자격·민간) 응시자격과 2025 국시원 공식 합격률, 예상 준비 기간(BLS 1일 · 국시 3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 국시원 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>호텔·관광·항공서비스 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/hotel</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/hotel</guid>
+<description>호텔·관광·항공서비스 취업을 준비할 때 먼저 보는 자격증 4개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>인사·노무(HR)·총무 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/hr</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/hr</guid>
+<description>인사·노무(HR)·총무 취업을 준비할 때 먼저 보는 자격증 5개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>산업안전기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/industrial-safety-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/industrial-safety-engineer</guid>
+<description>산업안전기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(1.5~2개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>정보처리기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/information-processing-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/information-processing-engineer</guid>
+<description>정보처리기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>정보보안기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/information-security-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/information-security-engineer</guid>
+<description>정보보안기사(기사) 응시자격과 2025 KCA 공식 합격률, 예상 준비 기간(3~4개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 KCA 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>국제무역사 1급 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/international-trade-1</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/international-trade-1</guid>
+<description>국제무역사 1급(민간) 응시자격과 2025 민간자격정보 공식 합격률, 예상 준비 기간(1.5개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 민간자격정보 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>한국사능력검정시험 1급 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/korean-history-1</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/korean-history-1</guid>
+<description>한국사능력검정시험 1급(국가공인) 응시자격과 2025 국사편찬위 공식 합격률, 예상 준비 기간(3~4주, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 국사편찬위 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>법무·특허·지식재산권 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/law_ip</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/law_ip</guid>
+<description>법무·특허·지식재산권 취업을 준비할 때 먼저 보는 자격증 4개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>물류관리사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/logistics-manager</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/logistics-manager</guid>
+<description>물류관리사(국가전문자격) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(1.5~2개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>기계설계·설비·자동차 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/mech</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/mech</guid>
+<description>기계설계·설비·자동차 취업을 준비할 때 먼저 보는 자격증 6개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>간호·보건·병원 원무 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/med</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/med</guid>
+<description>간호·보건·병원 원무 취업을 준비할 때 먼저 보는 자격증 5개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>퍼포먼스·콘텐츠 마케팅·기획 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/mkt</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/mkt</guid>
+<description>퍼포먼스·콘텐츠 마케팅·기획 취업을 준비할 때 먼저 보는 자격증 7개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>오픽(OPIc) 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/opic</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/opic</guid>
+<description>오픽(OPIc)(어학) 응시자격과 시험 정보, 예상 준비 기간(2~4주, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>반도체 후공정(OSAT) 엔지니어 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/osat</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/osat</guid>
+<description>반도체 후공정(OSAT) 엔지니어 취업을 준비할 때 먼저 보는 자격증 8개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>공기업·공공기관 행정사무 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/public</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/public</guid>
+<description>공기업·공공기관 행정사무 취업을 준비할 때 먼저 보는 자격증 6개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>품질보증(QA/QC)·생산관리 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/qa_prod</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/qa_prod</guid>
+<description>품질보증(QA/QC)·생산관리 취업을 준비할 때 먼저 보는 자격증 5개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>품질경영기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/quality-management-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/quality-management-engineer</guid>
+<description>품질경영기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>부동산·자산운용·감정 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/realty</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/realty</guid>
+<description>부동산·자산운용·감정 취업을 준비할 때 먼저 보는 자격증 3개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>안전·환경(EHS)·소방방재 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/safety</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/safety</guid>
+<description>안전·환경(EHS)·소방방재 취업을 준비할 때 먼저 보는 자격증 5개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>국내영업·B2B 기술영업 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/sales_b2b</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/sales_b2b</guid>
+<description>국내영업·B2B 기술영업 취업을 준비할 때 먼저 보는 자격증 4개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>검색광고마케터 1급 / GA4 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/search-ad-marketer-ga4</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/search-ad-marketer-ga4</guid>
+<description>검색광고마케터 1급 / GA4(민간) 응시자격과 2025 민간자격정보 공식 합격률, 예상 준비 기간(2~3주, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 민간자격정보 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>정보보안·클라우드·인프라 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/sec</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/sec</guid>
+<description>정보보안·클라우드·인프라 취업을 준비할 때 먼저 보는 자격증 5개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>반도체 공정·설계·하드웨어 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/semi</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/semi</guid>
+<description>반도체 공정·설계·하드웨어 취업을 준비할 때 먼저 보는 자격증 8개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>반도체 장비·유지보수(CS/PM) 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/semi_equip</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/semi_equip</guid>
+<description>반도체 장비·유지보수(CS/PM) 취업을 준비할 때 먼저 보는 자격증 7개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>반도체커스텀레이아웃산업기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/semiconductor-custom-layout</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/semiconductor-custom-layout</guid>
+<description>반도체커스텀레이아웃산업기사(산업기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2~3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>반도체설비보전기능사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/semiconductor-equipment-maintenance</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/semiconductor-equipment-maintenance</guid>
+<description>반도체설비보전기능사(기능사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(1~2개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>사회복지사 1급 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/social-worker-1</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/social-worker-1</guid>
+<description>사회복지사 1급(국가전문자격) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2~3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>SQLD (SQL개발자) 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/sqld</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/sqld</guid>
+<description>SQLD (SQL개발자)(국가공인) 응시자격과 2025 민간자격정보 공식 합격률, 예상 준비 기간(3~4주, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 민간자격정보 통계 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>토익스피킹(TOEIC Speaking) 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/toeic-speaking</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/toeic-speaking</guid>
+<description>토익스피킹(TOEIC Speaking)(어학) 응시자격과 시험 정보, 예상 준비 기간(3~4주, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>해외영업·무역·물류·SCM 취업 자격증 추천 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/trade</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/trade</guid>
+<description>해외영업·무역·물류·SCM 취업을 준비할 때 먼저 보는 자격증 5개를 정리했습니다. 2025 큐넷 공식 합격률(응시자 100명 이상만)·준비 기간·응시자격·응시료와 단계별 추천 이유, 학년·시기별 학습 경로를 한 페이지에 담았습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>수질환경기사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/water-quality-engineer</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/water-quality-engineer</guid>
+<description>수질환경기사(기사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(2~3개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>웹디자인개발기능사 응시자격·합격률·응시료·시험일정 총정리 (2026) | 10초컷</title>
+<link>https://www.check10.kr/cert/web-design-development-craftsman</link>
+<guid isPermaLink="true">https://www.check10.kr/cert/web-design-development-craftsman</guid>
+<description>웹디자인개발기능사(기능사) 응시자격과 2025 큐넷 공식 합격률, 예상 준비 기간(1개월, 편집 기준), 응시료, 시험 일정과 접수처, 이 자격증이 유리한 직무를 주관기관 공식 안내와 2025 큐넷 국가기술자격통계연보 기준으로 정리했습니다.</description>
+<pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+</channel>
+</rss>

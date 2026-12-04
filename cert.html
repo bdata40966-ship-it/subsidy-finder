@@ -5399,6 +5399,22 @@ const GUIDES = [
     summary: '4학년 진급 기준, 비전공자 106학점 루트, 2025년 주요 기사 합격률과 자주 하는 실수 4가지까지 한 번에 정리했어요.',
     href: '/guide-engineer-eligibility',
     popularRank: 7
+  },
+  {
+    id: 'annual-leave',
+    cat: '노동 가이드',
+    title: '연차 발생 기준 총정리 — 1년 미만 최대 11일·가산휴가·소멸 시점',
+    summary: '근로기준법 제60조 기준 연차 일수 표(25일 한도), 소멸과 사용촉진(제61조), 미사용수당·이월, 5명 미만 사업장 기준을 정리했어요.',
+    href: '/guide-annual-leave',
+    popularRank: 8
+  },
+  {
+    id: 'minimum-wage',
+    cat: '노동 가이드',
+    title: '2027 최저임금 10,700원 총정리 — 월 환산액·수습 감액·주휴수당 계산',
+    summary: '2027년 시간급 10,700원·월 환산 2,236,300원(209시간 기준), 수습 감액 9,630원, 산입 범위와 주휴수당 계산을 정리했어요.',
+    href: '/guide-minimum-wage',
+    popularRank: 9
   }
 ];
 
@@ -5416,6 +5432,20 @@ function openGuideModal(guideId) {
   requestAnimationFrame(() => bd.classList.add('show'));
   document.body.style.overflow = 'hidden';
   $('#sheet').focus();
+}
+
+function syncGuideToggle() {
+  const btn = $('#homeGuideToggle'), more = $('#homeGuideMore');
+  if (!btn || !more) return;
+  const open = !more.hidden;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.querySelector('.hgt-label').textContent = open ? '가이드 접기' : '가이드 ' + btn.dataset.rest + '편 더보기';
+}
+function toggleHomeGuides() {
+  const more = $('#homeGuideMore');
+  if (!more) return;
+  more.hidden = !more.hidden;
+  syncGuideToggle();
 }
 
 function renderGuides() {

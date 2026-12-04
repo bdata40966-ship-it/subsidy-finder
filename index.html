@@ -16,6 +16,7 @@
 <meta name="theme-color" content="#F2F4F6" />
 <title>10초컷 — 로그인 없이 10초 만에 찾는 지원금 · 자격증 · 가이드</title>
 <link rel="canonical" id="canonicalLink" href="https://www.check10.kr/" />
+<link rel="alternate" type="application/rss+xml" title="10초컷" href="https://www.check10.kr/rss.xml" />
 <meta name="description" content="로그인·개인정보 저장 없이 10초 만에 내 지원금, 직무별 추천 자격증, 핵심 가이드를 한 번에 확인하세요." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.check10.kr/" />
@@ -737,6 +738,20 @@
   #homeGuidePreview .guide-card{padding:14px 16px}
   #homeGuidePreview .guide-meta{margin-bottom:6px}
   #homeGuidePreview .guide-h{font-size:15px;margin-bottom:0}
+  #homeGuideMore{gap:10px;margin-top:10px}
+  #homeGuideMore[hidden]{display:none}
+  #homeGuideMore .guide-card{padding:14px 16px}
+  #homeGuideMore .guide-meta{margin-bottom:6px}
+  #homeGuideMore .guide-h{font-size:15px;margin-bottom:0}
+  .home-guide-toggle{
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;
+    min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:var(--radius-md);
+    background:var(--card);color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit
+  }
+  .home-guide-toggle:hover{border-color:#B8D4FE;color:var(--blue-strong)}
+  .home-guide-toggle[hidden]{display:none}
+  .home-guide-toggle .hgt-icon{transition:transform .2s}
+  .home-guide-toggle[aria-expanded="true"] .hgt-icon{transform:rotate(180deg)}
   /* 직무별 자격증 정적 페이지 링크 */
   /* 직무별 자격증 정적 페이지 링크 (기본 접힘) */
   .cert-links{margin:18px 0 10px;padding:2px 16px}
@@ -908,12 +923,39 @@
       <div class="guide-h">연말정산 월세 세액공제 vs 청년월세지원 — 중복 가능할까?</div>
     </a>
   </div>
+  <div class="guide-list" id="homeGuideMore" hidden>
+    <a class="guide-card" href="/guide-youth-rent" data-guide-id="youth-rent">
+      <div class="guide-meta"><span class="guide-cat">지원금 가이드</span></div>
+      <div class="guide-h">청년 월세 지원 총정리 — 조건·소득기준·제출서류·탈락 사유</div>
+    </a>
+    <a class="guide-card" href="/guide-naeilbaeum-univ" data-guide-id="naeilbaeum-univ">
+      <div class="guide-meta"><span class="guide-cat">지원금 가이드</span></div>
+      <div class="guide-h">대학생 국민내일배움카드 발급 조건 · 한도·훈련장려금 조문 정리</div>
+    </a>
+    <a class="guide-card" href="/guide-toeic-opic-toss" data-guide-id="toeic-opic-toss">
+      <div class="guide-meta"><span class="guide-cat">자격증 가이드</span></div>
+      <div class="guide-h">토익스피킹(토스) 점수·등급표 · 오픽 등급 비교</div>
+    </a>
+    <a class="guide-card" href="/guide-engineer-eligibility" data-guide-id="engineer-eligibility">
+      <div class="guide-meta"><span class="guide-cat">자격증 가이드</span></div>
+      <div class="guide-h">기사 응시자격 총정리 — 4년제·전문대·비전공자·실무경력 자가진단</div>
+    </a>
+    <a class="guide-card" href="/guide-annual-leave" data-guide-id="annual-leave">
+      <div class="guide-meta"><span class="guide-cat">노동 가이드</span></div>
+      <div class="guide-h">연차 발생 기준 총정리 — 1년 미만 최대 11일·가산휴가·소멸 시점</div>
+    </a>
+    <a class="guide-card" href="/guide-minimum-wage" data-guide-id="minimum-wage">
+      <div class="guide-meta"><span class="guide-cat">노동 가이드</span></div>
+      <div class="guide-h">2027 최저임금 10,700원 총정리 — 월 환산액·수습 감액·주휴수당 계산</div>
+    </a>
+  </div>
+  <button type="button" class="home-guide-toggle" id="homeGuideToggle" aria-expanded="false" aria-controls="homeGuideMore" data-rest="6" onclick="toggleHomeGuides()"><span class="hgt-label">가이드 6편 더보기</span><span class="hgt-icon" aria-hidden="true">▾</span></button>
   </div>
 
   <div id="subsidyView" hidden>
   <!-- ===================== Hero ===================== -->
   <section class="hero">
-    <h1 class="hero-title">로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h1>
+    <h2 class="hero-title">로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
       <span class="pill pill-gray">개인정보 저장 X</span>
@@ -1051,7 +1093,7 @@
   <!-- ===================== 전공별 추천 자격증 View ===================== -->
   <div id="certView" hidden>
     <section class="hero">
-      <h1 class="hero-title">내 취업 분야에서 <em>먼저 볼</em><br>자격증 10초 추천</h1>
+      <h2 class="hero-title">내 취업 분야에서 <em>먼저 볼</em><br>자격증 10초 추천</h2>
       <div class="hero-badges">
         <span class="pill pill-gray">로그인 X</span>
         <span class="pill pill-gray">추천 순서 · 편집 기준</span>
@@ -1229,7 +1271,7 @@
   <!-- ===================== FAQ ===================== -->
     <div id="guideView" hidden>
   <section class="hero">
-    <h1 class="hero-title">헷갈리는 기준만 모은<br><em>핵심 가이드</em></h1>
+    <h2 class="hero-title">헷갈리는 기준만 모은<br><em>핵심 가이드</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">2026 최신 기준</span>
       <span class="pill pill-gray">핵심 요약</span>
@@ -6546,6 +6588,22 @@ const GUIDES = [
     summary: '4학년 진급 기준, 비전공자 106학점 루트, 2025년 주요 기사 합격률과 자주 하는 실수 4가지까지 한 번에 정리했어요.',
     href: '/guide-engineer-eligibility',
     popularRank: 7
+  },
+  {
+    id: 'annual-leave',
+    cat: '노동 가이드',
+    title: '연차 발생 기준 총정리 — 1년 미만 최대 11일·가산휴가·소멸 시점',
+    summary: '근로기준법 제60조 기준 연차 일수 표(25일 한도), 소멸과 사용촉진(제61조), 미사용수당·이월, 5명 미만 사업장 기준을 정리했어요.',
+    href: '/guide-annual-leave',
+    popularRank: 8
+  },
+  {
+    id: 'minimum-wage',
+    cat: '노동 가이드',
+    title: '2027 최저임금 10,700원 총정리 — 월 환산액·수습 감액·주휴수당 계산',
+    summary: '2027년 시간급 10,700원·월 환산 2,236,300원(209시간 기준), 수습 감액 9,630원, 산입 범위와 주휴수당 계산을 정리했어요.',
+    href: '/guide-minimum-wage',
+    popularRank: 9
   }
 ];
 
@@ -6573,6 +6631,20 @@ function sortedGuides() {
   });
 }
 
+function syncGuideToggle() {
+  const btn = $('#homeGuideToggle'), more = $('#homeGuideMore');
+  if (!btn || !more) return;
+  const open = !more.hidden;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.querySelector('.hgt-label').textContent = open ? '가이드 접기' : '가이드 ' + btn.dataset.rest + '편 더보기';
+}
+function toggleHomeGuides() {
+  const more = $('#homeGuideMore');
+  if (!more) return;
+  more.hidden = !more.hidden;
+  syncGuideToggle();
+}
+
 function renderGuides() {
   const mkCard = g => `
     <a class="guide-card" href="${g.href}" data-guide-id="${g.id}">
@@ -6591,6 +6663,16 @@ function renderGuides() {
   const list = sortedGuides();
   const preview = $('#homeGuidePreview');
   if (preview) preview.innerHTML = list.slice(0, 3).map(mkRow).join('');
+  /* 나머지 가이드는 접어 둔 목록에 넣습니다. 링크는 처음부터 HTML에 있어 검색엔진이 읽을 수 있습니다. */
+  const more = $('#homeGuideMore');
+  if (more) more.innerHTML = list.slice(3).map(mkRow).join('');
+  const moreBtn = $('#homeGuideToggle');
+  if (moreBtn) {
+    const rest = list.length - 3;
+    moreBtn.hidden = rest <= 0;
+    moreBtn.dataset.rest = rest;
+    syncGuideToggle();
+  }
   const full = $('#guideFullList');
   if (full) {
     full.innerHTML = list.length
