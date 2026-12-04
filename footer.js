@@ -13,7 +13,7 @@
     var gs = document.createElement('style');
     gs.id = 'nav-group-style';
     gs.textContent =
-      '.nav-group>summary,.drawer-group>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:0 14px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:800;letter-spacing:-.01em;color:#6B7684;-webkit-tap-highlight-color:transparent;user-select:none}' +
+      '.nav-group>summary,.drawer-group>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:0 14px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:800;letter-spacing:-.01em;color:#5B6675;-webkit-tap-highlight-color:transparent;user-select:none}' +
       '.nav-group>summary::-webkit-details-marker,.drawer-group>summary::-webkit-details-marker{display:none}' +
       '.nav-group>summary::after,.drawer-group>summary::after{content:"";flex:none;width:7px;height:7px;margin-right:3px;border-right:2px solid #8B95A1;border-bottom:2px solid #8B95A1;transform:translateY(-2px) rotate(45deg);transition:transform .18s ease}' +
       '.nav-group[open]>summary::after,.drawer-group[open]>summary::after{transform:translateY(2px) rotate(-135deg)}' +
@@ -27,7 +27,7 @@
       /* 맨 아래 '소개 · 문의하기': 작은 두 칸으로 따로 둡니다. */
       '.nav-sub,.drawer-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
       '.nav-sub{margin-top:auto;padding-top:14px}' +
-      '.nav-sub .nav-item{justify-content:center;text-align:center;padding:11px 8px;font-size:14px;font-weight:700;color:#6B7684;background:var(--bg,#F2F4F6)}' +
+      '.nav-sub .nav-item{justify-content:center;text-align:center;padding:11px 8px;font-size:14px;font-weight:700;color:#5B6675;background:var(--bg,#F2F4F6)}' +
       '.nav-sub .nav-item:hover{background:#E5E8EB}' +
       '.drawer-sub{margin-top:6px;padding-top:14px;border-top:1px solid #F2F4F6}' +
       '.drawer-sub .drawer-item{justify-content:center;padding:11px 8px;font-size:14px;font-weight:700}' +
@@ -76,7 +76,7 @@
       if (!plain) link.className = 'footer-link';
       link.href = '/method';
       link.textContent = '자격증 추천 기준';
-      if (plain) link.setAttribute('style', 'color:#6B7684;text-decoration:none');
+      if (plain) link.setAttribute('style', 'color:#5B6675;text-decoration:none');
       nav.appendChild(sep);
       nav.appendChild(link);
     }

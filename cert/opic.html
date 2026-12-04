@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root{--bg:#F4F6F9;--card:#fff;--ink:#191F28;--ink2:#333D4B;--sub:#6B7684;--muted:#8B95A1;--line:#E5E8EB;--line2:#F2F4F6;--blue:#3182F6;--deep:#1B64DA;--bluebg:#E8F3FF;--r:20px;--shadow:0 2px 14px rgba(17,24,39,.05)}
+  :root{--bg:#F4F6F9;--card:#fff;--ink:#191F28;--ink2:#333D4B;--sub:#5B6675;--muted:#636E7B;--line:#E5E8EB;--line2:#F2F4F6;--blue:#3182F6;--deep:#1B64DA;--bluebg:#E8F3FF;--r:20px;--shadow:0 2px 14px rgba(17,24,39,.05)}
   *{box-sizing:border-box}
   body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.68}
   a{color:inherit;text-decoration:none}
@@ -39,8 +39,18 @@
   .topbar-in{max-width:760px;margin:0 auto;height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}
   .brand-mark{width:28px;height:28px;flex:none;display:block}.brand-mark svg{width:100%;height:100%;display:block}
-  .topnav{display:flex;gap:12px;font-size:13px;font-weight:700;color:var(--sub)}
-  .topnav a:hover{color:var(--blue)}
+  .menu-btn{width:40px;height:40px;border:none;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0}
+  .menu-btn:hover{background:var(--line2)}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(17,24,39,.42);z-index:90;opacity:0;transition:opacity .2s ease}
+  .drawer-backdrop.show{opacity:1}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);background:#fff;z-index:91;padding:18px 16px 24px;box-shadow:-12px 0 36px rgba(15,23,42,.12);transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+  .drawer.show{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line2);margin-bottom:12px}
+  .drawer-title{font-size:15px;font-weight:800;color:var(--ink)}
+  .drawer-close{width:34px;height:34px;border-radius:10px;border:none;background:var(--line2);color:var(--ink);font-size:16px;cursor:pointer}
+  .drawer-list{display:flex;flex-direction:column;gap:8px}
+  .drawer-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:14px;background:var(--line2);color:var(--ink);font-size:14.5px;font-weight:800}
+  .drawer-item:hover{background:var(--bluebg);color:var(--deep)}
   .wrap{max-width:760px;width:100%;margin:0 auto;padding:20px 16px 32px;flex:1}
   .crumb{font-size:12.5px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .crumb a:hover{color:var(--blue)}
@@ -108,11 +118,9 @@
       <span class="brand-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" ><defs><mask id="logo-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><line x1="58.4" y1="7.1" x2="26.6" y2="57.9" stroke="#000" stroke-width="3.4"/></mask></defs><rect width="64" height="64" rx="15" fill="#3182F6"/><path d="M15.5 26 23.5 20V45.5" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="42.5" cy="32.5" rx="9" ry="13" fill="none" stroke="#fff" stroke-width="6.2" mask="url(#logo-cut)"/></svg></span>
       <span>10초컷</span>
     </a>
-    <nav class="topnav" aria-label="주요 메뉴">
-      <a href="/subsidy">지원금</a>
-      <a href="/cert">직무별 자격증</a>
-      <a href="/guide">가이드</a>
-    </nav>
+    <button class="menu-btn" type="button" id="openMenu" aria-label="전체 메뉴 열기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
   </div>
 </header>
 <main class="wrap">
@@ -260,6 +268,44 @@
     </nav>
     <p class="footnote">10초컷 · 입력한 조건은 브라우저 안에서 처리돼요 (지원금 조회 땐 선택한 시·도만 서버 요청에 포함). 방문 통계(GA4)와 광고는 별도로 쓰일 수 있어요.</p>
   </footer>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
+  <div class="drawer-head"><span class="drawer-title">10초컷 메뉴</span><button class="drawer-close" type="button" id="closeMenu" aria-label="메뉴 닫기">✕</button></div>
+  <nav class="drawer-list">
+    <a class="drawer-item" href="/"><span>홈</span><span>›</span></a>
+    <details class="drawer-group" data-group="money">
+      <summary>받을 수 있는 돈</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/subsidy"><span>내 지원금 찾기</span><span>›</span></a>
+        <a class="drawer-item" href="/unemployment"><span>실업급여 계산기</span><span>›</span></a>
+        <a class="drawer-item" href="/severance"><span>퇴직금 계산기</span><span>›</span></a>
+        <a class="drawer-item" href="/rent-tax"><span>월세 세액공제 계산기</span><span>›</span></a>
+      </div>
+    </details>
+    <details class="drawer-group" open data-group="job">
+      <summary>취업 준비</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item active" href="/cert"><span>직무별 자격증</span><span>›</span></a>
+      </div>
+    </details>
+    <details class="drawer-group" data-group="board">
+      <summary>게시판</summary>
+      <div class="drawer-group-body">
+        <a class="drawer-item" href="/guide"><span>핵심 가이드</span><span>›</span></a>
+        <a class="drawer-item" href="/notice"><span>공지사항</span><span>›</span></a>
+      </div>
+    </details>
+    <div class="drawer-sub">
+      <a class="drawer-item" href="/about"><span>소개</span><span>›</span></a>
+      <a class="drawer-item" href="/contact"><span>문의하기</span><span>›</span></a>
+    </div>
+  </nav>
+</aside>
+<script>
+(function(){var o=document.getElementById('openMenu'),c=document.getElementById('closeMenu'),d=document.getElementById('drawer'),b=document.getElementById('drawerBackdrop');
+function s(v){if(v){b.hidden=false;d.hidden=false;requestAnimationFrame(function(){b.classList.add('show');d.classList.add('show');});}else{b.classList.remove('show');d.classList.remove('show');setTimeout(function(){b.hidden=true;d.hidden=true;},220);}}
+o.onclick=function(){s(true)};c.onclick=function(){s(false)};b.onclick=function(){s(false)};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden)s(false)});})();
+</script>
   <script src="/footer.js" defer></script>
 </body>
 </html>
