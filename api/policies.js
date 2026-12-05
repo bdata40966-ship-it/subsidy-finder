@@ -24,6 +24,58 @@ const API_KEY = process.env.YOUTHCENTER_API_KEY;   // 키는 환경변수에서�
 const PAGE_SIZE = 1000;                            // 온통청년 API 최대 허용치
 const MEMORY_TTL_MS = 10 * 60 * 1000;              // 같은 인스턴스에서 재사용하는 시간
 
+/* ── 남용 방지 ───────────────────────────────────────────────
+ * 이 주소는 누구나 부를 수 있으므로, 그대로 두면 온통청년 API 일일 한도를
+ * 남이 태워 버릴 수 있습니다. 두 겹으로 막습니다.
+ *   1) 출처 검사 — 브라우저에서 온 요청의 Origin/Referer 호스트가 우리 사이트가 아니면 403.
+ *      (Origin·Referer가 아예 없는 서버 간 호출은 통과시키되 아래 요청 수 제한을 받습니다)
+ *   2) IP당 분당 요청 수 제한 — 인스턴스 메모리 기준이라 완벽하진 않지만,
+ *      "무제한"을 "비싼 공격"으로 바꿉니다. 대부분은 엣지 캐시에서 끝나 함수까지 오지 않습니다.
+ */
+const ALLOWED_HOSTS = ['check10.kr', 'www.check10.kr'];
+const RATE_LIMIT_PER_MIN = 60;
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const rateBuckets = new Map();
+
+function hostOf(value) {
+  if (!value) return '';
+  try { return new URL(value).hostname.toLowerCase(); } catch (e) { return ''; }
+}
+
+function isAllowedOrigin(req) {
+  const origin = req.headers && req.headers.origin;
+  const referer = req.headers && req.headers.referer;
+  if (!origin && !referer) return true;      // 서버 간 호출·모니터링
+  const host = hostOf(origin || referer);
+  if (!host) return false;
+  return ALLOWED_HOSTS.indexOf(host) !== -1 || /\.vercel\.app$/.test(host);
+}
+
+function clientIp(req) {
+  const xff = req.headers && req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.length) return xff.split(',')[0].trim();
+  return (req.socket && req.socket.remoteAddress) || 'unknown';
+}
+
+function takeToken(ip) {
+  const now = Date.now();
+  if (rateBuckets.size > 5000) {
+    for (const [key, bucket] of rateBuckets) {
+      if (now - bucket.start >= RATE_LIMIT_WINDOW_MS) rateBuckets.delete(key);
+    }
+  }
+  const bucket = rateBuckets.get(ip);
+  if (!bucket || now - bucket.start >= RATE_LIMIT_WINDOW_MS) {
+    rateBuckets.set(ip, { start: now, count: 1 });
+    return { ok: true, remaining: RATE_LIMIT_PER_MIN - 1 };
+  }
+  bucket.count += 1;
+  return {
+    ok: bucket.count <= RATE_LIMIT_PER_MIN,
+    remaining: Math.max(0, RATE_LIMIT_PER_MIN - bucket.count),
+  };
+}
+
 /* 지역 판별 — 응답의 zipCd는 법정동 5자리 코드를 쉼표로 이은 값입니다.
  * 전국 정책은 시군구 코드를 200개 이상 달고 옵니다.
  * (2026년 행정구역 기준: 광주·전남은 코드 '12'를 함께 씁니다)
@@ -634,6 +686,23 @@ module.exports = async function handler(req, res) {
     res.status(405).send(JSON.stringify({ resultCode: 405, resultMessage: 'GET 요청만 지원합니다.' }));
     return;
   }
+
+  // 남용 방지 ① 다른 사이트에서 부르는 요청 차단
+  if (!isAllowedOrigin(req)) {
+    res.status(403).send(JSON.stringify({ resultCode: 403, resultMessage: '허용되지 않은 출처입니다.' }));
+    return;
+  }
+
+  // 남용 방지 ② IP당 분당 요청 수 제한
+  const limit = takeToken(clientIp(req));
+  res.setHeader('X-RateLimit-Limit', String(RATE_LIMIT_PER_MIN));
+  res.setHeader('X-RateLimit-Remaining', String(limit.remaining));
+  if (!limit.ok) {
+    res.setHeader('Retry-After', '60');
+    res.status(429).send(JSON.stringify({ resultCode: 429, resultMessage: '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.' }));
+    return;
+  }
+
   if (!API_KEY) {
     res.status(500).send(JSON.stringify({
       resultCode: 500,
