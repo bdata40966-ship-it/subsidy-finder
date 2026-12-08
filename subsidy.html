@@ -120,6 +120,8 @@
   }
   .fsec-head h2{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
   .fsec-head .hint{margin-left:auto;font-size:11.5px;color:var(--sub-2);font-weight:500}
+  .fsec-head .hint-must{color:var(--blue-strong);font-weight:700}
+  .fsec-head .hint + .calc-link{margin-left:0}
   .calc-link{
     margin-left:auto;display:inline-flex;align-items:center;gap:3px;flex:none;
     font-size:11.5px;font-weight:700;color:var(--blue-strong);
@@ -865,38 +867,10 @@
   <section class="card filter" aria-labelledby="filterTitle">
     <h2 id="filterTitle" class="sr-only">조건 선택</h2>
 
-    <!-- 1. 지금 필요한 것 -->
+    <!-- 1. 지역 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">1</span><h2>지금 필요한 것</h2><span class="hint">고르면 그 분야만 보여요 · 선택</span>
-      </div>
-      <div class="chips" role="group" aria-label="지금 필요한 것">
-        <button class="chip" type="button" data-need="주거·교통" aria-pressed="false">월세·주거·교통</button>
-        <button class="chip" type="button" data-need="취업·자격증" aria-pressed="false">취업·자격증</button>
-        <button class="chip" type="button" data-need="학자금·장학" aria-pressed="false">학자금·장학</button>
-        <button class="chip" type="button" data-need="현금·수당" aria-pressed="false">생활비·수당·할인</button>
-        <button class="chip" type="button" data-need="대출·융자" aria-pressed="false">대출·융자</button>
-      </div>
-    </div>
-
-    <!-- 2. 나이 -->
-    <div class="fsec">
-      <div class="fsec-head">
-        <span class="fnum">2</span><h2>나이</h2>
-      </div>
-      <div class="age-row" role="group" aria-label="나이 구간">
-        <button class="chip" type="button" data-band="19-34" aria-pressed="false">만 19~34세</button>
-        <button class="chip" type="button" data-band="35-49" aria-pressed="false">만 35~49세</button>
-        <button class="chip" type="button" data-band="50-" aria-pressed="false">만 50세 이상</button>
-        <label class="age-input" id="ageInputWrap"><span class="pre">직접 입력 만</span><input id="ageInput" type="number" inputmode="numeric" min="15" max="99" placeholder="27" aria-label="만 나이 직접 입력"><span class="unit">세</span></label>
-      </div>
-      <p class="field-hint" id="ageHint" hidden>만 15~99세 사이 숫자로 입력해 주세요.</p>
-    </div>
-
-    <!-- 2. 지역 -->
-    <div class="fsec">
-      <div class="fsec-head">
-        <span class="fnum">3</span><h2>거주 지역</h2><span class="hint">꼭 골라 주세요</span>
+        <span class="fnum">1</span><h2>거주 지역</h2><span class="hint hint-must">필수 · 이것만 골라도 돼요</span>
       </div>
       <div class="select-wrap">
         <select id="regionSelect" aria-label="거주 지역" aria-describedby="regionError">
@@ -929,10 +903,38 @@
       </div>
     </div>
 
-    <!-- 3. 현재 상태 -->
+    <!-- 2. 지금 필요한 것 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">4</span><h2>현재 상태</h2>
+        <span class="fnum">2</span><h2>지금 필요한 것</h2><span class="hint">선택 · 고르면 그 분야만 보여요</span>
+      </div>
+      <div class="chips" role="group" aria-label="지금 필요한 것">
+        <button class="chip" type="button" data-need="주거·교통" aria-pressed="false">월세·주거·교통</button>
+        <button class="chip" type="button" data-need="취업·자격증" aria-pressed="false">취업·자격증</button>
+        <button class="chip" type="button" data-need="학자금·장학" aria-pressed="false">학자금·장학</button>
+        <button class="chip" type="button" data-need="현금·수당" aria-pressed="false">생활비·수당·할인</button>
+        <button class="chip" type="button" data-need="대출·융자" aria-pressed="false">대출·융자</button>
+      </div>
+    </div>
+
+    <!-- 3. 나이 -->
+    <div class="fsec">
+      <div class="fsec-head">
+        <span class="fnum">3</span><h2>나이</h2><span class="hint">선택</span>
+      </div>
+      <div class="age-row" role="group" aria-label="나이 구간">
+        <button class="chip" type="button" data-band="19-34" aria-pressed="false">만 19~34세</button>
+        <button class="chip" type="button" data-band="35-49" aria-pressed="false">만 35~49세</button>
+        <button class="chip" type="button" data-band="50-" aria-pressed="false">만 50세 이상</button>
+        <label class="age-input" id="ageInputWrap"><span class="pre">직접 입력 만</span><input id="ageInput" type="number" inputmode="numeric" min="15" max="99" placeholder="27" aria-label="만 나이 직접 입력"><span class="unit">세</span></label>
+      </div>
+      <p class="field-hint" id="ageHint" hidden>만 15~99세 사이 숫자로 입력해 주세요.</p>
+    </div>
+
+    <!-- 4. 현재 상태 -->
+    <div class="fsec">
+      <div class="fsec-head">
+        <span class="fnum">4</span><h2>현재 상태</h2><span class="hint">선택</span>
       </div>
       <div class="chips" role="group" aria-label="현재 상태">
         <button class="chip" type="button" data-status="student" aria-pressed="false">대학생 재학</button>
@@ -943,10 +945,10 @@
       </div>
     </div>
 
-    <!-- 4. 소득 구간 -->
+    <!-- 5. 소득 구간 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">5</span><h2>소득 구간</h2>
+        <span class="fnum">5</span><h2>소득 구간</h2><span class="hint">선택</span>
         <button class="calc-link" type="button" id="openIncomeCalc" aria-haspopup="dialog">10초 계산기 <span aria-hidden="true">›</span></button>
       </div>
       <div class="chips" role="group" aria-label="소득 구간">

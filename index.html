@@ -966,22 +966,10 @@
   <section class="card filter" aria-labelledby="filterTitle">
     <h2 id="filterTitle" class="sr-only">조건 선택</h2>
 
-    <!-- 1. 나이 -->
+    <!-- 1. 지역 -->
     <div class="fsec">
       <div class="fsec-head">
-        <span class="fnum">1</span><h2>나이</h2>
-      </div>
-      <div class="age-row" role="group" aria-label="나이 구간">
-        <button class="chip" type="button" data-band="19-34" aria-pressed="false">만 19~34세</button>
-        <button class="chip" type="button" data-band="35-49" aria-pressed="false">만 35~49세</button>
-        <button class="chip" type="button" data-band="50-" aria-pressed="false">만 50세 이상</button>
-      </div>
-    </div>
-
-    <!-- 2. 지역 -->
-    <div class="fsec">
-      <div class="fsec-head">
-        <span class="fnum">2</span><h2>거주 지역</h2>
+        <span class="fnum">1</span><h2>거주 지역</h2><span class="hint">지역마다 지원금이 달라요</span>
       </div>
       <div class="select-wrap">
         <select id="regionSelect" aria-label="거주 지역">
@@ -1010,6 +998,18 @@
       </div>
       <div class="chips" id="localChips" role="group" aria-label="내 지역만 보기" hidden>
         <button class="local-chip" type="button" id="localOnlyBtn" aria-pressed="false" hidden><span class="cbx" aria-hidden="true"></span>내 지역만</button>
+      </div>
+    </div>
+
+    <!-- 2. 나이 -->
+    <div class="fsec">
+      <div class="fsec-head">
+        <span class="fnum">2</span><h2>나이</h2>
+      </div>
+      <div class="age-row" role="group" aria-label="나이 구간">
+        <button class="chip" type="button" data-band="19-34" aria-pressed="false">만 19~34세</button>
+        <button class="chip" type="button" data-band="35-49" aria-pressed="false">만 35~49세</button>
+        <button class="chip" type="button" data-band="50-" aria-pressed="false">만 50세 이상</button>
       </div>
     </div>
 
