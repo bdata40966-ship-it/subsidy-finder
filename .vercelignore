@@ -4,3 +4,4 @@ CLAUDE.md
 .env*
 .claude/
 generate_sitemap.py
+TODO.md
