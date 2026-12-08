@@ -699,6 +699,11 @@
   .home-group-label + .home-grid{margin-top:8px}
   .home-card.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:12px;padding:14px 16px}
   .home-card.wide .home-ico{margin:0;width:46px;height:46px;flex-shrink:0}
+  .home-card.primary{background:var(--blue-strong);border-color:var(--blue-strong);box-shadow:0 6px 16px rgba(27,100,218,.25);padding:18px 16px}
+  .home-card.primary:hover{border-color:#1550B8;background:#1550B8}
+  .home-card.primary .home-title{color:#fff;font-size:17px}
+  .home-card.primary .home-desc{color:#E8F3FF}
+  .home-card.primary .home-arrow{background:#fff;color:var(--blue-strong)}
   .home-wide-text{flex:1;min-width:0}
   .home-desc{margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--sub);font-weight:600}
   .home-card{
@@ -831,11 +836,8 @@
 
   <div class="home-group-label">받을 수 있는 돈</div>
   <div class="home-grid">
-    <a class="home-card" href="/subsidy" data-go-tab="subsidy">
-      <div class="home-card-top">
-        <div class="home-title">청년 지원금<br>찾기</div>
-        <span class="home-arrow" aria-hidden="true">›</span>
-      </div>
+    <a class="home-card wide primary" href="/subsidy" data-go-tab="subsidy">
+      <div class="home-wide-text"><div class="home-title">청년 지원금 찾기</div><div class="home-desc">지역만 고르면 받을 수 있는 지원금이 보여요</div></div>
       <div class="home-ico" aria-hidden="true">
         <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
           <circle cx="24" cy="26" r="15" fill="#E8F3FF" stroke="#1B64DA" stroke-width="2.2"/>
@@ -844,6 +846,7 @@
           <circle cx="35" cy="13" r="6" fill="#FFD666" stroke="#1B64DA" stroke-width="2"/>
         </svg>
       </div>
+      <span class="home-arrow" aria-hidden="true">›</span>
     </a>
     <a class="home-card" href="/unemployment">
       <div class="home-card-top">
