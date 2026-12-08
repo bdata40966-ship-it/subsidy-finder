@@ -5284,10 +5284,23 @@ function bindCertView() {
 /* ---------------------------------------------------------------------
  * 10) 시작
  * ------------------------------------------------------------------- */
+/* 정책 목록(전체 약 560KB)은 첫 화면을 다 그린 뒤 브라우저가 한가할 때 미리 받습니다.
+ * 그 전에 '조회'를 누르면 그 자리에서 바로 받으므로(prepareSearch → ensurePoliciesLoaded) 기능은 같습니다. */
+function schedulePolicyPrefetch() {
+  const start = function () {
+    const whenIdle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
+    whenIdle(function () {
+      ensurePoliciesLoaded().catch(function (err) { console.warn('[내 지원금] 미리 받기 실패:', err); });
+    }, { timeout: 3000 });
+  };
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+}
+
 async function init() {
   readUrl();
   syncChips();
-  ensurePoliciesLoaded();
+  schedulePolicyPrefetch();
   render();
   bindEvents();
   bindCalc();
