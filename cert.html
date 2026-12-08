@@ -855,7 +855,7 @@
   <div id="subsidyView" hidden>
   <!-- ===================== Hero ===================== -->
   <section class="hero">
-    <h2 class="hero-title">로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h2>
+    <h2 class="hero-title">청년 지원금·보조금<br><em>로그인 없이 10초 조회</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
       <span class="pill pill-gray">이름·연락처 입력 X</span>
@@ -2487,7 +2487,7 @@ async function copyResultLink() {
   if (navigator.share) {
     try {
       await navigator.share({
-        title: isCert ? '직무별 자격증 — 로그인 없이 10초 만에 추천' : '내 지원금 — 로그인 없이 10초 만에 찾기',
+        title: isCert ? '직무별 자격증 — 로그인 없이 10초 만에 추천' : '청년 지원금·보조금 조회 — 로그인 없이 10초',
         text: summaryText,
         url: url
       });
@@ -5506,13 +5506,13 @@ function switchMainTab(tab, opts) {
   const brandNames = { home: '10초컷', subsidy: '내 지원금', cert: '직무별 자격증', guide: '핵심 가이드' };
   const pageTitles = {
     home: '10초컷 — 로그인 없이 10초 만에 찾는 지원금 · 자격증 · 가이드',
-    subsidy: '내 지원금 — 로그인 없이 10초 만에 찾기 | 10초컷',
+    subsidy: '청년 지원금·보조금 조회 — 로그인 없이 10초 | 10초컷',
     cert: '직무별 자격증 — 로그인 없이 10초 만에 추천 | 10초컷',
     guide: '핵심 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷'
   };
   const pageDescs = {
     home: '로그인·회원가입 없이 10초 만에 내 지원금, 직무별 추천 자격증, 핵심 가이드를 한 번에 확인하세요.',
-    subsidy: '나이·지역·상태·소득 구간만 고르면 받을 수 있는 지원금을 10초 만에 찾아드려요.',
+    subsidy: '나이·지역·상태·소득 구간만 고르면 온통청년 공공데이터로 내가 받을 수 있는 청년 지원금·보조금(정부·지자체)을 10초 만에 찾아드려요.',
     cert: '내 취업 분야와 목표 기업에 맞는 추천·우대 자격증을 10초 만에 추천해 드려요.',
     guide: '중위소득, 기사 응시자격, 실업급여·퇴직금, 월세 지원 등 헷갈리는 기준을 2026 최신 기준으로 정리했어요.'
   };

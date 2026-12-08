@@ -317,7 +317,7 @@ def patch_faq(text, counts):
 
 META_BLOCK = """  const pageDescs = {
     home: '로그인·회원가입 없이 10초 만에 내 지원금, 직무별 추천 자격증, 핵심 가이드를 한 번에 확인하세요.',
-    subsidy: '나이·지역·상태·소득 구간만 고르면 받을 수 있는 지원금을 10초 만에 찾아드려요.',
+    subsidy: '나이·지역·상태·소득 구간만 고르면 온통청년 공공데이터로 내가 받을 수 있는 청년 지원금·보조금(정부·지자체)을 10초 만에 찾아드려요.',
     cert: '내 취업 분야와 목표 기업에 맞는 필수·우대 자격증을 10초 만에 추천해 드려요.',
     guide: '중위소득, 기사 응시자격, 실업급여·퇴직금, 월세 지원 등 헷갈리는 기준을 2026 최신 기준으로 정리했어요.'
   };"""
@@ -391,9 +391,9 @@ def patch_meta_logic(text, counts, is_index):
 
 def patch_cert_head(text, counts):
     """cert.html 정적 메타: 지원금 문구 → 직무별 자격증 문구."""
-    old_og = '<meta property="og:description" content="로그인·회원가입 없이 10초 만에 내 지원금, 직무별 자격증, 핵심 가이드를 바로 확인하세요." />'
+    old_og = '<meta property="og:description" content="나이·지역·상태·소득 구간만 고르면 온통청년 공공데이터로 내가 받을 수 있는 청년 지원금·보조금(정부·지자체)을 10초 만에 찾아드려요." />'
     new_og = '<meta property="og:description" content="취업 분야를 고르면 필수·우대 자격증과 2025 큐넷 공식 합격률, 응시자격, 준비 기간을 10초 만에 정리해 드려요." />'
-    old_tw = '<meta name="twitter:description" content="로그인·회원가입 없이 내가 받을 수 있는 지원금을 10초 만에 조회하세요." />'
+    old_tw = '<meta name="twitter:description" content="로그인·회원가입 없이 내가 받을 수 있는 청년 지원금·보조금을 10초 만에 조회하세요." />'
     new_tw = '<meta name="twitter:description" content="취업 분야를 고르면 필수·우대 자격증과 2025 큐넷 공식 합격률, 응시자격, 준비 기간을 10초 만에 정리해 드려요." />'
     old_desc = '<meta name="description" content="취업 분야와 목표만 고르면 필수·우대 자격증과 2025 큐넷 공식 합격률을 10초 만에 추천해 드려요." />'
     new_desc = '<meta name="description" content="취업 분야를 고르면 필수·우대 자격증과 2025 큐넷 공식 합격률, 응시자격, 준비 기간, 공식 일정을 10초 만에 정리해 드려요." />'
