@@ -855,7 +855,7 @@
   <div id="subsidyView" hidden>
   <!-- ===================== Hero ===================== -->
   <section class="hero">
-    <h2 class="hero-title">청년 지원금·보조금<br><em>로그인 없이 10초 조회</em></h2>
+    <h2 class="hero-title">청년 지원금·보조금<br><em>지역만 고르면 10초 조회</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
       <span class="pill pill-gray">이름·연락처 입력 X</span>
@@ -939,7 +939,7 @@
 
   <div class="actions">
     <button class="btn btn-ghost" type="button" id="resetBtn">조건 초기화</button>
-    <button class="btn btn-primary" type="button" id="searchBtn">내 지원금 조회하기</button>
+    <button class="btn btn-primary" type="button" id="searchBtn">조건에 맞는 지원금 보기</button>
   </div>
   <div class="notice" id="sampleNotice" hidden>
     <span class="ico">ⓘ</span>
@@ -1950,7 +1950,7 @@ function updateActionBtn() {
   const btn = $('#searchBtn');
   if (!btn) return;
   if (!state.hasSearched) {
-    btn.textContent = '내 지원금 조회하기';
+    btn.textContent = '조건에 맞는 지원금 보기';
   } else if (state.needsRefresh) {
     btn.textContent = '변경된 조건으로 다시 조회';
   } else {
