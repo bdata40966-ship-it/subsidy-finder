@@ -2987,7 +2987,8 @@ function render() {
   updateActionBtn();
   // 데이터를 못 받았으면 목록 대신 오류 안내(+다시 불러오기)만 보여 줍니다. 예시 데이터로 채우지 않습니다.
   const errBox = $('#loadErrorNotice');
-  if (errBox) errBox.hidden = !state.loadError;
+  // 미리 받아 두기(조회 전)가 실패해도 처음 온 사람에게 빨간 안내를 바로 띄우지 않습니다. 조회를 누른 뒤에만 보여 줍니다.
+  if (errBox) errBox.hidden = !(state.loadError && (state.hasSearched || state.retrySearch));
   if (state.loadError) { if (head) head.hidden = true; return; }
   if (!state.hasSearched) return;
 
