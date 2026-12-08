@@ -426,6 +426,29 @@ function localGovRegion(item) {
 
 const memory = { at: 0, rows: null };
 
+/* 로그에 남길 오류 문장 — 인증키가 절대 찍히지 않게 가립니다.
+ * [규칙] 온통청년 요청 주소(UPSTREAM + '?' + params)에는 apiKeyNm=인증키가 들어 있으므로
+ *        console.* 나 응답 본문에 그 주소나 params를 그대로 넣지 않습니다. 오류는 이 함수를 거쳐서만 기록합니다.
+ */
+function safeErrorText(err) {
+  let text = String((err && err.message) || err || '알 수 없는 오류');
+  const cause = err && err.cause && (err.cause.code || err.cause.message);
+  if (cause) text += ' (' + String(cause) + ')';
+  if (API_KEY) text = text.split(API_KEY).join('***');
+  return text.replace(/apiKeyNm=[^&\s]*/g, 'apiKeyNm=***').slice(0, 300);
+}
+
+/* 받을 수 있는 주소 값과 형식. 지역(region)과 정책번호(plcyNo)는 아래에서 한 번 더 자세히 검사합니다. */
+const QUERY_RULES = {
+  plcyNo: /^[0-9A-Za-z]{1,30}$/,
+  region: /^[가-힣]{0,4}$/,
+  includeClosed: /^[01]?$/,
+  rtnType: /^(json)?$/,
+  pageNum: /^([1-9]|1[0-9]|20)?$/,
+  pageSize: /^(100|1000)?$/,
+  _: /^r[12]$/,
+};
+
 function firstValue(value) {
   if (Array.isArray(value)) return value[0];
   return value;
@@ -498,6 +521,11 @@ function clip(text, max) {
     .slice(0, max);
 }
 
+/** 링크는 중간을 자르면 엉뚱한 주소가 되므로 자르지 않습니다(비정상적으로 긴 값만 1,000자에서 막음). */
+function cleanUrl(text) {
+  return String(text == null ? '' : text).trim().slice(0, 1000);
+}
+
 /** 원본 1건 → 화면이 쓰는 필드만 남긴 압축본 (긴 문장은 잘라 전송량을 줄입니다) */
 function project(item) {
   const region = regionInfo(item);
@@ -517,9 +545,9 @@ function project(item) {
     sprtTrgtMinAge: String(item.sprtTrgtMinAge || ''),
     sprtTrgtMaxAge: String(item.sprtTrgtMaxAge || ''),
     sprtTrgtAgeLmtYn: String(item.sprtTrgtAgeLmtYn || ''),
-    aplyUrlAddr: clip(item.aplyUrlAddr, 90),
-    refUrlAddr1: clip(item.refUrlAddr1, 90),
-    refUrlAddr2: clip(item.refUrlAddr2, 90),
+    aplyUrlAddr: cleanUrl(item.aplyUrlAddr),
+    refUrlAddr1: cleanUrl(item.refUrlAddr1),
+    refUrlAddr2: cleanUrl(item.refUrlAddr2),
     addAplyQlfcCndCn: clip(item.addAplyQlfcCndCn, 220),
     ptcpPrpTrgtCn: clip(item.ptcpPrpTrgtCn, 160),
     sbmsnDcmntCn: clip(item.sbmsnDcmntCn, 180),
@@ -586,7 +614,7 @@ async function loadAllRows() {
         const slot = pages.filter(function (p) { return p.pageNum === pageNum; })[0];
         if (slot) slot.page = page;
       } catch (err) {
-        console.error('[policies] page ' + pageNum + ' 재시도 ' + attempt + ' 실패: ' + (err && err.message));
+        console.error('[policies] page ' + pageNum + ' 재시도 ' + attempt + ' 실패: ' + safeErrorText(err));
       }
     }
   }
@@ -644,11 +672,28 @@ module.exports = async function handler(req, res) {
 
   const query = req.query || {};
 
+  // 주소 뒤에 붙는 값은 정해진 이름·형식만 받습니다.
+  // 아무 값이나 붙여 캐시를 피해 가며 온통청년을 반복 호출하는 것을 막기 위해서입니다.
+  // (화면이 보내는 값: region, rtnType, pageNum, pageSize, 재시도 표시 _=r1·r2)
+  const badParam = Object.keys(query).find(function (key) {
+    const rule = QUERY_RULES[key];
+    return !rule || !rule.test(String(firstValue(query[key]) || ''));
+  });
+  if (badParam) {
+    res.status(400).send(JSON.stringify({ resultCode: 400, resultMessage: '요청 값이 올바르지 않습니다.' }));
+    return;
+  }
+
   try {
     // 1) 정책 1건 원본 (상세 화면용)
-    const plcyNo = firstValue(query.plcyNo);
+    const plcyNo = String(firstValue(query.plcyNo) || '').trim();
     if (plcyNo) {
-      const body = await fetchOne(String(plcyNo).trim());
+      // 정책번호는 영문·숫자만(실제 20자리 숫자). 엉뚱한 값으로 온통청년을 반복 호출하지 못하게 막습니다.
+      if (!/^[0-9A-Za-z]{1,30}$/.test(plcyNo)) {
+        res.status(400).send(JSON.stringify({ resultCode: 400, resultMessage: '정책번호 형식이 올바르지 않습니다.' }));
+        return;
+      }
+      const body = await fetchOne(plcyNo);
       res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
       res.status(200).send(body);
       return;
@@ -666,6 +711,10 @@ module.exports = async function handler(req, res) {
     }
 
     const region = String(firstValue(query.region) || '').trim();
+    if (region && !Object.prototype.hasOwnProperty.call(SIGUNGU_TOTAL, region) && region !== '세종') {
+      res.status(400).send(JSON.stringify({ resultCode: 400, resultMessage: '지역 값이 올바르지 않습니다.' }));
+      return;
+    }
     if (region) {
       rows = rows.filter(function (r) {
         return r._sido === 'ALL' || r._sido.split(',').indexOf(region) !== -1;
@@ -692,9 +741,11 @@ module.exports = async function handler(req, res) {
       },
     }));
   } catch (err) {
+    // 자세한 오류는 서버 기록(Vercel 로그)에만 남기고, 화면에는 일반 안내만 보냅니다.
+    console.error('[api/policies] 온통청년 API 호출 실패: ' + safeErrorText(err));
     res.status(502).send(JSON.stringify({
       resultCode: 502,
-      resultMessage: '온통청년 API 호출에 실패했습니다: ' + (err && err.message ? err.message : '알 수 없는 오류'),
+      resultMessage: '온통청년 API 호출에 실패했습니다. 잠시 후 다시 시도해 주세요.',
     }));
   }
 };

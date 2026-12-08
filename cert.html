@@ -31,7 +31,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous"></noscript>
 <style>
   /* ===================== Design tokens ===================== */
   :root{
@@ -193,8 +193,8 @@
   .btn:active{transform:scale(.985)}
   .btn-ghost{background:#F2F4F6;color:var(--sub)}
   .btn-ghost:hover{background:#EDF0F3}
-  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.24)}
-  .btn-primary:hover{background:#2B74E4}
+  .btn-primary{background:#1B64DA;color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.24)}
+  .btn-primary:hover{background:#1550B8}
 
   /* ===================== Notice ===================== */
   .notice{
@@ -743,7 +743,7 @@
     <h2 class="hero-title">필요한 정보만<br><em>10초 만에 끝</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
-      <span class="pill pill-gray">개인정보 저장 X</span>
+      <span class="pill pill-gray">이름·연락처 입력 X</span>
       <span class="pill pill-gray">공공데이터 기반</span>
     </div>
   </section>
@@ -858,7 +858,7 @@
     <h2 class="hero-title">로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
-      <span class="pill pill-gray">개인정보 저장 X</span>
+      <span class="pill pill-gray">이름·연락처 입력 X</span>
     </div>
   </section>
 
@@ -5511,7 +5511,7 @@ function switchMainTab(tab, opts) {
     guide: '핵심 가이드 — 중위소득 · 응시자격 · 지원금 비교 | 10초컷'
   };
   const pageDescs = {
-    home: '로그인·개인정보 저장 없이 10초 만에 내 지원금, 직무별 추천 자격증, 핵심 가이드를 한 번에 확인하세요.',
+    home: '로그인·회원가입 없이 10초 만에 내 지원금, 직무별 추천 자격증, 핵심 가이드를 한 번에 확인하세요.',
     subsidy: '나이·지역·상태·소득 구간만 고르면 받을 수 있는 지원금을 10초 만에 찾아드려요.',
     cert: '내 취업 분야와 목표 기업에 맞는 추천·우대 자격증을 10초 만에 추천해 드려요.',
     guide: '중위소득, 기사 응시자격, 실업급여·퇴직금, 월세 지원 등 헷갈리는 기준을 2026 최신 기준으로 정리했어요.'
@@ -5550,7 +5550,7 @@ function switchMainTab(tab, opts) {
     } else if (tab === 'guide') {
       fn.innerHTML = '<b>핵심 가이드</b>는 정부·큐넷 공식 기준을 바탕으로 알기 쉽게 정리한 정보 콘텐츠입니다.';
     } else if (tab === 'home') {
-      fn.innerHTML = '<b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털';
+      fn.innerHTML = '<b>10초컷</b> · 회원가입 없는 무료 생활·취업 정보 포털';
     } else {
       fn.innerHTML = '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 나이·상태·소득 구간은 서버로 보내지 않고, 선택한 시·도만 정책 조회 요청에 포함돼요(방문 통계(GA4)와 광고는 별도). 최종 자격 심사는 각 기관이 진행합니다.';
     }

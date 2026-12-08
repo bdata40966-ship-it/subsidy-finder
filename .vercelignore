@@ -1,1 +1,6 @@
 tools/
+HANDOFF.md
+CLAUDE.md
+.env*
+.claude/
+generate_sitemap.py

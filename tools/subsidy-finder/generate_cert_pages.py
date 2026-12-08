@@ -218,8 +218,8 @@ CSS = """
   .cta-box{margin-top:26px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#E8F3FF 0%,#F4F8FF 100%);border:1px solid #C9E0FF;display:flex;flex-direction:column;gap:10px}
   .cta-box strong{font-size:16px}
   .cta-box p{margin:0;font-size:13.5px;color:var(--sub)}
-  .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:800;width:fit-content}
-  .cta-btn:hover{background:var(--deep)}
+  .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;background:#1B64DA;color:#fff;font-size:14.5px;font-weight:800;width:fit-content}
+  .cta-btn:hover{background:#1550B8}
   .rel-list{display:flex;flex-direction:column;gap:8px}
   .rel-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--line2);font-size:14px;font-weight:700}
   .rel-link:hover{background:var(--bluebg);color:var(--deep)}
@@ -278,7 +278,7 @@ def head(title, desc, canonical, extra_ld, og_type="article", image="/og-cert.pn
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous"></noscript>
 <style>{CSS}</style>
 {ld}
 {ADS_TAG}</head>"""

@@ -20,18 +20,18 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.check10.kr/subsidy" />
 <meta property="og:title" content="내 지원금 — 로그인 없이 10초 만에 찾기 | 10초컷" />
-<meta property="og:description" content="로그인·개인정보 저장 없이 10초 만에 내 지원금, 직무별 자격증, 핵심 가이드를 바로 확인하세요." />
+<meta property="og:description" content="로그인·회원가입 없이 10초 만에 내 지원금, 직무별 자격증, 핵심 가이드를 바로 확인하세요." />
 <meta property="og:image" content="https://www.check10.kr/og-subsidy.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="내 지원금 — 로그인 없이 10초 만에 찾기 | 10초컷" />
-<meta name="twitter:description" content="로그인·개인정보 저장 없이 내가 받을 수 있는 지원금을 10초 만에 조회하세요." />
+<meta name="twitter:description" content="로그인·회원가입 없이 내가 받을 수 있는 지원금을 10초 만에 조회하세요." />
 <meta name="twitter:image" content="https://www.check10.kr/og-subsidy.png" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous"></noscript>
 <style>
   /* ===================== Design tokens ===================== */
   :root{
@@ -197,8 +197,8 @@
   .btn:active{transform:scale(.985)}
   .btn-ghost{background:#F2F4F6;color:var(--sub)}
   .btn-ghost:hover{background:#EDF0F3}
-  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.24)}
-  .btn-primary:hover{background:#2B74E4}
+  .btn-primary{background:#1B64DA;color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.24)}
+  .btn-primary:hover{background:#1550B8}
 
   /* ===================== Notice ===================== */
   .notice{
@@ -726,7 +726,7 @@
     <h2 class="hero-title">필요한 정보만<br><em>10초 만에 끝</em></h2>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
-      <span class="pill pill-gray">개인정보 저장 X</span>
+      <span class="pill pill-gray">이름·연락처 입력 X</span>
       <span class="pill pill-gray">공공데이터 기반</span>
     </div>
   </section>
@@ -853,7 +853,7 @@
     <h1>로그인 없이 10초 만에<br><em>찾는 내 지원금</em></h1>
     <div class="hero-badges">
       <span class="pill pill-gray">회원가입 X</span>
-      <span class="pill pill-gray">개인정보 저장 X</span>
+      <span class="pill pill-gray">이름·연락처 입력 X</span>
     </div>
   </section>
 
@@ -2286,7 +2286,7 @@ async function fetchYouthPoliciesFromApi(apiKey, filters = {}) {
   if (filters.mclsfNm) params.set('mclsfNm', filters.mclsfNm);    // 정책 중분류
   if (filters.zipCd) params.set('zipCd', filters.zipCd);          // 법정동 코드
   if (filters.region) params.set('region', filters.region);       // 시·도 (서버가 전국 + 해당 지역만 골라 줍니다)
-  if (filters.nocache) params.set('_', String(Date.now()));       // 일부만 받은 응답을 엣지 캐시에서 다시 받지 않도록
+  if (filters.nocache) params.set('_', 'r' + filters.nocache);   // 일부만 받은 응답을 엣지 캐시에서 다시 받지 않도록(r1·r2만 서버가 받음)
 
   const base = cfg.proxyUrl || cfg.endpoint;
   const url = base + (base.includes('?') ? '&' : '?') + params.toString();
@@ -3852,7 +3852,7 @@ async function loadPolicies(region) {
     for (let retry = 1; items.partial && retry <= 2 && Date.now() - startedAt < PARTIAL_RETRY_BUDGET_MS; retry++) {
       await new Promise(function (resolve) { setTimeout(resolve, retry * 1200); });
       try {
-        const again = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '', nocache: true });
+        const again = await fetchYouthPoliciesFromApi(cfg.apiKey, { region: region || '', nocache: retry });
         if (again.length >= items.length) items = again;
       } catch (retryErr) {
         console.warn('[내 지원금] 일부 응답 재요청 실패:', retryErr);
@@ -4857,7 +4857,7 @@ function switchMainTab(tab, opts) {
     } else if (tab === 'guide') {
       fn.innerHTML = '<b>핵심 가이드</b>는 정부·큐넷 공식 기준을 바탕으로 알기 쉽게 정리한 정보 콘텐츠입니다.';
     } else if (tab === 'home') {
-      fn.innerHTML = '<b>10초컷</b> · 개인정보 저장 없는 무료 생활·취업 정보 포털';
+      fn.innerHTML = '<b>10초컷</b> · 회원가입 없는 무료 생활·취업 정보 포털';
     } else {
       fn.innerHTML = '<b>내 지원금</b>은 온통청년 공공데이터 기반 무료 탐색 도구입니다. 나이·상태·소득 구간은 서버로 보내지 않고, 선택한 시·도만 정책 조회 요청에 포함돼요(방문 통계(GA4)와 광고는 별도). 최종 자격 심사는 각 기관이 진행합니다.';
     }
